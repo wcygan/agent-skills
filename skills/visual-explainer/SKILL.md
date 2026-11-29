@@ -11,13 +11,13 @@ the question from the picture alone.
 
 ## Choose the form
 
-Use the smallest form that carries the point, and draw what the user names
-when they name one.
+Draw a standalone SVG figure unless the user names another form or one of
+these fits better:
 
-- **In the reply:** pseudocode for logic, a call tree for control flow, a file
-  or component tree for structure, and a `diff` of the same shape for a change.
-- **A Mermaid diagram:** when order, state, direction, or stored relationships
-  matter. Check that it renders before you show it.
+- **In the reply:** when the user asks for text, or the answer is a few lines
+  of pseudocode, a call tree, a file tree, or a `diff`.
+- **A Mermaid diagram:** when the user asks for one, or the destination
+  renders Mermaid and cannot show an SVG.
 - **A self-contained HTML page:** when the reader needs several figures, real
   measurements, a before and after, or something to step through. Put the
   answer in the first view as one figure and one sentence.
@@ -66,12 +66,15 @@ picture shows. Each file renders on its own, with its claim as the heading.
 | how bytes, records, or copies are arranged | [how-data-is-laid-out](examples/how-data-is-laid-out/README.md) |
 | how a lookup narrows to its answer | [how-a-lookup-finds-it](examples/how-a-lookup-finds-it/README.md) |
 
-Open the list for the nearest row. It names each file with its claim. Read
-the one example closest to your figure, two at most. Borrow how it works: what
+Open the lists for every row that could fit before you settle on a form. Each
+names its files with their claims. Read five to ten examples across those
+rows, in forms that differ from each other, so that no single example decides
+your drawing. Then choose the form that fits your claim, or combine what
+works from several. Borrow how they work: what
 it draws and leaves out, where each number sits, how few words it needs, and
 the short label that states the point on the drawing itself. Cover your title
 and check that the point is still there. An example's numbers are made up, so
-take yours from what you read. Its colours and type are one plain look, not a
+take yours from what you read. Their colours and type are one plain look, not a
 house style, and the next section decides the look of your picture. When no
 row fits, draw without an example. For how to lay out and write the SVG
 itself, read [building an SVG figure](references/building-svg-figures.md). A

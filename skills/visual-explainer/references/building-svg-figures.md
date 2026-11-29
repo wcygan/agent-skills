@@ -81,6 +81,27 @@ SVG neither measures nor wraps text, so text is where figures break.
 - Pair a tinted fill with a darker stroke of the same hue. Keep structure
   grey and spend the accent on the point.
 
+## Joins and separation
+
+Where two shapes meet is where a figure looks rough. Zoom in to three times
+the reading size and look at each join.
+
+- Give every pair of neighbours either a shared edge or a clear gap, never a
+  near miss. A constant gap of 4 to 6 units between a box and what leaves it,
+  and between siblings, reads as deliberate.
+- Fill a connecting shape or outline it, not both. An outlined band doubles
+  the border of the box it touches and leaves stray diagonal lines.
+- Link two spans with a curved band, not a straight-sided trapezoid: a cubic
+  whose ends leave and arrive vertically,
+  `M x0 y0 C x0 ym, x1 ym, x1 y1`. Give it about 40 units of height, or the
+  curve flattens into a wedge.
+- Paint connectors first, so boxes and badges sit on top of them with clean
+  edges.
+- Carry a highlighted path through every level as one colour in one unbroken
+  shape. Mark the chosen item by its fill, at the same size as its peers. An
+  item made larger overlaps what is next to it.
+- Size a badge to fit inside its container with a few units to spare.
+
 ## Reuse
 
 - Draw a repeated icon once as a `<symbol>` and place it with

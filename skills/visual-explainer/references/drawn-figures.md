@@ -32,6 +32,8 @@ for them in your render.
   Compute positions from the data.
 - A position that the data does not give, drawn as if it were known. Say on
   the figure that it is assumed, or leave it out.
+- Shapes that almost touch, or a connector whose outline doubles the border
+  of the box it meets. Zoom in on each join.
 - Colour as the only carrier of a meaning. Pair it with a label, a position,
   or a shape.
 - An arrow whose meaning the reader has to guess. Label it, unless its two
