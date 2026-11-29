@@ -51,6 +51,7 @@ test(
               env: {
                 ...process.env,
                 JAVA: path.join(here, "java.ts"),
+                STATECHART_CHECKER: "tlc",
                 STATECHART_JAVA: process.env.JAVA ?? "java",
                 STATECHART_RECORD: tool,
                 STATECHART_PLAIN: twin,

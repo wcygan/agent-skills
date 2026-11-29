@@ -119,7 +119,11 @@ links to the [view projection](../skills/statechart/references/view.md) and
 [TLC reporting](../skills/statechart/references/tlc.md) details adapted from the
 upstream entrypoint. The local package documents runtime requirements, invokes
 the launcher with `sh` for installed copies, and omits Cursor-specific names and
-settings. The model checker and its tests retain the pinned implementation.
+settings. The model checker and its tests retain the pinned implementation, with
+one local change: [everystate](https://github.com/mattzcarey/everystate) (MIT,
+Matt Carey), pinned at 0.4.2, is the default checker through its TLC-compatible
+`java` command line. TLC stays available as `STATECHART_CHECKER=tlc` and remains
+the reference: `test/everystate.test.ts` checks that both give the same answers.
 
 ## Engineering principles
 

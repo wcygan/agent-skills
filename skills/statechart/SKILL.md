@@ -1,8 +1,8 @@
 ---
 name: statechart
-description: "Model-check a TLA+ spec with TLC and draw its behavior as a Mermaid statechart. Use for lifecycle invariants, deadlocks, protocol or product flows, and counterexample paths."
+description: "Model-check a TLA+ spec with everystate or TLC and draw its behavior as a Mermaid statechart. Use for lifecycle invariants, deadlocks, protocol or product flows, and counterexample paths."
 license: MIT
-compatibility: Requires Node 22.18–22.x or 23.6+, Bun 1.1.5+, or Deno 2+. Uses existing Java and TLC via TLA2TOOLS, or mise to obtain them.
+compatibility: Requires Node 22.18–22.x or 23.6+, Bun 1.1.5+, or Deno 2+. Uses everystate 0.4.2 via EVERYSTATE or mise; TLC with Java on request.
 metadata:
   kind: component
   upstream-repository: https://github.com/cursor/plugins
@@ -36,13 +36,22 @@ sh "<skill dir>/scripts/statechart" SPEC.tla [--config FILE] [--view FILE] [--ou
 The launcher works without an executable bit. On native Windows use
 `node --disable-warning=ExperimentalWarning "<skill dir>/scripts/statechart.ts"`.
 The config defaults to `SPEC.cfg`. Use a new or empty output directory.
-Set `TLA2TOOLS` to an existing jar and optionally `JAVA` to its Java binary
-(Java 11+) to bypass mise. If mise must install TLC and Java, get a go-ahead
-unless the user explicitly asked for a model check.
+
+The checker is [everystate](https://github.com/mattzcarey/everystate), a
+TLC-compatible model checker with no Java. Set `EVERYSTATE` to an existing
+0.4.2 binary to bypass mise. To use TLC instead, set `STATECHART_CHECKER=tlc`,
+or set `TLA2TOOLS` to an existing jar and optionally `JAVA` to its Java binary
+(Java 11+). If mise must install a checker, get a go-ahead unless the user
+explicitly asked for a model check. Use TLC when a result must come from the
+reference checker or the spec needs what everystate lacks: Java module
+overrides, labels and subexpression selectors, or more than a few million
+states in memory. everystate reports only the first spec error, sometimes
+without its line, so use TLC to locate errors in a spec that does not parse.
 
 ## Interpret and deliver
 
-Read `report.md` for the outcome of each rule. TLC can keep exploring beyond a
+Read `report.md` for the outcome of each rule. Reports say "TLC" for either
+checker. The checker can keep exploring beyond a
 violation for the chart. When the initial verdict stops at a failure, follow-up
 runs check remaining rules, with a 100,000-state cap on bounded reruns. Treat
 `Rules not checked` as unresolved. With `CONSTRAINT`, `ACTION_CONSTRAINT`,

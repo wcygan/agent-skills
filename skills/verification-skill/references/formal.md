@@ -16,7 +16,7 @@ State the promise and the harm of a break in one plain sentence each.
 
 | Question | Method |
 | --- | --- |
-| Can events arrive in an order that breaks safety or progress? | Model-check a small concurrent or distributed design with a tool such as TLA+ and TLC. |
+| Can events arrive in an order that breaks safety or progress? | Model-check a small concurrent or distributed design in TLA+ with [everystate](https://github.com/mattzcarey/everystate), a TLC-compatible checker with no Java, or with TLC. |
 | Can program execution violate memory safety, overflow bounds, or a data invariant? | Choose a verifier that runs on the code, such as an SMT-backed verifier. Set explicit input and execution bounds when required. |
 | Must a pure function satisfy a property at every size? | Consider Lean 4 or another proof assistant. A property test can answer a question that only requires sampled evidence. |
 
@@ -33,8 +33,10 @@ Explain the choice and record the pinned tool version.
   properties, and assumptions about scheduling, retries, recovery, and
   cancellation. Report actor and data bounds, omitted behaviors, and whether
   exploration completed. Replay counterexample traces against the implementation
-  where practical. When checking TLA+ with TLC and visual evidence is requested,
-  use the statechart skill if available.
+  where practical. With everystate, `everystate conform -trace run.jsonl
+  Spec.tla` checks a JSON Lines log of a real run against the spec; a pass
+  covers the recorded runs, not every run. When checking TLA+ and visual
+  evidence is requested, use the statechart skill if available.
 - Prefer checking the production definition when the tool supports it. For a
   separate model, establish what connects the model to the implementation,
   such as replaying the same generated inputs through both. The proof covers the

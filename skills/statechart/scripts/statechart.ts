@@ -9,7 +9,8 @@ import { messageOf } from "./run.ts";
 
 const USAGE = `Usage: statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]
 
-Checks SPEC.tla with TLC and draws its state graph as Mermaid. Above 500 states, the chart
+Checks SPEC.tla with everystate (or TLC: set STATECHART_CHECKER=tlc, or TLA2TOOLS to its jar)
+and draws its state graph as Mermaid. Above 500 states, the chart
 draws only the paths to the rules that break, and with no rule broken there is no chart.mmd.
   --config FILE  TLC config. Default: SPEC.cfg beside the spec.
   --view FILE    A module that exports state(vars) and, if you want, step(action, from, to),

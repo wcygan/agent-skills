@@ -67,6 +67,9 @@ export function* fileLines(file: string) {
 const TLC_TOOL =
   "http:tla2tools[url=https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar,checksum=sha256:936a262061c914694dfd669a543be24573c45d5aa0ff20a8b96b23d01e050e88]@1.7.4";
 const JAVA_TOOL = "java@temurin-25";
+export const EVERYSTATE_VERSION = "0.4.2";
+// mise checks the download against the release asset's sha256 digest.
+const EVERYSTATE_TOOL = `github:mattzcarey/everystate@${EVERYSTATE_VERSION}`;
 export const PINNED_FLAGS = ["-workers", "1", "-fp", "0", "-lncheck", "final"];
 const SANY_ERRORS = /^\*\*\* ?(?:Errors|Abort messages|Parse Error)/m;
 
@@ -183,11 +186,53 @@ const runToFiles = (
     });
   });
 
+type Checker = { name: "TLC" | "everystate"; file: string; prefix: string[]; jar: string };
+
+const miseIn = (cwd: string) => (...args: string[]) =>
+  runChild("mise", args, { cwd, env: { ...process.env, MISE_CEILING_PATHS: cwd } });
+
+export async function findEverystate(cwd: string, install = true) {
+  const exe = process.platform === "win32" ? "everystate.exe" : "everystate";
+  let file = process.env.EVERYSTATE;
+  if (!file) {
+    const mise = miseIn(cwd);
+    let found = await mise("where", EVERYSTATE_TOOL);
+    if (found.status !== 0 && install) {
+      const r = await mise("install", EVERYSTATE_TOOL);
+      if (r.status !== 0)
+        throw new Error(
+          `Cannot find everystate: mise install failed: ${r.error?.message ?? r.stderr.trim()}\nOr set EVERYSTATE to the path of an everystate ${EVERYSTATE_VERSION} binary, or STATECHART_CHECKER=tlc to use TLC.`,
+        );
+      found = await mise("where", EVERYSTATE_TOOL);
+    }
+    if (found.status !== 0) return undefined;
+    file = path.join(found.stdout.trim(), exe);
+  }
+  // The release archives store the binary without its executable bit.
+  if (process.platform !== "win32")
+    try {
+      fs.accessSync(file, fs.constants.X_OK);
+    } catch {
+      if (fs.existsSync(file)) fs.chmodSync(file, 0o755);
+    }
+  return file;
+}
+
+async function findChecker(cwd: string): Promise<Checker> {
+  const { STATECHART_CHECKER, TLA2TOOLS } = process.env;
+  const choice = STATECHART_CHECKER || (TLA2TOOLS ? "tlc" : "everystate");
+  if (choice === "tlc") return { name: "TLC", file: "", prefix: [], ...(await findTlc(cwd)) };
+  if (choice !== "everystate")
+    throw new Error(`STATECHART_CHECKER must be everystate or tlc, not ${choice}.`);
+  const file = (await findEverystate(cwd))!;
+  // `everystate java` takes TLC's java command line, including SANY's XMLExporter.
+  return { name: "everystate", file, prefix: ["java"], jar: "tla2tools.jar" };
+}
+
 async function findTlc(cwd: string) {
   const { TLA2TOOLS, JAVA } = process.env;
-  if (TLA2TOOLS) return { jar: TLA2TOOLS, java: JAVA || "java" };
-  const mise = (...args: string[]) =>
-    runChild("mise", args, { cwd, env: { ...process.env, MISE_CEILING_PATHS: cwd } });
+  if (TLA2TOOLS) return { jar: TLA2TOOLS, file: JAVA || "java" };
+  const mise = miseIn(cwd);
   const where = () =>
     Promise.all([mise("where", TLC_TOOL), mise("which", "java", "--tool", JAVA_TOOL)]);
   let found = await where();
@@ -201,7 +246,7 @@ async function findTlc(cwd: string) {
   }
   return {
     jar: path.join(found[0].stdout.trim(), "tla2tools.jar"),
-    java: JAVA || found[1].stdout.trim(),
+    file: JAVA || found[1].stdout.trim(),
   };
 }
 
@@ -277,7 +322,7 @@ export async function check(specFile: string, configFile: string): Promise<Check
   const folder = path.dirname(path.resolve(specFile));
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "statechart-"));
   try {
-    const tlc = await findTlc(dir);
+    const tlc = await findChecker(dir);
     const config = (name: string, sections: ConfigSection[], extra: string[]) => {
       fs.writeFileSync(path.join(dir, `${name}.cfg`), configText(sections, extra));
       return [`-metadir`, path.join(dir, `meta-${name}`), "-config", path.join(dir, `${name}.cfg`)];
@@ -286,8 +331,9 @@ export async function check(specFile: string, configFile: string): Promise<Check
       const tmp = path.join(dir, `tmp-${name}`);
       fs.mkdirSync(tmp);
       return runToFiles(
-        tlc.java,
+        tlc.file,
         [
+          ...tlc.prefix,
           `-Djava.io.tmpdir=${tmp}`,
           `-DTLA-Library=${folder}`,
           "-Dstdout.encoding=UTF-8",
@@ -322,8 +368,13 @@ export async function check(specFile: string, configFile: string): Promise<Check
               ["-XX:TieredStopAtLevel=1"],
             ),
           );
+      // everystate stops at the first semantic error and gives no line for some of them.
+      const hint =
+        tlc.name === "TLC" || xml.error
+          ? ""
+          : "\nFor SANY's line and column of every error, rerun with STATECHART_CHECKER=tlc.";
       throw new Error(
-        `SANY could not read ${specFile} (exit ${xml.status}):\n${errors ?? tail(xml)}`,
+        `${tlc.name === "TLC" ? "SANY" : tlc.name} could not read ${specFile} (exit ${xml.status}):\n${errors ?? tail(xml)}${hint}`,
       );
     }
     const sany = readSany(fs.readFileSync(xml.stdout, "utf8"));
@@ -392,7 +443,7 @@ export async function check(specFile: string, configFile: string): Promise<Check
           else groups.splice(0, 1, rest, ...pending);
         } else
           throw new Error(
-            `TLC exited ${r.status} on ${specFile}, but its output names no rule that broke:\n${tail(r)}`,
+            `${tlc.name} exited ${r.status} on ${specFile}, but its output names no rule that broke:\n${tail(r)}`,
           );
       }
       for (const rule of all) if (!verdicts.has(ruleKey(rule))) decide(rule, "not checked");
@@ -402,7 +453,7 @@ export async function check(specFile: string, configFile: string): Promise<Check
     const judged = await judge();
     const exit = exitClass(judged.first.status);
     const failed = (r: FileResult) =>
-      new Error(`TLC could not check ${specFile} (exit ${r.status}):\n${stopOf(r).message}`);
+      new Error(`${tlc.name} could not check ${specFile} (exit ${r.status}):\n${stopOf(r).message}`);
     const initialOnly = initialOnlyProperties(sany, spec);
     const propertiesWith = (bugOf: (trace: Trace) => Lasso | undefined) => {
       const properties: Property[] = [];

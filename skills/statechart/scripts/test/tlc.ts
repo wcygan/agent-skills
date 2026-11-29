@@ -19,7 +19,7 @@ const stepsIn = (text: string) =>
   Math.max((text.match(/^State \d+: (?!Stuttering$)/gm)?.length ?? 0) - 1, 0) +
   (text.match(/^Back to state \d+: </gm)?.length ?? 0);
 
-function properties(cfg: string) {
+export function properties(cfg: string) {
   const names: string[] = [];
   let section = "";
   for (const line of cfg.split("\n")) {
@@ -63,7 +63,7 @@ function tlc(dir: string, module: string, cfg: string) {
   return { status: r.status, out, broke, steps: stepsIn(out) };
 }
 
-function alone(cfg: string, rule: string) {
+export function alone(cfg: string, rule: string) {
   const lines: string[] = [];
   let section = "";
   for (const line of cfg.split("\n")) {
@@ -109,7 +109,7 @@ export function agrees(module: string, files: { [name: string]: string[] }, cfg:
     );
     assert.doesNotMatch(shown, /Chart\w*Mark/);
     if (cli.status !== 2) assert.equal(cli.stderr, "");
-    if (!report) assert.match(cli.stderr, /TLC could not check/);
+    if (!report) assert.match(cli.stderr, /(TLC|everystate) could not check/);
     if (cli.status === 2) {
       const error = plain.out.match(/^Error: .*$/m)?.[0];
       assert.ok(

@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { plainText, runtime } from "../backends/plain-text.ts";
 import { readMessages } from "../frontends/messages.ts";
+import { readTrace } from "../frontends/trace.ts";
 import { readVerdict } from "../frontends/verdict.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -223,4 +224,20 @@ test("TLC's run time prints as plain TLC prints it, with each field wrapping", (
     [366 * 86_400_000, "1d 00h"],
   ] satisfies [number, string][])
     assert.equal(runtime(ms), printed, String(ms));
+});
+
+test("a step that everystate or newer TLC prints with its arguments has the bare action name", () => {
+  const trace = (label: string) =>
+    readTrace(
+      readMessages(
+        [
+          tool(2217, 4, "1: <Initial predicate>", "/\\ x = 0", ""),
+          tool(2217, 4, `2: <${label} line 5, col 9 to line 5, col 20 of module Spec>`, "/\\ x = 1", ""),
+          tool(2122, 4, `1: Back to state: <${label} line 5, col 9 to line 5, col 20 of module Spec>`, ""),
+        ].join("\n"),
+      ),
+    );
+  assert.equal(trace("Prepare(r1)").seq[1].action, "Prepare");
+  assert.equal(trace("Prepare(r1)").seq[2].action, "Prepare");
+  assert.deepEqual(trace("Prepare(r1, 2)"), trace("Prepare"));
 });

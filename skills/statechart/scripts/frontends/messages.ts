@@ -41,8 +41,9 @@ export function* readMessages(tlcOut: string | Iterable<string>): Generator<Part
 export const textOf = ({ body }: Message) =>
   body.filter((part) => typeof part === "string").join("\n");
 
+// TLC 1.7 prints `<Name line ...>`; everystate and newer TLC add the arguments: `<Name(r1) line ...>`.
 export const actionOf = (m: Message) =>
-  /^\d+: (?:Back to state: )?<([^\s>]+)/.exec(textOf(m))?.[1];
+  /^\d+: (?:Back to state: )?<([^\s>(]+)/.exec(textOf(m))?.[1];
 
 export const messageState = (m: Message) => {
   const lines = textOf(m).split("\n");

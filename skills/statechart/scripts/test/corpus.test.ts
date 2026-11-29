@@ -370,6 +370,7 @@ for (const [width, height, config, status, drawn, chart, header] of [
           env: {
             ...process.env,
             JAVA: path.join(here, "java.ts"),
+            STATECHART_CHECKER: "tlc",
             STATECHART_JAVA: process.env.JAVA ?? "java",
             STATECHART_RECORD: tlc,
           },
@@ -413,6 +414,12 @@ for (const [what, tla, where] of [
     async () => {
       const base = writeSpec("Broken", [...tla], "INIT Init\nNEXT Next\n");
       await assert.rejects(check(`${base}.tla`, `${base}.cfg`), (error: Error) => {
+        if (process.env.STATECHART_CHECKER === "everystate") {
+          // everystate gives no line for some errors and names the way to SANY's.
+          assert.match(error.message, /^everystate could not read .*Broken\.tla \(exit 1\):\n/);
+          assert.match(error.message, /rerun with STATECHART_CHECKER=tlc\.$/);
+          return true;
+        }
         assert.match(error.message, /^SANY could not read .*Broken\.tla \(exit 1\):\n/);
         assert.match(error.message, where);
         assert.doesNotMatch(error.message, /^\s+at tla2sany\./m);
@@ -431,7 +438,7 @@ test(
     process.env.TMPDIR = tmp;
     try {
       await check(`${login}.tla`, `${login}.cfg`);
-      await assert.rejects(check(`${base}.tla`, `${base}.cfg`), /SANY could not read/);
+      await assert.rejects(check(`${base}.tla`, `${base}.cfg`), /(SANY|everystate) could not read/);
     } finally {
       if (saved === undefined) delete process.env.TMPDIR;
       else process.env.TMPDIR = saved;
