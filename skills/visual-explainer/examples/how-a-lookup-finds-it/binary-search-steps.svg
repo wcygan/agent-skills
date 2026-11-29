@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 301" width="728" height="301" role="img" aria-label="The same sorted array of 16 values drawn four times while searching for 63. Look 1 checks 35, too small, so the search moves right. Look 2 checks 57, too small, and moves right again. Look 3 checks 68, too big, and moves left. Look 4 checks 63 and finds it.">
-<title>Binary search finds one of 16 values in 4 looks</title>
+<title>Binary search finds 63 among 16 sorted values in 4 looks</title>
 <style>
 svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
@@ -15,7 +15,7 @@ svg .bl{stroke:#1d4f91}
 <marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
 </defs>
 <rect width="728" height="301" fill="#fff"/>
-<text class="claim" x="18" y="30">Binary search finds one of 16 values in 4 looks</text>
+<text class="claim" x="18" y="30">Binary search finds 63 among 16 sorted values in 4 looks</text>
 <g class="drawing" data-box="0 -9 720 255" transform="translate(4 51)">
 <g transform="translate(-1 0)">
 <text class="b" x="20" y="20">find 63</text>

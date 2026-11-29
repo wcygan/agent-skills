@@ -10,7 +10,6 @@ license in its frontmatter, and its license file stays in `references/`.
 | --- | --- | --- | --- | --- |
 | `mysql` | <https://github.com/planetscale/database-skills> | `f6ed002d03084cb39c01d1d58904d47a36f5322a` | `skills/mysql` | MIT |
 | `postgres` | <https://github.com/planetscale/database-skills> | `f6ed002d03084cb39c01d1d58904d47a36f5322a` | `skills/postgres` | MIT |
-| `visual-explainer` | <https://github.com/nicobailon/visual-explainer> | `9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad` | `plugins/visual-explainer` | MIT |
 
 The retired `agent-desktop` adaptation came from
 [vercel-labs/agent-desktop](https://github.com/vercel-labs/agent-desktop) at
@@ -18,14 +17,15 @@ The retired `agent-desktop` adaptation came from
 under Apache-2.0. Its local source and license remain in
 [Git history](https://github.com/wcygan/agent-skills/tree/71b741ce640e0275929fe55f03f059970a82477f/skills/agent-desktop).
 
-`visual-explainer` began as a port of version 0.15.0. It is now a single
-entrypoint that describes the outcome: the smallest form that answers the
-reader's question, what each picture owes the reader, and the check before
-handoff. The upstream kit, renderer, templates, command references, slide and
-PPTX export, video pipeline, and Pi extension were retired. Their source and
-the earlier local adaptation remain in
+`visual-explainer` began as a port of version 0.15.0 of
+<https://github.com/nicobailon/visual-explainer> (MIT), pinned at
+`9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad`, original path
+`plugins/visual-explainer`. It has since been rewritten and holds none of that
+material: the upstream kit, renderer, templates, command references, slide and
+PPTX export, video pipeline, and Pi extension were retired, and the skill no
+longer carries the upstream license file. Their source and the earlier local
+adaptation remain in
 [Git history](https://github.com/wcygan/agent-skills/tree/11c053bf8aefd23bca71ba9d47a1eee3d50f4ee9/skills/visual-explainer).
-The upstream license stays in `references/`.
 
 ## Pstack adaptations
 
@@ -159,8 +159,9 @@ transcript discovery are not required. This remains locally maintained work.
 work by William Cygan, licensed MIT. The Pstack-derived `write-clearly` retains
 its attribution and license with local examples for prose, labels, and evidence.
 
-William Cygan wrote the current [visual-explainer entrypoint](../skills/visual-explainer/SKILL.md)
-under the [MIT license](../skills/visual-explainer/references/LOCAL-LICENSE.txt).
+The current [visual-explainer entrypoint](../skills/visual-explainer/SKILL.md),
+its [example figures](../skills/visual-explainer/examples/index.html), and its
+check script are original local work by William Cygan.
 Its text views (pseudocode, a call tree, a file tree, and a diff of the same
 shape) restate an idea from HumanLayer's
 [show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me) skill.

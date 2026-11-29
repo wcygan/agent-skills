@@ -27,6 +27,10 @@ before installing.
 - `vendor/skills-lock.json` defines the skills still managed by upstream synchronization.
 - `vendor/LOCAL-ATTRIBUTIONS.md` preserves provenance for locally maintained adaptations.
 - `justfile` defines the supported maintenance commands.
+- `tools/visuals.py` and `tools/visuals/look.svg` build and check the example
+  figures under `skills/visual-explainer/examples/`. Use
+  [add-example-visual](.agents/skills/add-example-visual/SKILL.md) to add,
+  change, or retire one.
 - Read `BOOTSTRAP.md` when creating a catalog from this template.
 - Read `docs/catalog-inheritance.md` when adopting or upgrading an inherited catalog.
 - `catalog-seed.json` and `catalog-projection.json` define inheritance inputs.

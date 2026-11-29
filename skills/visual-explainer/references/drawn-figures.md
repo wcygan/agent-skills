@@ -18,10 +18,11 @@ for them in your render.
 
 ## The words
 
-- More than about 30 words inside one figure. Keep labels and units, and cut
-  captions, legends that repeat labels, and sentences.
+- More than about 30 label words inside one figure, not counting its heading
+  or its numbers. Keep labels and units, and cut captions, legends that repeat
+  labels, and sentences.
 - A number without its unit.
-- A fact stated twice, such as an icon with the same word beneath it, or a
+- A fact stated twice, such as a tick mark with "yes" written under it, or a
   value in a label and again in the box beside it.
 
 ## The drawing
@@ -33,12 +34,13 @@ for them in your render.
   the figure that it is assumed, or leave it out.
 - Colour as the only carrier of a meaning. Pair it with a label, a position,
   or a shape.
-- An arrow with no label saying what happens along it.
+- An arrow whose meaning the reader has to guess. Label it, unless its two
+  ends already say what passes.
 
 ## The labels
 
-- A label wider than its box. Size the box from the label: about 7.5 units per
-  character at 15px, 8.2 when bold, plus padding.
+- A label wider than its box. Size the box from the label, not the label
+  from the box.
 - A label that sits on a line, an arrowhead, or another label. Keep about 8
   units clear.
 - A drawing wider than the column it sits in, so its right edge is cut off.

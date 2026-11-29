@@ -1,6 +1,6 @@
 # How close to a limit
 
-Each figure shows a measure against its limit or target.
+Each figure shows a measure against its limit, target, or usual level.
 
 - [bars-against-capacity.svg](bars-against-capacity.svg): Round robin overloads the one slow server
 - [bullet-chart.svg](bullet-chart.svg): Two of four SLOs are over their limit

@@ -7,10 +7,13 @@
 
     uv run --script check_figure.py FILE.svg|FILE.html [--width 900] [--shot OUT.png]
 
-Reports text that is cut off, overlaps other text, renders under 12px, or is
-wider than the box it sits in; a drawing that is cut off by its container; and a
-page that scrolls sideways. It cannot judge whether the drawing answers the
-question, so look at the screenshot as well.
+In an SVG it reports text that is cut off, overlaps other text, renders under
+12px, or is wider than the box it sits in, and a drawing cut off by its
+container. In the HTML around it, it reports text under 12px, content hidden by
+a clipping box, and a page that scrolls sideways. The last line counts the
+label words in the drawing: words that hold a letter, so numbers and ticks do
+not count. It cannot judge whether the drawing answers the question, so look at
+the screenshot as well.
 
 Exit status: 0 clean, 1 findings, 2 nothing was checked (no file, or no Chrome,
 Chromium, or Edge on this machine; set CHROME to a browser's path to name one).
@@ -50,8 +53,15 @@ for(const svg of document.querySelectorAll("svg")){
   for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i].r,b=T[j].r;
     if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>4) out.push(`text ${q(T[i].s)} overlaps text ${q(T[j].s)}`);}
 }
-return {findings:[...new Set(out)],height:Math.ceil(page.scrollHeight),
-  words:[...document.querySelectorAll("svg text")].map(t=>t.textContent.trim()).join(" ").split(/\s+/).filter(Boolean).length};"""
+for(const el of document.querySelectorAll("body *")){
+  if(el.closest("svg")||el.id==="__probe"||el.tagName==="SCRIPT"||el.tagName==="STYLE") continue;
+  const cs=getComputedStyle(el); if(cs.display==="none"||cs.visibility==="hidden") continue;
+  const own=[...el.childNodes].filter(n=>n.nodeType===3&&n.textContent.trim()).map(n=>n.textContent.trim()).join(" ");
+  if(own&&parseFloat(cs.fontSize)<11.5) out.push(`text ${q(own)} renders at ${px(parseFloat(cs.fontSize))}px; keep text at 12px or more`);
+  if((cs.overflowX==="hidden"||cs.overflowX==="clip")&&el.scrollWidth>el.clientWidth+1) out.push(`content is cut off inside a ${el.tagName.toLowerCase()} element (${el.scrollWidth-el.clientWidth}px hidden)`);
+}
+return {findings:[...new Set(out)],height:Math.ceil(page.scrollHeight),drawings:document.querySelectorAll("svg").length,
+  words:[...document.querySelectorAll("svg text")].map(t=>t.textContent.trim()).join(" ").split(/\s+/).filter(w=>/\p{L}/u.test(w)).length};"""
 
 BROWSERS = (
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -87,9 +97,13 @@ def inspect(path, width=900, shot=None):
         with open(probe, "w", encoding="utf-8") as handle:
             handle.write(page)
         base = [browser(), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--user-data-dir=" + os.path.join(work, "profile")]
-        dom = subprocess.run(base + [f"--window-size={width},900", "--virtual-time-budget=2000", "--dump-dom", "file://" + probe],
-                             capture_output=True, text=True, timeout=90).stdout
-        found = re.search(r"@@(.*?)@@", dom, re.S)
+        found = None
+        for _ in range(2):  # a busy machine can return an empty page once
+            dom = subprocess.run(base + [f"--window-size={width},900", "--virtual-time-budget=3000", "--dump-dom", "file://" + probe],
+                                 capture_output=True, text=True, timeout=90).stdout
+            found = re.search(r"@@(.*?)@@", dom, re.S)
+            if found:
+                break
         if not found:
             return {"findings": ["the file did not render; check that it is well-formed"], "words": 0, "height": 0}
         result = json.loads(html.unescape(found.group(1)))
@@ -122,7 +136,8 @@ def main(argv):
     for finding in result["findings"]:
         print("FINDING:", finding)
     note = f"; screenshot at {os.path.abspath(options.shot)}" if options.shot else ""
-    print(f"{len(result['findings'])} findings at {options.width}px; {result['words']} words in drawn text{note}")
+    drawn = f"{result['words']} label words in the drawing" if result.get("drawings") else "no SVG drawing in the file"
+    print(f"{len(result['findings'])} findings at {options.width}px; {drawn}{note}")
     return 1 if result["findings"] else 0
 
 

@@ -45,7 +45,7 @@ catalog no longer exposes the names below as standalone skills.
 | `wcygan-review` | Ask [review-changes](skills/review-changes/SKILL.md) to review the change. |
 | `review-report` | Ask [review-changes](skills/review-changes/SKILL.md) for an [HTML review report](skills/review-changes/references/html-report.md). |
 | `draw-diagram` | Ask [visual-explainer](skills/visual-explainer/SKILL.md) for a focused Mermaid diagram. |
-| The `visual-explainer` kit, templates, slide and PPTX export, narrated video, plan pages, and state-machine walk | These were retired when the skill was rewritten to describe the outcome. Their source remains in [catalog history](https://github.com/wcygan/agent-skills/tree/11c053bf8aefd23bca71ba9d47a1eee3d50f4ee9/skills/visual-explainer). |
+| The `visual-explainer` kit, templates, slide and PPTX export, narrated video, plan pages, and state-machine walk | These were retired when the skill was rewritten to describe the outcome, and their source remains in [catalog history](https://github.com/wcygan/agent-skills/tree/11c053bf8aefd23bca71ba9d47a1eee3d50f4ee9/skills/visual-explainer). The skill now ships [example figures](skills/visual-explainer/examples/index.html) to draw from. |
 | `measure-performance` | Ask [wcygan-experiment](skills/wcygan-experiment/SKILL.md) to [measure performance](skills/wcygan-experiment/references/measurement.md). |
 | `create-verification-skill`, `maintain-verification-skill` | Ask [verification-skill](skills/verification-skill/SKILL.md) to create or maintain project verification instructions. |
 | `create-formal-verification-skill` | Ask [verification-skill](skills/verification-skill/SKILL.md) to create a [formal verification skill](skills/verification-skill/references/formal.md). |

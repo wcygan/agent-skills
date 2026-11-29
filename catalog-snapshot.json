@@ -9,7 +9,7 @@
     "archive/2026-10-14/skill-inventory.md": "7dcc2667454f0be41346618812a0600492fe103276f3bb80d24b6537f7e3a320",
     "catalog-projection.json": "8140fbfbd25d6b0e3f80a99b2270b2a22c0140a3cd7847704272ea7fd02a5f98",
     "docs/catalog-inheritance.md": "05385bdedeb7c34f081733f0ac0b94eb10558fc1b44331bfbe8b734212cf50ca",
-    "justfile": "79b7a1a50f1fe4176ef4074e12b450a815b345fbcd5c1fd0d79b0a5df3de0c9f",
+    "justfile": "5a710fe32a3583b4fd340768455d749ba5ced87338243239d78a6ed340dfc6f1",
     "pyproject.toml": "ccfaff36a9f21dcbd43b4056e065714d929c53628414c9a603e195ce139dd3b4",
     "skill_catalog/__init__.py": "65f33b1e55e7bbac6fcb0722e89d581d29ab4ce26266ac6d24d92fc9958cb513",
     "skill_catalog/catalog.py": "af8ae53986a3e9860d92feff1d7bb72e3b4bf1d4343948bcdccb41e35f4b4360",
@@ -22,7 +22,7 @@
     "tools/sync_skills.py": "4726c4e7702a586522031e2684aea035d921ec90a1ba83d49a4daac01b564dab",
     "uv.lock": "b8088892e84e2a71c92df67f4b74ec1b7b9b3d7f6fffa4eebbec26fd22be8f9d",
     "vendor/ATTRIBUTIONS.md": "8164d12bec228efd517654f7cabc4fcb81f6c7db3ff46d0177a55dfaf54e1133",
-    "vendor/LOCAL-ATTRIBUTIONS.md": "3a35b09fad6f04c092f809ea5d2d2fb54a9a15dcc34609b9ae00daf6645c6d7a",
+    "vendor/LOCAL-ATTRIBUTIONS.md": "3ed2cdcabedf156f13a0f1c7423f12981d61cac5f8be996e46392c5f1dab1d93",
     "vendor/skills-lock.json": "28696579e93277dc33a99acfa4cedd145699c8f2ef2863ad7606d157b6c5c3c0"
   },
   "schema": 1,
@@ -38,7 +38,7 @@
     "uv-python": "eccca7b1072a268c9d843b828e9d44ab4d9c7dc7bc5711d4181b6923b2bce74a",
     "verification-skill": "30505a6f3e04c7d787cb1afd80aeb211ec6aeba2930346eab87be59b98d64617",
     "verify-behavior": "2825d4956290a2c4a886a46cead3a5346901313a4c3c8784c8e78c700f96db80",
-    "visual-explainer": "c56d96ca2694f3eb888b549fa1a13f87b639d692a39209789867404f19d37d07",
+    "visual-explainer": "60f941bf5dee556a464e11c0718dcb01e8e50905fc2ac319afb6488c0a6c96ad",
     "wcygan-experiment": "111abe45f4e9a279b42f2f15480d92d98bf119d39870e403a65d070cdafa0156",
     "wcygan-mode": "350cfcd1381de06ff79f9d6d83d1ea50523bbff67b693989c1b237e67e5d3f75",
     "write-clearly": "bccd776686823c72c0c6f8020ed45161aca5e17d99979e05396a5aff98a6b5a4"

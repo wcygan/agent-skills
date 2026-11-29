@@ -63,6 +63,16 @@ vendor-validate:
 validate-skills:
     for entry in skills/*/SKILL.md; do uv tool run --from skills-ref==0.1.1 agentskills validate "${entry%/SKILL.md}" || exit; done
 
+# Stamp the visual-explainer example figures and rewrite their lists after adding or changing one.
+visuals:
+    uv run --script tools/visuals.py build
+    uv run --script tools/visuals.py check
+
+# Lint example figures in a local browser. No files means all of them.
+[positional-arguments]
+visuals-render *files:
+    @uv run --script tools/visuals.py render "$@"
+
 # Run the maintenance test suite.
 test:
     uv run --locked python -m unittest discover -s tests -v

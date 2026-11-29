@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 276" width="658" height="276" role="img" aria-label="Signup funnel. 1,000 people opened signup, 620 submitted the form, 240 verified their email and 190 created a project. The largest loss, 380 people or 61 percent, is at email verification.">
-<title>Most signups are lost at email verification</title>
+<title>Email verification loses 61% of the signups that reach it</title>
 <style>
 svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
@@ -8,7 +8,7 @@ svg .b{font-weight:650}
 svg .ta{fill:#8a5a12}
 </style>
 <rect width="658" height="276" fill="#fff"/>
-<text class="claim" x="18" y="30">Most signups are lost at email verification</text>
+<text class="claim" x="18" y="30">Email verification loses 61% of the signups that reach it</text>
 <g class="drawing" data-box="35 12 650 230" transform="translate(-31 30)">
 <g transform="translate(-9 0)">
 <text x="190" y="45" text-anchor="end">opened signup</text><rect x="200" y="26" width="480.0" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="672.0" y="45" text-anchor="end">1,000</text><text x="190" y="103" text-anchor="end">submitted the form</text><rect x="200" y="84" width="297.6" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="489.6" y="103" text-anchor="end">620</text><text class="s" x="507.6" y="103">−38%</text><text x="190" y="161" text-anchor="end">verified email</text><rect x="200" y="142" width="115.2" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="307.2" y="161" text-anchor="end">240</text><rect x="318.2" y="142" width="179.4" height="28" rx="4" fill="#f1dfc0" fill-opacity="0.5" stroke="#8a5a12" stroke-width="1.5" stroke-dasharray="5 4"/><text class="ta b" x="329.2" y="161">380 lost here · −61%</text><text x="190" y="219" text-anchor="end">created a project</text><rect x="200" y="200" width="91.2" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="283.2" y="219" text-anchor="end">190</text><text class="s" x="301.2" y="219">−21%</text>

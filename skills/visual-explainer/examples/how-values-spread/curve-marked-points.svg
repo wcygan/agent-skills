@@ -11,7 +11,7 @@ svg .a{stroke:#8a5a12}
 </style>
 <rect width="568" height="326" fill="#fff"/>
 <text class="claim" x="18" y="30">Call 100 servers and 63% of requests wait on a slow one</text>
-<g class="drawing" data-box="166 -1 388 280" transform="translate(-76 43)">
+<g class="drawing" data-box="166 -1 388 280" transform="translate(-162 43)">
 <g transform="translate(143 0)">
 <path d="M84 40H394M84 130H394" stroke="#e6e8ec" stroke-width="1"/><path d="M84 220H394" stroke="#c9ced6" stroke-width="1.5"/>
 <text class="s" x="74" y="44" text-anchor="end">100%</text><text class="s" x="74" y="134" text-anchor="end">50%</text><text class="s" x="74" y="224" text-anchor="end">0</text>
