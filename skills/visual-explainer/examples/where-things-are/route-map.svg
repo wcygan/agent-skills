@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 324" width="636" height="324" role="img" aria-label="A simple map. A bakery on the south bank of a river and North Bank directly across it, 1 km away. The only bridge is to the east, so the road route between them is 4.3 km.">
+<title>North Bank is 1 km from the bakery, but 4.3 km by road</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+svg .tb{fill:#1d4f91}
+</style>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+</defs>
+<rect width="636" height="324" fill="#fff"/>
+<text class="claim" x="18" y="30">North Bank is 1 km from the bakery, but 4.3 km by road</text>
+<g class="drawing" data-box="6 6 628 278" transform="translate(-2 36)">
+<defs><clipPath id="land"><rect x="20" y="20" width="600" height="250" rx="12"/></clipPath></defs>
+<rect x="20" y="20" width="600" height="250" rx="12" fill="#f4f5f7"/>
+<polygon clip-path="url(#land)" points="0,114.0 20,116.9 40,119.7 60,122.3 80,124.4 100,126.2 120,127.3 140,127.9 160,127.9 180,127.3 200,126.0 220,124.3 240,122.1 260,119.5 280,116.7 300,113.8 320,110.9 340,108.1 360,105.6 380,103.4 400,101.7 420,100.6 440,100.0 460,100.1 480,100.8 500,102.1 520,103.9 540,106.1 560,108.7 580,111.5 600,114.5 620,117.4 640,120.1 640,152.1 620,149.4 600,146.5 580,143.5 560,140.7 540,138.1 520,135.9 500,134.1 480,132.8 460,132.1 440,132.0 420,132.6 400,133.7 380,135.4 360,137.6 340,140.1 320,142.9 300,145.8 280,148.7 260,151.5 240,154.1 220,156.3 200,158.0 180,159.3 160,159.9 140,159.9 120,159.3 100,158.2 80,156.4 60,154.3 40,151.7 20,148.9 0,146.0" fill="#d5e3f6"/>
+<text class="s tb" x="44" y="140.8">river</text>
+<path d="M200 220V70" fill="none" stroke="#8d95a1" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
+<rect x="470" y="94.8" width="20" height="44" rx="4" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/>
+<path d="M210 230H466Q480 230 480 216V74Q480 60 466 60H216" fill="none" stroke="#8a5a12" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ma)"/>
+<circle cx="200" cy="230" r="7" fill="#1b1d21"/><text class="b" x="200" y="254" text-anchor="middle">bakery</text>
+<circle cx="200" cy="60" r="6" fill="#fff" stroke="#8a5a12" stroke-width="2.5"/><text class="b" x="200" y="42" text-anchor="middle">North Bank</text>
+<text class="s" x="500" y="121.3">the only bridge</text>
+<text class="b ta" x="340" y="218" text-anchor="middle">4.3 km by road</text>
+<text class="s" x="212" y="194">1 km straight</text>
+<path d="M430 252H600M430 247V257M600 247V257" stroke="#626976" stroke-width="1.5" fill="none"/><text class="s" x="515" y="245" text-anchor="middle">1 km</text>
+</g>
+</svg>

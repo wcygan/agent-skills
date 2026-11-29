@@ -14,7 +14,7 @@ Run `just skills` to inspect the published entrypoints.
 | Model-check state transitions and draw a statechart | [statechart](skills/statechart/SKILL.md) |
 | Clarify technical prose, labels, and summaries | [write-clearly](skills/write-clearly/SKILL.md) |
 | Design or restyle a web interface and verify it in use | [design-loop](skills/design-loop/SKILL.md) |
-| Explain a system visually or draw a focused Mermaid diagram | [visual-explainer](skills/visual-explainer/SKILL.md) |
+| Explain a system visually, brief a pull request, or draw a focused Mermaid diagram | [visual-explainer](skills/visual-explainer/SKILL.md) |
 | Add or troubleshoot just recipes and project commands | [just](skills/just/SKILL.md) |
 | Design or troubleshoot MySQL queries, schema, or operations | [mysql](skills/mysql/SKILL.md) |
 | Design or troubleshoot PostgreSQL queries, schema, or operations | [postgres](skills/postgres/SKILL.md) |

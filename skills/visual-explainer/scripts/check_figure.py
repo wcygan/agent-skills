@@ -5,15 +5,18 @@
 # ///
 """Check a drawn figure in a real browser, and save a screenshot to look at.
 
-    uv run --script check_figure.py FILE.svg|FILE.html [--width 900] [--shot OUT.png]
+    uv run --script check_figure.py FILE.svg|FILE.html [--width 900] [--shot OUT.png] [--zoom 3]
 
 In an SVG it reports text that is cut off, overlaps other text, renders under
 12px, or is wider than the box it sits in, and a drawing cut off by its
 container. In the HTML around it, it reports text under 12px, content hidden by
 a clipping box, and a page that scrolls sideways. The last line counts the
-label words in the drawing: words that hold a letter, so numbers and ticks do
-not count. It cannot judge whether the drawing answers the question, so look at
-the screenshot as well.
+label words in the drawings: words that hold a letter, so numbers and ticks do
+not count. For a page it also counts the words outside the drawings, leaving
+out what a closed disclosure hides. It opens each disclosure before it looks for
+faults, so what one hides is checked too. It cannot judge whether the drawing
+answers the question, so look at the screenshot as well. `--zoom 3` saves the
+screenshot at three times the size, to look at the joins.
 
 Exit status: 0 clean, 1 findings, 2 nothing was checked (no file, or no Chrome,
 Chromium, or Edge on this machine; set CHROME to a browser's path to name one).
@@ -31,15 +34,29 @@ import tempfile
 PROBE = r"""
 const out=[], q=s=>JSON.stringify(s.length>40?s.slice(0,40)+"…":s), px=n=>Math.round(n*10)/10;
 const page=document.documentElement;
+const letters=s=>s.split(/\s+/).filter(w=>/\p{L}/u.test(w)).length;
+let around=0;  // counted and measured as the reader first sees the page, before the disclosures open
+for(const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);walk.nextNode();){
+  const el=walk.currentNode.parentElement;
+  if(el.closest("svg,script,style,#__probe")||(el.closest("details:not([open])")&&!el.closest("summary"))) continue;
+  around+=letters(walk.currentNode.textContent);
+}
+const height=Math.ceil(page.scrollHeight);
+document.querySelectorAll("details").forEach(d=>{d.open=true;});
 if(page.scrollWidth>page.clientWidth+1) out.push(`the page scrolls sideways at this width (${page.scrollWidth-page.clientWidth}px too wide)`);
-const clips=el=>{const found=[];for(let a=el.parentElement;a;a=a.parentElement){const o=getComputedStyle(a).overflowX;if(o!=="visible")found.push(a.getBoundingClientRect());}
+let drawn=0, words=0, most=0;
+const clips=el=>{const found=[];for(let a=el.parentElement;a;a=a.parentElement){const o=getComputedStyle(a).overflowX;
+    if(o==="auto"||o==="scroll") return found;  // the reader can scroll to the rest, so nothing here or outside it cuts the drawing off
+    if(o!=="visible")found.push(a.getBoundingClientRect());}
   found.push({left:0,right:page.clientWidth,top:-1e9,bottom:1e9});return found;};
 for(const svg of document.querySelectorAll("svg")){
   if(svg.closest("defs,symbol")||svg.parentElement.closest("svg")) continue;
   const S=svg.getBoundingClientRect(); if(S.width<2||S.height<2) continue;
+  drawn++;
   for(const c of clips(svg)) if(S.right>c.right+1||S.left<c.left-1){out.push(`a drawing is cut off by its container (${Math.round(Math.max(S.right-c.right,c.left-S.left))}px hidden)`);break;}
   const T=[...svg.querySelectorAll("text")].map(t=>{const r=t.getBoundingClientRect(), b=t.getBBox();
     return {r,s:t.textContent.trim(),size:parseFloat(getComputedStyle(t).fontSize)*(b.height?r.height/b.height:1)};}).filter(o=>o.s&&o.r.width>0);
+  const own=letters(T.map(o=>o.s).join(" ")); words+=own; most=Math.max(most,own);
   const R=[...svg.querySelectorAll("rect")].map(e=>e.getBoundingClientRect()).filter(r=>r.width>0&&r.width<S.width*0.8);
   for(const o of T){
     if(o.size<11.5) out.push(`text ${q(o.s)} renders at ${px(o.size)}px; keep text at 12px or more`);
@@ -60,8 +77,7 @@ for(const el of document.querySelectorAll("body *")){
   if(own&&parseFloat(cs.fontSize)<11.5) out.push(`text ${q(own)} renders at ${px(parseFloat(cs.fontSize))}px; keep text at 12px or more`);
   if((cs.overflowX==="hidden"||cs.overflowX==="clip")&&el.scrollWidth>el.clientWidth+1) out.push(`content is cut off inside a ${el.tagName.toLowerCase()} element (${el.scrollWidth-el.clientWidth}px hidden)`);
 }
-return {findings:[...new Set(out)],height:Math.ceil(page.scrollHeight),drawings:document.querySelectorAll("svg").length,
-  words:[...document.querySelectorAll("svg text")].map(t=>t.textContent.trim()).join(" ").split(/\s+/).filter(w=>/\p{L}/u.test(w)).length};"""
+return {findings:[...new Set(out)],height,drawings:drawn,around,words,most};"""
 
 BROWSERS = (
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
@@ -80,7 +96,7 @@ def browser():
     return None
 
 
-def inspect(path, width=900, shot=None):
+def inspect(path, width=900, shot=None, zoom=1):
     """Render one file. Returns {"findings": [...], "words": int, "height": int}."""
     source = os.path.abspath(path)
     with open(source, encoding="utf-8") as handle:
@@ -113,7 +129,8 @@ def inspect(path, width=900, shot=None):
                 view = os.path.join(work, "view.html")
                 with open(view, "w", encoding="utf-8") as handle:
                     handle.write('<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff">' + text)
-            subprocess.run(base + [f"--window-size={width},{max(200, min(result['height'], 6000))}", "--screenshot=" + os.path.abspath(shot), "file://" + view],
+            subprocess.run(base + [f"--window-size={width},{max(200, min(result['height'], 6000))}", f"--force-device-scale-factor={zoom:g}",
+                                   "--screenshot=" + os.path.abspath(shot), "file://" + view],
                            capture_output=True, timeout=90)
         return result
     finally:
@@ -125,6 +142,7 @@ def main(argv):
     parser.add_argument("file")
     parser.add_argument("--width", type=int, default=900, help="window width in px (default 900)")
     parser.add_argument("--shot", help="also save a screenshot here")
+    parser.add_argument("--zoom", type=float, default=1, help="scale of the screenshot (default 1; 3 shows the joins)")
     options = parser.parse_args(argv)
     if not os.path.isfile(options.file):
         print(f"no such file: {options.file}")
@@ -132,11 +150,16 @@ def main(argv):
     if not browser():
         print("no Chrome, Chromium, or Edge found: nothing was checked. Render the file another way and look at it.")
         return 2
-    result = inspect(options.file, options.width, options.shot)
+    result = inspect(options.file, options.width, options.shot, options.zoom)
     for finding in result["findings"]:
         print("FINDING:", finding)
     note = f"; screenshot at {os.path.abspath(options.shot)}" if options.shot else ""
-    drawn = f"{result['words']} label words in the drawing" if result.get("drawings") else "no SVG drawing in the file"
+    count = result.get("drawings", 0)
+    drawn = "no SVG drawing in the file"
+    if count:
+        drawn = f"{result['words']} label words in the drawing" if count == 1 else f"{result['words']} label words in {count} drawings ({result['most']} in the largest)"
+    if result.get("around"):
+        drawn += f"; {result['around']} words on the page outside {'it' if count == 1 else 'them'}" if count else f"; {result['around']} words on the page"
     print(f"{len(result['findings'])} findings at {options.width}px; {drawn}{note}")
     return 1 if result["findings"] else 0
 

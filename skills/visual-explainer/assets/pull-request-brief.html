@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- A finished brief to start from. The change it describes is made up.
+     Keep the order of the slots and the styles. Replace every word, number, link, and figure. -->
+<title>acme/storage#412 · A part that times out is sent again instead of failing the upload</title>
+<style>
+:root{color-scheme:light;--ink:#1b1d21;--quiet:#626976;--line:#8d95a1;--edge:#c9ced6;--rule:#e6e8ec;--wash:#f4f5f7;--good:#17603f;--warn:#8a5a12;--warn-wash:#fbf5ea;--link:#1d4f91}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.meta{margin:0 0 10px;font-size:14px;color:var(--quiet)}
+h1{margin:0;font-size:30px;line-height:1.18;font-weight:680;letter-spacing:-0.02em;text-wrap:balance}
+.why{margin:12px 0 0;color:var(--quiet)}
+section{margin-top:44px}
+h2{margin:0 0 12px;font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-0.01em}
+.slot{display:block;margin-bottom:4px;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
+figure{margin:20px 0 0;overflow-x:auto}
+figure svg{display:block}
+.marks,.read,.files{margin:0;padding:0;list-style:none}
+.marks li,.files li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule)}
+.marks li>span:first-child{flex:1 1 12em}
+/* Marks: yes ✓ held or passed, no ✗ missing or failed, add + added, chg ~ changed, del − removed, unk ? not known. */
+.marks li::before{flex:none;width:14px;font-weight:700;text-align:center}
+.marks .yes::before{content:"✓";color:var(--good)}
+.marks .no::before{content:"✗";color:var(--warn)}
+.marks .add::before{content:"+";color:var(--good)}
+.marks .chg::before{content:"~";color:var(--link)}
+.marks .del::before{content:"−";color:var(--warn)}
+.marks .unk::before{content:"?";color:var(--quiet)}
+.src{margin-left:auto;padding-left:12px;font-size:14px;color:var(--quiet);white-space:nowrap}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
+.tally div{padding:10px 14px;border:1px solid var(--rule);border-radius:10px;font-size:14px;color:var(--quiet)}
+.tally b{display:block;font-size:28px;line-height:1.15;font-weight:680;color:var(--ink);font-variant-numeric:tabular-nums}
+.tally .flag{background:var(--warn-wash);border-color:var(--warn);color:var(--warn)}
+.tally .flag b{color:var(--warn)}
+.read{counter-reset:read}
+.read li{counter-increment:read;display:grid;grid-template-columns:24px 1fr;padding:8px 0;border-top:1px solid var(--rule)}
+.read li::before{content:counter(read);font-weight:680;color:var(--quiet)}
+.read a{display:block}
+details{margin-top:12px}
+summary{width:fit-content;cursor:pointer;font-size:14px;color:var(--quiet)}
+details[open] summary{margin-bottom:6px}
+footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--quiet)}
+footer code{font-size:13px}
+/* One look for every figure on the page. A figure sets style="..." where it must differ. */
+.brief svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums}
+.brief svg .s{font-size:13px;fill:#626976}
+.brief svg .b{font-weight:650}
+.brief svg .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+.brief svg .tg{fill:#17603f}
+.brief svg .ta{fill:#8a5a12}
+.brief svg .tb{fill:#1d4f91}
+.brief svg .halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+.brief svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+.brief svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.brief svg .g{stroke:#17603f}
+.brief svg .a{stroke:#8a5a12}
+.brief svg .bl{stroke:#1d4f91}
+</style>
+</head>
+<body>
+<!-- Arrowheads for every figure, defined once. Add a symbol here when a figure needs an icon. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#17603f"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+</defs></svg>
+<main class="brief">
+
+<header>
+<p class="meta"><a href="https://github.com/acme/storage/pull/412">acme/storage#412</a> · priya-shah · open · <code>3f5028c</code></p>
+<h1>A part that times out is sent again instead of failing the upload</h1>
+<p class="why">One timeout made users restart a large upload from the first byte. <a href="https://github.com/acme/storage/issues/388">#388</a></p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-label="The same upload drawn before and after the change. Before, the client sends part 2, the network times out, and the upload fails. After, the client sends the part again, up to three tries, and the upload completes.">
+<title>A part that times out is sent again instead of failing the upload</title>
+<rect width="720" height="226" fill="#fff"/>
+<path d="M20 108H700" stroke="#e6e8ec"/>
+<path class="e" d="M144 56H172" marker-end="url(#m)"/><path class="e" d="M284 56H312" marker-end="url(#m)"/>
+<path class="e" d="M144 170H172" marker-end="url(#m)"/><path class="e" d="M284 170H312" marker-end="url(#m)"/><path class="e g" d="M464 170H492" marker-end="url(#mg)"/>
+<text class="s" x="20" y="24">before</text>
+<rect class="node" x="20" y="36" width="120" height="40" rx="8"/><text x="80" y="62" text-anchor="middle">sends part 2</text>
+<rect class="node" x="180" y="36" width="100" height="40" rx="8"/><text x="230" y="62" text-anchor="middle">times out</text>
+<rect x="320" y="36" width="140" height="40" rx="8" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2"/><text class="b ta" x="390" y="62" text-anchor="middle">upload fails</text>
+<text class="s" x="20" y="138">after</text>
+<rect class="node" x="20" y="150" width="120" height="40" rx="8"/><text x="80" y="176" text-anchor="middle">sends part 2</text>
+<rect class="node" x="180" y="150" width="100" height="40" rx="8"/><text x="230" y="176" text-anchor="middle">times out</text>
+<rect x="320" y="150" width="140" height="40" rx="8" fill="#bfe3cf" stroke="#17603f" stroke-width="2"/><text class="b tg" x="390" y="176" text-anchor="middle">sends it again</text>
+<text class="s" x="390" y="212" text-anchor="middle">3 tries, 1 s then 2 s apart</text>
+<rect class="node" x="500" y="150" width="150" height="40" rx="8"/><text x="575" y="176" text-anchor="middle">upload completes</text>
+</svg>
+</figure>
+<details>
+<summary>The lines behind it</summary>
+<ul class="files">
+<li><span>The loop that sends a part again</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R88">upload.py:88</a></li>
+<li><span>The wait doubles after each try</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R97">upload.py:97</a></li>
+<li><span>Before: the timeout was raised to the caller</span><a class="src" href="https://github.com/acme/storage/blob/9a1c2e4/storage/upload.py#L74">upload.py:74 at base</a></li>
+</ul>
+</details>
+</header>
+
+<section>
+<h2><span class="slot">Surface</span>One new setting, one new error</h2>
+<ul class="marks">
+<li class="add"><span><code>max_attempts</code>, default 3</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18">config.py:18</a></li>
+<li class="chg"><span>The last failed try raises <code>RetriesExhausted</code>, not <code>TimeoutError</code></span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-7b4551d9260b8bc2038113b64e1574694bb9910c4e24443e265be757fcad04ecR31">errors.py:31</a></li>
+</ul>
+</section>
+
+<section>
+<h2><span class="slot">Size</span>53% of the 257 changed lines are tests</h2>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="Changed lines by file, on one scale, grouped by kind. code 93 lines in 3 files; tests 136 lines in 2 files; docs 28 lines in 2 files.">
+<title>53% of the 257 changed lines are tests</title>
+<rect width="720" height="330" fill="#fff"/>
+<g font-family="system-ui,-apple-system,&quot;Segoe UI&quot;,Roboto,sans-serif" font-size="15" fill="#1b1d21" style="font-variant-numeric:tabular-nums">
+<rect x="16.0" y="16" width="247.5" height="26" rx="4.0" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/>
+<text x="139.8" y="34" text-anchor="middle" style="font-size:13px;font-weight:650;fill:#1d4f91">code 36%</text>
+<rect x="265.5" y="16" width="362.0" height="26" rx="4.0" fill="#e3d9f3" stroke="#5b3a8c" stroke-width="1.5"/>
+<text x="446.5" y="34" text-anchor="middle" style="font-size:13px;font-weight:650;fill:#5b3a8c">tests 53%</text>
+<rect x="629.5" y="16" width="74.5" height="26" rx="4.0" fill="#e6e8ec" stroke="#626976" stroke-width="1.5"/>
+<rect x="16.0" y="65" width="12.0" height="12" rx="3.0" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/>
+<text x="36.0" y="76" style="font-weight:650">code<tspan dx="10" style="font-weight:400;font-size:13px;fill:#626976">93 lines · 3 files</tspan></text>
+<rect x="312.0" y="66" width="18.0" height="10" rx="2.0" fill="#e6e8ec" stroke="#626976" stroke-width="1.5"/>
+<text x="336.0" y="76" style="font-size:13px;fill:#626976">added</text>
+<rect x="388.0" y="66" width="18.0" height="10" rx="2.0" fill="#fff" stroke="#626976" stroke-width="1.5"/>
+<text x="412.0" y="76" style="font-size:13px;fill:#626976">removed</text>
+<text x="36.0" y="100" style="font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">upload.py</text>
+<rect x="312.0" y="89" width="134.0" height="13" rx="2.0" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/>
+<rect x="450.0" y="89" width="30.3" height="13" rx="2.0" fill="#fff" stroke="#1d4f91" stroke-width="1.5"/>
+<text x="608.0" y="100" style="font-size:13px">+62 −14</text>
+<text x="36.0" y="124" style="font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">config.py</text>
+<rect x="312.0" y="113" width="19.5" height="13" rx="2.0" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/>
+<text x="608.0" y="124" style="font-size:13px">+9</text>
+<text x="36.0" y="148" style="font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">errors.py</text>
+<rect x="312.0" y="137" width="13.0" height="13" rx="2.0" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/>
+<rect x="329.0" y="137" width="4.3" height="13" rx="1.4" fill="#fff" stroke="#1d4f91" stroke-width="1.5"/>
+<text x="608.0" y="148" style="font-size:13px">+6 −2</text>
+<rect x="16.0" y="171" width="12.0" height="12" rx="3.0" fill="#e3d9f3" stroke="#5b3a8c" stroke-width="1.5"/>
+<text x="36.0" y="182" style="font-weight:650">tests<tspan dx="10" style="font-weight:400;font-size:13px;fill:#626976">136 lines · 2 files</tspan></text>
+<text x="36.0" y="206" style="font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">test_upload.py</text>
+<rect x="312.0" y="195" width="255.0" height="13" rx="2.0" fill="#e3d9f3" stroke="#5b3a8c" stroke-width="1.5"/>
+<rect x="571.0" y="195" width="13.0" height="13" rx="2.0" fill="#fff" stroke="#5b3a8c" stroke-width="1.5"/>
+<text x="608.0" y="206" style="font-size:13px">+118 −6</text>
+<text x="36.0" y="230" style="font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">conftest.py</text>
+<rect x="312.0" y="219" width="25.9" height="13" rx="2.0" fill="#e3d9f3" stroke="#5b3a8c" stroke-width="1.5"/>
+<text x="608.0" y="230" style="font-size:13px">+12</text>
+<rect x="16.0" y="253" width="12.0" height="12" rx="3.0" fill="#e6e8ec" stroke="#626976" stroke-width="1.5"/>
+<text x="36.0" y="264" style="font-weight:650">docs<tspan dx="10" style="font-weight:400;font-size:13px;fill:#626976">28 lines · 11% · 2 files</tspan></text>
+<text x="36.0" y="288" style="font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">uploads.md</text>
+<rect x="312.0" y="277" width="45.4" height="13" rx="2.0" fill="#e6e8ec" stroke="#626976" stroke-width="1.5"/>
+<rect x="361.4" y="277" width="8.6" height="13" rx="2.0" fill="#fff" stroke="#626976" stroke-width="1.5"/>
+<text x="608.0" y="288" style="font-size:13px">+21 −4</text>
+<text x="36.0" y="312" style="font:13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">CHANGELOG.md</text>
+<rect x="312.0" y="301" width="6.5" height="13" rx="2.0" fill="#e6e8ec" stroke="#626976" stroke-width="1.5"/>
+<text x="608.0" y="312" style="font-size:13px">+3</text>
+</g>
+</svg>
+</figure>
+<details>
+<summary>All 7 files</summary>
+<ul class="files">
+<li><a href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7"><code>tests/test_upload.py</code></a><span class="src">+118 −6</span></li>
+<li><a href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4"><code>storage/upload.py</code></a><span class="src">+62 −14</span></li>
+<li><a href="https://github.com/acme/storage/pull/412/files#diff-00c51847020d73d98c67dc00a3e8041e56d0f63bad0abd9d665fe2a9ae2600cd"><code>docs/uploads.md</code></a><span class="src">+21 −4</span></li>
+<li><a href="https://github.com/acme/storage/pull/412/files#diff-e52e4ddd58b7ef887ab03c04116e676f6280b824ab7469d5d3080e5cba4f2128"><code>tests/conftest.py</code></a><span class="src">+12</span></li>
+<li><a href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9b"><code>storage/config.py</code></a><span class="src">+9</span></li>
+<li><a href="https://github.com/acme/storage/pull/412/files#diff-7b4551d9260b8bc2038113b64e1574694bb9910c4e24443e265be757fcad04ec"><code>storage/errors.py</code></a><span class="src">+6 −2</span></li>
+<li><a href="https://github.com/acme/storage/pull/412/files#diff-06572a96a58dc510037d5efa622f9bec8519bc1beab13c9f251e97e657a9d4ed"><code>CHANGELOG.md</code></a><span class="src">+3</span></li>
+</ul>
+</details>
+</section>
+
+<section>
+<h2><span class="slot">Proof</span>CI passes and one person approved; no one ran a real upload</h2>
+<ul class="marks">
+<li class="yes"><span>14 of 14 checks passed</span><a class="src" href="https://github.com/acme/storage/pull/412/checks">checks</a></li>
+<li class="yes"><span>6 tests added; one cuts the network during a part</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R40">test_upload.py:40</a></li>
+<li class="yes"><span>Approved by lee-park</span><a class="src" href="https://github.com/acme/storage/pull/412#pullrequestreview-1">review</a></li>
+<li class="no"><span>No run against a real server is recorded</span></li>
+</ul>
+</section>
+
+<section>
+<h2><span class="slot">Description</span>It leaves out the new setting</h2>
+<div class="tally">
+<div><b>3</b>claims hold</div>
+<div><b>0</b>not in the diff</div>
+<div class="flag"><b>1</b>change unsaid</div>
+</div>
+<ul class="marks">
+<li class="add"><span><code>max_attempts</code>, the new setting</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18">config.py:18</a></li>
+</ul>
+<details>
+<summary>The 3 claims that hold</summary>
+<ul class="marks">
+<li class="yes"><span>“Retries a failed part”</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R88">upload.py:88</a></li>
+<li class="yes"><span>“Waits longer after each attempt”</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R97">upload.py:97</a></li>
+<li class="yes"><span>“Parts that succeed are not sent twice”</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R71">test_upload.py:71</a></li>
+</ul>
+</details>
+</section>
+
+<section>
+<h2><span class="slot">Read first</span>Two places decide whether this is safe</h2>
+<ol class="read">
+<li><span><a href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R88"><code>upload.py:88</code></a>Can a part the server stored before the timeout be stored twice?</span></li>
+<li><span><a href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18"><code>config.py:18</code></a>Is 3 the right default for every caller?</span></li>
+</ol>
+</section>
+
+<section>
+<h2><span class="slot">Not checked</span>I read the change and did not run it</h2>
+<ul class="marks">
+<li class="unk"><span>Whether a resumed upload takes the same path</span></li>
+</ul>
+</section>
+
+<footer>The diff from <code>9a1c2e4</code> to <code>3f5028c</code>, read on 29 Nov 2026. Description read last, as a claim to check.</footer>
+
+</main>
+</body>
+</html>

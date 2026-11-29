@@ -84,7 +84,8 @@ SVG neither measures nor wraps text, so text is where figures break.
 ## Joins and separation
 
 Where two shapes meet is where a figure looks rough. Zoom in to three times
-the reading size and look at each join.
+the reading size and look at each join. The check script's `--zoom 3` saves
+its screenshot at that size.
 
 - Give every pair of neighbours either a shared edge or a clear gap, never a
   near miss. A constant gap of 4 to 6 units between a box and what leaves it,

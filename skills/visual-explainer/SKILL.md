@@ -1,6 +1,6 @@
 ---
 name: visual-explainer
-description: Show how a system, change, plan, or dataset works with the smallest picture that answers the reader's question. Use for flows, architecture, diffs, comparisons, recaps, and "show me" requests.
+description: Show how a system, change, plan, or dataset works with the smallest picture that answers the reader's question. Use for flows, architecture, diffs, comparisons, recaps, pull request briefs, and "show me" requests.
 ---
 
 # Visual explainer
@@ -21,6 +21,9 @@ these fits better:
 - **A self-contained HTML page:** when the reader needs several figures, real
   measurements, a before and after, or something to step through. Put the
   answer in the first view as one figure and one sentence.
+- **A brief:** when the reader wants to be brought up to speed on one thing
+  they did not work on, such as a pull request. It is a page with a fixed
+  order of answers. Follow [composing a brief](references/briefs.md).
 
 Two sentences of prose beat a picture that restates them.
 
@@ -63,6 +66,9 @@ picture shows. Each file renders on its own, with its claim as the heading.
 | the shares of a whole | [how-a-whole-splits](examples/how-a-whole-splits/README.md) |
 | a measure against its limit, target, or usual level | [how-close-to-a-limit](examples/how-close-to-a-limit/README.md) |
 | how values are spread, or how two measures relate | [how-values-spread](examples/how-values-spread/README.md) |
+| how likely something is, or how sure we are | [how-sure-we-are](examples/how-sure-we-are/README.md) |
+| where things are, and how far apart | [where-things-are](examples/where-things-are/README.md) |
+| what repeats, and what brings it back to the start | [what-repeats](examples/what-repeats/README.md) |
 | how bytes, records, or copies are arranged | [how-data-is-laid-out](examples/how-data-is-laid-out/README.md) |
 | how a lookup narrows to its answer | [how-a-lookup-finds-it](examples/how-a-lookup-finds-it/README.md) |
 
@@ -104,8 +110,8 @@ uv run --script "<skill dir>/scripts/check_figure.py" figure.html --shot figure.
 ```
 
 It opens the file in a local Chrome, Chromium, or Edge and reports text that
-is cut off, overlapping, under 12px, or wider than its box. It says so when it
-finds no browser. Without `uv`, run it with `python3`. It cannot judge the drawing, so compare your render with
+is cut off, overlapping, under 12px, or wider than its box. For a page, it
+also counts the words outside the drawings. It says so when it finds no browser. Without `uv`, run it with `python3`. It cannot judge the drawing, so compare your render with
 [the faults that have reached review](references/drawn-figures.md).
 
 Then link the artifact, state the question it answers, and report any check
