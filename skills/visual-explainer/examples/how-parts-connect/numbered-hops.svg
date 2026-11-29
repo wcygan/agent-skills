@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 351" width="668" height="351" role="img" aria-label="A cold DNS lookup in five steps. The browser asks the resolver for example.com. The resolver asks a root server, which points to the .com servers; then a .com server, which points to example.com's servers; then example.com's server, which returns 203.0.113.7. The resolver passes that address back to the browser.">
+<title>A cold DNS lookup asks three servers in turn</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .g{stroke:#17603f}
+svg .bl{stroke:#1d4f91}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .dot{fill:#17603f;stroke:none}
+svg .ic .nofill{fill:none}
+svg .ic .fg{fill:var(--fg,#1b1d21);stroke:none}
+</style>
+<defs>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#17603f"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+<symbol id="i-browser" viewBox="0 0 48 48"><g class="ic"><rect x="5" y="9" width="38" height="30" rx="4"/><path class="nofill" d="M5 18H43"/><circle class="fg" cx="11" cy="13.5" r="1.6"/><circle class="fg" cx="16.5" cy="13.5" r="1.6"/></g></symbol>
+<symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>
+</defs>
+<rect width="668" height="351" fill="#fff"/>
+<text class="claim" x="18" y="30">A cold DNS lookup asks three servers in turn</text>
+<g class="drawing" data-box="30 22 660 305" transform="translate(-26 20)">
+<g transform="translate(4 0)">
+<use href="#i-browser" x="42" y="122" width="56" height="56"/><text class="b" x="70" y="200" text-anchor="middle">Browser</text><use href="#i-server" x="242" y="122" width="56" height="56"/><text class="b" x="270" y="200" text-anchor="middle">Resolver</text><path class="e bl" d="M102 136H238" marker-end="url(#mb)"/><text x="170" y="124" text-anchor="middle">example.com?</text><circle cx="140" cy="136" r="11" fill="#1d4f91"/><text x="140" y="141" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">1</text><path class="e g" d="M240 166H104" marker-end="url(#mg)"/><text class="tg b" x="170" y="190" text-anchor="middle" style="font-size:13px">203.0.113.7</text><circle cx="200" cy="166" r="11" fill="#17603f"/><text x="200" y="171" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">5</text><path class="e bl" d="M302 140L560 52" marker-end="url(#mb)"/><circle cx="431" cy="96.0" r="11" fill="#1d4f91"/><text x="431" y="101.0" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">2</text><use href="#i-server" x="566" y="28" width="48" height="48"/><text class="b" x="590" y="92" text-anchor="middle">root</text><text class="s" x="590" y="110" text-anchor="middle" style="font-size:13px">ask the .com servers</text><path class="e bl" d="M302 150L560 152" marker-end="url(#mb)"/><circle cx="431" cy="151.0" r="11" fill="#1d4f91"/><text x="431" y="156.0" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">3</text><use href="#i-server" x="566" y="128" width="48" height="48"/><text class="b" x="590" y="192" text-anchor="middle">.com</text><text class="s" x="590" y="210" text-anchor="middle" style="font-size:13px">ask example.com's servers</text><path class="e bl" d="M302 160L560 252" marker-end="url(#mb)"/><circle cx="431" cy="206.0" r="11" fill="#1d4f91"/><text x="431" y="211.0" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">4</text><use href="#i-server" x="566" y="228" width="48" height="48"/><text class="b" x="590" y="292" text-anchor="middle">example.com</text><text class="tg b" x="590" y="310" text-anchor="middle" style="font-size:13px">203.0.113.7</text>
+</g>
+</g>
+</svg>

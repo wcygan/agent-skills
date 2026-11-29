@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 656 281" width="656" height="281" role="img" aria-label="Four service level objectives as a share of their limit. Availability is at 50 percent of its limit and error rate at 40 percent. p99 latency is at 140 percent, 420 ms against a 300 ms limit. Data freshness is at 180 percent, 9 minutes against 5.">
+<title>Two of four SLOs are over their limit</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="656" height="281" fill="#fff"/>
+<text class="claim" x="18" y="30">Two of four SLOs are over their limit</text>
+<g class="drawing" data-box="38 -7 648 235" transform="translate(-34 49)">
+<g transform="translate(-26 0)">
+<path d="M350 28V214" stroke="#1b1d21" stroke-width="2"/><text class="b" x="350" y="20" text-anchor="middle" style="font-size:13px">limit</text><text x="180" y="57" text-anchor="end">availability</text><rect x="190" y="40" width="80" height="24" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text x="524" y="57"><tspan class="tg b">50%</tspan><tspan class="s"> · 0.05% down of 0.1%</tspan></text><text x="180" y="103" text-anchor="end">p99 latency</text><rect x="190" y="86" width="224" height="24" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text x="524" y="103"><tspan class="ta b">140%</tspan><tspan class="s"> · 420 ms of 300</tspan></text><text x="180" y="149" text-anchor="end">error rate</text><rect x="190" y="132" width="64" height="24" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text x="524" y="149"><tspan class="tg b">40%</tspan><tspan class="s"> · 0.04% of 0.1%</tspan></text><text x="180" y="195" text-anchor="end">data freshness</text><rect x="190" y="178" width="288" height="24" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text x="524" y="195"><tspan class="ta b">180%</tspan><tspan class="s"> · 9 min of 5</tspan></text><path d="M350 28V214" stroke="#1b1d21" stroke-width="2"/>
+</g>
+</g>
+</svg>

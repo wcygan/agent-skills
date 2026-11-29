@@ -22,7 +22,7 @@
     "tools/sync_skills.py": "4726c4e7702a586522031e2684aea035d921ec90a1ba83d49a4daac01b564dab",
     "uv.lock": "b8088892e84e2a71c92df67f4b74ec1b7b9b3d7f6fffa4eebbec26fd22be8f9d",
     "vendor/ATTRIBUTIONS.md": "8164d12bec228efd517654f7cabc4fcb81f6c7db3ff46d0177a55dfaf54e1133",
-    "vendor/LOCAL-ATTRIBUTIONS.md": "42148fe1910f6a56cad2dfb7b4b54421a7b69a368ac7357d359a1e4cb0606c98",
+    "vendor/LOCAL-ATTRIBUTIONS.md": "3a35b09fad6f04c092f809ea5d2d2fb54a9a15dcc34609b9ae00daf6645c6d7a",
     "vendor/skills-lock.json": "28696579e93277dc33a99acfa4cedd145699c8f2ef2863ad7606d157b6c5c3c0"
   },
   "schema": 1,
@@ -34,11 +34,11 @@
     "prepare-pull-request": "2393c5db5fd691ffcd5a74be0f68978c751fc4fe90a2d438413717c7511ed908",
     "review-changes": "74910c1e7cf9797eb3754d0dc6f946a09a9f0420be2354dfcce20acb58523a70",
     "rex-workflow": "50b97b8a93871049ac73db5b9d82f7624c69a86227aafffab2bb73c9bc09eec2",
-    "statechart": "b3987e4a1f402613b8593871050cbc8a1a80aa159fe551d53596d933e13a42a5",
+    "statechart": "73ed18c72c0a7bb3c69de3ed3ef8650924508eff7819412b257ff2a8891f4ab9",
     "uv-python": "eccca7b1072a268c9d843b828e9d44ab4d9c7dc7bc5711d4181b6923b2bce74a",
-    "verification-skill": "6f1e346d7d6c8e085c9d43e4eda8d6c1001b2222a81e3ceb5e70fddd15555fa6",
+    "verification-skill": "30505a6f3e04c7d787cb1afd80aeb211ec6aeba2930346eab87be59b98d64617",
     "verify-behavior": "2825d4956290a2c4a886a46cead3a5346901313a4c3c8784c8e78c700f96db80",
-    "visual-explainer": "8f13532d8e1d26359b5e0e66cce7c2c992248696b11466aa3599f33451e7bc64",
+    "visual-explainer": "e99a6cfa82029fb07bf184f30b131838ac93806c5d3b57634bf6eaa25190a765",
     "wcygan-experiment": "111abe45f4e9a279b42f2f15480d92d98bf119d39870e403a65d070cdafa0156",
     "wcygan-mode": "350cfcd1381de06ff79f9d6d83d1ea50523bbff67b693989c1b237e67e5d3f75",
     "write-clearly": "bccd776686823c72c0c6f8020ed45161aca5e17d99979e05396a5aff98a6b5a4"

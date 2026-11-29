@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 706 263" width="706" height="263" role="img" aria-label="Matrix of the four SQL standard isolation levels against three read anomalies. READ UNCOMMITTED prevents none. READ COMMITTED prevents dirty reads. REPEATABLE READ, the MySQL default, also prevents non-repeatable reads. SERIALIZABLE prevents all three, including phantom reads.">
+<title>Each isolation level rules out one more anomaly</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+</style>
+<rect width="706" height="263" fill="#fff"/>
+<text class="claim" x="18" y="30">Each isolation level rules out one more anomaly</text>
+<g class="drawing" data-box="11 -5 698 217" transform="translate(-7 47)">
+<g transform="translate(-3 0)">
+<rect x="28" y="135" width="670" height="34" rx="8" fill="#f4f5f7"/>
+<path d="M40 62H686M40 98H686M40 134H686M40 170H686" stroke="#e6e8ec" stroke-width="1"/>
+<text class="s" x="40" y="50">SQL standard</text>
+<text class="s" x="314" y="22">prevents</text><path d="M314 30H686" stroke="#c9ced6" stroke-width="1"/>
+<text class="b" x="350" y="50" text-anchor="middle">Dirty read</text><text class="b" x="486" y="50" text-anchor="middle">Non-repeatable read</text><text class="b" x="634" y="50" text-anchor="middle">Phantom read</text>
+
+<text x="40" y="85">READ UNCOMMITTED</text>
+<path d="M344 80H356M480 80H492M628 80H640" stroke="#8a5a12" stroke-width="2.5" stroke-linecap="round"/>
+
+<text x="40" y="121">READ COMMITTED</text>
+<circle cx="350" cy="116" r="10" fill="#17603f"/><path d="M345.5 116.5L348.8 119.8L354.8 112.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M480 116H492M628 116H640" stroke="#8a5a12" stroke-width="2.5" stroke-linecap="round"/>
+
+<text x="40" y="157">REPEATABLE READ</text><text class="s" x="186" y="157">MySQL default</text>
+<circle cx="350" cy="152" r="10" fill="#17603f"/><path d="M345.5 152.5L348.8 155.8L354.8 148.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="486" cy="152" r="10" fill="#17603f"/><path d="M481.5 152.5L484.8 155.8L490.8 148.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M628 152H640" stroke="#8a5a12" stroke-width="2.5" stroke-linecap="round"/>
+
+<text x="40" y="193">SERIALIZABLE</text>
+<circle cx="350" cy="188" r="10" fill="#17603f"/><path d="M345.5 188.5L348.8 191.8L354.8 184.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="486" cy="188" r="10" fill="#17603f"/><path d="M481.5 188.5L484.8 191.8L490.8 184.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="634" cy="188" r="10" fill="#17603f"/><path d="M629.5 188.5L632.8 191.8L638.8 184.6" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</svg>

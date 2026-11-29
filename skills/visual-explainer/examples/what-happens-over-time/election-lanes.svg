@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 707 294" width="707" height="294" role="img" aria-label="Three servers A, B and C on a shared time axis. A leads in term 1 and sends regular heartbeats to B and C, then crashes. B hears no heartbeat for its election timeout of 150 to 300 milliseconds, asks C for a vote and gets it. With 2 of 3 votes, counting its own, B leads in term 2 and at once sends heartbeats to C.">
+<title>When heartbeats stop, a follower times out, wins a majority, and leads</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .g{stroke:#17603f}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .dot{fill:#17603f;stroke:none}
+svg .ic .nofill{fill:none}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#17603f"/></marker>
+<symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>
+</defs>
+<rect width="707" height="294" fill="#fff"/>
+<text class="claim" x="18" y="30">When heartbeats stop, a follower</text>
+<text class="claim" x="18" y="54">times out, wins a majority, and leads</text>
+<g class="drawing" data-box="10 27 699 224" transform="translate(-6 39)">
+<g transform="translate(5 0)">
+<text class="b" x="20" y="79">A</text><use href="#i-server" x="36" y="59" width="30" height="30"/>
+<text class="b" x="20" y="145">B</text><use href="#i-server" x="36" y="125" width="30" height="30"/>
+<text class="b" x="20" y="211">C</text><use href="#i-server" x="36" y="191" width="30" height="30"/>
+<path d="M78 140H180" stroke="#c9ced6" stroke-width="1.5"/>
+<path d="M430 140H514" stroke="#c9ced6" stroke-width="1.5"/>
+<path d="M78 206H690" stroke="#c9ced6" stroke-width="1.5"/>
+<path class="e g" style="stroke-width:1.5" d="M92 80V201" marker-end="url(#mg)"/><path class="e g" style="stroke-width:1.5" d="M92 80V135" marker-end="url(#mg)"/>
+<path class="e g" style="stroke-width:1.5" d="M136 80V201" marker-end="url(#mg)"/><path class="e g" style="stroke-width:1.5" d="M136 80V135" marker-end="url(#mg)"/>
+<path class="e g" style="stroke-width:1.5" d="M180 80V201" marker-end="url(#mg)"/><path class="e g" style="stroke-width:1.5" d="M180 80V135" marker-end="url(#mg)"/>
+<rect x="78" y="70" width="126" height="8" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<text class="b" x="78" y="56">leader · term 1</text>
+<path d="M208 66L224 82M224 66L208 82" stroke="#1b1d21" stroke-width="3" stroke-linecap="round"/><text x="234" y="79">crash</text>
+<text class="s" x="190" y="178">heartbeats</text>
+<rect x="185" y="136" width="245" height="8" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<text class="ta b" x="305" y="126" text-anchor="middle">election timeout, 150–300 ms</text>
+<path class="e" d="M434 146L464 199" marker-end="url(#m)"/><text x="430" y="167" text-anchor="end">vote?</text>
+<path class="e" d="M476 200L508 148" marker-end="url(#m)"/><text x="484" y="167" text-anchor="end">yes</text>
+<text class="tg b" x="471" y="234" text-anchor="middle">2 of 3 votes</text>
+<path class="e g" style="stroke-width:1.5" d="M522 146V201" marker-end="url(#mg)"/>
+<path class="e g" style="stroke-width:1.5" d="M566 146V201" marker-end="url(#mg)"/>
+<path class="e g" style="stroke-width:1.5" d="M610 146V201" marker-end="url(#mg)"/>
+<path class="e g" style="stroke-width:1.5" d="M654 146V201" marker-end="url(#mg)"/>
+<rect x="514" y="136" width="176" height="8" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<text class="b" x="516" y="126">leader · term 2</text>
+<text class="s" x="640" y="234" text-anchor="end">time</text><path class="e" d="M648 229H688" marker-end="url(#m)"/>
+</g>
+</g>
+</svg>

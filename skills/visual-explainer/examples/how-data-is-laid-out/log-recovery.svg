@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 581 214" width="581" height="214" role="img" aria-label="A redo log read left to right. Changes logged before the checkpoint are already in the data files. After the checkpoint come T1 and its commit, T2 and its commit, then T3 with no commit, then the crash. On restart T1 and T2 are redone and T3 is undone.">
+<title>After a crash, recovery redoes committed work and undoes the rest</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="581" height="214" fill="#fff"/>
+<text class="claim" x="18" y="30">After a crash, recovery redoes</text>
+<text class="claim" x="18" y="54">committed work and undoes the rest</text>
+<g class="drawing" data-box="74 9 573 144" transform="translate(-70 57)">
+<g transform="translate(62 0)">
+<text class="b" x="86" y="87" text-anchor="end">redo log</text>
+<rect x="100" y="64" width="48" height="36" rx="5" fill="#f4f5f7" stroke="#e6e8ec" stroke-width="1.5"/>
+<rect x="152" y="64" width="48" height="36" rx="5" fill="#f4f5f7" stroke="#e6e8ec" stroke-width="1.5"/>
+<text class="s" x="200" y="136" text-anchor="end">already in data files</text>
+<path d="M212 50V112" stroke="#8d95a1" stroke-width="2" stroke-linecap="round"/><text x="212" y="38" text-anchor="middle">checkpoint</text>
+<rect x="224" y="64" width="48" height="36" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text x="248" y="87" text-anchor="middle">T1</text>
+<rect x="276" y="64" width="66" height="36" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text x="309" y="87" text-anchor="middle">commit</text>
+<rect x="354" y="64" width="48" height="36" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text x="378" y="87" text-anchor="middle">T2</text>
+<rect x="406" y="64" width="66" height="36" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text x="439" y="87" text-anchor="middle">commit</text>
+<rect x="484" y="64" width="48" height="36" rx="5" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text x="508" y="87" text-anchor="middle">T3</text>
+<path d="M550 50l-6 13 12 11-12 11 12 11-6 13" fill="none" stroke="#8a5a12" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><text class="ta b" x="550" y="38" text-anchor="middle">crash</text>
+<path d="M224 106v6H342v-6" fill="none" stroke="#17603f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text class="tg b" x="283" y="136" text-anchor="middle">redo</text>
+<path d="M354 106v6H472v-6" fill="none" stroke="#17603f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text class="tg b" x="413" y="136" text-anchor="middle">redo</text>
+<path d="M484 106v6H532v-6" fill="none" stroke="#8a5a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><text class="ta b" x="508" y="136" text-anchor="middle">undo</text>
+</g>
+</g>
+</svg>

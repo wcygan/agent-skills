@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 701 336" width="701" height="336" role="img" aria-label="A browser on the internet reaches the API server over HTTPS only. Inside the private network the API server queries the database and enqueues jobs; the queue delivers them to a worker, which writes results to the database.">
+<title>Only the API server faces the internet</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .dot{fill:#17603f;stroke:none}
+svg .ic .nofill{fill:none}
+svg .ic .fg{fill:var(--fg,#1b1d21);stroke:none}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<symbol id="i-browser" viewBox="0 0 48 48"><g class="ic"><rect x="5" y="9" width="38" height="30" rx="4"/><path class="nofill" d="M5 18H43"/><circle class="fg" cx="11" cy="13.5" r="1.6"/><circle class="fg" cx="16.5" cy="13.5" r="1.6"/></g></symbol>
+<symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>
+<symbol id="i-function" viewBox="0 0 48 48"><g class="ic"><rect x="7" y="7" width="34" height="34" rx="8"/><path class="nofill" d="M17 14H20L31 34M24.5 22 17 34"/></g></symbol>
+<symbol id="i-database" viewBox="0 0 48 48"><g class="ic"><path d="M9 11V37A15 5 0 0 0 39 37V11"/><ellipse cx="24" cy="11" rx="15" ry="5"/><path class="nofill" d="M9 20A15 5 0 0 0 39 20M9 28.5A15 5 0 0 0 39 28.5"/></g></symbol>
+<symbol id="i-queue" viewBox="0 0 48 48"><g class="ic"><rect x="4" y="14" width="40" height="20" rx="4"/><path class="nofill" d="M14 14V34M24 14V34M34 14V34"/></g></symbol>
+<symbol id="i-lock" viewBox="0 0 48 48"><g class="ic"><path class="nofill" d="M16 21V15A8 8 0 0 1 32 15V21"/><rect x="10" y="21" width="28" height="20" rx="4"/><circle class="fg" cx="24" cy="31" r="2.6"/></g></symbol>
+</defs>
+<rect width="701" height="336" fill="#fff"/>
+<text class="claim" x="18" y="30">Only the API server faces the internet</text>
+<g class="drawing" data-box="14 6 693 290" transform="translate(-10 36)">
+<g transform="translate(-12 0)">
+<rect x="232" y="20" width="472" height="262" rx="12" fill="none" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text class="s" x="40" y="42">internet</text><text class="s" x="248" y="42">private network</text>
+<path class="e" d="M112 150H212"/><path class="e" d="M252 150H276" marker-end="url(#m)"/>
+<circle cx="232" cy="150" r="19" fill="#fff"/><use href="#i-lock" x="218" y="136" width="28" height="28"/>
+<text x="162" y="140" text-anchor="middle">HTTPS only</text>
+<use href="#i-browser" x="52" y="122" width="56" height="56"/><text class="b" x="80" y="190" text-anchor="middle">Browser</text>
+<use href="#i-server" x="282" y="122" width="56" height="56"/><text class="b" x="310" y="190" text-anchor="middle">API server</text>
+<use href="#i-database" x="512" y="52" width="56" height="56"/><text class="b" x="540" y="122" text-anchor="middle">Database</text>
+<use href="#i-queue" x="512" y="192" width="56" height="56"/><text class="b" x="540" y="258" text-anchor="middle">Queue</text>
+<use href="#i-function" x="632" y="192" width="56" height="56"/><text class="b" x="660" y="258" text-anchor="middle">Worker</text>
+<path class="e" d="M338 140H410V80H516" marker-end="url(#m)"/><text x="463" y="72" text-anchor="middle">queries</text>
+<path class="e" d="M338 160H410V220H511" marker-end="url(#m)"/><text x="461" y="212" text-anchor="middle">enqueues</text>
+<path class="e" d="M569 220H635" marker-end="url(#m)"/><text x="602" y="210" text-anchor="middle">delivers</text>
+<path class="e" d="M660 195V80H564" marker-end="url(#m)"/><text x="652" y="162" text-anchor="end">writes result</text>
+</g>
+</g>
+</svg>

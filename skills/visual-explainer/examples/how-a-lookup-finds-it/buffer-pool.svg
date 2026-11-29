@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 637 329" width="637" height="329" role="img" aria-label="The buffer pool in memory holds five pages; the data files on disk hold ten. One read finds its page in memory, a hit. A second read misses, so a 16 KB page is read up from disk into the pool. A write changes a page in memory, marks it dirty, and that page is flushed to disk later.">
+<title>Every read and write goes through a page in memory</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .tb{fill:#1d4f91}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .a{stroke:#8a5a12}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+</defs>
+<rect width="637" height="329" fill="#fff"/>
+<text class="claim" x="18" y="30">Every read and write goes through a page in memory</text>
+<g class="drawing" data-box="45 1 629 283" transform="translate(-41 41)">
+<g transform="translate(-18 0)">
+<rect class="node" x="172" y="72" width="506" height="64" rx="10"/>
+<rect class="node" x="172" y="206" width="506" height="64" rx="10"/>
+<text class="b" x="158" y="101" text-anchor="end">buffer pool</text><text class="s" x="158" y="119" text-anchor="end">memory</text>
+<text class="b" x="158" y="235" text-anchor="end">data files</text><text class="s" x="158" y="253" text-anchor="end">disk</text>
+<rect x="182" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="232" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="282" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="332" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="382" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="432" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="482" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="532" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="582" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="632" y="220" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="182" y="86" width="36" height="36" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="2"/>
+<rect x="282" y="86" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="382" y="86" width="36" height="36" rx="5" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2"/>
+<rect x="482" y="86" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
+<rect x="582" y="86" width="36" height="36" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="2"/>
+<text x="200" y="30" text-anchor="middle">read</text><path class="e" d="M200 40V80" marker-end="url(#m)"/>
+<text x="400" y="30" text-anchor="middle">read</text><path class="e" d="M400 40V80" marker-end="url(#m)"/>
+<text x="600" y="30" text-anchor="middle">write</text><path class="e" d="M600 40V80" marker-end="url(#m)"/>
+<text class="tg b" x="227" y="109">hit</text>
+<path class="e a" d="M400 215V128" marker-end="url(#ma)"/><text class="ta b" x="388" y="176" text-anchor="end">miss: read 16 KB</text>
+<text class="tb b" x="627" y="109">dirty</text>
+<path class="e" d="M600 127V214" stroke-dasharray="5 6" marker-end="url(#m)"/><text class="s" x="588" y="176" text-anchor="end">flush later</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 294" width="675" height="294" role="img" aria-label="Contents of a 620 MB container image by size. node_modules is 440 MB, 71 percent. The base operating system is 95 MB, application code 40 MB, assets 30 MB and other files 15 MB.">
+<title>node_modules is 71% of the container image</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="675" height="294" fill="#fff"/>
+<text class="claim" x="18" y="30">node_modules is 71% of the container image</text>
+<g class="drawing" data-box="26 7 667 248" transform="translate(-22 35)">
+<g transform="translate(-1 0)">
+<rect x="41.5" y="21.5" width="451.2" height="197.0" rx="5" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="267.1" y="116.0" text-anchor="middle" style="font-size:15px">node_modules</text><text class="" x="267.1" y="134.0" text-anchor="middle" style="font-size:15px">440 MB · 71%</text><rect x="495.7" y="21.5" width="182.8" height="102.6" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="587.1" y="68.8" text-anchor="middle" style="font-size:15px">base OS</text><text class="" x="587.1" y="86.8" text-anchor="middle" style="font-size:15px">95 MB</text><rect x="495.7" y="127.1" width="84.4" height="91.4" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="537.9" y="168.8" text-anchor="middle" style="font-size:13px">app</text><text class="" x="537.9" y="186.8" text-anchor="middle" style="font-size:13px">40 MB</text><rect x="583.1" y="127.1" width="62.6" height="91.4" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="614.4" y="168.8" text-anchor="middle" style="font-size:13px">assets</text><text class="" x="614.4" y="186.8" text-anchor="middle" style="font-size:13px">30 MB</text><rect x="648.7" y="127.1" width="29.8" height="91.4" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="663.6" y="177.8" text-anchor="middle" style="font-size:13px">15</text><text class="s" x="680" y="238" text-anchor="end">area = megabytes · unlabelled box: other files</text>
+</g>
+</g>
+</svg>

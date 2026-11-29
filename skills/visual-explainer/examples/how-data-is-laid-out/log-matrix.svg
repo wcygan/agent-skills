@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 348" width="584" height="348" role="img" aria-label="The logs of a leader and four followers, by log index 1 to 6. The leader appended all six entries in its current term and holds them all; the followers hold 5, 3, 4 and 2. Entries 1 to 4 are on 5, 5, 4 and 3 of the five servers, a majority, so they are committed. Entry 5 is on 2 servers and entry 6 on 1, so they are not committed yet.">
+<title>A new entry is committed once a majority of the five logs hold it</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="584" height="348" fill="#fff"/>
+<text class="claim" x="18" y="30">A new entry is committed once a</text>
+<text class="claim" x="18" y="54">majority of the five logs hold it</text>
+<g class="drawing" data-box="72 8 576 278" transform="translate(-68 58)">
+<g transform="translate(66 0)">
+<text class="s" x="20" y="36">log index</text>
+<text class="s" x="153" y="36" text-anchor="middle">1</text>
+<text class="s" x="223" y="36" text-anchor="middle">2</text>
+<text class="s" x="293" y="36" text-anchor="middle">3</text>
+<text class="s" x="363" y="36" text-anchor="middle">4</text>
+<text class="s" x="433" y="36" text-anchor="middle">5</text>
+<text class="s" x="503" y="36" text-anchor="middle">6</text>
+<rect x="124" y="50" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="194" y="50" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="264" y="50" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="334" y="50" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="404" y="50" width="58" height="26" rx="5" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="474" y="50" width="58" height="26" rx="5" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="124" y="84" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="194" y="84" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="264" y="84" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="334" y="84" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="404" y="84" width="58" height="26" rx="5" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="124" y="118" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="194" y="118" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="264" y="118" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="124" y="152" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="194" y="152" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="264" y="152" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="334" y="152" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="124" y="186" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="194" y="186" width="58" height="26" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<text class="b" x="20" y="68">leader</text>
+<text x="20" y="153">followers</text>
+<path d="M110 84H104V212H110" fill="none" stroke="#c9ced6" stroke-width="1.5"/>
+<text class="s" x="20" y="238">copies</text>
+<text class="tg b" x="153" y="238" text-anchor="middle">5</text>
+<text class="tg b" x="223" y="238" text-anchor="middle">5</text>
+<text class="tg b" x="293" y="238" text-anchor="middle">4</text>
+<text class="tg b" x="363" y="238" text-anchor="middle">3</text>
+<text class="ta b" x="433" y="238" text-anchor="middle">2</text>
+<text class="ta b" x="503" y="238" text-anchor="middle">1</text>
+<text class="s" x="544" y="238">of 5</text>
+<path d="M398 22V272" stroke="#626976" stroke-width="2" stroke-dasharray="5 4"/>
+<text class="tg b" x="389" y="268" text-anchor="end">committed: 3 or more</text>
+<text class="ta b" x="407" y="268">not yet</text>
+</g>
+</g>
+</svg>

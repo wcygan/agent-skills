@@ -1,13 +1,6 @@
 ---
 name: visual-explainer
 description: Show how a system, change, plan, or dataset works with the smallest picture that answers the reader's question. Use for flows, architecture, diffs, comparisons, recaps, and "show me" requests.
-license: MIT
-metadata:
-  upstream-repository: https://github.com/nicobailon/visual-explainer
-  upstream-revision: 9d5f880b7e8e0a9a80c890b8e1bb6918b68481ad
-  upstream-path: plugins/visual-explainer
-  upstream-author: nicobailon
-  maintenance: local
 ---
 
 # Visual explainer
@@ -36,6 +29,9 @@ Two sentences of prose beat a picture that restates them.
 - Draw only what you read in the code, the config, or the data. Cite the path
   or command behind each claim on a page. Leave an unknown relationship out
   and say it is unknown.
+- Let the figure carry the answer. On a page, keep the words to a title,
+  labels, units, and the source. Cut a sentence or table that repeats what a
+  figure shows, and draw a number instead of writing it in a paragraph.
 - Show the mechanism. Label each arrow with what happens, and put each number
   on the drawing with its unit.
 - Carry meaning in labels, shape, or position as well as color.
@@ -45,11 +41,44 @@ Two sentences of prose beat a picture that restates them.
   For more, draw an overview and put the detail in a second diagram or in the
   text beside it.
 
+## Start a drawn figure from a finished one
+
+Before you draw a figure, write its answer as one sentence. That sentence is
+the figure's title. Then read a finished figure that answers the same kind of
+question. `examples/` holds them, one SVG file each, grouped by what the
+picture shows. Each file renders on its own, with its claim as the heading.
+
+| The picture shows | Examples |
+| --- | --- |
+| which parts exist and what passes between them | [how-parts-connect](examples/how-parts-connect/README.md) |
+| who tells whom what, and in what order | [what-happens-in-order](examples/what-happens-in-order/README.md) |
+| when each thing happens on a shared time axis | [what-happens-over-time](examples/what-happens-over-time/README.md) |
+| where the time of one request or pipeline goes | [where-time-goes](examples/where-time-goes/README.md) |
+| before and after a change, in the same layout | [what-changed](examples/what-changed/README.md) |
+| how options differ and what each gives up | [which-option-fits](examples/which-option-fits/README.md) |
+| which branch or state comes next | [which-path-it-takes](examples/which-path-it-takes/README.md) |
+| the shares of a whole | [how-a-whole-splits](examples/how-a-whole-splits/README.md) |
+| a measure against its limit or target | [how-close-to-a-limit](examples/how-close-to-a-limit/README.md) |
+| how values are spread, or how two measures relate | [how-values-spread](examples/how-values-spread/README.md) |
+| how bytes, records, or copies are arranged | [how-data-is-laid-out](examples/how-data-is-laid-out/README.md) |
+| how a lookup narrows to its answer | [how-a-lookup-finds-it](examples/how-a-lookup-finds-it/README.md) |
+
+Open the list for the nearest row. It names each file with its claim. Read
+the one example closest to your figure, two at most. Borrow how it works: what
+it draws and leaves out, where each number sits, how few words it needs, and
+the short label that states the point on the drawing itself. Cover your title
+and check that the point is still there. An example's numbers are made up, so
+take yours from what you read. Its colours and type are one plain look, not a
+house style, and the next section decides the look of your picture. When no
+row fits, draw without an example. A person who wants to browse every example
+can open `examples/index.html`.
+
 ## Look and tools
 
 Follow the user's visual direction, then the project's design system. Without
-either, choose a plain, legible look and keep it consistent across the page in
-light and dark. Use whatever the environment already offers to draw and render.
+either, choose a plain, legible look and keep it consistent across the page.
+Use a light theme only, so the page looks the same whatever the reader's
+system setting. Use whatever the environment already offers to draw and render.
 Name a tool the artifact needs and the environment lacks.
 
 Use `review-changes` when the user wants findings or a verdict. Use
@@ -59,7 +88,18 @@ Use `review-changes` when the user wants findings or a verdict. Use
 
 Render the artifact and look at it at the size it will be read. The first view
 answers the question, labels are legible, nothing is clipped or overlapping,
-and each interaction does what its control says. Then link the artifact, state
-the question it answers, and report any check you could not run.
+and each interaction does what its control says.
 
-Adapted from nicobailon's visual-explainer. [Upstream license](references/LICENSE.txt) · [Local contributions license](references/LOCAL-LICENSE.txt)
+For a drawn figure, run the check and then look at the screenshot it saves:
+
+```sh
+uv run --script "<skill dir>/scripts/check_figure.py" figure.html --shot figure.png
+```
+
+It opens the file in a local Chrome, Chromium, or Edge and reports text that
+is cut off, overlapping, under 12px, or wider than its box. It says so when it
+finds no browser. It cannot judge the drawing, so compare your render with
+[the faults that have reached review](references/drawn-figures.md).
+
+Then link the artifact, state the question it answers, and report any check
+you could not run.

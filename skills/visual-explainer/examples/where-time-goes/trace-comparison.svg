@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 636 385" width="636" height="385" role="img" aria-label="Two traces on one time axis in milliseconds. N + 1: one orders query, then 50 identical customers lookups by id, each a small bar one step lower and later, forming a staircase that ends at 105 ms; 51 queries. Eager load: the orders query and one customers query with an IN list; 2 queries, 8 ms.">
+<title>N + 1 queries show in a trace as a staircase of identical lookups</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+</style>
+<rect width="636" height="385" fill="#fff"/>
+<text class="claim" x="18" y="30">N + 1 queries show in a trace as</text>
+<text class="claim" x="18" y="54">a staircase of identical lookups</text>
+<g class="drawing" data-box="46 2 628 315" transform="translate(-42 64)">
+<g transform="translate(40 0)">
+<path d="M150 16V282M260 16V282M370 16V282M480 16V282M590 16V282" stroke="#e6e8ec" stroke-width="1"/>
+<text class="s" x="150" y="300" text-anchor="middle">0</text><text class="s" x="260" y="300" text-anchor="middle">25</text><text class="s" x="370" y="300" text-anchor="middle">50</text><text class="s" x="480" y="300" text-anchor="middle">75</text><text class="s" x="590" y="300" text-anchor="middle">100 ms</text>
+<path d="M20 210H620" stroke="#e6e8ec" stroke-width="1"/>
+<text class="b" x="20" y="38">N + 1</text><text class="ta b" x="20" y="60">51 queries</text><text class="ta b" x="20" y="80">105 ms</text>
+<rect x="150" y="24" width="22" height="18" rx="3" fill="#f4f5f7" stroke="#8d95a1" stroke-width="1.5"/><text class="halo" x="180" y="38">orders</text>
+<path d="M172 46h7.8v3h-7.8zM180.8 49h7.8v3h-7.8zM189.6 52h7.8v3h-7.8zM198.4 55h7.8v3h-7.8zM207.2 58h7.8v3h-7.8zM216 61h7.8v3h-7.8zM224.8 64h7.8v3h-7.8zM233.6 67h7.8v3h-7.8zM242.4 70h7.8v3h-7.8zM251.2 73h7.8v3h-7.8zM260 76h7.8v3h-7.8zM268.8 79h7.8v3h-7.8zM277.6 82h7.8v3h-7.8zM286.4 85h7.8v3h-7.8zM295.2 88h7.8v3h-7.8zM304 91h7.8v3h-7.8zM312.8 94h7.8v3h-7.8zM321.6 97h7.8v3h-7.8zM330.4 100h7.8v3h-7.8zM339.2 103h7.8v3h-7.8zM348 106h7.8v3h-7.8zM356.8 109h7.8v3h-7.8zM365.6 112h7.8v3h-7.8zM374.4 115h7.8v3h-7.8zM383.2 118h7.8v3h-7.8zM392 121h7.8v3h-7.8zM400.8 124h7.8v3h-7.8zM409.6 127h7.8v3h-7.8zM418.4 130h7.8v3h-7.8zM427.2 133h7.8v3h-7.8zM436 136h7.8v3h-7.8zM444.8 139h7.8v3h-7.8zM453.6 142h7.8v3h-7.8zM462.4 145h7.8v3h-7.8zM471.2 148h7.8v3h-7.8zM480 151h7.8v3h-7.8zM488.8 154h7.8v3h-7.8zM497.6 157h7.8v3h-7.8zM506.4 160h7.8v3h-7.8zM515.2 163h7.8v3h-7.8zM524 166h7.8v3h-7.8zM532.8 169h7.8v3h-7.8zM541.6 172h7.8v3h-7.8zM550.4 175h7.8v3h-7.8zM559.2 178h7.8v3h-7.8zM568 181h7.8v3h-7.8zM576.8 184h7.8v3h-7.8zM585.6 187h7.8v3h-7.8zM594.4 190h7.8v3h-7.8zM603.2 193h7.8v3h-7.8z" fill="#8a5a12"/>
+<text class="ta b halo" x="326.8" y="89">50 × customers WHERE id = ?</text>
+<text class="b" x="20" y="238">eager load</text><text class="tg b" x="20" y="260">2 queries</text><text class="tg b" x="20" y="280">8 ms</text>
+<rect x="150" y="224" width="22" height="18" rx="3" fill="#f4f5f7" stroke="#8d95a1" stroke-width="1.5"/><text class="halo" x="180" y="238">orders</text>
+<rect x="172" y="248" width="13.2" height="18" rx="3" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text class="halo" x="193.2" y="262">customers WHERE id IN (…)</text>
+</g>
+</g>
+</svg>

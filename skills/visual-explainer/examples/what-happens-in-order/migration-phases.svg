@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 271" width="728" height="271" role="img" aria-label="Five steps to rename a column with no downtime. Step 1 adds the new column. Step 2 writes to both. Step 3 switches reads to the new column. Step 4 stops writing the old column. Step 5 drops it.">
+<title>Renaming a column safely takes five steps</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="728" height="271" fill="#fff"/>
+<text class="claim" x="18" y="30">Renaming a column safely takes five steps</text>
+<g class="drawing" data-box="0 1 720 225" transform="translate(4 41)">
+<g transform="translate(1 0)">
+<path d="M215 38V212" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b" x="215" y="28" text-anchor="middle" style="font-size:13px">1 add</text><path d="M320 38V212" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b" x="320" y="28" text-anchor="middle" style="font-size:13px">2 dual-write</text><path d="M425 38V212" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b" x="425" y="28" text-anchor="middle" style="font-size:13px">3 read new</text><path d="M530 38V212" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b" x="530" y="28" text-anchor="middle" style="font-size:13px">4 stop old</text><path d="M635 38V212" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="4 4"/><text class="b" x="635" y="28" text-anchor="middle" style="font-size:13px">5 drop</text><text x="20" y="73">old column</text><rect x="111.5" y="56" width="522" height="24" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text x="20" y="109">new column</text><rect x="216.5" y="92" width="482" height="24" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text x="20" y="161">writes</text><rect x="111.5" y="144" width="207" height="24" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="215.0" y="161" text-anchor="middle" style="font-size:13px">old</text><rect x="321.5" y="144" width="207" height="24" rx="4" fill="#e3d9f3" stroke="#5b3a8c" stroke-width="1.5"/><text class=" b" x="425.0" y="161" text-anchor="middle" style="font-size:13px;fill:#5b3a8c">both</text><rect x="531.5" y="144" width="167" height="24" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text class="tg b" x="615.0" y="161" text-anchor="middle" style="font-size:13px">new</text><text x="20" y="197">reads</text><rect x="111.5" y="180" width="312" height="24" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="267.5" y="197" text-anchor="middle" style="font-size:13px">old</text><rect x="426.5" y="180" width="272" height="24" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text class="tg b" x="562.5" y="197" text-anchor="middle" style="font-size:13px">new</text>
+</g>
+</g>
+</svg>

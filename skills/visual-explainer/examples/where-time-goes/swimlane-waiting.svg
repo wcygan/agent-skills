@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 254" width="696" height="254" role="img" aria-label="Timeline of one pull request across three lanes. The author works for 3 hours, CI runs for half an hour, then the change waits 18.5 hours for review. Review, a fix, a second CI run and approval take the last 3 hours. It merges at 25 hours.">
+<title>The pull request spent 18 of its 25 hours waiting for review</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="696" height="254" fill="#fff"/>
+<text class="claim" x="18" y="30">The pull request spent 18 of its 25 hours waiting for review</text>
+<g class="drawing" data-box="16 -5 688 208" transform="translate(-12 47)">
+<g transform="translate(10 0)">
+<path d="M110.0 30V168" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="110.0" y="186" text-anchor="middle">0</text><path d="M246.8 30V168" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="246.8" y="186" text-anchor="middle">6</text><path d="M383.6 30V168" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="383.6" y="186" text-anchor="middle">12</text><path d="M520.4 30V168" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="520.4" y="186" text-anchor="middle">18</text><path d="M657.2 30V168" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="657.2" y="186" text-anchor="middle">24 h</text><text x="20" y="59">Author</text><text x="20" y="103">CI</text><text x="20" y="147">Reviewer</text><rect x="191.3" y="128" width="418.8" height="28" rx="4" fill="#f1dfc0" fill-opacity="0.55" stroke="#8a5a12" stroke-width="1.5" stroke-dasharray="5 4"/><text class="ta b" x="400.7" y="147" text-anchor="middle">waiting for review · 18.5 h</text><rect x="111.0" y="40" width="66.4" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><rect x="179.4" y="84" width="9.4" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><rect x="612.6" y="128" width="20.8" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><rect x="635.4" y="40" width="20.8" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><rect x="658.2" y="84" width="9.4" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><rect x="669.6" y="128" width="9.4" height="28" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><path d="M680.0 24V168" stroke="#17603f" stroke-width="2"/><text class="tg b" x="674.0" y="22" text-anchor="end" style="font-size:13px">merged at 25 h</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 610 236" width="610" height="236" role="img" aria-label="Four servers each receive 250 requests per second. Servers A, B and C have capacity for 400. Server D has capacity for 150, so it receives 100 requests per second more than it can handle.">
+<title>Round robin overloads the one slow server</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="610" height="236" fill="#fff"/>
+<text class="claim" x="18" y="30">Round robin overloads the one slow server</text>
+<g class="drawing" data-box="59 16 602 190" transform="translate(-55 26)">
+<g transform="translate(-9 0)">
+<text x="140" y="47" text-anchor="end">server A</text><rect x="150" y="30" width="400" height="24" rx="5" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.5"/><rect x="150" y="35" width="250" height="14" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="410" y="47" style="font-size:13px">250 req/s</text><text class="s" x="560" y="47">capacity 400</text><text x="140" y="93" text-anchor="end">server B</text><rect x="150" y="76" width="400" height="24" rx="5" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.5"/><rect x="150" y="81" width="250" height="14" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text x="140" y="139" text-anchor="end">server C</text><rect x="150" y="122" width="400" height="24" rx="5" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.5"/><rect x="150" y="127" width="250" height="14" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text x="140" y="185" text-anchor="end">server D</text><rect x="150" y="168" width="150" height="24" rx="5" fill="#f4f5f7" stroke="#c9ced6" stroke-width="1.5"/><rect x="150" y="173" width="250" height="14" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="412" y="185">100 req/s over its capacity of 150</text>
+</g>
+</g>
+</svg>

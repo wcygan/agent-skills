@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 84" width="568" height="84" role="img" aria-label="94 percent of reads are served from the cache and 6 percent from the database.">
+<title>94% of reads never touch the database</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="568" height="84" fill="#fff"/>
+<text class="claim" x="18" y="30">94% of reads never touch the database</text>
+<g class="drawing" data-box="0 0 320 38" transform="translate(124 42)">
+<rect x=".5" y=".5" width="319" height="11" rx="5.5" fill="#f1dfc0" stroke="#8a5a12"/>
+<path d="M6 1H300.5V11H6A5 5 0 0 1 6 1Z" fill="#bfe3cf"/>
+<path d="M300.5 1V11" stroke="#17603f"/>
+<text class="tg b" y="32" style="font-size:14px">cache 94%</text>
+<text class="ta b" x="320" y="32" text-anchor="end" style="font-size:14px">database 6%</text>
+</g>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 258" width="728" height="258" role="img" aria-label="Candidates A and B on a time axis in seconds. A holds a 15 second lease from 0 and leads, renewing at 5 and 10 seconds, then crashes at 13 seconds. With no more renewals the lease expires at 25 seconds, 15 seconds after the last renewal, and B acquires it, leads, and renews it in turn. From 13 to 25 seconds, 12 seconds, there is no leader.">
+<title>Whoever holds the lease leads; an unrenewed lease expires and passes on</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .dot{fill:#17603f;stroke:none}
+svg .ic .nofill{fill:none}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>
+</defs>
+<rect width="728" height="258" fill="#fff"/>
+<text class="claim" x="18" y="30">Whoever holds the lease leads; an unrenewed lease expires and passes on</text>
+<g class="drawing" data-box="0 5 720 212" transform="translate(4 37)">
+<g transform="translate(3 0)">
+<text class="b" x="20" y="61">A</text><use href="#i-server" x="36" y="41" width="30" height="30"/>
+<text class="b" x="20" y="159">B</text><use href="#i-server" x="36" y="139" width="30" height="30"/>
+
+<text class="b" x="80" y="34">leader</text>
+<path d="M84 44H275V68H84a4 4 0 0 1-4-4V48a4 4 0 0 1 4-4z" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<circle cx="155" cy="56" r="4" fill="#17603f"/><circle cx="230" cy="56" r="4" fill="#17603f"/>
+<text class="s" x="180" y="88" text-anchor="middle">renewals</text>
+<path d="M275 44H451a4 4 0 0 1 4 4V64a4 4 0 0 1-4 4H275z" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="369" y="61" text-anchor="middle">no leader · 12 s</text>
+<path d="M268 49L282 63M282 49L268 63" stroke="#1b1d21" stroke-width="3" stroke-linecap="round"/><text x="275" y="34" text-anchor="middle">crash</text>
+
+<path class="e" d="M230 73V104H455V137" marker-end="url(#m)"/><text x="342" y="95" text-anchor="middle">lease expires after 15 s</text>
+
+<path d="M80 154H455" stroke="#c9ced6" stroke-width="1.5"/>
+<text class="b" x="467" y="132">leader</text>
+<rect x="455" y="142" width="225" height="24" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<circle cx="530" cy="154" r="4" fill="#17603f"/><circle cx="605" cy="154" r="4" fill="#17603f"/>
+
+<path d="M80 176V182M155 176V180M230 176V182M305 176V180M380 176V182M455 176V180M530 176V182M605 176V180M680 176V182" stroke="#8d95a1" stroke-width="1.5"/>
+<text class="s" x="80" y="200" text-anchor="middle">0</text><text class="s" x="230" y="200" text-anchor="middle">10</text><text class="s" x="380" y="200" text-anchor="middle">20</text><text class="s" x="530" y="200" text-anchor="middle">30</text><text class="s" x="680" y="200" text-anchor="middle">40 s</text>
+</g>
+</g>
+</svg>

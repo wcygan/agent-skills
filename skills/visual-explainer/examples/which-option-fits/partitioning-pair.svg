@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 687 240" width="687" height="240" role="img" aria-label="Keys 1 to 12 placed on three shards in two ways. By range, shard 1 holds 1 to 4, shard 2 holds 5 to 8 and shard 3 holds 9 to 12, so a query for ids 5 to 8 asks one shard. By hash, each shard holds four keys in no order, and ids 5 to 8 sit on all three shards, so the same query asks all three.">
+<title>Range shards keep neighbours together; hash shards spread them out</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tb{fill:#1d4f91}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .nofill{fill:none}
+</style>
+<defs>
+<symbol id="i-database" viewBox="0 0 48 48"><g class="ic"><path d="M9 11V37A15 5 0 0 0 39 37V11"/><ellipse cx="24" cy="11" rx="15" ry="5"/><path class="nofill" d="M9 20A15 5 0 0 0 39 20M9 28.5A15 5 0 0 0 39 28.5"/></g></symbol>
+</defs>
+<rect width="687" height="240" fill="#fff"/>
+<text class="claim" x="18" y="30">Range shards keep neighbours together; hash shards spread them out</text>
+<g class="drawing" data-box="21 -6 679 194" transform="translate(-17 48)">
+<g transform="translate(15 0)">
+<use href="#i-database" x="137" y="18" width="30" height="30"/><text class="b" x="173" y="39">shard 1</text>
+<use href="#i-database" x="301" y="18" width="30" height="30"/><text class="b" x="337" y="39">shard 2</text>
+<use href="#i-database" x="465" y="18" width="30" height="30"/><text class="b" x="501" y="39">shard 3</text>
+<text class="s" x="604" y="21">query</text><text class="tb b" x="604" y="39">ids 5 to 8</text>
+<text class="b" x="20" y="91">by range</text>
+<rect x="108" y="62" width="150" height="48" rx="8" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/>
+<rect class="node" x="118" y="72" width="28" height="28" rx="5"/><text x="132" y="91" text-anchor="middle">1</text>
+<rect class="node" x="152" y="72" width="28" height="28" rx="5"/><text x="166" y="91" text-anchor="middle">2</text>
+<rect class="node" x="186" y="72" width="28" height="28" rx="5"/><text x="200" y="91" text-anchor="middle">3</text>
+<rect class="node" x="220" y="72" width="28" height="28" rx="5"/><text x="234" y="91" text-anchor="middle">4</text>
+<rect x="272" y="62" width="150" height="48" rx="8" fill="#fff" stroke="#1d4f91" stroke-width="2"/>
+<rect x="282" y="72" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="296" y="91" text-anchor="middle">5</text>
+<rect x="316" y="72" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="330" y="91" text-anchor="middle">6</text>
+<rect x="350" y="72" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="364" y="91" text-anchor="middle">7</text>
+<rect x="384" y="72" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="398" y="91" text-anchor="middle">8</text>
+<rect x="436" y="62" width="150" height="48" rx="8" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/>
+<rect class="node" x="446" y="72" width="28" height="28" rx="5"/><text x="460" y="91" text-anchor="middle">9</text>
+<rect class="node" x="480" y="72" width="28" height="28" rx="5"/><text x="494" y="91" text-anchor="middle">10</text>
+<rect class="node" x="514" y="72" width="28" height="28" rx="5"/><text x="528" y="91" text-anchor="middle">11</text>
+<rect class="node" x="548" y="72" width="28" height="28" rx="5"/><text x="562" y="91" text-anchor="middle">12</text>
+<text class="tb b" x="604" y="91">1 shard</text>
+<text class="b" x="20" y="155">by hash</text>
+<rect x="108" y="126" width="150" height="48" rx="8" fill="#fff" stroke="#1d4f91" stroke-width="2"/>
+<rect class="node" x="118" y="136" width="28" height="28" rx="5"/><text x="132" y="155" text-anchor="middle">9</text>
+<rect class="node" x="152" y="136" width="28" height="28" rx="5"/><text x="166" y="155" text-anchor="middle">2</text>
+<rect class="node" x="186" y="136" width="28" height="28" rx="5"/><text x="200" y="155" text-anchor="middle">12</text>
+<rect x="220" y="136" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="234" y="155" text-anchor="middle">7</text>
+<rect x="272" y="126" width="150" height="48" rx="8" fill="#fff" stroke="#1d4f91" stroke-width="2"/>
+<rect x="282" y="136" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="296" y="155" text-anchor="middle">5</text>
+<rect class="node" x="316" y="136" width="28" height="28" rx="5"/><text x="330" y="155" text-anchor="middle">11</text>
+<rect x="350" y="136" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="364" y="155" text-anchor="middle">8</text>
+<rect class="node" x="384" y="136" width="28" height="28" rx="5"/><text x="398" y="155" text-anchor="middle">4</text>
+<rect x="436" y="126" width="150" height="48" rx="8" fill="#fff" stroke="#1d4f91" stroke-width="2"/>
+<rect x="446" y="136" width="28" height="28" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="460" y="155" text-anchor="middle">6</text>
+<rect class="node" x="480" y="136" width="28" height="28" rx="5"/><text x="494" y="155" text-anchor="middle">1</text>
+<rect class="node" x="514" y="136" width="28" height="28" rx="5"/><text x="528" y="155" text-anchor="middle">10</text>
+<rect class="node" x="548" y="136" width="28" height="28" rx="5"/><text x="562" y="155" text-anchor="middle">3</text>
+<text class="tb b" x="604" y="155">3 shards</text>
+</g>
+</g>
+</svg>

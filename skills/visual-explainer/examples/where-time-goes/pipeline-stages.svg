@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 195" width="704" height="195" role="img" aria-label="Pipeline time by stage. Now: checkout 1 minute, install 3, build 2 and test 14, a total of 20 minutes. With tests split across four machines the test stage takes 3.5 minutes and the total is 9.5 minutes.">
+<title>Running tests on 4 machines halves the pipeline</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="704" height="195" fill="#fff"/>
+<text class="claim" x="18" y="30">Running tests on 4 machines halves the pipeline</text>
+<g class="drawing" data-box="12 9 696 149" transform="translate(-8 33)">
+<g transform="translate(6 0)">
+<text class="s" x="123" y="36" text-anchor="middle">checkout</text><text class="b" x="20" y="66">now</text><rect x="111.5" y="44" width="23" height="34" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="" x="123.0" y="66" text-anchor="middle" style="font-size:13px">1</text><rect x="137.5" y="44" width="75" height="34" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="" x="175.0" y="66" text-anchor="middle" style="font-size:13px">install 3</text><rect x="215.5" y="44" width="49" height="34" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="" x="240.0" y="66" text-anchor="middle" style="font-size:13px">build 2</text><rect x="267.5" y="44" width="361" height="34" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="448.0" y="66" text-anchor="middle" style="font-size:13px">test · 14 min</text><text class=" b" x="638" y="66">20 min</text><text class="b" x="20" y="132">4 machines</text><rect x="111.5" y="110" width="23" height="34" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="" x="123.0" y="132" text-anchor="middle" style="font-size:13px">1</text><rect x="137.5" y="110" width="75" height="34" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="" x="175.0" y="132" text-anchor="middle" style="font-size:13px">install 3</text><rect x="215.5" y="110" width="49" height="34" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="" x="240.0" y="132" text-anchor="middle" style="font-size:13px">build 2</text><rect x="267.5" y="110" width="88.0" height="34" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="311.5" y="132" text-anchor="middle" style="font-size:13px">test 3.5</text><text class="tg b" x="365.0" y="132">9.5 min</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696 208" width="696" height="208" role="img" aria-label="Three tables. customers has id, name and email. orders has id, customer_id and placed_at; customer_id refers to one customer, and a customer has many orders. order_items has id, order_id, product and quantity; order_id refers to one order, and an order has many items.">
+<title>An order belongs to one customer and holds many items</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tb{fill:#1d4f91}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+</style>
+<rect width="696" height="208" fill="#fff"/>
+<text class="claim" x="18" y="30">An order belongs to one customer and holds many items</text>
+<g class="drawing" data-box="16 16 688 162" transform="translate(-12 26)">
+<g transform="translate(0 0)">
+<rect class="node" x="30" y="30" width="170" height="108" rx="8"/><path d="M30 60H200" stroke="#c9ced6" stroke-width="1.5"/><text class="b" x="42" y="50">customers</text><text class="b" x="42" y="78" style="font-size:14px">id</text><text class="s" x="188" y="78" text-anchor="end" style="font-size:12px">PK</text><text class="" x="42" y="104" style="font-size:14px">name</text><text class="" x="42" y="130" style="font-size:14px">email</text><rect class="node" x="275" y="30" width="170" height="108" rx="8"/><path d="M275 60H445" stroke="#c9ced6" stroke-width="1.5"/><text class="b" x="287" y="50">orders</text><text class="b" x="287" y="78" style="font-size:14px">id</text><text class="s" x="433" y="78" text-anchor="end" style="font-size:12px">PK</text><rect x="276.5" y="87.5" width="167" height="23" rx="4" fill="#d5e3f6"/><text class="" x="287" y="104" style="font-size:14px">customer_id</text><text class="tb b" x="433" y="104" text-anchor="end" style="font-size:12px">FK</text><text class="" x="287" y="130" style="font-size:14px">placed_at</text><rect class="node" x="520" y="30" width="170" height="134" rx="8"/><path d="M520 60H690" stroke="#c9ced6" stroke-width="1.5"/><text class="b" x="532" y="50">order_items</text><text class="b" x="532" y="78" style="font-size:14px">id</text><text class="s" x="678" y="78" text-anchor="end" style="font-size:12px">PK</text><rect x="521.5" y="87.5" width="167" height="23" rx="4" fill="#d5e3f6"/><text class="" x="532" y="104" style="font-size:14px">order_id</text><text class="tb b" x="678" y="104" text-anchor="end" style="font-size:12px">FK</text><text class="" x="532" y="130" style="font-size:14px">product</text><text class="" x="532" y="156" style="font-size:14px">quantity</text><path d="M200 73H237.5V99H275" stroke="#1b1d21" stroke-width="2" fill="none"/><path d="M209 66V80" stroke="#1b1d21" stroke-width="2"/><path d="M262 99L275 90M262 99L275 108" stroke="#1b1d21" stroke-width="2" fill="none"/><text class="s" x="214" y="64">one</text><text class="s" x="269" y="126" text-anchor="end">many</text><path d="M445 73H482.5V99H520" stroke="#1b1d21" stroke-width="2" fill="none"/><path d="M454 66V80" stroke="#1b1d21" stroke-width="2"/><path d="M507 99L520 90M507 99L520 108" stroke="#1b1d21" stroke-width="2" fill="none"/><text class="s" x="459" y="64">one</text><text class="s" x="514" y="126" text-anchor="end">many</text>
+</g>
+</g>
+</svg>

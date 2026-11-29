@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 265" width="728" height="265" role="img" aria-label="Tokens left in a bucket of 10 that refills 2 per second. At 1 second a burst of 10 requests empties it. From 1 to 5 seconds, 5 requests arrive each second and only 2 pass. After 5 seconds the requests stop and the bucket refills to 10 by 10 seconds.">
+<title>A token bucket allows a burst of 10, then 2 requests a second</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .tb{fill:#1d4f91}
+svg .halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+</style>
+<rect width="728" height="265" fill="#fff"/>
+<text class="claim" x="18" y="30">A token bucket allows a burst of 10, then 2 requests a second</text>
+<g class="drawing" data-box="0 18 720 219" transform="translate(4 24)">
+<g transform="translate(18 0)">
+<rect x="130" y="40" width="240" height="160" fill="#f1dfc0" fill-opacity="0.4"/><path d="M70 200H670" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="60" y="205" text-anchor="end">0</text><path d="M70 120H670" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="60" y="125" text-anchor="end">5</text><path d="M70 40H670" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="60" y="45" text-anchor="end">10 tokens</text><text class="s" x="70" y="220" text-anchor="middle">0</text><text class="s" x="130" y="220" text-anchor="middle">1</text><text class="s" x="370" y="220" text-anchor="middle">5</text><text class="s" x="670" y="220" text-anchor="middle">10 s</text><polyline points="70,40 130,40 130,200 370,200 670,40" fill="none" stroke="#1d4f91" stroke-width="3" stroke-linejoin="round"/><text class="tg b" x="140" y="72">burst of 10 passes</text><text class="ta b" x="250.0" y="145.6" text-anchor="middle">5 arrive each second,</text><text class="ta b" x="250.0" y="164.6" text-anchor="middle">2 pass</text><text class="tb b halo" x="544.0" y="132.8">refills 2 a second</text>
+</g>
+</g>
+</svg>

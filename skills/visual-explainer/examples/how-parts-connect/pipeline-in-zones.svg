@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 593 326" width="593" height="326" role="img" aria-label="A query's path through MySQL. The client sends SQL text to the MySQL server, where the parser hands a parse tree to the optimizer and the optimizer hands a plan to the executor. The executor sends row requests down to the InnoDB storage engine, which reads the page.">
+<title>The server parses, plans, and executes a query; InnoDB reads the pages</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tb{fill:#1d4f91}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .bl{stroke:#1d4f91}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .dot{fill:#17603f;stroke:none}
+svg .ic .nofill{fill:none}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+<symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>
+</defs>
+<rect width="593" height="326" fill="#fff"/>
+<text class="claim" x="18" y="30">The server parses, plans, and executes</text>
+<text class="claim" x="18" y="54">a query; InnoDB reads the pages</text>
+<g class="drawing" data-box="67 10 585 256" transform="translate(-63 56)">
+<g transform="translate(54 0)">
+<rect x="158" y="24" width="426" height="92" rx="12" fill="none" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text class="s" x="570" y="45" text-anchor="end">MySQL server</text>
+<rect x="358" y="160" width="226" height="92" rx="12" fill="none" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text class="s" x="372" y="181">storage engine</text>
+<use href="#i-server" x="20" y="56" width="56" height="56"/>
+<text class="b" x="48" y="130" text-anchor="middle">client</text>
+<path class="e" d="M82 84H167" marker-end="url(#m)"/><text x="116" y="74" text-anchor="middle">SQL text</text>
+<rect class="node" x="172" y="66" width="70" height="36" rx="8"/><text class="b" x="207" y="89" text-anchor="middle">parser</text>
+<path class="e" d="M245 84H323" marker-end="url(#m)"/><text x="285" y="74" text-anchor="middle">parse tree</text>
+<rect class="node" x="328" y="66" width="94" height="36" rx="8"/><text class="b" x="375" y="89" text-anchor="middle">optimizer</text>
+<path class="e" d="M425 84H479" marker-end="url(#m)"/><text x="453" y="74" text-anchor="middle">plan</text>
+<rect class="node" x="484" y="66" width="86" height="36" rx="8"/><text class="b" x="527" y="89" text-anchor="middle">executor</text>
+<path class="e" d="M527 105V197" marker-end="url(#m)"/><text x="515" y="143" text-anchor="end">row requests</text>
+<rect class="node" x="491" y="202" width="72" height="36" rx="8"/><text class="b" x="527" y="225" text-anchor="middle">InnoDB</text>
+<path class="e bl" d="M488 220H431" marker-end="url(#mb)"/><text x="459" y="210" text-anchor="middle">reads</text>
+<rect x="372" y="202" width="54" height="36" rx="8" fill="#d5e3f6" stroke="#1d4f91" stroke-width="2"/><text class="tb b" x="399" y="225" text-anchor="middle">page</text>
+</g>
+</g>
+</svg>

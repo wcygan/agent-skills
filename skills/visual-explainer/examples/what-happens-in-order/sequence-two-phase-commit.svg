@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 674 330" width="674" height="330" role="img" aria-label="Two-phase commit between a coordinator and two databases. The coordinator sends prepare to both. The orders database votes yes, then the payments database votes yes. Only then does the coordinator send commit to both. From its yes vote until the commit arrives, each database is in doubt and holds its locks.">
+<title>No participant commits until every participant has voted yes</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .g{stroke:#17603f}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#17603f"/></marker>
+</defs>
+<rect width="674" height="330" fill="#fff"/>
+<text class="claim" x="18" y="30">No participant commits until every participant has voted yes</text>
+<g class="drawing" data-box="27 6 666 284" transform="translate(-23 36)">
+<g transform="translate(0 0)">
+<path d="M150 56V276" stroke="#c9ced6" stroke-width="1.5"/><rect class="node" x="85" y="20" width="130" height="36" rx="8"/><text class="b" x="150" y="44" text-anchor="middle">Orders DB</text>
+<path d="M360 56V276" stroke="#c9ced6" stroke-width="1.5"/><rect class="node" x="295" y="20" width="130" height="36" rx="8"/><text class="b" x="360" y="44" text-anchor="middle">Coordinator</text>
+<path d="M570 56V276" stroke="#c9ced6" stroke-width="1.5"/><rect class="node" x="505" y="20" width="130" height="36" rx="8"/><text class="b" x="570" y="44" text-anchor="middle">Payments DB</text>
+
+<rect x="145" y="159" width="10" height="97" rx="3" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<text class="ta" x="132" y="200" text-anchor="end">in doubt,</text><text class="ta" x="132" y="219" text-anchor="end">holding locks</text>
+<rect x="565" y="205" width="10" height="51" rx="3" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<text class="ta" x="588" y="223">in doubt,</text><text class="ta" x="588" y="242">holding locks</text>
+
+<path class="e" d="M349 100H154" marker-end="url(#m)"/><text x="255" y="91" text-anchor="middle">prepare</text>
+<path class="e" d="M371 100H566" marker-end="url(#m)"/><text x="465" y="91" text-anchor="middle">prepare</text>
+<circle cx="360" cy="100" r="11" fill="#626976"/><text x="360" y="105" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">1</text>
+
+<path class="e" d="M161 150H356" marker-end="url(#m)"/><text x="255" y="141" text-anchor="middle">yes</text>
+<circle cx="150" cy="150" r="11" fill="#626976"/><text x="150" y="155" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">2</text>
+
+<path class="e" d="M559 196H364" marker-end="url(#m)"/><text x="465" y="187" text-anchor="middle">yes</text>
+<circle cx="570" cy="196" r="11" fill="#626976"/><text x="570" y="201" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">3</text>
+
+<path class="e g" d="M349 256H160" marker-end="url(#mg)"/><text class="tg b" x="255" y="247" text-anchor="middle">commit</text>
+<path class="e g" d="M371 256H560" marker-end="url(#mg)"/><text class="tg b" x="465" y="247" text-anchor="middle">commit</text>
+<circle cx="360" cy="256" r="11" fill="#17603f"/><text x="360" y="261" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">4</text>
+</g>
+</g>
+</svg>

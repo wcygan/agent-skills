@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 325" width="728" height="325" role="img" aria-label="p95 latency against SQL queries per request for 24 endpoints. Latency rises by about 6 ms per query. The slowest, /orders, runs 58 queries and takes 380 ms. One exception, /export, runs 4 queries and takes 300 ms.">
+<title>The slow endpoints are the ones that run the most queries</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+svg .tb{fill:#1d4f91}
+svg .halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+</style>
+<rect width="728" height="325" fill="#fff"/>
+<text class="claim" x="18" y="30">The slow endpoints are the ones that run the most queries</text>
+<g class="drawing" data-box="0 8 720 279" transform="translate(4 34)">
+<g transform="translate(9 0)">
+<path d="M70 230H680M70 180H680M70 130H680M70 80H680M70 30H680" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="60" y="235" text-anchor="end">0</text><text class="s" x="60" y="185" text-anchor="end">100</text><text class="s" x="60" y="135" text-anchor="end">200</text><text class="s" x="60" y="85" text-anchor="end">300</text><text class="s" x="60" y="35" text-anchor="end">400 ms</text><text class="s" x="70" y="248" text-anchor="middle">0</text><text class="s" x="273" y="248" text-anchor="middle">20</text><text class="s" x="477" y="248" text-anchor="middle">40</text><text class="s" x="680" y="248" text-anchor="middle">60</text>
+<text class="s" x="375" y="270" text-anchor="middle">SQL queries per request</text>
+<path d="M70 220L680 40" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text class="s halo" x="560" y="152" text-anchor="middle">about 6 ms per query</text>
+<circle cx="80.2" cy="205.4" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="90.3" cy="214.1" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="90.3" cy="208.5" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="100.5" cy="217.2" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="120.8" cy="205.2" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="131.0" cy="213.9" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="151.3" cy="201.8" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="161.5" cy="175.5" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="181.8" cy="198.5" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="192.0" cy="172.2" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="212.3" cy="195.2" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="232.7" cy="183.2" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="253.0" cy="171.1" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="283.5" cy="173.4" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="314.0" cy="140.6" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="344.5" cy="142.9" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="375.0" cy="145.1" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="415.7" cy="126.6" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="456.3" cy="108.1" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="507.2" cy="103.9" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="547.8" cy="85.4" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><circle cx="598.7" cy="81.2" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/>
+<circle cx="659.7" cy="40.0" r="7" fill="#1d4f91" stroke="#1b1d21" stroke-width="2.5"/>
+<text class="tb b halo" x="647.7" y="45.0" text-anchor="end">/orders · 58 queries</text>
+<circle cx="110.7" cy="80.0" r="7" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2.5"/>
+<text class="ta b halo" x="123.7" y="85.0">/export · 4 queries</text>
+</g>
+</g>
+</svg>

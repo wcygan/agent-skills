@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 188" width="728" height="188" role="img" aria-label="A five-line code diff. The removed line, orders = Order.limit(50), ran 51 queries. The added line inserts .includes(:customer) and runs 2 queries.">
+<title>One eager load turns 51 queries into 2</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .b{font-weight:650}
+svg .m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="728" height="188" fill="#fff"/>
+<text class="claim" x="18" y="30">One eager load turns 51 queries into 2</text>
+<g class="drawing" data-box="0 0 720 142" transform="translate(4 42)">
+<rect x=".5" y=".5" width="719" height="141" rx="8" fill="#fff" stroke="#c9ced6"/>
+<text class="m" x="34.4" y="20" textLength="75.6">def index</text>
+<rect x="1" y="29" width="718" height="28" fill="#f9f0e0"/>
+<text class="m ta b" x="14" y="48">−</text>
+<text class="ta b" x="706" y="48" text-anchor="end" style="font-size:14px">51 queries</text>
+<text class="m" x="51.2" y="48" textLength="201.6">orders = Order.limit(50)</text>
+<rect x="1" y="57" width="718" height="28" fill="#e4f4eb"/>
+<rect x="168.8" y="61" width="168.0" height="20" rx="3" fill="#bfe3cf"/>
+<text class="m tg b" x="14" y="76">+</text>
+<text class="tg b" x="706" y="76" text-anchor="end" style="font-size:14px">2 queries</text>
+<text class="m" x="51.2" y="76" textLength="369.6">orders = Order.includes(:customer).limit(50)</text>
+<text class="m" x="51.2" y="104" textLength="394.8">render json: orders.map { |o| o.customer.name }</text>
+<text class="m" x="34.4" y="132" textLength="25.2">end</text>
+</g>
+</svg>

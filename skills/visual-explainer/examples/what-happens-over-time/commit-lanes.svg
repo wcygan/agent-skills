@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 662 263" width="662" height="263" role="img" aria-label="Timeline of one UPDATE and COMMIT. While the client waits, the page is changed in the buffer pool in memory, then a record is appended to the redo log on disk and fsynced. The client then gets OK. The 16 KB page is written to the data file later, after the OK.">
+<title>A commit waits for a log append, not for the data page</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+</style>
+<rect width="662" height="263" fill="#fff"/>
+<text class="claim" x="18" y="30">A commit waits for a log append, not for the data page</text>
+<g class="drawing" data-box="33 11 654 217" transform="translate(-29 31)">
+<g transform="translate(-28 0)">
+<path d="M170 92H700" stroke="#e6e8ec" stroke-width="1"/>
+<path d="M170 144H700" stroke="#e6e8ec" stroke-width="1"/>
+<path d="M170 196H700" stroke="#e6e8ec" stroke-width="1"/>
+<text class="b" x="156" y="45" text-anchor="end">client</text>
+<text class="b" x="156" y="90" text-anchor="end">buffer pool</text><text class="s" x="156" y="107" text-anchor="end">memory</text>
+<text class="b" x="156" y="142" text-anchor="end">redo log</text><text class="s" x="156" y="159" text-anchor="end">disk</text>
+<text class="b" x="156" y="194" text-anchor="end">data file</text><text class="s" x="156" y="211" text-anchor="end">disk</text>
+<path d="M452 55V214" stroke="#17603f" stroke-width="1.5"/>
+<rect x="180" y="25" width="272" height="30" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text x="316" y="45" text-anchor="middle">UPDATE … COMMIT</text>
+<text class="tg b" x="462" y="45">OK</text>
+<rect class="node" x="190" y="77" width="104" height="30" rx="5"/><text x="242" y="97" text-anchor="middle">change page</text>
+<rect x="304" y="129" width="138" height="30" rx="5" fill="#bfe3cf" stroke="#17603f" stroke-width="2"/><text class="tg b" x="373" y="149" text-anchor="middle">append + fsync</text>
+<rect x="546" y="181" width="142" height="30" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="5 5"/><text x="617" y="201" text-anchor="middle" style="fill:#626976">write 16 KB page</text>
+<text class="s" x="617" y="172" text-anchor="middle">later</text>
+</g>
+</g>
+</svg>

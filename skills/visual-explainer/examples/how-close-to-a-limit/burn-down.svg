@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 287" width="728" height="287" role="img" aria-label="Error budget remaining across a 30-day month, starting at 43 minutes. Incidents on day 4, day 11 and day 19 remove 12, 9 and 22 minutes. The budget reaches zero on day 19, leaving 11 days with none.">
+<title>Three incidents spent the month's error budget by day 19</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+svg .halo{paint-order:stroke;stroke:#fff;stroke-width:6px;stroke-linejoin:round}
+</style>
+<rect width="728" height="287" fill="#fff"/>
+<text class="claim" x="18" y="30">Three incidents spent the month's error budget by day 19</text>
+<g class="drawing" data-box="0 26 720 241" transform="translate(4 16)">
+<g transform="translate(1 0)">
+<rect x="456.3" y="40" width="223.7" height="190" fill="#f1dfc0" fill-opacity="0.4"/><path d="M70 230H680" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="60" y="235" text-anchor="end">0</text><path d="M70 142H680" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="60" y="147" text-anchor="end">20</text><path d="M70 54H680" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="60" y="59" text-anchor="end">40 min</text><text class="s" x="70" y="250" text-anchor="middle">0</text><text class="s" x="273" y="250" text-anchor="middle">10</text><text class="s" x="477" y="250" text-anchor="middle">20</text><text class="s" x="680" y="250" text-anchor="middle">day 30</text><path d="M70 40.0L680 230" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="5 4"/><text class="s" x="568" y="177">even burn</text><polyline points="70.0,40.0 151.3,40.0 151.3,92.8 293.7,92.8 293.7,132.4 456.3,132.4 456.3,230.0 680.0,230.0" fill="none" stroke="#1d4f91" stroke-width="3" stroke-linejoin="round"/><text class="b halo" x="159" y="71">−12 min</text><text class="b halo" x="302" y="118">−9 min</text><text class="ta b halo" x="448" y="187" text-anchor="end">−22 min</text><text class="ta b" x="568" y="62" text-anchor="middle">11 days with no budget</text>
+</g>
+</g>
+</svg>

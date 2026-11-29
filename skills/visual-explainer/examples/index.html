@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example figures</title>
+<style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#1b1d21;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:1280px;margin:0 auto;padding:40px 16px 72px}h1{font-size:2rem;letter-spacing:-0.025em;margin:0 0 4px}p{margin:0;color:#626976}h2{font-size:1.05rem;margin:40px 0 12px}h2 code{font:500 .8rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#626976;margin-left:8px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:14px;align-items:start}.grid a{display:block;background:#fff;border:1px solid #e3e6ea;border-radius:12px;overflow:hidden}.grid img{display:block;width:100%;height:auto}</style>
+</head>
+<body>
+<main>
+<h1>Example figures</h1>
+<p>83 figures in 12 groups, by what the picture shows. Numbers are illustrative.</p>
+<h2 id="how-parts-connect">Which parts exist and what passes between them <code>how-parts-connect</code></h2>
+<div class="grid">
+<a href="how-parts-connect/dependency-graph.svg"><img src="how-parts-connect/dependency-graph.svg" width="696" height="303" loading="lazy" alt="A change to utils rebuilds seven of eight packages"></a>
+<a href="how-parts-connect/fan-out.svg"><img src="how-parts-connect/fan-out.svg" width="656" height="296" loading="lazy" alt="One event reaches three services that never call each other"></a>
+<a href="how-parts-connect/icon-sheet.svg"><img src="how-parts-connect/icon-sheet.svg" width="728" height="198" loading="lazy" alt="Sixteen icons cover most system diagrams"></a>
+<a href="how-parts-connect/log-shipping.svg"><img src="how-parts-connect/log-shipping.svg" width="682" height="179" loading="lazy" alt="A replica replays the primary&#x27;s log, a few events behind"></a>
+<a href="how-parts-connect/network-boundary.svg"><img src="how-parts-connect/network-boundary.svg" width="701" height="336" loading="lazy" alt="Only the API server faces the internet"></a>
+<a href="how-parts-connect/numbered-hops.svg"><img src="how-parts-connect/numbered-hops.svg" width="668" height="351" loading="lazy" alt="A cold DNS lookup asks three servers in turn"></a>
+<a href="how-parts-connect/pipeline-in-zones.svg"><img src="how-parts-connect/pipeline-in-zones.svg" width="593" height="326" loading="lazy" alt="The server parses, plans, and executes a query; InnoDB reads the pages"></a>
+<a href="how-parts-connect/request-path.svg"><img src="how-parts-connect/request-path.svg" width="569" height="340" loading="lazy" alt="The app asks the cache first, and a miss fills it"></a>
+</div>
+<h2 id="what-happens-in-order">Who tells whom what, and in what order <code>what-happens-in-order</code></h2>
+<div class="grid">
+<a href="what-happens-in-order/interleaving-lost-update.svg"><img src="what-happens-in-order/interleaving-lost-update.svg" width="586" height="349" loading="lazy" alt="Two threads add one each, and the counter gains only one"></a>
+<a href="what-happens-in-order/interleaving-snapshot-read.svg"><img src="what-happens-in-order/interleaving-snapshot-read.svg" width="630" height="299" loading="lazy" alt="A reader keeps seeing the value from its first read"></a>
+<a href="what-happens-in-order/interleaving-version-check.svg"><img src="what-happens-in-order/interleaving-version-check.svg" width="586" height="354" loading="lazy" alt="A version check makes the second writer fail instead of overwriting"></a>
+<a href="what-happens-in-order/lock-order-cycle.svg"><img src="what-happens-in-order/lock-order-cycle.svg" width="676" height="264" loading="lazy" alt="Two transactions that lock the same rows in opposite order can deadlock"></a>
+<a href="what-happens-in-order/logical-clocks.svg"><img src="what-happens-in-order/logical-clocks.svg" width="577" height="327" loading="lazy" alt="Messages carry a counter, so every receive is numbered after its send"></a>
+<a href="what-happens-in-order/migration-phases.svg"><img src="what-happens-in-order/migration-phases.svg" width="728" height="271" loading="lazy" alt="Renaming a column safely takes five steps"></a>
+<a href="what-happens-in-order/sequence-fencing-token.svg"><img src="what-happens-in-order/sequence-fencing-token.svg" width="673" height="357" loading="lazy" alt="A fencing token lets storage reject a paused client&#x27;s late write"></a>
+<a href="what-happens-in-order/sequence-idempotency-key.svg"><img src="what-happens-in-order/sequence-idempotency-key.svg" width="569" height="349" loading="lazy" alt="A retry with the same key does not charge twice"></a>
+<a href="what-happens-in-order/sequence-oauth.svg"><img src="what-happens-in-order/sequence-oauth.svg" width="706" height="404" loading="lazy" alt="The app never sees the password"></a>
+<a href="what-happens-in-order/sequence-two-phase-commit.svg"><img src="what-happens-in-order/sequence-two-phase-commit.svg" width="674" height="330" loading="lazy" alt="No participant commits until every participant has voted yes"></a>
+<a href="what-happens-in-order/small-multiples-steps.svg"><img src="what-happens-in-order/small-multiples-steps.svg" width="667" height="337" loading="lazy" alt="A rolling update never drops below three ready pods"></a>
+</div>
+<h2 id="what-happens-over-time">When each thing happens on a shared time axis <code>what-happens-over-time</code></h2>
+<div class="grid">
+<a href="what-happens-over-time/commit-lanes.svg"><img src="what-happens-over-time/commit-lanes.svg" width="662" height="263" loading="lazy" alt="A commit waits for a log append, not for the data page"></a>
+<a href="what-happens-over-time/election-lanes.svg"><img src="what-happens-over-time/election-lanes.svg" width="707" height="294" loading="lazy" alt="When heartbeats stop, a follower times out, wins a majority, and leads"></a>
+<a href="what-happens-over-time/lease-lanes.svg"><img src="what-happens-over-time/lease-lanes.svg" width="728" height="258" loading="lazy" alt="Whoever holds the lease leads; an unrenewed lease expires and passes on"></a>
+<a href="what-happens-over-time/replica-lag-lanes.svg"><img src="what-happens-over-time/replica-lag-lanes.svg" width="599" height="246" loading="lazy" alt="A read right after a write can reach a stale replica"></a>
+<a href="what-happens-over-time/retry-timeline.svg"><img src="what-happens-over-time/retry-timeline.svg" width="669" height="238" loading="lazy" alt="Doubling the wait spreads five retries over 31 seconds"></a>
+<a href="what-happens-over-time/timeout-lanes.svg"><img src="what-happens-over-time/timeout-lanes.svg" width="690" height="252" loading="lazy" alt="A timeout cannot tell a crashed server from a slow one"></a>
+</div>
+<h2 id="where-time-goes">Where the time of one request or pipeline goes <code>where-time-goes</code></h2>
+<div class="grid">
+<a href="where-time-goes/flame-graph.svg"><img src="where-time-goes/flame-graph.svg" width="728" height="184" loading="lazy" alt="JSON parsing takes 40% of the CPU"></a>
+<a href="where-time-goes/pipeline-stages.svg"><img src="where-time-goes/pipeline-stages.svg" width="704" height="195" loading="lazy" alt="Running tests on 4 machines halves the pipeline"></a>
+<a href="where-time-goes/swimlane-waiting.svg"><img src="where-time-goes/swimlane-waiting.svg" width="696" height="254" loading="lazy" alt="The pull request spent 18 of its 25 hours waiting for review"></a>
+<a href="where-time-goes/trace-comparison.svg"><img src="where-time-goes/trace-comparison.svg" width="636" height="385" loading="lazy" alt="N + 1 queries show in a trace as a staircase of identical lookups"></a>
+<a href="where-time-goes/trace-waterfall.svg"><img src="where-time-goes/trace-waterfall.svg" width="728" height="285" loading="lazy" alt="One query takes 310 of the request&#x27;s 400 ms"></a>
+</div>
+<h2 id="what-changed">Before and after a change, in the same layout <code>what-changed</code></h2>
+<div class="grid">
+<a href="what-changed/box-plot-pair.svg"><img src="what-changed/box-plot-pair.svg" width="728" height="243" loading="lazy" alt="The new parser is twice as fast and far steadier"></a>
+<a href="what-changed/code-diff.svg"><img src="what-changed/code-diff.svg" width="728" height="188" loading="lazy" alt="One eager load turns 51 queries into 2"></a>
+<a href="what-changed/graph-before-after.svg"><img src="what-changed/graph-before-after.svg" width="728" height="338" loading="lazy" alt="Rebase replays your commits on top of main"></a>
+<a href="what-changed/line-step-change.svg"><img src="what-changed/line-step-change.svg" width="728" height="344" loading="lazy" alt="A remote cache cut CI builds from 15 to 5 minutes"></a>
+<a href="what-changed/pages-before-after.svg"><img src="what-changed/pages-before-after.svg" width="728" height="319" loading="lazy" alt="Sequential keys start a new page; random keys split a full one"></a>
+<a href="what-changed/ring-before-after.svg"><img src="what-changed/ring-before-after.svg" width="633" height="375" loading="lazy" alt="Adding a node moves 2 of 12 keys"></a>
+<a href="what-changed/routing-before-after.svg"><img src="what-changed/routing-before-after.svg" width="728" height="333" loading="lazy" alt="A blue-green release moves all traffic with one switch"></a>
+<a href="what-changed/slope-chart.svg"><img src="what-changed/slope-chart.svg" width="578" height="351" loading="lazy" alt="The release sped up every endpoint but one"></a>
+<a href="what-changed/two-bars.svg"><img src="what-changed/two-bars.svg" width="728" height="159" loading="lazy" alt="Without an index, the query reads a million rows to return 12"></a>
+</div>
+<h2 id="which-option-fits">How options differ and what each gives up <code>which-option-fits</code></h2>
+<div class="grid">
+<a href="which-option-fits/cumulative-matrix.svg"><img src="which-option-fits/cumulative-matrix.svg" width="706" height="263" loading="lazy" alt="Each isolation level rules out one more anomaly"></a>
+<a href="which-option-fits/failover-pair.svg"><img src="which-option-fits/failover-pair.svg" width="707" height="223" loading="lazy" alt="Waiting for one replica to hold the write means a failover keeps it"></a>
+<a href="which-option-fits/feature-matrix.svg"><img src="which-option-fits/feature-matrix.svg" width="728" height="286" loading="lazy" alt="Reach for a stream only when you need order or replay"></a>
+<a href="which-option-fits/partitioning-pair.svg"><img src="which-option-fits/partitioning-pair.svg" width="687" height="240" loading="lazy" alt="Range shards keep neighbours together; hash shards spread them out"></a>
+<a href="which-option-fits/pictogram-table.svg"><img src="which-option-fits/pictogram-table.svg" width="568" height="283" loading="lazy" alt="Consensus needs a majority, so five servers survive two failures"></a>
+<a href="which-option-fits/quadrant.svg"><img src="which-option-fits/quadrant.svg" width="728" height="338" loading="lazy" alt="Two small fixes remove over half of the crashes"></a>
+<a href="which-option-fits/three-topologies.svg"><img src="which-option-fits/three-topologies.svg" width="690" height="247" loading="lazy" alt="Replication schemes differ in which copies accept writes"></a>
+<a href="which-option-fits/trade-off-pair.svg"><img src="which-option-fits/trade-off-pair.svg" width="728" height="303" loading="lazy" alt="A network split forces a choice: equal copies or accepted writes"></a>
+</div>
+<h2 id="which-path-it-takes">Which branch or state comes next <code>which-path-it-takes</code></h2>
+<div class="grid">
+<a href="which-path-it-takes/decision-flow.svg"><img src="which-path-it-takes/decision-flow.svg" width="706" height="354" loading="lazy" alt="The origin sends a full copy only when the cached one is missing or changed"></a>
+<a href="which-path-it-takes/state-machine.svg"><img src="which-path-it-takes/state-machine.svg" width="693" height="297" loading="lazy" alt="A circuit breaker stops calling a failing service"></a>
+</div>
+<h2 id="how-a-whole-splits">The shares of a whole <code>how-a-whole-splits</code></h2>
+<div class="grid">
+<a href="how-a-whole-splits/funnel.svg"><img src="how-a-whole-splits/funnel.svg" width="658" height="276" loading="lazy" alt="Most signups are lost at email verification"></a>
+<a href="how-a-whole-splits/sankey.svg"><img src="how-a-whole-splits/sankey.svg" width="703" height="317" loading="lazy" alt="Only 30 of 1,000 requests reach the database"></a>
+<a href="how-a-whole-splits/share-bar.svg"><img src="how-a-whole-splits/share-bar.svg" width="568" height="84" loading="lazy" alt="94% of reads never touch the database"></a>
+<a href="how-a-whole-splits/stacked-area.svg"><img src="how-a-whole-splits/stacked-area.svg" width="680" height="305" loading="lazy" alt="Third-party scripts grew to half the page weight"></a>
+<a href="how-a-whole-splits/treemap.svg"><img src="how-a-whole-splits/treemap.svg" width="675" height="294" loading="lazy" alt="node_modules is 71% of the container image"></a>
+</div>
+<h2 id="how-close-to-a-limit">A measure against its limit or target <code>how-close-to-a-limit</code></h2>
+<div class="grid">
+<a href="how-close-to-a-limit/bars-against-capacity.svg"><img src="how-close-to-a-limit/bars-against-capacity.svg" width="610" height="236" loading="lazy" alt="Round robin overloads the one slow server"></a>
+<a href="how-close-to-a-limit/bullet-chart.svg"><img src="how-close-to-a-limit/bullet-chart.svg" width="656" height="281" loading="lazy" alt="Two of four SLOs are over their limit"></a>
+<a href="how-close-to-a-limit/burn-down.svg"><img src="how-close-to-a-limit/burn-down.svg" width="728" height="287" loading="lazy" alt="Three incidents spent the month&#x27;s error budget by day 19"></a>
+<a href="how-close-to-a-limit/kpi-tiles.svg"><img src="how-close-to-a-limit/kpi-tiles.svg" width="728" height="186" loading="lazy" alt="Errors are climbing while the other three signals hold steady"></a>
+<a href="how-close-to-a-limit/level-over-time.svg"><img src="how-close-to-a-limit/level-over-time.svg" width="728" height="265" loading="lazy" alt="A token bucket allows a burst of 10, then 2 requests a second"></a>
+</div>
+<h2 id="how-values-spread">How values are spread, or how two measures relate <code>how-values-spread</code></h2>
+<div class="grid">
+<a href="how-values-spread/curve-marked-points.svg"><img src="how-values-spread/curve-marked-points.svg" width="568" height="326" loading="lazy" alt="Call 100 servers and 63% of requests wait on a slow one"></a>
+<a href="how-values-spread/growth-curves.svg"><img src="how-values-spread/growth-curves.svg" width="728" height="308" loading="lazy" alt="By 100 items, n² costs 15 times more than n log n"></a>
+<a href="how-values-spread/heatmap.svg"><img src="how-values-spread/heatmap.svg" width="703" height="332" loading="lazy" alt="The 02:00 backup slows every night"></a>
+<a href="how-values-spread/histogram.svg"><img src="how-values-spread/histogram.svg" width="657" height="298" loading="lazy" alt="Half of requests take under 40 ms, but 1 in 100 takes over 900"></a>
+<a href="how-values-spread/scatter.svg"><img src="how-values-spread/scatter.svg" width="728" height="325" loading="lazy" alt="The slow endpoints are the ones that run the most queries"></a>
+</div>
+<h2 id="how-data-is-laid-out">How bytes, records, or copies are arranged <code>how-data-is-laid-out</code></h2>
+<div class="grid">
+<a href="how-data-is-laid-out/bit-layout.svg"><img src="how-data-is-laid-out/bit-layout.svg" width="728" height="302" loading="lazy" alt="A TCP header is 20 bytes before options"></a>
+<a href="how-data-is-laid-out/clustered-index.svg"><img src="how-data-is-laid-out/clustered-index.svg" width="653" height="262" loading="lazy" alt="The table is a tree, and the primary key&#x27;s leaves hold the rows"></a>
+<a href="how-data-is-laid-out/er-diagram.svg"><img src="how-data-is-laid-out/er-diagram.svg" width="696" height="208" loading="lazy" alt="An order belongs to one customer and holds many items"></a>
+<a href="how-data-is-laid-out/log-matrix.svg"><img src="how-data-is-laid-out/log-matrix.svg" width="584" height="348" loading="lazy" alt="A new entry is committed once a majority of the five logs hold it"></a>
+<a href="how-data-is-laid-out/log-offsets.svg"><img src="how-data-is-laid-out/log-offsets.svg" width="694" height="234" loading="lazy" alt="A commit log only appends, and each reader keeps its own position"></a>
+<a href="how-data-is-laid-out/log-recovery.svg"><img src="how-data-is-laid-out/log-recovery.svg" width="581" height="214" loading="lazy" alt="After a crash, recovery redoes committed work and undoes the rest"></a>
+<a href="how-data-is-laid-out/log-to-state.svg"><img src="how-data-is-laid-out/log-to-state.svg" width="569" height="267" loading="lazy" alt="Servers that apply the same log in the same order reach the same state"></a>
+<a href="how-data-is-laid-out/nested-wrappers.svg"><img src="how-data-is-laid-out/nested-wrappers.svg" width="676" height="323" loading="lazy" alt="A web request travels inside three wrappers and 54 bytes of headers"></a>
+<a href="how-data-is-laid-out/quorum-overlap.svg"><img src="how-data-is-laid-out/quorum-overlap.svg" width="568" height="308" loading="lazy" alt="Write to 2 of 3 copies, read 2: one always has the newest value"></a>
+<a href="how-data-is-laid-out/shared-array.svg"><img src="how-data-is-laid-out/shared-array.svg" width="640" height="311" loading="lazy" alt="Two slices can share one array"></a>
+<a href="how-data-is-laid-out/version-anatomy.svg"><img src="how-data-is-laid-out/version-anatomy.svg" width="616" height="263" loading="lazy" alt="Only the first number warns that callers must change"></a>
+</div>
+<h2 id="how-a-lookup-finds-it">How a lookup narrows to its answer <code>how-a-lookup-finds-it</code></h2>
+<div class="grid">
+<a href="how-a-lookup-finds-it/binary-search-steps.svg"><img src="how-a-lookup-finds-it/binary-search-steps.svg" width="728" height="301" loading="lazy" alt="Binary search finds one of 16 values in 4 looks"></a>
+<a href="how-a-lookup-finds-it/buffer-pool.svg"><img src="how-a-lookup-finds-it/buffer-pool.svg" width="637" height="329" loading="lazy" alt="Every read and write goes through a page in memory"></a>
+<a href="how-a-lookup-finds-it/hash-buckets.svg"><img src="how-a-lookup-finds-it/hash-buckets.svg" width="596" height="286" loading="lazy" alt="A lookup hashes the key, then checks one short chain"></a>
+<a href="how-a-lookup-finds-it/index-prefix-scan.svg"><img src="how-a-lookup-finds-it/index-prefix-scan.svg" width="673" height="267" loading="lazy" alt="An index on (country, city) finds a country, but not a city alone"></a>
+<a href="how-a-lookup-finds-it/join-lookups.svg"><img src="how-a-lookup-finds-it/join-lookups.svg" width="568" height="332" loading="lazy" alt="A nested-loop join looks up the inner table once for every outer row"></a>
+<a href="how-a-lookup-finds-it/lsm-levels.svg"><img src="how-a-lookup-finds-it/lsm-levels.svg" width="696" height="297" loading="lazy" alt="A write is one append, but a read may check four places"></a>
+<a href="how-a-lookup-finds-it/tree-lookup.svg"><img src="how-a-lookup-finds-it/tree-lookup.svg" width="657" height="355" loading="lazy" alt="An index finds one row in a million with 3 page reads"></a>
+<a href="how-a-lookup-finds-it/two-tree-lookup.svg"><img src="how-a-lookup-finds-it/two-tree-lookup.svg" width="604" height="301" loading="lazy" alt="A lookup by email walks two trees"></a>
+</div>
+</main>
+</body>
+</html>

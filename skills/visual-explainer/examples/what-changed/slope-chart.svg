@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 578 351" width="578" height="351" role="img" aria-label="p99 latency for five endpoints before and after a release. /search falls from 520 to 310 ms, /orders from 380 to 240, /cart from 240 to 170 and /login from 180 to 100. /export rises from 300 to 410.">
+<title>The release sped up every endpoint but one</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="578" height="351" fill="#fff"/>
+<text class="claim" x="18" y="30">The release sped up every endpoint but one</text>
+<g class="drawing" data-box="75 -3 570 305" transform="translate(-71 45)">
+<g transform="translate(2 0)">
+<text class="s" x="220" y="24" text-anchor="middle">before</text><text class="s" x="500" y="24" text-anchor="middle">after</text><path d="M220 36V288M500 36V288" stroke="#e6e8ec" stroke-width="1.5"/><path d="M220 75.2L500 167.6" stroke="#17603f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="220" cy="75.2" r="5" fill="#17603f"/><circle cx="500" cy="167.6" r="5" fill="#17603f"/><text class="" x="206" y="80.2" text-anchor="end">/search · 520 ms</text><text class="tg b" x="514" y="172.6">310 ms</text><path d="M220 136.8L500 198.4" stroke="#17603f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="220" cy="136.8" r="5" fill="#17603f"/><circle cx="500" cy="198.4" r="5" fill="#17603f"/><text class="" x="206" y="141.8" text-anchor="end">/orders · 380 ms</text><text class="tg b" x="514" y="203.4">240 ms</text><path d="M220 172.0L500 123.6" stroke="#8a5a12" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="220" cy="172.0" r="5" fill="#8a5a12"/><circle cx="500" cy="123.6" r="5" fill="#8a5a12"/><text class="ta b" x="206" y="177.0" text-anchor="end">/export · 300 ms</text><text class="ta b" x="514" y="128.6">410 ms · slower</text><path d="M220 198.4L500 229.2" stroke="#17603f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="220" cy="198.4" r="5" fill="#17603f"/><circle cx="500" cy="229.2" r="5" fill="#17603f"/><text class="" x="206" y="203.4" text-anchor="end">/cart · 240 ms</text><text class="tg b" x="514" y="234.2">170 ms</text><path d="M220 224.8L500 260.0" stroke="#17603f" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="220" cy="224.8" r="5" fill="#17603f"/><circle cx="500" cy="260.0" r="5" fill="#17603f"/><text class="" x="206" y="229.8" text-anchor="end">/login · 180 ms</text><text class="tg b" x="514" y="265.0">100 ms</text>
+</g>
+</g>
+</svg>

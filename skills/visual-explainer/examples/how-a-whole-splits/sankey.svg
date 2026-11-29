@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 703 317" width="703" height="317" role="img" aria-label="Flow of 1,000 requests. The CDN serves 700. The remaining 300 reach the origin, where the application cache serves 270 and 30 go to the database.">
+<title>Only 30 of 1,000 requests reach the database</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .tb{fill:#1d4f91}
+</style>
+<rect width="703" height="317" fill="#fff"/>
+<text class="claim" x="18" y="30">Only 30 of 1,000 requests reach the database</text>
+<g class="drawing" data-box="11 16 695 271" transform="translate(-7 26)">
+<g transform="translate(-3 0)">
+<path d="M166 30C273.0 30 273.0 30 380 30L380 170C273.0 170 273.0 170 166 170Z" fill="#bfe3cf" fill-opacity="0.75"/><path d="M166 170C273.0 170 273.0 190 380 190L380 250C273.0 250 273.0 230 166 230Z" fill="#d5e3f6" fill-opacity="0.75"/><path d="M396 190C483.0 190 483.0 176 570 176L570 230C483.0 230 483.0 244 396 244Z" fill="#bfe3cf" fill-opacity="0.75"/><path d="M396 244C483.0 244 483.0 244 570 244L570 250C483.0 250 483.0 250 396 250Z" fill="#f1dfc0" fill-opacity="0.75"/><rect x="150" y="30" width="16" height="200" rx="3" fill="#1b1d21"/><rect x="380" y="30" width="16" height="140" rx="3" fill="#17603f"/><rect x="380" y="190" width="16" height="60" rx="3" fill="#1d4f91"/><rect x="570" y="176" width="16" height="54" rx="3" fill="#17603f"/><rect x="570" y="244" width="16" height="6" rx="3" fill="#8a5a12"/><text class="b" x="140" y="135" text-anchor="end">1,000 requests</text><text class="tg b" x="406" y="105">CDN · 700</text><text class="tb b" x="388" y="270" text-anchor="middle">origin · 300</text><text class="tg b" x="596" y="208">cache · 270</text><text class="ta b" x="596" y="252">database · 30</text>
+</g>
+</g>
+</svg>

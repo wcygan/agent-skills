@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 319" width="728" height="319" role="img" aria-label="Two rows, each showing two full pages before an insert and three pages after. With a sequential id the new row goes after the last full page, so both pages stay full and one new page starts. With a random id such as a UUIDv4 the new row belongs in the middle of a full page, which splits into two half-full pages.">
+<title>Sequential keys start a new page; random keys split a full one</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .tb{fill:#1d4f91}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .bl{stroke:#1d4f91}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+</defs>
+<rect width="728" height="319" fill="#fff"/>
+<text class="claim" x="18" y="30">Sequential keys start a new page; random keys split a full one</text>
+<g class="drawing" data-box="0 1 720 273" transform="translate(4 41)">
+<g transform="translate(0 0)">
+<text class="b" x="20" y="87">sequential id</text>
+<rect x="160" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="164" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
+<rect x="248" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="252" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
+<text class="tb" x="322" y="30" text-anchor="middle">new row</text><path class="e bl" d="M322 38V57" marker-end="url(#mb)"/>
+<path class="e" d="M342 82H416" marker-end="url(#m)"/><text class="s" x="377" y="72" text-anchor="middle">insert</text>
+<rect x="432" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="436" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
+<rect x="520" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="524" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
+<rect x="608" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#17603f" stroke-width="2"/><rect x="612.0" y="66" width="7" height="32" rx="2" fill="#1d4f91"/>
+<text class="tg b" x="648" y="123" text-anchor="middle">new page</text>
+<path d="M20 142H700" stroke="#e6e8ec" stroke-width="1"/>
+<text class="b" x="20" y="215">random id</text><text class="s" x="20" y="233">UUIDv4</text>
+<rect x="160" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="164" y="200" width="67.5" height="32" rx="3" fill="#c9ced6"/>
+<rect x="248" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="252" y="200" width="67.5" height="32" rx="3" fill="#c9ced6"/>
+<text class="tb" x="200" y="164" text-anchor="middle">new row</text><path class="e bl" d="M200 172V191" marker-end="url(#mb)"/>
+<path class="e" d="M342 216H416" marker-end="url(#m)"/><text class="s" x="377" y="206" text-anchor="middle">insert</text>
+<rect x="432" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8a5a12" stroke-width="2"/><rect x="436" y="200" width="33.8" height="32" rx="3" fill="#c9ced6"/><rect x="471.8" y="200" width="7" height="32" rx="2" fill="#1d4f91"/>
+<rect x="520" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8a5a12" stroke-width="2"/><rect x="524" y="200" width="33.8" height="32" rx="3" fill="#c9ced6"/>
+<rect x="608" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="612" y="200" width="67.5" height="32" rx="3" fill="#c9ced6"/>
+<text class="ta b" x="516" y="257" text-anchor="middle">split · two half-full pages</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 285" width="728" height="285" role="img" aria-label="Trace of one 400 ms request: auth 30 ms, cache get 8 ms and a miss, SQL query 310 ms, serialize 30 ms.">
+<title>One query takes 310 of the request's 400 ms</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+</style>
+<rect width="728" height="285" fill="#fff"/>
+<text class="claim" x="18" y="30">One query takes 310 of the request's 400 ms</text>
+<g class="drawing" data-box="0 2 720 239" transform="translate(4 40)">
+<g transform="translate(-2 0)">
+<path d="M160 16V204M290 16V204M420 16V204M550 16V204M680 16V204" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="160" y="224" text-anchor="middle">0</text><text class="s" x="290" y="224" text-anchor="middle">100</text><text class="s" x="420" y="224" text-anchor="middle">200</text><text class="s" x="550" y="224" text-anchor="middle">300</text><text class="s" x="680" y="224" text-anchor="middle">400 ms</text>
+<text class="b" x="20" y="41">GET /orders</text><rect class="node" x="160.0" y="24" width="520.0" height="24" rx="4"/><text class="b" x="672" y="41" text-anchor="end">400 ms</text>
+<text x="32" y="77">auth</text><rect x="166.5" y="60" width="39.0" height="24" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text x="212.5" y="77">30 ms</text>
+<text x="32" y="113">cache get</text><rect x="212.0" y="96" width="10.4" height="24" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text x="229.4" y="113">8 ms · miss</text>
+<text class="ta b" x="32" y="149">SQL query</text><rect x="225.0" y="132" width="403.0" height="24" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="ta b" x="620.0" y="149" text-anchor="end">310 ms</text>
+<text x="32" y="185">serialize</text><rect x="630.6" y="168" width="39.0" height="24" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text x="623.6" y="185" text-anchor="end">30 ms</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 599 246" width="599" height="246" role="img" aria-label="Timeline in milliseconds. A write changes the primary from Ana to Anna at 0 ms. The replica still holds Ana until 80 ms, then changes to Anna. A read at 30 ms reaches the replica inside that 80 ms stale window and returns Ana.">
+<title>A read right after a write can reach a stale replica</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .a{stroke:#8a5a12}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+</defs>
+<rect width="599" height="246" fill="#fff"/>
+<text class="claim" x="18" y="30">A read right after a write can reach a stale replica</text>
+<g class="drawing" data-box="64 7 591 200" transform="translate(-60 35)">
+<g transform="translate(-21 0)">
+<text class="b" x="156" y="79" text-anchor="end">primary</text>
+<rect class="node" x="170" y="60" width="67" height="28" rx="4"/><text class="b" x="203.5" y="79" text-anchor="middle">Ana</text>
+<rect x="241" y="60" width="399" height="28" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text class="b" x="253" y="79">Anna</text>
+<path class="e" d="M239 22V54" marker-end="url(#m)"/><text x="250" y="36">write</text>
+
+<text class="b" x="156" y="151" text-anchor="end">replica</text>
+<rect class="node" x="170" y="132" width="67" height="28" rx="4"/><text class="b" x="203.5" y="151" text-anchor="middle">Ana</text>
+<rect x="241" y="132" width="196" height="28" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><text class="b" x="253" y="151">Ana</text><text class="ta b" x="427" y="151" text-anchor="end">stale 80 ms</text>
+<rect x="441" y="132" width="199" height="28" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text class="b" x="453" y="151">Anna</text>
+<path class="e a" d="M314 98V126" marker-end="url(#ma)"/><text class="ta b" x="326" y="112">read at 30 ms returns Ana</text>
+
+<path d="M239 166V172M339 166V172M439 166V172M539 166V172M639 166V172" stroke="#8d95a1" stroke-width="1.5"/>
+<text class="s" x="239" y="190" text-anchor="middle">0</text><text class="s" x="339" y="190" text-anchor="middle">40</text><text class="s" x="439" y="190" text-anchor="middle">80</text><text class="s" x="539" y="190" text-anchor="middle">120</text><text class="s" x="639" y="190" text-anchor="middle">160 ms</text>
+</g>
+</g>
+</svg>

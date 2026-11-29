@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 308" width="568" height="308" role="img" aria-label="Three replicas A, B and C. A write of version 2 reached A and B; C still holds version 1. A read asks B and C. B is in both the write set and the read set, so the read sees version 2 and returns it. The rule: 2 written plus 2 read is more than 3 copies.">
+<title>Write to 2 of 3 copies, read 2: one always has the newest value</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .nofill{fill:none}
+</style>
+<defs>
+<symbol id="i-database" viewBox="0 0 48 48"><g class="ic"><path d="M9 11V37A15 5 0 0 0 39 37V11"/><ellipse cx="24" cy="11" rx="15" ry="5"/><path class="nofill" d="M9 20A15 5 0 0 0 39 20M9 28.5A15 5 0 0 0 39 28.5"/></g></symbol>
+</defs>
+<rect width="568" height="308" fill="#fff"/>
+<text class="claim" x="18" y="30">Write to 2 of 3 copies, read 2:</text>
+<text class="claim" x="18" y="54">one always has the newest value</text>
+<g class="drawing" data-box="94 13 532 238" transform="translate(-76 53)">
+<g transform="translate(0 0)">
+<path d="M313 68H425V174A18 18 0 0 1 407 192H295V86A18 18 0 0 1 313 68Z" fill="#bfe3cf"/>
+<rect x="108" y="54" width="317" height="138" rx="18" fill="none" stroke="#8d95a1" stroke-width="2"/>
+<rect x="295" y="68" width="317" height="138" rx="18" fill="none" stroke="#8d95a1" stroke-width="2"/>
+<text class="b" x="112" y="42">write v2 to 2</text>
+<text class="b" x="608" y="56" text-anchor="end">read from 2 → <tspan class="tg">v2</tspan></text>
+<text class="b" x="170" y="92" text-anchor="middle">A</text>
+<use href="#i-database" x="142" y="100" width="56" height="56"/>
+<text class="" x="170" y="178" text-anchor="middle">v2</text>
+<text class="b" x="360" y="92" text-anchor="middle">B</text>
+<use href="#i-database" x="332" y="100" width="56" height="56"/>
+<text class="tg b" x="360" y="178" text-anchor="middle">v2</text>
+<text class="b" x="550" y="92" text-anchor="middle">C</text>
+<use href="#i-database" x="522" y="100" width="56" height="56"/>
+<text class="s" x="550" y="178" text-anchor="middle" style="font-size:15px">v1</text>
+<text class="b" x="360" y="234" text-anchor="middle">2 + 2 &gt; 3</text>
+</g>
+</g>
+</svg>

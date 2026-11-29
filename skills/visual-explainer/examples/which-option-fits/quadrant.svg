@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 338" width="728" height="338" role="img" aria-label="Six candidate fixes plotted by effort in days and share of crashes removed. A null check in the parser takes 1 day and removes 34 percent. Retry on timeout takes 2 days and removes 22 percent. Rewriting the sync engine removes 28 percent but takes 15 days. The other three remove 10 percent or less.">
+<title>Two small fixes remove over half of the crashes</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+</style>
+<rect width="728" height="338" fill="#fff"/>
+<text class="claim" x="18" y="30">Two small fixes remove over half of the crashes</text>
+<g class="drawing" data-box="0 -7 720 292" transform="translate(4 49)">
+<g transform="translate(-7 0)">
+<rect x="70" y="30" width="266.9" height="125.0" fill="#bfe3cf" fill-opacity="0.35"/><text class="s" x="60" y="235" text-anchor="end">0</text><text class="s" x="60" y="185" text-anchor="end">10</text><text class="s" x="60" y="135" text-anchor="end">20</text><text class="s" x="60" y="85" text-anchor="end">30</text><text class="s" x="60" y="35" text-anchor="end">40%</text><text class="s" x="70" y="250" text-anchor="middle">0</text><text class="s" x="222" y="250" text-anchor="middle">4</text><text class="s" x="375" y="250" text-anchor="middle">8</text><text class="s" x="528" y="250" text-anchor="middle">12</text><text class="s" x="680" y="250" text-anchor="middle">16 days</text><path d="M70 30V230H680" stroke="#8d95a1" stroke-width="1.5" fill="none"/><path d="M336.9 30V230M70 155H680" stroke="#c9ced6" stroke-width="1.5" stroke-dasharray="5 4"/><text class="tg b" x="327" y="48" text-anchor="end" style="font-size:13px">do first</text><text class="s" x="670" y="48" text-anchor="end">plan</text><text class="s" x="327" y="173" text-anchor="end">fill in</text><text class="s" x="670" y="222" text-anchor="end">skip</text><circle cx="108.1" cy="60.0" r="7" fill="#17603f" stroke="#fff" stroke-width="1.5"/><text class="tg b" x="120.1" y="65.0">null check in parser · 34%</text><circle cx="146.2" cy="120.0" r="7" fill="#17603f" stroke="#fff" stroke-width="1.5"/><text class="tg b" x="158.2" y="125.0">retry on timeout · 22%</text><circle cx="641.9" cy="90.0" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><text class="" x="629.9" y="95.0" text-anchor="end">rewrite sync engine</text><circle cx="413.1" cy="200.0" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><text class="" x="425.1" y="205.0">upgrade ORM</text><circle cx="127.2" cy="215.0" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><text class="" x="139.2" y="220.0">date rounding</text><circle cx="527.5" cy="180.0" r="5.5" fill="#1d4f91" stroke="#fff" stroke-width="1.5"/><text class="" x="539.5" y="185.0">new cache layer</text><text class="s" x="70" y="20">crashes removed</text><text class="s" x="375" y="268" text-anchor="middle">effort</text>
+</g>
+</g>
+</svg>

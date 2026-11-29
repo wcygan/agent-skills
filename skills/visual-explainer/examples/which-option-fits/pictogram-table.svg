@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 568 283" width="568" height="283" role="img" aria-label="Three cluster sizes, each drawn as a row of servers with the most it can lose crossed out and the remaining majority highlighted. Three servers need a majority of 2 and can lose 1. Four servers need 3 and can still lose only 1. Five servers need 3 and can lose 2.">
+<title>Consensus needs a majority, so five servers survive two failures</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .dot{fill:#17603f;stroke:none}
+svg .ic .nofill{fill:none}
+</style>
+<defs>
+<symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>
+</defs>
+<rect width="568" height="283" fill="#fff"/>
+<text class="claim" x="18" y="30">Consensus needs a majority, so</text>
+<text class="claim" x="18" y="54">five servers survive two failures</text>
+<g class="drawing" data-box="101 5 518 213" transform="translate(-76 61)">
+<g transform="translate(95 0)">
+<text class="s" x="20" y="34">servers</text>
+<text class="tg b" x="390" y="34" text-anchor="middle">majority</text>
+<text class="ta b" x="480" y="34" text-anchor="middle">can lose</text>
+
+<rect x="92" y="48" width="92" height="44" rx="10" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<use href="#i-server" x="100" y="55" width="30" height="30"/>
+<use href="#i-server" x="146" y="55" width="30" height="30"/>
+<use href="#i-server" x="198" y="55" width="30" height="30" opacity="0.4"/>
+<path d="M205 62L221 78M221 62L205 78" stroke="#8a5a12" stroke-width="3" stroke-linecap="round"/>
+<text class="b" x="42" y="75" text-anchor="middle">3</text>
+<text class="tg b" x="390" y="75" text-anchor="middle">2</text>
+<text class="ta b" x="480" y="75" text-anchor="middle">1</text>
+
+<rect x="92" y="104" width="138" height="44" rx="10" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<use href="#i-server" x="100" y="111" width="30" height="30"/>
+<use href="#i-server" x="146" y="111" width="30" height="30"/>
+<use href="#i-server" x="192" y="111" width="30" height="30"/>
+<use href="#i-server" x="244" y="111" width="30" height="30" opacity="0.4"/>
+<path d="M251 118L267 134M267 118L251 134" stroke="#8a5a12" stroke-width="3" stroke-linecap="round"/>
+<text class="b" x="42" y="131" text-anchor="middle">4</text>
+<text class="tg b" x="390" y="131" text-anchor="middle">3</text>
+<text class="ta b" x="480" y="131" text-anchor="middle">1</text>
+
+<rect x="92" y="160" width="138" height="44" rx="10" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<use href="#i-server" x="100" y="167" width="30" height="30"/>
+<use href="#i-server" x="146" y="167" width="30" height="30"/>
+<use href="#i-server" x="192" y="167" width="30" height="30"/>
+<use href="#i-server" x="244" y="167" width="30" height="30" opacity="0.4"/>
+<path d="M251 174L267 190M267 174L251 190" stroke="#8a5a12" stroke-width="3" stroke-linecap="round"/>
+<use href="#i-server" x="290" y="167" width="30" height="30" opacity="0.4"/>
+<path d="M297 174L313 190M313 174L297 190" stroke="#8a5a12" stroke-width="3" stroke-linecap="round"/>
+<text class="b" x="42" y="187" text-anchor="middle">5</text>
+<text class="tg b" x="390" y="187" text-anchor="middle">3</text>
+<text class="ta b" x="480" y="187" text-anchor="middle">2</text>
+</g>
+</g>
+</svg>

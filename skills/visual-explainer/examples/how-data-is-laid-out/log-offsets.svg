@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 234" width="694" height="234" role="img" aria-label="A log drawn as one row of records with offsets 0 to 8, oldest on the left, all unchanged. A write is appended at the right end, into the empty slot for offset 9. Below the row, two readers point at different records: billing is at offset 3 and search is at offset 7.">
+<title>A commit log only appends, and each reader keeps its own position</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tb{fill:#1d4f91}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .bl{stroke:#1d4f91}
+</style>
+<defs>
+<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+</defs>
+<rect width="694" height="234" fill="#fff"/>
+<text class="claim" x="18" y="30">A commit log only appends, and each reader keeps its own position</text>
+<g class="drawing" data-box="17 -13 686 188" transform="translate(-13 55)">
+<g transform="translate(9 0)">
+<defs><marker id="mv76" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#5b3a8c"/></marker></defs>
+<text class="s" x="68" y="85" text-anchor="end">offset</text>
+<rect class="node" x="80" y="60" width="60" height="40"/><text x="110" y="85" text-anchor="middle">0</text>
+<rect class="node" x="140" y="60" width="60" height="40"/><text x="170" y="85" text-anchor="middle">1</text>
+<rect class="node" x="200" y="60" width="60" height="40"/><text x="230" y="85" text-anchor="middle">2</text>
+<rect class="node" x="260" y="60" width="60" height="40"/><text x="290" y="85" text-anchor="middle">3</text>
+<rect class="node" x="320" y="60" width="60" height="40"/><text x="350" y="85" text-anchor="middle">4</text>
+<rect class="node" x="380" y="60" width="60" height="40"/><text x="410" y="85" text-anchor="middle">5</text>
+<rect class="node" x="440" y="60" width="60" height="40"/><text x="470" y="85" text-anchor="middle">6</text>
+<rect class="node" x="500" y="60" width="60" height="40"/><text x="530" y="85" text-anchor="middle">7</text>
+<rect class="node" x="560" y="60" width="60" height="40"/><text x="590" y="85" text-anchor="middle">8</text>
+<path d="M620 60H680V100H620" fill="none" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="5 5"/><text class="s" x="650" y="85" text-anchor="middle">9</text>
+<text class="b" x="650" y="16" text-anchor="middle">append</text>
+<path class="e" d="M650 24V54" marker-end="url(#m)"/>
+<text class="s" x="68" y="158" text-anchor="end">readers</text>
+<path class="e bl" d="M290 136V106" marker-end="url(#mb)"/>
+<text class="tb b" x="290" y="158" text-anchor="middle">billing · at 3</text>
+<path class="e" style="stroke:#5b3a8c" d="M530 136V106" marker-end="url(#mv76)"/>
+<text class="b" x="530" y="158" text-anchor="middle" style="fill:#5b3a8c">search · at 7</text>
+</g>
+</g>
+</svg>

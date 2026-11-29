@@ -1,0 +1,48 @@
+# Faults that have reached review in drawn figures
+
+Each fault below got past its author in this skill's own example figures, or
+in a trial of the skill, and was caught by a check or by a second reader. Look
+for them in your render.
+
+## The claim
+
+- The title names a topic instead of stating the answer.
+- The drawing leans on the title. Cover the title: if the point can only be
+  inferred, state it on the drawing in a few words, as the examples do with
+  labels such as "6, not 7" and "write lost".
+- The claim is stronger than the fact, such as "deadlocks" for "can deadlock".
+  Check a technical statement against the product's documentation or the
+  original paper.
+- A number in the title disagrees with the drawing, or two numbers on the
+  drawing disagree with each other.
+
+## The words
+
+- More than about 30 words inside one figure. Keep labels and units, and cut
+  captions, legends that repeat labels, and sentences.
+- A number without its unit.
+- A fact stated twice, such as an icon with the same word beneath it, or a
+  value in a label and again in the box beside it.
+
+## The drawing
+
+- More than about seven parts, or more than one highlighted thing.
+- A bar, curve, or time span that is not to scale with the number on it.
+  Compute positions from the data.
+- A position that the data does not give, drawn as if it were known. Say on
+  the figure that it is assumed, or leave it out.
+- Colour as the only carrier of a meaning. Pair it with a label, a position,
+  or a shape.
+- An arrow with no label saying what happens along it.
+
+## The labels
+
+- A label wider than its box. Size the box from the label: about 7.5 units per
+  character at 15px, 8.2 when bold, plus padding.
+- A label that sits on a line, an arrowhead, or another label. Keep about 8
+  units clear.
+- A drawing wider than the column it sits in, so its right edge is cut off.
+- A reference line that crosses the value labels. Give the values their own
+  column.
+- An arrowhead that pokes into its target. End the line a few units short.
+- Text that renders under 12px at the width it will be read.

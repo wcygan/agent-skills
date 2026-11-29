@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 323" width="676" height="323" role="img" aria-label="An HTTP request nested inside three wrappers. The TCP segment adds a 20-byte header, the IP packet adds a 20-byte header and the Ethernet frame adds a 14-byte header, 54 bytes of headers in total.">
+<title>A web request travels inside three wrappers and 54 bytes of headers</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+</style>
+<rect width="676" height="323" fill="#fff"/>
+<text class="claim" x="18" y="30">A web request travels inside three</text>
+<text class="claim" x="18" y="54">wrappers and 54 bytes of headers</text>
+<g class="drawing" data-box="26 6 668 253" transform="translate(-22 60)">
+<g transform="translate(0 0)">
+<rect x="40" y="20" width="640" height="200" rx="8" fill="#f4f5f7" stroke="#626976" stroke-width="1.5"/><text class="b" x="52" y="41" style="font-size:13px;fill:#626976">Ethernet frame</text><rect x="52" y="52" width="90" height="156" rx="6" fill="#fff" stroke="#626976" stroke-width="1.5"/><text x="97" y="127.0" text-anchor="middle" style="font-size:13px">header</text><text class="b" x="97" y="145.0" text-anchor="middle" style="font-size:13px">14 bytes</text><rect x="154" y="52" width="514" height="156" rx="8" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="166" y="73" style="font-size:13px;fill:#1d4f91">IP packet</text><rect x="166" y="84" width="90" height="112" rx="6" fill="#fff" stroke="#1d4f91" stroke-width="1.5"/><text x="211" y="137.0" text-anchor="middle" style="font-size:13px">header</text><text class="b" x="211" y="155.0" text-anchor="middle" style="font-size:13px">20 bytes</text><rect x="268" y="84" width="388" height="112" rx="8" fill="#e3d9f3" stroke="#5b3a8c" stroke-width="1.5"/><text class="b" x="280" y="105" style="font-size:13px;fill:#5b3a8c">TCP segment</text><rect x="280" y="116" width="90" height="68" rx="6" fill="#fff" stroke="#5b3a8c" stroke-width="1.5"/><text x="325" y="147.0" text-anchor="middle" style="font-size:13px">header</text><text class="b" x="325" y="165.0" text-anchor="middle" style="font-size:13px">20 bytes</text><rect x="382" y="116" width="262" height="68" rx="8" fill="#bfe3cf" stroke="#17603f" stroke-width="2"/><text class="b" x="513" y="146" text-anchor="middle">HTTP request</text><text class="s" x="513" y="166" text-anchor="middle">GET /index.html</text><text class="s" x="680" y="242" text-anchor="end">14 + 20 + 20 = 54 bytes of headers before the request</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 243" width="728" height="243" role="img" aria-label="Parse time for two parsers as box plots on one scale. The old parser has a median of 120 ms, a middle half from 80 to 190 ms and a worst case of 420 ms. The new parser has a median of 55 ms, a middle half from 45 to 70 ms and a worst case of 110 ms.">
+<title>The new parser is twice as fast and far steadier</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+</style>
+<rect width="728" height="243" fill="#fff"/>
+<text class="claim" x="18" y="30">The new parser is twice as fast and far steadier</text>
+<g class="drawing" data-box="0 10 720 197" transform="translate(4 32)">
+<g transform="translate(-4 0)">
+<path d="M110 24V172" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="110" y="190" text-anchor="middle">0</text><path d="M235 24V172" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="235" y="190" text-anchor="middle">100</text><path d="M360 24V172" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="360" y="190" text-anchor="middle">200</text><path d="M485 24V172" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="485" y="190" text-anchor="middle">300</text><path d="M610 24V172" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="610" y="190" text-anchor="middle">400 ms</text><text x="100" y="68" text-anchor="end">old parser</text><path d="M160.0 63H210.0M347.5 63H635.0M160.0 54V72M635.0 54V72" stroke="#8a5a12" stroke-width="2"/><rect x="210.0" y="48" width="137.5" height="30" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/><path d="M260.0 45V81" stroke="#8a5a12" stroke-width="4" stroke-linecap="round"/><text class="ta b" x="260.0" y="39" text-anchor="middle" style="font-size:13px">median 120 ms</text><text class="s" x="643.0" y="68">worst 420</text><text x="100" y="138" text-anchor="end">new parser</text><path d="M147.5 133H166.2M197.5 133H247.5M147.5 124V142M247.5 124V142" stroke="#17603f" stroke-width="2"/><rect x="166.2" y="118" width="31.2" height="30" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><path d="M178.8 115V151" stroke="#17603f" stroke-width="4" stroke-linecap="round"/><text class="tg b" x="178.8" y="109" text-anchor="middle" style="font-size:13px">median 55 ms</text><text class="s" x="255.5" y="138">worst 110</text>
+</g>
+</g>
+</svg>

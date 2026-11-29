@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 673 267" width="673" height="267" role="img" aria-label="Ten index entries sorted by country, then city: CA Banff, CA Paris, DE Bonn, DE Kiel, FR Lyon, FR Paris, FR Paris, US Miami, US Paris, US Reno. A query on country FR reads one block of 3 neighbouring entries. A query on city Paris alone has its 4 matches scattered across the strip, so it reads all 10 entries.">
+<title>An index on (country, city) finds a country, but not a city alone</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+</style>
+<rect width="673" height="267" fill="#fff"/>
+<text class="claim" x="18" y="30">An index on (country, city) finds a country, but not a city alone</text>
+<g class="drawing" data-box="28 1 665 221" transform="translate(-24 41)">
+<g transform="translate(22 0)">
+<text class="b" x="20" y="30">index on (country, city)</text>
+<rect class="node" x="20" y="38" width="108" height="26"/><text class="b" x="74" y="56" text-anchor="middle">CA</text>
+<rect class="node" x="128" y="38" width="108" height="26"/><text class="b" x="182" y="56" text-anchor="middle">DE</text>
+<rect class="node" x="236" y="38" width="162" height="26"/><text class="b" x="317" y="56" text-anchor="middle">FR</text>
+<rect class="node" x="398" y="38" width="162" height="26"/><text class="b" x="479" y="56" text-anchor="middle">US</text>
+<rect x="20" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="47" y="83" text-anchor="middle">Banff</text>
+<rect x="74" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="101" y="83" text-anchor="middle">Paris</text>
+<rect x="128" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="155" y="83" text-anchor="middle">Bonn</text>
+<rect x="182" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="209" y="83" text-anchor="middle">Kiel</text>
+<rect x="236" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="263" y="83" text-anchor="middle">Lyon</text>
+<rect x="290" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="317" y="83" text-anchor="middle">Paris</text>
+<rect x="344" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="371" y="83" text-anchor="middle">Paris</text>
+<rect x="398" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="425" y="83" text-anchor="middle">Miami</text>
+<rect x="452" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="479" y="83" text-anchor="middle">Paris</text>
+<rect x="506" y="64" width="54" height="28" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/><text x="533" y="83" text-anchor="middle">Reno</text>
+<text x="20" y="122">country = 'FR'</text>
+<rect class="node" x="22" y="130" width="50" height="20" rx="4"/>
+<rect class="node" x="76" y="130" width="50" height="20" rx="4"/>
+<rect class="node" x="130" y="130" width="50" height="20" rx="4"/>
+<rect class="node" x="184" y="130" width="50" height="20" rx="4"/>
+<rect x="238" y="130" width="50" height="20" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="292" y="130" width="50" height="20" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect x="346" y="130" width="50" height="20" rx="4" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/>
+<rect class="node" x="400" y="130" width="50" height="20" rx="4"/>
+<rect class="node" x="454" y="130" width="50" height="20" rx="4"/>
+<rect class="node" x="508" y="130" width="50" height="20" rx="4"/>
+<text class="tg b" x="572" y="145">reads 3</text>
+<text x="20" y="180">city = 'Paris'</text>
+<rect x="22" y="188" width="50" height="20" rx="4" fill="#fff" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="76" y="188" width="50" height="20" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="130" y="188" width="50" height="20" rx="4" fill="#fff" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="184" y="188" width="50" height="20" rx="4" fill="#fff" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="238" y="188" width="50" height="20" rx="4" fill="#fff" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="292" y="188" width="50" height="20" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="346" y="188" width="50" height="20" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="400" y="188" width="50" height="20" rx="4" fill="#fff" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="454" y="188" width="50" height="20" rx="4" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
+<rect x="508" y="188" width="50" height="20" rx="4" fill="#fff" stroke="#8a5a12" stroke-width="1.5"/>
+<text class="ta b" x="572" y="203">reads all 10</text>
+</g>
+</g>
+</svg>

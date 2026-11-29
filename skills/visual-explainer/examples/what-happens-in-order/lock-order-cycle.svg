@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 264" width="676" height="264" role="img" aria-label="Transaction T1 locks row A, then transaction T2 locks row B. T1 then waits for row B and T2 waits for row A, so each waits for the other. The database rolls back T2 to break the cycle.">
+<title>Two transactions that lock the same rows in opposite order can deadlock</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .b{font-weight:650}
+svg .ta{fill:#8a5a12}
+svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
+svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .a{stroke:#8a5a12}
+svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+svg .ic .nofill{fill:none}
+svg .ic .fg{fill:var(--fg,#1b1d21);stroke:none}
+</style>
+<defs>
+<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+<symbol id="i-lock" viewBox="0 0 48 48"><g class="ic"><path class="nofill" d="M16 21V15A8 8 0 0 1 32 15V21"/><rect x="10" y="21" width="28" height="20" rx="4"/><circle class="fg" cx="24" cy="31" r="2.6"/></g></symbol>
+</defs>
+<rect width="676" height="264" fill="#fff"/>
+<text class="claim" x="18" y="30">Two transactions that lock the same</text>
+<text class="claim" x="18" y="54">rows in opposite order can deadlock</text>
+<g class="drawing" data-box="26 36 668 194" transform="translate(-22 30)">
+<g transform="translate(0 0)">
+<rect class="node" x="40" y="50" width="90" height="140" rx="8"/><text class="b" x="85" y="125" text-anchor="middle">T1</text>
+<rect x="590" y="50" width="90" height="140" rx="8" fill="#f4f5f7" stroke="#8a5a12" stroke-width="2"/><text class="b" x="635" y="125" text-anchor="middle">T2</text>
+<text class="ta b" x="635" y="213" text-anchor="middle">rolled back</text>
+
+<rect class="node" x="306" y="62" width="108" height="36" rx="8"/><text class="b" x="360" y="85" text-anchor="middle">row A</text>
+<rect class="node" x="306" y="142" width="108" height="36" rx="8"/><text class="b" x="360" y="165" text-anchor="middle">row B</text>
+
+<path class="e" d="M141 80H268"/><use href="#i-lock" x="270" y="63" width="32" height="32"/><text x="205" y="71" text-anchor="middle">locks</text>
+<path class="e" d="M579 160H452"/><use href="#i-lock" x="418" y="143" width="32" height="32"/><text x="515" y="151" text-anchor="middle">locks</text>
+<path class="e a" stroke-dasharray="6 6" d="M141 160H300" marker-end="url(#ma)"/><text class="ta b" x="220" y="151" text-anchor="middle">waits</text>
+<path class="e a" stroke-dasharray="6 6" d="M579 80H420" marker-end="url(#ma)"/><text class="ta b" x="500" y="71" text-anchor="middle">waits</text>
+
+<circle cx="130" cy="80" r="11" fill="#1d4f91"/><text x="130" y="85" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">1</text>
+<circle cx="590" cy="160" r="11" fill="#1d4f91"/><text x="590" y="165" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">2</text>
+<circle cx="130" cy="160" r="11" fill="#1d4f91"/><text x="130" y="165" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">3</text>
+<circle cx="590" cy="80" r="11" fill="#1d4f91"/><text x="590" y="85" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">4</text>
+</g>
+</g>
+</svg>

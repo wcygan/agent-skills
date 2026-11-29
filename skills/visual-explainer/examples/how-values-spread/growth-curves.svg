@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 728 308" width="728" height="308" role="img" aria-label="Steps against number of items, up to 100. At 100 items, n squared takes 10,000 steps, n log n takes 664 and n takes 100.">
+<title>By 100 items, n² costs 15 times more than n log n</title>
+<style>
+svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
+svg .s{font-size:13px;fill:#626976}
+svg .b{font-weight:650}
+svg .tg{fill:#17603f}
+svg .ta{fill:#8a5a12}
+svg .tb{fill:#1d4f91}
+</style>
+<rect width="728" height="308" fill="#fff"/>
+<text class="claim" x="18" y="30">By 100 items, n² costs 15 times more than n log n</text>
+<g class="drawing" data-box="0 5 720 262" transform="translate(4 37)">
+<g transform="translate(5 0)">
+<path d="M60 230H600" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="52" y="235" text-anchor="end">0</text><path d="M60 130H600" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="52" y="135" text-anchor="end">5,000</text><path d="M60 30H600" stroke="#e6e8ec" stroke-width="1"/><text class="s" x="52" y="35" text-anchor="end">10,000</text><text class="s" x="60" y="250" text-anchor="middle">0</text><text class="s" x="330" y="250" text-anchor="middle">50</text><text class="s" x="600" y="250" text-anchor="middle">100 items</text><polyline points="60.0,230.0 70.8,229.9 81.6,229.7 92.4,229.3 103.2,228.7 114.0,228.0 124.8,227.1 135.6,226.1 146.4,224.9 157.2,223.5 168.0,222.0 178.8,220.3 189.6,218.5 200.4,216.5 211.2,214.3 222.0,212.0 232.8,209.5 243.6,206.9 254.4,204.1 265.2,201.1 276.0,198.0 286.8,194.7 297.6,191.3 308.4,187.7 319.2,183.9 330.0,180.0 340.8,175.9 351.6,171.7 362.4,167.3 373.2,162.7 384.0,158.0 394.8,153.1 405.6,148.1 416.4,142.9 427.2,137.5 438.0,132.0 448.8,126.3 459.6,120.5 470.4,114.5 481.2,108.3 492.0,102.0 502.8,95.5 513.6,88.9 524.4,82.1 535.2,75.1 546.0,68.0 556.8,60.7 567.6,53.3 578.4,45.7 589.2,37.9 600.0,30.0" fill="none" stroke="#8a5a12" stroke-width="3"/><polyline points="60.0,230.0 70.8,230.0 81.6,229.8 92.4,229.7 103.2,229.5 114.0,229.3 124.8,229.1 135.6,228.9 146.4,228.7 157.2,228.5 168.0,228.3 178.8,228.0 189.6,227.8 200.4,227.6 211.2,227.3 222.0,227.1 232.8,226.8 243.6,226.5 254.4,226.3 265.2,226.0 276.0,225.7 286.8,225.5 297.6,225.2 308.4,224.9 319.2,224.6 330.0,224.4 340.8,224.1 351.6,223.8 362.4,223.5 373.2,223.2 384.0,222.9 394.8,222.6 405.6,222.3 416.4,222.0 427.2,221.7 438.0,221.4 448.8,221.1 459.6,220.8 470.4,220.5 481.2,220.2 492.0,219.9 502.8,219.6 513.6,219.3 524.4,218.9 535.2,218.6 546.0,218.3 556.8,218.0 567.6,217.7 578.4,217.4 589.2,217.0 600.0,216.7" fill="none" stroke="#17603f" stroke-width="3"/><polyline points="60.0,230.0 70.8,230.0 81.6,229.9 92.4,229.9 103.2,229.8 114.0,229.8 124.8,229.8 135.6,229.7 146.4,229.7 157.2,229.6 168.0,229.6 178.8,229.6 189.6,229.5 200.4,229.5 211.2,229.4 222.0,229.4 232.8,229.4 243.6,229.3 254.4,229.3 265.2,229.2 276.0,229.2 286.8,229.2 297.6,229.1 308.4,229.1 319.2,229.0 330.0,229.0 340.8,229.0 351.6,228.9 362.4,228.9 373.2,228.8 384.0,228.8 394.8,228.8 405.6,228.7 416.4,228.7 427.2,228.6 438.0,228.6 448.8,228.6 459.6,228.5 470.4,228.5 481.2,228.4 492.0,228.4 502.8,228.4 513.6,228.3 524.4,228.3 535.2,228.2 546.0,228.2 556.8,228.2 567.6,228.1 578.4,228.1 589.2,228.0 600.0,228.0" fill="none" stroke="#1d4f91" stroke-width="3"/><text class="ta b" x="590" y="34" text-anchor="end">n² · 10,000 steps</text><text class="tg b" x="610" y="212">n log n · 664</text><text class="tb b" x="610" y="234">n · 100</text>
+</g>
+</g>
+</svg>
