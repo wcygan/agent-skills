@@ -9,8 +9,8 @@ svg .ta{fill:#8a5a12}
 svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 svg .g{stroke:#17603f}
 svg .a{stroke:#8a5a12}
-svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-svg .ic .nofill{fill:none}
+.ic rect,.ic ellipse,.ic path,.ic circle,.ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .nofill{fill:none}
 </style>
 <defs>
 <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>

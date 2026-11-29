@@ -7,8 +7,8 @@ svg .s{font-size:13px;fill:#626976}
 svg .b{font-weight:650}
 svg .tb{fill:#1d4f91}
 svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
-svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-svg .ic .nofill{fill:none}
+.ic rect,.ic ellipse,.ic path,.ic circle,.ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .nofill{fill:none}
 </style>
 <defs>
 <symbol id="i-database" viewBox="0 0 48 48"><g class="ic"><path d="M9 11V37A15 5 0 0 0 39 37V11"/><ellipse cx="24" cy="11" rx="15" ry="5"/><path class="nofill" d="M9 20A15 5 0 0 0 39 20M9 28.5A15 5 0 0 0 39 28.5"/></g></symbol>

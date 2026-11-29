@@ -9,10 +9,10 @@ svg .tg{fill:#17603f}
 svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 svg .g{stroke:#17603f}
 svg .bl{stroke:#1d4f91}
-svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-svg .ic .dot{fill:#17603f;stroke:none}
-svg .ic .nofill{fill:none}
-svg .ic .fg{fill:var(--fg,#1b1d21);stroke:none}
+.ic rect,.ic ellipse,.ic path,.ic circle,.ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .dot{fill:#17603f;stroke:none}
+.ic .nofill{fill:none}
+.ic .fg{fill:var(--fg,#1b1d21);stroke:none}
 </style>
 <defs>
 <marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#17603f"/></marker>

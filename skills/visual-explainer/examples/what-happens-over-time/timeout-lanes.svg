@@ -8,9 +8,9 @@ svg .b{font-weight:650}
 svg .ta{fill:#8a5a12}
 svg .tb{fill:#1d4f91}
 svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
-svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-svg .ic .dot{fill:#17603f;stroke:none}
-svg .ic .nofill{fill:none}
+.ic rect,.ic ellipse,.ic path,.ic circle,.ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .dot{fill:#17603f;stroke:none}
+.ic .nofill{fill:none}
 </style>
 <defs>
 <symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>

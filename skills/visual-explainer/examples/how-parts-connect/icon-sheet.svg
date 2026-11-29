@@ -4,11 +4,11 @@
 svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 svg .claim{font-size:18px;font-weight:650;letter-spacing:-0.01em}
 svg .s{font-size:13px;fill:#626976}
-svg .ic rect,svg .ic ellipse,svg .ic path,svg .ic circle,svg .ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-svg .ic .dot{fill:#17603f;stroke:none}
-svg .ic .bolt{fill:#f1dfc0;stroke:#8a5a12}
-svg .ic .nofill{fill:none}
-svg .ic .fg{fill:var(--fg,#1b1d21);stroke:none}
+.ic rect,.ic ellipse,.ic path,.ic circle,.ic polygon{fill:var(--box,#f4f5f7);stroke:var(--fg,#1b1d21);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic .dot{fill:#17603f;stroke:none}
+.ic .bolt{fill:#f1dfc0;stroke:#8a5a12}
+.ic .nofill{fill:none}
+.ic .fg{fill:var(--fg,#1b1d21);stroke:none}
 </style>
 <defs>
 <symbol id="i-user" viewBox="0 0 48 48"><g class="ic" transform="translate(0.0 -1.0)"><circle cx="24" cy="16" r="8"/><path d="M8 42C8 33 15 28 24 28S40 33 40 42Z"/></g></symbol>
