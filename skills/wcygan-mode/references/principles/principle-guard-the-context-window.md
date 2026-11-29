@@ -1,6 +1,6 @@
 # Guard the Context Window
 
-Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.
+Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Keep summaries in the main thread, not raw payloads, and hand bulk to a subagent only when the work is bounded.
 
 Keep raw payloads out of the main thread. Search for the symbol and read the matching region instead of the whole file, do not read a long file twice, and keep findings with evidence pointers (path and line, command and exit code), never the bulk.
 

@@ -18,12 +18,14 @@ The retired `agent-desktop` adaptation came from
 under Apache-2.0. Its local source and license remain in
 [Git history](https://github.com/wcygan/agent-skills/tree/71b741ce640e0275929fe55f03f059970a82477f/skills/agent-desktop).
 
-`visual-explainer` (version 0.15.0) ships as one skill. Seven of the ten
-`commands/` files become reference files (`compare`,
-`diff-review`, `fact-check`, `plan-review`, `project-recap`, `state-machine`,
-`visual-plan`). The entrypoint routes requests for pages, slides, and videos. The port omits the `.claude-plugin/plugin.json`
-manifest and `mcp/` command registration server. The kit, renderer, and templates retain their upstream source. The style
-guide points to the local entrypoint for output and validation.
+`visual-explainer` began as a port of version 0.15.0. It is now a single
+entrypoint that describes the outcome: the smallest form that answers the
+reader's question, what each picture owes the reader, and the check before
+handoff. The upstream kit, renderer, templates, command references, slide and
+PPTX export, video pipeline, and Pi extension were retired. Their source and
+the earlier local adaptation remain in
+[Git history](https://github.com/wcygan/agent-skills/tree/11c053bf8aefd23bca71ba9d47a1eee3d50f4ee9/skills/visual-explainer).
+The upstream license stays in `references/`.
 
 ## Pstack adaptations
 
@@ -153,10 +155,11 @@ transcript discovery are not required. This remains locally maintained work.
 work by William Cygan, licensed MIT. The Pstack-derived `write-clearly` retains
 its attribution and license with local examples for prose, labels, and evidence.
 
-William Cygan wrote the [Mermaid diagram reference](../skills/visual-explainer/references/mermaid.md)
+William Cygan wrote the current [visual-explainer entrypoint](../skills/visual-explainer/SKILL.md)
 under the [MIT license](../skills/visual-explainer/references/LOCAL-LICENSE.txt).
-Its rule to build a larger picture as a series that adds one part at a time
-restates an idea from Pstack's `teach` skill.
+Its text views (pseudocode, a call tree, a file tree, and a diff of the same
+shape) restate an idea from HumanLayer's
+[show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me) skill.
 
 William Cygan wrote the [HTML review report reference and renderer](../skills/review-changes/references/html-report.md)
 under the [MIT license](../skills/review-changes/references/LOCAL-LICENSE.txt).
