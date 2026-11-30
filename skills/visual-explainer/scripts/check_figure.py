@@ -8,7 +8,8 @@
     uv run --script check_figure.py FILE.svg|FILE.html [--width 900] [--shot OUT.png] [--zoom 3]
 
 In an SVG it reports text that is cut off, overlaps other text, renders under
-12px, or is wider than the box it sits in, and a drawing cut off by its
+12px, or is wider than the box it sits in, an arrow whose last straight run is
+too short to show a line behind its head, and a drawing cut off by its
 container. In the HTML around it, it reports text under 12px, content hidden by
 a clipping box, and a page that scrolls sideways. The last line counts the
 label words in the drawings: words that hold a letter, so numbers and ticks do
@@ -66,6 +67,17 @@ for(const svg of document.querySelectorAll("svg")){
     const left=box?box.left-o.r.left:0, right=box?o.r.right-box.right:0;  // how far the text sticks out on each side
     const mark=left>2&&right>2&&Math.abs(left-right)>4;  // a highlight behind part of a line is not the text's box
     if(box&&!mark&&o.r.width>box.width-4) out.push(`text ${q(o.s)} is ${Math.round(o.r.width)}px wide in a box ${Math.round(box.width)}px wide`);
+  }
+  for(const el of svg.querySelectorAll("path,line,polyline")){  // an arrowhead longer than the arrow's last straight run hides its shaft
+    const ref=(getComputedStyle(el).markerEnd||"").match(/#([^"')]+)/), mk=ref&&document.getElementById(ref[1]);
+    if(!mk||!el.getTotalLength) continue;
+    const width=parseFloat(getComputedStyle(el).strokeWidth)||1, head=parseFloat(mk.getAttribute("markerWidth")||3)*(mk.getAttribute("markerUnits")==="userSpaceOnUse"?1:width);
+    const total=el.getTotalLength(); if(total<1) continue;
+    const E=el.getPointAtLength(total), A=el.getPointAtLength(Math.max(0,total-1)), ux=(E.x-A.x)||0, uy=(E.y-A.y)||0, n=Math.hypot(ux,uy)||1;
+    let run=total;
+    for(let d=1;d<=total;d++){const Q=el.getPointAtLength(total-d);
+      if(Math.abs((E.x-Q.x)*uy/n-(E.y-Q.y)*ux/n)>0.5){run=d-1;break;}}
+    if(run<2*head) out.push(`the arrow ending at ${Math.round(E.x)},${Math.round(E.y)} has a last straight run of ${Math.round(run)} units, under twice its ${px(head)}-unit head, so the head hides its line; lengthen the last segment to ${Math.ceil(2*head)} or more`);
   }
   for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i].r,b=T[j].r;
     if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>4) out.push(`text ${q(T[i].s)} overlaps text ${q(T[j].s)}`);}

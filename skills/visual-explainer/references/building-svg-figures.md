@@ -70,6 +70,12 @@ SVG neither measures nor wraps text, so text is where figures break.
 - Define an arrowhead once as a marker and end the line 3 to 6 units short of
   its target. A marker does not take the line's colour, so define one per
   colour.
+- An arrowhead is `markerWidth` times the stroke width long: 14 units for the
+  marker below on a 2-unit line. Make the last straight run of an arrow at
+  least twice that, 28 units, so a line shows behind the head. Leave room
+  for it when you place the parts: two boxes an arrow joins sit at least 34
+  apart. Where an arrow forks, put the fork close to its source, so each
+  branch keeps its 28.
 
   ```svg
   <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>

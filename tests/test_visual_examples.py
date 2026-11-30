@@ -196,5 +196,26 @@ class VisualExampleTests(unittest.TestCase):
                 self.assertTrue((SKILL / shipped).is_file())
 
 
+class ArrowCheckTests(unittest.TestCase):
+    """The figure check reports an arrow whose head hides its line, as a forked arrow with short branches does."""
+
+    def test_a_short_last_run_is_reported_and_a_long_one_is_not(self) -> None:
+        spec = importlib.util.spec_from_file_location("check_figure", SKILL / "scripts/check_figure.py")
+        check = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(check)
+        if not check.browser():
+            self.skipTest("no Chrome, Chromium, or Edge on this machine")
+        head = '<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1.3 10 5 0 8.7z"/></marker>'
+        figure = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300" height="120"><defs>' + head + '</defs>'
+                  '<path d="M20 60H40V20H47" fill="none" stroke="#8d95a1" stroke-width="2" marker-end="url(#m)"/>'
+                  '<path d="M20 100H60V80H120" fill="none" stroke="#8d95a1" stroke-width="2" marker-end="url(#m)"/></svg>')
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "arrows.svg"
+            path.write_text(figure, encoding="utf-8")
+            found = [finding for finding in check.inspect(str(path))["findings"] if "arrow" in finding]
+        self.assertEqual(found, ["the arrow ending at 47,20 has a last straight run of 7 units, under twice its 14-unit head, "
+                                 "so the head hides its line; lengthen the last segment to 28 or more"])
+
+
 if __name__ == "__main__":
     unittest.main()

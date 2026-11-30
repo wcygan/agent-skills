@@ -49,4 +49,7 @@ for them in your render.
 - A reference line that crosses the value labels. Give the values their own
   column.
 - An arrowhead that pokes into its target. End the line a few units short.
+- An arrowhead with no line behind it, because the arrow's last straight run
+  is shorter than about twice the head. Forked arrows lose it first: the
+  heads float beside the fork's trunk. The check reports it.
 - Text that renders under 12px at the width it will be read.

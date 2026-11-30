@@ -49,8 +49,8 @@ svg .bl{stroke:#1d4f91}
 <use href="#i-database" style="--box:#d5e3f6;--fg:#1d4f91" x="651" y="104" width="44" height="44"/>
 <text class="tb b" x="593" y="58" text-anchor="middle">write</text>
 <path class="e bl" d="M593 66V103" marker-end="url(#mb)"/>
-<path class="e bl" d="M593 82H513V103" marker-end="url(#mb)"/>
-<path class="e bl" d="M593 82H673V103" marker-end="url(#mb)"/>
+<path class="e bl" d="M593 72H513V103" marker-end="url(#mb)"/>
+<path class="e bl" d="M593 72H673V103" marker-end="url(#mb)"/>
 <text class="ta b" x="593" y="176" text-anchor="middle">conflicts possible</text>
 </g>
 </g>

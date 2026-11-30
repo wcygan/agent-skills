@@ -22,7 +22,7 @@ svg .bl{stroke:#1d4f91}
 <text class="b" x="20" y="87">sequential id</text>
 <rect x="160" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="164" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
 <rect x="248" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="252" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
-<text class="tb" x="322" y="30" text-anchor="middle">new row</text><path class="e bl" d="M322 38V57" marker-end="url(#mb)"/>
+<text class="tb" x="312" y="44" text-anchor="end">new row</text><path class="e bl" d="M322 24V57" marker-end="url(#mb)"/>
 <path class="e" d="M342 82H416" marker-end="url(#m)"/><text class="s" x="377" y="72" text-anchor="middle">insert</text>
 <rect x="432" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="436" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
 <rect x="520" y="62" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="524" y="66" width="67.5" height="32" rx="3" fill="#c9ced6"/>
@@ -32,7 +32,7 @@ svg .bl{stroke:#1d4f91}
 <text class="b" x="20" y="215">random id</text><text class="s" x="20" y="233">UUIDv4</text>
 <rect x="160" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="164" y="200" width="67.5" height="32" rx="3" fill="#c9ced6"/>
 <rect x="248" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/><rect x="252" y="200" width="67.5" height="32" rx="3" fill="#c9ced6"/>
-<text class="tb" x="200" y="164" text-anchor="middle">new row</text><path class="e bl" d="M200 172V191" marker-end="url(#mb)"/>
+<text class="tb" x="190" y="178" text-anchor="end">new row</text><path class="e bl" d="M200 158V191" marker-end="url(#mb)"/>
 <path class="e" d="M342 216H416" marker-end="url(#m)"/><text class="s" x="377" y="206" text-anchor="middle">insert</text>
 <rect x="432" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8a5a12" stroke-width="2"/><rect x="436" y="200" width="33.8" height="32" rx="3" fill="#c9ced6"/><rect x="471.8" y="200" width="7" height="32" rx="2" fill="#1d4f91"/>
 <rect x="520" y="196" width="80" height="40" rx="6" fill="#fff" stroke="#8a5a12" stroke-width="2"/><rect x="524" y="200" width="33.8" height="32" rx="3" fill="#c9ced6"/>
