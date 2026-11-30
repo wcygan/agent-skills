@@ -49,8 +49,9 @@ system decide colours and type.
 SVG neither measures nor wraps text, so text is where figures break.
 
 - Estimate width before drawing a box: about 7.5 units per character at 15px
-  and 8.2 when bold. Add 20 of padding, and 10% more because the system font
-  differs between machines.
+  and 8.2 when bold. A monospace character is 0.6 of its size, so 8.4 at
+  14px. Add 20 of padding, and 10% more because the system font differs
+  between machines.
 - `y` is the baseline. To centre a label in a box, use the box's middle plus
   about 0.4 of the font size: +6 at 15px, +5 at 13px.
 - Choose the anchor on purpose: `text-anchor="middle"` on a box or a point,
@@ -121,6 +122,9 @@ its screenshot at that size.
   it is pasted into.
 - Ids are global once several figures share a page. Keep them few, and
   identical where they mean the same thing.
+- A rule in the page beats an attribute on a figure pasted into it, so a
+  page's `svg text{...}` resets the figure's type. Set `style="..."` on what
+  must keep its look in a page you do not control.
 - Check it both opened alone and at the width of the column it will sit in.
   If text would fall under 12px there, let the figure scroll sideways instead
   of shrinking.

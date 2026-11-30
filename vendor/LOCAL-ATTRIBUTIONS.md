@@ -166,6 +166,10 @@ Its text views (pseudocode, a call tree, a file tree, and a diff of the same
 shape) restate an idea from HumanLayer's
 [show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me) skill.
 
+[brief](../skills/brief/SKILL.md), with its example page and its script, is
+original local work by William Cygan, licensed MIT. It draws its figures with
+`visual-explainer`.
+
 William Cygan wrote the [HTML review report reference and renderer](../skills/review-changes/references/html-report.md)
 under the [MIT license](../skills/review-changes/references/LOCAL-LICENSE.txt).
 They turn the Act on and Consider findings of a `review-changes` review

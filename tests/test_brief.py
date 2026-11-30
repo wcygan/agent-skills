@@ -1,4 +1,4 @@
-"""The change-facts script reads a diff into files and kinds, and draws their sizes to one scale."""
+"""The brief skill reads a change into facts, draws its size to one scale, and ships a page that matches its slots."""
 import importlib.util
 import os
 import re
@@ -11,7 +11,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.dont_write_bytecode = True  # keep __pycache__ out of the distributable skill
-SKILL = ROOT / "skills/visual-explainer"
+SKILL = ROOT / "skills/brief"
 SCRIPT = SKILL / "scripts/change_facts.py"
 SPEC = importlib.util.spec_from_file_location("change_facts", SCRIPT)
 facts = importlib.util.module_from_spec(SPEC)
@@ -244,12 +244,48 @@ class BriefPageTests(unittest.TestCase):
     PAGE = (SKILL / "assets/pull-request-brief.html").read_text(encoding="utf-8")
 
     def test_the_example_holds_the_slots_the_reference_names_in_order(self):
-        reference = (SKILL / "references/briefs.md").read_text(encoding="utf-8")
+        reference = (SKILL / "references/pull-request.md").read_text(encoding="utf-8")
         table = reference.split("| Slot |", 1)[1].split("\n\n", 1)[0]
         named = re.findall(r"^\| ([A-Z][a-z ]+) \|", table, re.M)
         self.assertEqual(named[0], "Header")
         self.assertEqual(named[-1], "Footer")
         self.assertEqual(re.findall(r'<span class="slot">([^<]+)</span>', self.PAGE), named[1:-1])
+
+    def test_the_skill_links_only_to_what_it_ships(self):
+        for source in [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))]:
+            for link in re.findall(r"\]\(([^)#\s]+)\)", source.read_text(encoding="utf-8")):
+                with self.subTest(source=source.name, link=link):
+                    target = (source.parent / link).resolve()
+                    self.assertTrue(target.is_file() and target.is_relative_to(SKILL))
+
+    def test_only_the_table_of_subjects_ties_the_entrypoint_to_a_subject(self):
+        body = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
+        subjects = body.split("## Subjects worked out so far", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("references/pull-request.md", subjects)
+        frame = body.replace(subjects, "")
+        for word in ("pull request", "change_facts", "review-changes", "prepare-pull-request", "GitHub", "diff"):
+            with self.subTest(word=word):
+                self.assertIsNone(re.search(rf"\b{re.escape(word)}\b", frame), f"the entrypoint names {word!r} outside its table of subjects")
+
+    def test_a_worked_subject_keeps_the_frame_and_names_what_it_adds(self):
+        frame = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## The frame", 1)[1].split("\n## ", 1)[0]
+        shared = [name for name in re.findall(r"^\| ([A-Z][a-z ]+) \|", frame, re.M) if name not in ("Slot", "Account")]
+        reference = (SKILL / "references/pull-request.md").read_text(encoding="utf-8")
+        named = re.findall(r"^\| ([A-Z][a-z ]+) \|", reference.split("| Slot |", 1)[1].split("\n\n", 1)[0], re.M)
+        self.assertEqual(shared, ["Header", "Proof", "Read first", "Not checked", "Footer"])
+        self.assertEqual([name for name in named if name in shared], shared)
+        self.assertEqual([name for name in named if name not in shared], ["Surface", "Size", "Description"])
+        self.assertIn("Account slot is named\nDescription", reference)
+
+    def test_the_figure_skill_it_draws_with_stays_free_of_it(self):
+        figures = ROOT / "skills/visual-explainer"
+        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        for named in ("scripts/check_figure.py", "references/building-svg-figures.md", "references/drawn-figures.md"):
+            with self.subTest(named=named):
+                self.assertIn(named, entry)
+                self.assertTrue((figures / named).is_file())
+        self.assertFalse((figures / "assets").exists())
+        self.assertNotIn("pull request", (figures / "references/building-svg-figures.md").read_text(encoding="utf-8"))
 
     def test_the_example_is_one_light_page_that_loads_nothing(self):
         self.assertIn("color-scheme:light", self.PAGE)

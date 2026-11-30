@@ -29,10 +29,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 SKILL = "skills/visual-explainer"
 LOOK = "tools/visuals/look.svg"
-SHIPPED = {
-    "SKILL.md", "references/building-svg-figures.md", "references/drawn-figures.md", "references/briefs.md",
-    "scripts/check_figure.py", "scripts/change_facts.py", "assets/pull-request-brief.html",
-}
+SHIPPED = {"SKILL.md", "references/building-svg-figures.md", "references/drawn-figures.md", "scripts/check_figure.py"}
 PALETTE = {
     "#fff", "#ffffff", "#f5f6f8", "#f4f5f7", "#e6e8ec", "#e3e6ea", "#c9ced6", "#8d95a1", "#626976", "#1b1d21",
     "#17603f", "#bfe3cf", "#e4f4eb", "#8a5a12", "#f1dfc0", "#f9f0e0", "#fbf5ea", "#1d4f91", "#d5e3f6", "#5b3a8c", "#e3d9f3",
@@ -390,7 +387,7 @@ def check(repo: Path = REPO) -> list[str]:
         parts = rel.split("/")
         if rel == "examples/index.html" or (len(parts) == 3 and parts[0] == "examples" and (parts[2] == "README.md" or parts[2].endswith(".svg"))):
             continue
-        found.append(f"{SKILL}/{rel} does not belong in the skill; it ships the files named in SHIPPED in tools/visuals.py and examples/<category>/<form>.svg")
+        found.append(f"{SKILL}/{rel} does not belong in the skill; it ships SKILL.md, two references, one script, and examples/<category>/<form>.svg")
     on_disk = {path.name for path in examples.iterdir() if path.is_dir()} if examples.is_dir() else set()
     names = [name for name, _ in named]
     for name in sorted({name for name in names if names.count(name) > 1}):

@@ -190,7 +190,7 @@ class VisualExampleTests(unittest.TestCase):
 
     def test_the_entrypoint_points_at_what_ships(self) -> None:
         entrypoint = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        for shipped in ("scripts/check_figure.py", "references/drawn-figures.md", "references/building-svg-figures.md", "references/briefs.md", "examples/index.html"):
+        for shipped in ("scripts/check_figure.py", "references/drawn-figures.md", "references/building-svg-figures.md", "examples/index.html"):
             with self.subTest(shipped=shipped):
                 self.assertIn(shipped, entrypoint)
                 self.assertTrue((SKILL / shipped).is_file())

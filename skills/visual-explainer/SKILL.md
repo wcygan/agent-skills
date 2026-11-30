@@ -1,6 +1,6 @@
 ---
 name: visual-explainer
-description: Show how a system, change, plan, or dataset works with the smallest picture that answers the reader's question. Use for flows, architecture, diffs, comparisons, recaps, pull request briefs, and "show me" requests.
+description: Show how a system, change, plan, or dataset works with the smallest picture that answers the reader's question. Use for flows, architecture, diffs, comparisons, recaps, and "show me" requests.
 ---
 
 # Visual explainer
@@ -21,9 +21,6 @@ these fits better:
 - **A self-contained HTML page:** when the reader needs several figures, real
   measurements, a before and after, or something to step through. Put the
   answer in the first view as one figure and one sentence.
-- **A brief:** when the reader wants to be brought up to speed on one thing
-  they did not work on, such as a pull request. It is a page with a fixed
-  order of answers. Follow [composing a brief](references/briefs.md).
 
 Two sentences of prose beat a picture that restates them.
 
@@ -94,8 +91,9 @@ Draw one light theme and no dark variant, so the page looks the same whatever
 the reader's system setting. Use whatever the environment already offers to draw and render.
 Name a tool the artifact needs and the environment lacks.
 
-Use `review-changes` when the user wants findings or a verdict. Use
-`design-loop` when the user wants the interface itself designed.
+Use `brief` when the user wants to be brought up to speed on something they
+did not work on, such as a pull request, an incident, or a design. Use
+`review-changes` when the user wants findings or a verdict. Use `design-loop` when the user wants the interface itself designed.
 
 ## Check before handing over
 

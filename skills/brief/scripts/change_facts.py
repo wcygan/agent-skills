@@ -339,7 +339,7 @@ def pull_request(selector, repo):
 
     where = ["-R", repo] if repo else []
     fields = ("number,title,body,author,baseRefName,baseRefOid,headRefName,headRefOid,state,isDraft,createdAt,mergedAt,mergedBy,url,commits,"
-              "statusCheckRollup,latestReviews,reviewDecision,labels,closingIssuesReferences,additions,deletions,changedFiles")
+              "statusCheckRollup,latestReviews,reviewDecision,labels,closingIssuesReferences,comments,additions,deletions,changedFiles")
     with ThreadPoolExecutor(max_workers=2) as pool:
         view = pool.submit(run, ["gh", "pr", "view", selector, *where, "--json", fields])
         diff = pool.submit(run, ["gh", "pr", "diff", selector, *where])
@@ -356,6 +356,8 @@ def pull_request(selector, repo):
         "labels": [label["name"] for label in data.get("labels") or []],
         "closes": [f"#{issue['number']}" for issue in data.get("closingIssuesReferences") or []],
         "description": (data.get("body") or "").strip(),
+        "comments": [{"by": (comment.get("author") or {}).get("login") or "unknown", "text": (comment.get("body") or "").strip()}
+                     for comment in data.get("comments") or []],
         "commits": [{"sha": commit["oid"][:7], "headline": commit["messageHeadline"]} for commit in data.get("commits") or []],
         "checks": tally(data.get("statusCheckRollup")),
         "reviews": [{"by": (review.get("author") or {}).get("login") or "unknown", "state": review["state"].lower().replace("_", " ")}
@@ -379,7 +381,7 @@ def local_range(spec):
         "target": f"{head} against {base} at {sha[:7]}", "url": None, "title": log[0][2] if len(log) == 1 else None,
         "author": ", ".join(dict.fromkeys(entry[1] for entry in log)) or "unknown", "state": "local",
         "base": base, "head": head, "base_sha": fork, "head_sha": sha, "created": None, "merged": None, "merged_by": None, "labels": [], "closes": [],
-        "description": "", "commits": [{"sha": entry[0], "headline": entry[2]} for entry in log],
+        "description": "", "comments": [], "commits": [{"sha": entry[0], "headline": entry[2]} for entry in log],
         "checks": None, "reviews": [], "review_decision": None, "github_counts": None,
     }
     return facts, text, f"{name}-{sha[:7]}"
@@ -428,6 +430,8 @@ def digest(facts, folder, diff_lines):
     words = len(facts["description"].split())
     show.append("")
     show.append(f"description: {words} words, kept in facts.json. Read the diff first." if words else "description: none")
+    if facts["comments"]:
+        show.append(f"comments: {len(facts['comments'])}, kept in facts.json")
     show += ["", f"wrote    {os.path.join(folder, 'diff.txt')} ({diff_lines:,} lines)", f"         {os.path.join(folder, 'facts.json')}",
              f"         {os.path.join(folder, 'size.svg')}"]
     return "\n".join(show)
