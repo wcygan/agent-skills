@@ -14,8 +14,8 @@ svg .bl{stroke:#1d4f91}
 .ic .nofill{fill:none}
 </style>
 <defs>
-<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
-<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
 <symbol id="i-server" viewBox="0 0 48 48"><g class="ic"><rect x="6" y="8" width="36" height="14" rx="4"/><rect x="6" y="26" width="36" height="14" rx="4"/><circle class="dot" cx="13" cy="15" r="2.2"/><circle class="dot" cx="13" cy="33" r="2.2"/><path class="nofill" d="M22 15H35M22 33H35"/></g></symbol>
 </defs>
 <rect width="593" height="326" fill="#fff"/>
@@ -29,15 +29,15 @@ svg .bl{stroke:#1d4f91}
 <text class="s" x="372" y="181">storage engine</text>
 <use href="#i-server" x="20" y="56" width="56" height="56"/>
 <text class="b" x="48" y="130" text-anchor="middle">client</text>
-<path class="e" d="M82 84H167" marker-end="url(#m)"/><text x="116" y="74" text-anchor="middle">SQL text</text>
+<path class="e" d="M82 84H162.8" marker-end="url(#m)"/><text x="116" y="74" text-anchor="middle">SQL text</text>
 <rect class="node" x="172" y="66" width="70" height="36" rx="8"/><text class="b" x="207" y="89" text-anchor="middle">parser</text>
-<path class="e" d="M245 84H323" marker-end="url(#m)"/><text x="285" y="74" text-anchor="middle">parse tree</text>
+<path class="e" d="M245 84H318.8" marker-end="url(#m)"/><text x="285" y="74" text-anchor="middle">parse tree</text>
 <rect class="node" x="328" y="66" width="94" height="36" rx="8"/><text class="b" x="375" y="89" text-anchor="middle">optimizer</text>
-<path class="e" d="M425 84H479" marker-end="url(#m)"/><text x="453" y="74" text-anchor="middle">plan</text>
+<path class="e" d="M425 84H474.8" marker-end="url(#m)"/><text x="453" y="74" text-anchor="middle">plan</text>
 <rect class="node" x="484" y="66" width="86" height="36" rx="8"/><text class="b" x="527" y="89" text-anchor="middle">executor</text>
-<path class="e" d="M527 105V197" marker-end="url(#m)"/><text x="515" y="143" text-anchor="end">row requests</text>
+<path class="e" d="M527 105V192.8" marker-end="url(#m)"/><text x="515" y="143" text-anchor="end">row requests</text>
 <rect class="node" x="491" y="202" width="72" height="36" rx="8"/><text class="b" x="527" y="225" text-anchor="middle">InnoDB</text>
-<path class="e bl" d="M488 220H431" marker-end="url(#mb)"/><text x="459" y="210" text-anchor="middle">reads</text>
+<path class="e bl" d="M488 220H435.2" marker-end="url(#mb)"/><text x="459" y="210" text-anchor="middle">reads</text>
 <rect x="372" y="202" width="54" height="36" rx="8" fill="#d5e3f6" stroke="#1d4f91" stroke-width="2"/><text class="tb b" x="399" y="225" text-anchor="middle">page</text>
 </g>
 </g>

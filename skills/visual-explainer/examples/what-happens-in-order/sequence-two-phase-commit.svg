@@ -11,8 +11,8 @@ svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linej
 svg .g{stroke:#17603f}
 </style>
 <defs>
-<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
-<marker id="mg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#17603f"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#17603f"/></marker>
 </defs>
 <rect width="674" height="330" fill="#fff"/>
 <text class="claim" x="18" y="30">No participant commits until every participant has voted yes</text>
@@ -27,18 +27,18 @@ svg .g{stroke:#17603f}
 <rect x="565" y="205" width="10" height="51" rx="3" fill="#f1dfc0" stroke="#8a5a12" stroke-width="1.5"/>
 <text class="ta" x="588" y="223">in doubt,</text><text class="ta" x="588" y="242">holding locks</text>
 
-<path class="e" d="M349 100H154" marker-end="url(#m)"/><text x="255" y="91" text-anchor="middle">prepare</text>
-<path class="e" d="M371 100H566" marker-end="url(#m)"/><text x="465" y="91" text-anchor="middle">prepare</text>
+<path class="e" d="M349 100H158.2" marker-end="url(#m)"/><text x="255" y="91" text-anchor="middle">prepare</text>
+<path class="e" d="M371 100H561.8" marker-end="url(#m)"/><text x="465" y="91" text-anchor="middle">prepare</text>
 <circle cx="360" cy="100" r="11" fill="#626976"/><text x="360" y="105" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">1</text>
 
-<path class="e" d="M161 150H356" marker-end="url(#m)"/><text x="255" y="141" text-anchor="middle">yes</text>
+<path class="e" d="M161 150H351.8" marker-end="url(#m)"/><text x="255" y="141" text-anchor="middle">yes</text>
 <circle cx="150" cy="150" r="11" fill="#626976"/><text x="150" y="155" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">2</text>
 
-<path class="e" d="M559 196H364" marker-end="url(#m)"/><text x="465" y="187" text-anchor="middle">yes</text>
+<path class="e" d="M559 196H368.2" marker-end="url(#m)"/><text x="465" y="187" text-anchor="middle">yes</text>
 <circle cx="570" cy="196" r="11" fill="#626976"/><text x="570" y="201" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">3</text>
 
-<path class="e g" d="M349 256H160" marker-end="url(#mg)"/><text class="tg b" x="255" y="247" text-anchor="middle">commit</text>
-<path class="e g" d="M371 256H560" marker-end="url(#mg)"/><text class="tg b" x="465" y="247" text-anchor="middle">commit</text>
+<path class="e g" d="M349 256H164.2" marker-end="url(#mg)"/><text class="tg b" x="255" y="247" text-anchor="middle">commit</text>
+<path class="e g" d="M371 256H555.8" marker-end="url(#mg)"/><text class="tg b" x="465" y="247" text-anchor="middle">commit</text>
 <circle cx="360" cy="256" r="11" fill="#17603f"/><text x="360" y="261" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">4</text>
 </g>
 </g>

@@ -67,18 +67,22 @@ SVG neither measures nor wraps text, so text is where figures break.
 - One stroke width for structure (2), one neutral grey, round caps and joins.
 - Route flows with horizontal and vertical segments (`M115 97V222H386`).
   Keep diagonals for charts and for messages between lanes.
-- Define an arrowhead once as a marker and end the line 3 to 6 units short of
-  its target. A marker does not take the line's colour, so define one per
-  colour.
+- Define an arrowhead once as a marker. A marker does not take the line's
+  colour, so define one per colour.
+- Set `refX` so the line ends well inside the head, at 6 of the head's 10
+  below. The head narrows to a point, so a line that ends near the tip shows
+  its edges and its round cap past it. The tip then lands 4.2 units beyond
+  the line's end on a 2-unit line, so end the line 7 to 10 units short of
+  its target.
 - An arrowhead is `markerWidth` times the stroke width long: 14 units for the
-  marker below on a 2-unit line. Make the last straight run of an arrow at
-  least twice that, 28 units, so a line shows behind the head. Leave room
-  for it when you place the parts: two boxes an arrow joins sit at least 34
-  apart. Where an arrow forks, put the fork close to its source, so each
-  branch keeps its 28.
+  marker below on a 2-unit line, 8.4 of them over the line. Make the last
+  straight run of an arrow at least 23 units, so a head's length of line
+  shows behind it. Leave room for it when you place the parts: two boxes an
+  arrow joins sit at least 34 apart. Where an arrow forks, put the fork close
+  to its source, so each branch keeps its run.
 
   ```svg
-  <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+  <marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
   ```
 
 - Dashes mean something: later, optional, or not yet. Do not use them as

@@ -13,8 +13,8 @@ svg .bl{stroke:#1d4f91}
 .ic .nofill{fill:none}
 </style>
 <defs>
-<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
-<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
 <symbol id="i-database" viewBox="0 0 48 48"><g class="ic"><path d="M9 11V37A15 5 0 0 0 39 37V11"/><ellipse cx="24" cy="11" rx="15" ry="5"/><path class="nofill" d="M9 20A15 5 0 0 0 39 20M9 28.5A15 5 0 0 0 39 28.5"/></g></symbol>
 </defs>
 <rect width="690" height="247" fill="#fff"/>
@@ -26,9 +26,9 @@ svg .bl{stroke:#1d4f91}
 <use href="#i-database" style="--box:#d5e3f6;--fg:#1d4f91" x="105" y="104" width="44" height="44"/>
 <use href="#i-database" style="--fg:#8d95a1" x="185" y="104" width="44" height="44"/>
 <text class="tb b" x="127" y="58" text-anchor="middle">write</text>
-<path class="e bl" d="M127 66V103" marker-end="url(#mb)"/>
-<path class="e" d="M108 126H66" marker-end="url(#m)"/><text class="s" x="87" y="113" text-anchor="middle">copy</text>
-<path class="e" d="M146 126H188" marker-end="url(#m)"/><text class="s" x="167" y="113" text-anchor="middle">copy</text>
+<path class="e bl" d="M127 66V98.8" marker-end="url(#mb)"/>
+<path class="e" d="M108 126H70.2" marker-end="url(#m)"/><text class="s" x="87" y="113" text-anchor="middle">copy</text>
+<path class="e" d="M146 126H183.8" marker-end="url(#m)"/><text class="s" x="167" y="113" text-anchor="middle">copy</text>
 <text class="b" x="127" y="176" text-anchor="middle">one write order</text>
 <path d="M243.5 14V184" stroke="#e6e8ec" stroke-width="1.5"/>
 <text class="b" x="360" y="26" text-anchor="middle">multi-leader</text>
@@ -36,11 +36,11 @@ svg .bl{stroke:#1d4f91}
 <use href="#i-database" style="--box:#d5e3f6;--fg:#1d4f91" x="338" y="104" width="44" height="44"/>
 <use href="#i-database" style="--fg:#8d95a1" x="418" y="104" width="44" height="44"/>
 <text class="tb b" x="280" y="58" text-anchor="middle">write</text>
-<path class="e bl" d="M280 66V103" marker-end="url(#mb)"/>
+<path class="e bl" d="M280 66V98.8" marker-end="url(#mb)"/>
 <text class="tb b" x="360" y="58" text-anchor="middle">write</text>
-<path class="e bl" d="M360 66V103" marker-end="url(#mb)"/>
-<path class="e" d="M299 126H341" marker-start="url(#m)" marker-end="url(#m)"/><text class="s" x="320" y="113" text-anchor="middle">copy</text>
-<path class="e" d="M379 126H421" marker-end="url(#m)"/><text class="s" x="400" y="113" text-anchor="middle">copy</text>
+<path class="e bl" d="M360 66V98.8" marker-end="url(#mb)"/>
+<path class="e" d="M303.2 126H336.8" marker-start="url(#m)" marker-end="url(#m)"/><text class="s" x="320" y="113" text-anchor="middle">copy</text>
+<path class="e" d="M379 126H416.8" marker-end="url(#m)"/><text class="s" x="400" y="113" text-anchor="middle">copy</text>
 <text class="ta b" x="360" y="176" text-anchor="middle">conflicts possible</text>
 <path d="M476.5 14V184" stroke="#e6e8ec" stroke-width="1.5"/>
 <text class="b" x="593" y="26" text-anchor="middle">leaderless</text>
@@ -48,9 +48,9 @@ svg .bl{stroke:#1d4f91}
 <use href="#i-database" style="--box:#d5e3f6;--fg:#1d4f91" x="571" y="104" width="44" height="44"/>
 <use href="#i-database" style="--box:#d5e3f6;--fg:#1d4f91" x="651" y="104" width="44" height="44"/>
 <text class="tb b" x="593" y="58" text-anchor="middle">write</text>
-<path class="e bl" d="M593 66V103" marker-end="url(#mb)"/>
-<path class="e bl" d="M593 72H513V103" marker-end="url(#mb)"/>
-<path class="e bl" d="M593 72H673V103" marker-end="url(#mb)"/>
+<path class="e bl" d="M593 66V98.8" marker-end="url(#mb)"/>
+<path class="e bl" d="M593 72H513V98.8" marker-end="url(#mb)"/>
+<path class="e bl" d="M593 72H673V98.8" marker-end="url(#mb)"/>
 <text class="ta b" x="593" y="176" text-anchor="middle">conflicts possible</text>
 </g>
 </g>

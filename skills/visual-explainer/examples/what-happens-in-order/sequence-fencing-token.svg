@@ -13,8 +13,8 @@ svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linej
 svg .a{stroke:#8a5a12}
 </style>
 <defs>
-<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
-<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
 </defs>
 <rect width="673" height="357" fill="#fff"/>
 <text class="claim" x="18" y="30">A fencing token lets storage reject a paused client's late write</text>
@@ -29,17 +29,17 @@ svg .a{stroke:#8a5a12}
 <text class="ta" x="74" y="183" text-anchor="end">paused</text>
 <text class="s" x="245" y="131" text-anchor="end">lease expires</text>
 
-<path class="e" d="M255 96H105" marker-end="url(#m)"/><text x="178" y="87" text-anchor="middle">token 33</text>
+<path class="e" d="M255 96H109.2" marker-end="url(#m)"/><text x="178" y="87" text-anchor="middle">token 33</text>
 <circle cx="90" cy="96" r="11" fill="#626976"/><text x="90" y="101" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">1</text>
 
-<path class="e" d="M255 160H405" marker-end="url(#m)"/><text x="332" y="151" text-anchor="middle">token 34</text>
+<path class="e" d="M255 160H400.8" marker-end="url(#m)"/><text x="332" y="151" text-anchor="middle">token 34</text>
 <circle cx="420" cy="160" r="11" fill="#626976"/><text x="420" y="165" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">2</text>
 
-<path class="e" d="M431 206H562" marker-end="url(#m)"/><text x="499" y="197" text-anchor="middle">write, token 34</text>
+<path class="e" d="M431 206H557.8" marker-end="url(#m)"/><text x="499" y="197" text-anchor="middle">write, token 34</text>
 <circle cx="420" cy="206" r="11" fill="#626976"/><text x="420" y="211" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">3</text>
 <rect x="567" y="191" width="86" height="30" rx="6" fill="#bfe3cf" stroke="#17603f" stroke-width="1.5"/><text class="tg b" x="610" y="211" text-anchor="middle">accepted</text>
 
-<path class="e a" d="M101 258H562" marker-end="url(#ma)"/><text class="ta b halo" x="178" y="249" text-anchor="middle">write, token 33</text>
+<path class="e a" d="M101 258H557.8" marker-end="url(#ma)"/><text class="ta b halo" x="178" y="249" text-anchor="middle">write, token 33</text>
 <circle cx="90" cy="258" r="11" fill="#8a5a12"/><text x="90" y="263" text-anchor="middle" style="fill:#fff;font-size:13px;font-weight:650">4</text>
 <rect x="567" y="243" width="86" height="30" rx="6" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2.5"/><text class="ta b" x="610" y="263" text-anchor="middle">rejected</text>
 <text class="ta b" x="610" y="300" text-anchor="middle">33 &lt; 34</text>

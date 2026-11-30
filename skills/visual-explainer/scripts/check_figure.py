@@ -8,9 +8,9 @@
     uv run --script check_figure.py FILE.svg|FILE.html [--width 900] [--shot OUT.png] [--zoom 3]
 
 In an SVG it reports text that is cut off, overlaps other text, renders under
-12px, or is wider than the box it sits in, an arrow whose last straight run is
-too short to show a line behind its head, and a drawing cut off by its
-container. In the HTML around it, it reports text under 12px, content hidden by
+12px, or is wider than the box it sits in; an arrowhead with less than its own
+length of line behind it, or with its line showing past its tip; and a drawing
+cut off by its container. In the HTML around it, it reports text under 12px, content hidden by
 a clipping box, and a page that scrolls sideways. The last line counts the
 label words in the drawings: words that hold a letter, so numbers and ticks do
 not count. For a page it also counts the words outside the drawings, leaving
@@ -68,16 +68,28 @@ for(const svg of document.querySelectorAll("svg")){
     const mark=left>2&&right>2&&Math.abs(left-right)>4;  // a highlight behind part of a line is not the text's box
     if(box&&!mark&&o.r.width>box.width-4) out.push(`text ${q(o.s)} is ${Math.round(o.r.width)}px wide in a box ${Math.round(box.width)}px wide`);
   }
-  for(const el of svg.querySelectorAll("path,line,polyline")){  // an arrowhead longer than the arrow's last straight run hides its shaft
-    const ref=(getComputedStyle(el).markerEnd||"").match(/#([^"')]+)/), mk=ref&&document.getElementById(ref[1]);
-    if(!mk||!el.getTotalLength) continue;
-    const width=parseFloat(getComputedStyle(el).strokeWidth)||1, head=parseFloat(mk.getAttribute("markerWidth")||3)*(mk.getAttribute("markerUnits")==="userSpaceOnUse"?1:width);
-    const total=el.getTotalLength(); if(total<1) continue;
-    const E=el.getPointAtLength(total), A=el.getPointAtLength(Math.max(0,total-1)), ux=(E.x-A.x)||0, uy=(E.y-A.y)||0, n=Math.hypot(ux,uy)||1;
-    let run=total;
-    for(let d=1;d<=total;d++){const Q=el.getPointAtLength(total-d);
-      if(Math.abs((E.x-Q.x)*uy/n-(E.y-Q.y)*ux/n)>0.5){run=d-1;break;}}
-    if(run<2*head) out.push(`the arrow ending at ${Math.round(E.x)},${Math.round(E.y)} has a last straight run of ${Math.round(run)} units, under twice its ${px(head)}-unit head, so the head hides its line; lengthen the last segment to ${Math.ceil(2*head)} or more`);
+  for(const el of svg.querySelectorAll("path,line,polyline")){  // each arrowhead must show a line behind it and cover the line's end
+    if(!el.getTotalLength) continue;
+    const cs=getComputedStyle(el), sw=parseFloat(cs.strokeWidth)||1, total=el.getTotalLength(); if(total<1) continue;
+    for(const [prop,atEnd] of [["markerEnd",true],["markerStart",false]]){
+      const ref=(cs[prop]||"").match(/#([^"')]+)/), mk=ref&&document.getElementById(ref[1]), shape=mk&&mk.querySelector("path,polygon");
+      if(!shape) continue;
+      const nums=(shape.getAttribute("d")||shape.getAttribute("points")||"").match(/-?\d*\.?\d+/g)||[], xs=nums.filter((_,i)=>i%2===0).map(Number), ys=nums.filter((_,i)=>i%2).map(Number);
+      if(xs.length<3) continue;
+      const vb=(mk.getAttribute("viewBox")||"0 0 3 3").split(/[\s,]+/).map(Number), s=parseFloat(mk.getAttribute("markerWidth")||3)*(mk.getAttribute("markerUnits")==="userSpaceOnUse"?1:sw)/vb[2];
+      const tip=Math.max(...xs), base=Math.min(...xs), half=(Math.max(...ys)-Math.min(...ys))/2*s, len=(tip-base)*s, refX=parseFloat(mk.getAttribute("refX")||0);
+      const ahead=(tip-refX)*s, inside=(refX-base)*s, cap=cs.strokeLinecap==="butt"?0:sw/2;
+      const at=d=>el.getPointAtLength(atEnd?total-d:d), E=at(0), A=at(1), ux=(E.x-A.x)||0, uy=(E.y-A.y)||0, n=Math.hypot(ux,uy)||1;
+      const where=`the arrow${atEnd?"":"'s start"} at ${Math.round(E.x)},${Math.round(E.y)}`;
+      if(half*(ahead-cap)/len<sw/2*1.1){
+        const need=cap+1.1*(sw/2)*len/half;
+        out.push(`${where} shows its line past the tip of its head: the line ends ${px(ahead)} units behind the tip, where the head is narrower than the line; set refX on #${ref[1]} to ${Math.floor((tip-need/s)*2)/2} or less, and end the line that much further from its target`);
+      }
+      let run=total;
+      for(let d=1;d<=total;d++){const Q=at(d);
+        if(Math.abs((E.x-Q.x)*uy/n-(E.y-Q.y)*ux/n)>0.5){run=d-1;break;}}
+      if(run-inside<len) out.push(`${where} shows ${Math.max(0,Math.round(run-inside))} units of line behind its ${px(len)}-unit head; make its last straight run ${Math.ceil(inside+len)} or more`);
+    }
   }
   for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i].r,b=T[j].r;
     if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>2&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>4) out.push(`text ${q(T[i].s)} overlaps text ${q(T[j].s)}`);}

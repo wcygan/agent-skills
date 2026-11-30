@@ -11,14 +11,14 @@ svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linej
 svg .bl{stroke:#1d4f91}
 </style>
 <defs>
-<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
-<marker id="mb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="mb" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#1d4f91"/></marker>
 </defs>
 <rect width="694" height="234" fill="#fff"/>
 <text class="claim" x="18" y="30">A commit log only appends, and each reader keeps its own position</text>
 <g class="drawing" data-box="17 -13 686 188" transform="translate(-13 55)">
 <g transform="translate(9 0)">
-<defs><marker id="mv76" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#5b3a8c"/></marker></defs>
+<defs><marker id="mv76" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#5b3a8c"/></marker></defs>
 <text class="s" x="68" y="85" text-anchor="end">offset</text>
 <rect class="node" x="80" y="60" width="60" height="40"/><text x="110" y="85" text-anchor="middle">0</text>
 <rect class="node" x="140" y="60" width="60" height="40"/><text x="170" y="85" text-anchor="middle">1</text>
@@ -31,11 +31,11 @@ svg .bl{stroke:#1d4f91}
 <rect class="node" x="560" y="60" width="60" height="40"/><text x="590" y="85" text-anchor="middle">8</text>
 <path d="M620 60H680V100H620" fill="none" stroke="#8d95a1" stroke-width="1.5" stroke-dasharray="5 5"/><text class="s" x="650" y="85" text-anchor="middle">9</text>
 <text class="b" x="650" y="16" text-anchor="middle">append</text>
-<path class="e" d="M650 24V54" marker-end="url(#m)"/>
+<path class="e" d="M650 24V49.8" marker-end="url(#m)"/>
 <text class="s" x="68" y="158" text-anchor="end">readers</text>
-<path class="e bl" d="M290 136V106" marker-end="url(#mb)"/>
+<path class="e bl" d="M290 136V110.2" marker-end="url(#mb)"/>
 <text class="tb b" x="290" y="158" text-anchor="middle">billing · at 3</text>
-<path class="e" style="stroke:#5b3a8c" d="M530 136V106" marker-end="url(#mv76)"/>
+<path class="e" style="stroke:#5b3a8c" d="M530 136V110.2" marker-end="url(#mv76)"/>
 <text class="b" x="530" y="158" text-anchor="middle" style="fill:#5b3a8c">search · at 7</text>
 </g>
 </g>

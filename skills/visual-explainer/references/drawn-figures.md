@@ -50,6 +50,9 @@ for them in your render.
   column.
 - An arrowhead that pokes into its target. End the line a few units short.
 - An arrowhead with no line behind it, because the arrow's last straight run
-  is shorter than about twice the head. Forked arrows lose it first: the
-  heads float beside the fork's trunk. The check reports it.
+  is too short for the head. Forked arrows lose it first: the heads float
+  beside the fork's trunk. The check reports it.
+- A line that shows past the tip of its arrowhead, because the marker's
+  `refX` puts the line's end where the head is narrower than the line. It
+  shows at twice size and on a thick line. The check reports it.
 - Text that renders under 12px at the width it will be read.

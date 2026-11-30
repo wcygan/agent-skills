@@ -13,8 +13,8 @@ svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linej
 svg .a{stroke:#8a5a12}
 </style>
 <defs>
-<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
-<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
 </defs>
 <rect width="637" height="329" fill="#fff"/>
 <text class="claim" x="18" y="30">Every read and write goes through a page in memory</text>
@@ -39,13 +39,13 @@ svg .a{stroke:#8a5a12}
 <rect x="382" y="86" width="36" height="36" rx="5" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2"/>
 <rect x="482" y="86" width="36" height="36" rx="5" fill="#fff" stroke="#8d95a1" stroke-width="1.5"/>
 <rect x="582" y="86" width="36" height="36" rx="5" fill="#d5e3f6" stroke="#1d4f91" stroke-width="2"/>
-<text x="200" y="30" text-anchor="middle">read</text><path class="e" d="M200 40V80" marker-end="url(#m)"/>
-<text x="400" y="30" text-anchor="middle">read</text><path class="e" d="M400 40V80" marker-end="url(#m)"/>
-<text x="600" y="30" text-anchor="middle">write</text><path class="e" d="M600 40V80" marker-end="url(#m)"/>
+<text x="200" y="30" text-anchor="middle">read</text><path class="e" d="M200 40V75.8" marker-end="url(#m)"/>
+<text x="400" y="30" text-anchor="middle">read</text><path class="e" d="M400 40V75.8" marker-end="url(#m)"/>
+<text x="600" y="30" text-anchor="middle">write</text><path class="e" d="M600 40V75.8" marker-end="url(#m)"/>
 <text class="tg b" x="227" y="109">hit</text>
-<path class="e a" d="M400 215V128" marker-end="url(#ma)"/><text class="ta b" x="388" y="176" text-anchor="end">miss: read 16 KB</text>
+<path class="e a" d="M400 215V132.2" marker-end="url(#ma)"/><text class="ta b" x="388" y="176" text-anchor="end">miss: read 16 KB</text>
 <text class="tb b" x="627" y="109">dirty</text>
-<path class="e" d="M600 127V214" stroke-dasharray="5 6" marker-end="url(#m)"/><text class="s" x="588" y="176" text-anchor="end">flush later</text>
+<path class="e" d="M600 127V209.8" stroke-dasharray="5 6" marker-end="url(#m)"/><text class="s" x="588" y="176" text-anchor="end">flush later</text>
 </g>
 </g>
 </svg>

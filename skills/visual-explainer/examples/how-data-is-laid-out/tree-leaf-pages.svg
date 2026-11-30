@@ -9,7 +9,7 @@ svg .node{fill:#f4f5f7;stroke:#c9ced6;stroke-width:1.5}
 svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 <defs>
-<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
+<marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
 </defs>
 <rect width="653" height="262" fill="#fff"/>
 <text class="claim" x="18" y="30">The table is a tree, and the primary key's leaves hold the rows</text>
@@ -19,8 +19,8 @@ svg .e{fill:none;stroke:#8d95a1;stroke-width:2;stroke-linecap:round;stroke-linej
 <path d="M312 64 150 120M360 64V120M408 64 570 120" stroke="#8d95a1" stroke-width="1.5" fill="none"/>
 <rect class="node" x="300" y="24" width="120" height="40" rx="6"/><path d="M360 24V64" stroke="#c9ced6" stroke-width="1.5"/>
 <text x="330" y="49" text-anchor="middle">3</text><text x="390" y="49" text-anchor="middle">5</text>
-<path class="e" d="M232 154H278" marker-start="url(#m)" marker-end="url(#m)"/>
-<path class="e" d="M442 154H488" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="e" d="M236.2 154H273.8" marker-start="url(#m)" marker-end="url(#m)"/>
+<path class="e" d="M446.2 154H483.8" marker-start="url(#m)" marker-end="url(#m)"/>
 <text class="b" x="63" y="159" text-anchor="end">rows</text>
 <rect class="node" x="75" y="120" width="150" height="68" rx="6"/>
 <rect x="83" y="128" width="134" height="24" rx="4" fill="#d5e3f6" stroke="#1d4f91" stroke-width="1.5"/><text class="b" x="103" y="145" text-anchor="middle">1</text><text x="127" y="145">Mia</text>

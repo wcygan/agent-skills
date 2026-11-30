@@ -27,7 +27,7 @@
   },
   "schema": 1,
   "skills": {
-    "brief": "c3057f7c83bc3801119b6fc8cfc9701126517073e86579fbd6fbea48432458cd",
+    "brief": "70f2f8375e1f56e68b7247847ee4c8cebdd40168e0c17a7103edb57b95696af5",
     "design-loop": "37b7d1677818df097e50d0a93035ae4b7d305cdd62370a41669ab7dda3436c36",
     "just": "099862326e38e3b63aaaa92b65b84af347a37b1af26fb6b3e800719412b71814",
     "mysql": "2909b5b8ce94a25bc664de3c762577980f2db3e37d8deaf115c7fe35868ffc66",
@@ -39,7 +39,7 @@
     "uv-python": "eccca7b1072a268c9d843b828e9d44ab4d9c7dc7bc5711d4181b6923b2bce74a",
     "verification-skill": "30505a6f3e04c7d787cb1afd80aeb211ec6aeba2930346eab87be59b98d64617",
     "verify-behavior": "2825d4956290a2c4a886a46cead3a5346901313a4c3c8784c8e78c700f96db80",
-    "visual-explainer": "215aac817b97305106cf9570e84bf4acb4272a96dc80bf571a633c96370fc1aa",
+    "visual-explainer": "7867591da7778e673f079dc4bfc31ca849aac47bafc6339fc1f40aa62ddf362e",
     "wcygan-experiment": "111abe45f4e9a279b42f2f15480d92d98bf119d39870e403a65d070cdafa0156",
     "wcygan-mode": "8453f61e71ca2dc7054cdb11f06e51812adf807c2aa1c405daf662850f73bea4",
     "write-clearly": "bccd776686823c72c0c6f8020ed45161aca5e17d99979e05396a5aff98a6b5a4"

@@ -197,25 +197,31 @@ class VisualExampleTests(unittest.TestCase):
 
 
 class ArrowCheckTests(unittest.TestCase):
-    """The figure check reports an arrow whose head hides its line, as a forked arrow with short branches does."""
+    """The figure check reports an arrowhead that hides its line, and a line that shows past its arrowhead's tip."""
 
-    def test_a_short_last_run_is_reported_and_a_long_one_is_not(self) -> None:
+    def findings(self, ref: str, *paths: str) -> list[str]:
         spec = importlib.util.spec_from_file_location("check_figure", SKILL / "scripts/check_figure.py")
         check = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(check)
         if not check.browser():
             self.skipTest("no Chrome, Chromium, or Edge on this machine")
-        head = '<marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1.3 10 5 0 8.7z"/></marker>'
-        figure = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300" height="120"><defs>' + head + '</defs>'
-                  '<path d="M20 60H40V20H47" fill="none" stroke="#8d95a1" stroke-width="2" marker-end="url(#m)"/>'
-                  '<path d="M20 100H60V80H120" fill="none" stroke="#8d95a1" stroke-width="2" marker-end="url(#m)"/></svg>')
+        head = (f'<marker id="m" viewBox="0 0 10 10" refX="{ref}" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
+                '<path d="M0 1.3 10 5 0 8.7z"/></marker>')
+        lines = "".join(f'<path d="{d}" fill="none" stroke="#8d95a1" stroke-width="2" stroke-linecap="round" marker-end="url(#m)"/>' for d in paths)
+        figure = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 120" width="300" height="120"><defs>{head}</defs>{lines}</svg>'
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "arrows.svg"
             path.write_text(figure, encoding="utf-8")
-            found = [finding for finding in check.inspect(str(path))["findings"] if "arrow" in finding]
-        self.assertEqual(found, ["the arrow ending at 47,20 has a last straight run of 7 units, under twice its 14-unit head, "
-                                 "so the head hides its line; lengthen the last segment to 28 or more"])
+            return [finding for finding in check.inspect(str(path))["findings"] if "arrow" in finding]
 
+    def test_a_short_last_run_is_reported_and_a_long_one_is_not(self) -> None:
+        self.assertEqual(self.findings("6", "M20 60H40V20H47", "M20 100H60V80H120"),
+                         ["the arrow at 47,20 shows 0 units of line behind its 14-unit head; make its last straight run 23 or more"])
+
+    def test_a_line_that_ends_near_the_tip_is_reported(self) -> None:
+        self.assertEqual(self.findings("9", "M20 100H60V80H120"),
+                         ["the arrow at 120,80 shows its line past the tip of its head: the line ends 1.4 units behind the tip, "
+                          "where the head is narrower than the line; set refX on #m to 7 or less, and end the line that much further from its target"])
 
 if __name__ == "__main__":
     unittest.main()

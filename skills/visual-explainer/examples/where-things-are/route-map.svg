@@ -9,7 +9,7 @@ svg .ta{fill:#8a5a12}
 svg .tb{fill:#1d4f91}
 </style>
 <defs>
-<marker id="ma" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
+<marker id="ma" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8a5a12"/></marker>
 </defs>
 <rect width="636" height="324" fill="#fff"/>
 <text class="claim" x="18" y="30">North Bank is 1 km from the bakery, but 4.3 km by road</text>
@@ -20,7 +20,7 @@ svg .tb{fill:#1d4f91}
 <text class="s tb" x="44" y="140.8">river</text>
 <path d="M200 220V70" fill="none" stroke="#8d95a1" stroke-width="2" stroke-dasharray="2 6" stroke-linecap="round"/>
 <rect x="470" y="94.8" width="20" height="44" rx="4" fill="#fff" stroke="#c9ced6" stroke-width="1.5"/>
-<path d="M210 230H466Q480 230 480 216V74Q480 60 466 60H216" fill="none" stroke="#8a5a12" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ma)"/>
+<path d="M210 230H466Q480 230 480 216V74Q480 60 466 60H223.3" fill="none" stroke="#8a5a12" stroke-width="3.5" stroke-linecap="round" marker-end="url(#ma)"/>
 <circle cx="200" cy="230" r="7" fill="#1b1d21"/><text class="b" x="200" y="254" text-anchor="middle">bakery</text>
 <circle cx="200" cy="60" r="6" fill="#fff" stroke="#8a5a12" stroke-width="2.5"/><text class="b" x="200" y="42" text-anchor="middle">North Bank</text>
 <text class="s" x="500" y="121.3">the only bridge</text>
