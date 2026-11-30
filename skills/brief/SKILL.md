@@ -71,7 +71,8 @@ sentence.
   next. Word a mismatch as what happens, not as a grade of the account.
 
 Aim for under about 280 words in view outside the drawings, of which the
-heading, summary, and key points take about 90. Slot names and
+heading, summary, and key points take about 90. Each slot of the subject's
+own adds about 30. Slot names and
 sources are part of that count, and what a closed disclosure holds is not. A
 slot with many sourced facts keeps the few that matter in view and puts the
 rest in a disclosure. When you are still over, move a mark into a disclosure
