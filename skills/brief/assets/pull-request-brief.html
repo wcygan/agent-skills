@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- A finished brief of a pull request, to start from. The change it describes is made up.
      Replace every word, number, link, and figure. For another subject, keep the styles and the parts,
-     and use that subject's slots. -->
+     and use that subject's slots. It draws two figures; draw as many as your subject needs, and chart the numbers
+     a subject gives, as the Size slot does. Each figure opens with a lead-in that says why it is there. -->
 <title>acme/storage#412 · The client sends a timed-out part again instead of failing the upload</title>
 <style>
 :root{color-scheme:light;--ink:#1b1d21;--quiet:#626976;--line:#8d95a1;--edge:#c9ced6;--rule:#e6e8ec;--wash:#f4f5f7;--good:#17603f;--warn:#8a5a12;--warn-wash:#fbf5ea;--link:#1d4f91}
@@ -20,6 +21,8 @@ h1{margin:0;font-size:34px;line-height:1.15;font-weight:680;letter-spacing:-0.02
 .summary{margin:24px 0 0;max-width:34em;font-size:20px;line-height:1.5}
 .summary code{font-size:.88em}
 section{margin-top:64px}
+/* A lead-in under a figure's heading: why the figure is here, never what it shows. */
+.lead{margin:0 0 20px}
 h2{margin:0 0 16px;font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-0.01em}
 .slot{display:block;margin-bottom:6px;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
 figure{margin:0;overflow-x:auto}
@@ -83,25 +86,26 @@ footer code{font-size:13px}
 <h2><span class="slot">Key points</span></h2>
 <ul class="marks">
 <li><span>Users reported restarting large uploads after one timeout.</span><a class="src" href="https://github.com/acme/storage/issues/388">#388</a></li>
-<li><span>The client does not resend a part the server already stored.</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R71">test_upload.py:71</a></li>
+<li><span>A refused connection still fails the upload at once.</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R91">upload.py:91</a></li>
 </ul>
 </section>
 
 <section>
 <h2><span class="slot">Figure</span>The same timeout before and after the change</h2>
+<p class="lead">The change adds one step to the path a part takes when the network stalls. The rest of the path is the same, which is what a reviewer checks first.</p>
 <figure>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-label="The same upload drawn before and after the change. Before, the client sends part 2, the network times out, and the upload fails. After, the client sends the part again, up to three tries, and the upload completes.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-label="The same upload drawn before and after the change. Before, the client sends part 3, the network times out, and the upload fails. After, the client sends the part again, up to three tries, and the upload completes.">
 <title>The client sends a timed-out part again instead of failing the upload</title>
 <rect width="720" height="226" fill="#fff"/>
 <path d="M20 108H700" stroke="#e6e8ec"/>
 <path class="e" d="M144 56H167.8" marker-end="url(#m)"/><path class="e" d="M284 56H307.8" marker-end="url(#m)"/>
 <path class="e" d="M144 170H167.8" marker-end="url(#m)"/><path class="e" d="M284 170H307.8" marker-end="url(#m)"/><path class="e g" d="M464 170H487.8" marker-end="url(#mg)"/>
 <text class="s" x="20" y="24">before</text>
-<rect class="node" x="20" y="36" width="120" height="40" rx="8"/><text x="80" y="62" text-anchor="middle">sends part 2</text>
+<rect class="node" x="20" y="36" width="120" height="40" rx="8"/><text x="80" y="62" text-anchor="middle">sends part 3</text>
 <rect class="node" x="180" y="36" width="100" height="40" rx="8"/><text x="230" y="62" text-anchor="middle">times out</text>
 <rect x="320" y="36" width="140" height="40" rx="8" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2"/><text class="b ta" x="390" y="62" text-anchor="middle">upload fails</text>
 <text class="s" x="20" y="138">after</text>
-<rect class="node" x="20" y="150" width="120" height="40" rx="8"/><text x="80" y="176" text-anchor="middle">sends part 2</text>
+<rect class="node" x="20" y="150" width="120" height="40" rx="8"/><text x="80" y="176" text-anchor="middle">sends part 3</text>
 <rect class="node" x="180" y="150" width="100" height="40" rx="8"/><text x="230" y="176" text-anchor="middle">times out</text>
 <rect x="320" y="150" width="140" height="40" rx="8" fill="#bfe3cf" stroke="#17603f" stroke-width="2"/><text class="b tg" x="390" y="176" text-anchor="middle">sends it again</text>
 <text class="s" x="390" y="212" text-anchor="middle">3 tries, 1 s then 2 s apart</text>
@@ -119,6 +123,37 @@ footer code{font-size:13px}
 </section>
 
 <section>
+<h2><span class="slot">Figure</span>Where the user sent three parts again, the client now sends one</h2>
+<p class="lead">The cost of a timeout is the work done twice. An upload of four parts that stalls on the third shows how much the change saves.</p>
+<figure>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 136" width="720" height="136" role="img" aria-label="An upload of four parts, drawn before and after the change. Part 3 times out. Before, parts 1, 2, and 3 are sent again. After, only part 3 is sent again.">
+<title>Where the user sent three parts again, the client now sends one</title>
+<rect width="720" height="136" fill="#fff"/>
+<text class="s" x="411" y="20" text-anchor="middle">times out</text>
+<text class="s" x="20" y="55">before</text>
+<rect x="90" y="32" width="122" height="36" rx="8" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2"/><text class="ta" x="151" y="55" text-anchor="middle">part 1</text>
+<rect x="220" y="32" width="122" height="36" rx="8" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2"/><text class="ta" x="281" y="55" text-anchor="middle">part 2</text>
+<rect x="350" y="32" width="122" height="36" rx="8" fill="#f1dfc0" stroke="#8a5a12" stroke-width="2"/><text class="ta" x="411" y="55" text-anchor="middle">part 3</text>
+<rect class="node" x="480" y="32" width="122" height="36" rx="8"/><text x="541" y="55" text-anchor="middle">part 4</text>
+<text class="s ta" x="616" y="55">3 sent again</text>
+<text class="s" x="20" y="107">after</text>
+<rect class="node" x="90" y="84" width="122" height="36" rx="8"/><text x="151" y="107" text-anchor="middle">part 1</text>
+<rect class="node" x="220" y="84" width="122" height="36" rx="8"/><text x="281" y="107" text-anchor="middle">part 2</text>
+<rect x="350" y="84" width="122" height="36" rx="8" fill="#bfe3cf" stroke="#17603f" stroke-width="2"/><text class="tg" x="411" y="107" text-anchor="middle">part 3</text>
+<rect class="node" x="480" y="84" width="122" height="36" rx="8"/><text x="541" y="107" text-anchor="middle">part 4</text>
+<text class="s tg" x="616" y="107">1 sent again</text>
+</svg>
+</figure>
+<details>
+<summary>The lines behind it</summary>
+<ul class="files">
+<li><span>The list of stored parts that the client keeps between tries</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R104">upload.py:104</a></li>
+<li><span>The test that counts the parts the client sends</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R71">test_upload.py:71</a></li>
+</ul>
+</details>
+</section>
+
+<section>
 <h2><span class="slot">Surface</span>Callers get one new setting and one new error</h2>
 <ul class="marks">
 <li class="add"><span><code>max_attempts</code>, default 3</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18">config.py:18</a></li>
@@ -129,7 +164,7 @@ footer code{font-size:13px}
 <section>
 <h2><span class="slot">Size</span>53% of the 257 changed lines are tests</h2>
 <!-- The script drew this figure. It sets its type with style attributes, so it keeps its look in any page.
-     A figure you draw uses the page's classes, as the header's figure does. -->
+     A figure you draw uses the page's classes, as the two above do. -->
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img" aria-label="Changed lines by file, on one scale, grouped by kind. code 93 lines in 3 files; tests 136 lines in 2 files; docs 28 lines in 2 files.">
 <title>53% of the 257 changed lines are tests</title>

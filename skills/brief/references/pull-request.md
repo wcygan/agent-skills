@@ -47,8 +47,8 @@ next, and wants to know what it does without trusting its description.
 | Header | What does this do? | A line with the target, the author, the state (open, draft, merged with its date, or closed), and the head commit. The claim as the page's heading. |
 | Summary | What changes, why, and is it ready? | Two or three sentences: what goes wrong or is missing today, what behaves differently once this merges, and what the reviewer should know first, such as an untested path or a missing review. When nothing states a reason, say "No reason given". |
 | Key points | What supports that? | At most three marks: the reason with its source (a linked issue, the description, a comment on the pull request, or a comment in the diff), and the limits of the new behavior with their lines. What was run and reviewed goes under Checks. |
-| Figure | What does it look like? | The change drawn before and after in the same layout, as [the entrypoint](../SKILL.md#draw-the-figure) describes, under a heading that names what is drawn, and a disclosure that links the lines behind the drawing. |
-| Surface | What will a caller, a user, or an operator notice? | A mark for each thing added, changed, or removed where others can see it: a setting, a flag, an endpoint, an error, a schema, a dependency, a file or record that an earlier version wrote. Drop the slot when the figure already shows all of it. |
+| Figure | What does it look like? | First the change drawn before and after in the same layout, as [the entrypoint](../SKILL.md#draw-the-figures) describes, under a heading that names what is drawn, and a disclosure that links the lines behind the drawing. Then a figure for each further thing the reviewer would have to rebuild from the diff. |
+| Surface | What will a caller, a user, or an operator notice? | A mark for each thing added, changed, or removed where others can see it: a setting, a flag, an endpoint, an error, a schema, a dependency, a file or record that an earlier version wrote. Drop the slot when the figures already show all of it. |
 | Size | How big is it, and where is the bulk? | `size.svg`, pasted as it is, under its own title as the heading. Put the full file list in a disclosure. |
 | Caveats | What should I keep in mind before I approve it? | At most three marks: a check that failed or was skipped and matters, a changed branch with no test, no review, nothing run against a real system, a change the description does not mention, or a claim the description makes that the diff does not show. |
 | Read next | Where should my attention go? | At most three places in the diff, each with the question it raises. |
@@ -60,8 +60,15 @@ next, and wants to know what it does without trusting its description.
   with no before, draw where it sits among the parts that exist and mark it.
   For a refactor, say in the claim that nothing behaves differently, and draw
   what moved.
-- Add one more figure when the mechanism needs it, such as the order of calls
-  across services. Give it its own slot under the header's.
+- Draw a further figure for each thing the first leaves the reviewer to work
+  out: the order of calls across services, a state that gains a transition,
+  a schema's tables before and after, the steps of a rollout, how much work
+  the change saves or adds. When the change comes with measurements, such as
+  a benchmark, a test count, or a size before and after, chart them. Each is
+  its own section labelled Figure, after the first and before Surface. A
+  change to one function may need none.
+- A figure's lead-in says what the reviewer would otherwise have to work out
+  from the diff, and why it matters to the review.
 - Link a line of the diff with the file's `link` from `facts.json` followed by
   the line's anchor from `diff.txt`. Link any other line, in a changed file
   or not, with `blob_at_head` or `blob_at_base`, the path, and `#L` with the

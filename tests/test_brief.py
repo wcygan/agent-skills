@@ -251,7 +251,9 @@ class BriefPageTests(unittest.TestCase):
         self.assertEqual(named[-1], "Footer")
         self.assertEqual(named[1:4], ["Summary", "Key points", "Figure"])
         self.assertEqual(named[-4:], ["Caveats", "Read next", "Checks", "Footer"])
-        self.assertEqual(re.findall(r'<span class="slot">([^<]+)</span>', self.PAGE), named[2:-2])
+        labels = re.findall(r'<span class="slot">([^<]+)</span>', self.PAGE)
+        self.assertEqual([label for index, label in enumerate(labels) if labels[index - 1:index] != [label]], named[2:-2])
+        self.assertEqual([label for label in set(labels) if labels.count(label) > 1], ["Figure"])
 
     def test_the_example_keeps_its_checks_closed_below_everything_in_view(self):
         checks = self.PAGE.index("<summary>How this brief was checked</summary>")
@@ -309,13 +311,54 @@ class BriefPageTests(unittest.TestCase):
                 self.assertIn(named, section)
                 self.assertTrue((writing / named).is_file())
 
-    def test_the_example_figure_is_a_drawing_and_not_a_table_of_words(self):
-        start = self.PAGE.index('<span class="slot">Figure</span>')
-        figure = self.PAGE[start:self.PAGE.index("</svg>", start)]
-        words = [w for text in re.findall(r"<text[^>]*>(.*?)</text>", figure, re.S)
-                 for w in re.sub(r"<[^>]+>", " ", text).split() if re.search(r"[A-Za-z]", w)]
-        self.assertLessEqual(len(words), 30)
-        self.assertGreaterEqual(len(re.findall(r"<(?:rect|path|circle)\b", figure)), 8)
+    def test_each_example_figure_is_a_drawing_and_not_a_table_of_words(self):
+        figures = self.PAGE.split('<span class="slot">Figure</span>')[1:]
+        self.assertGreaterEqual(len(figures), 2, "the example shows that a brief may draw more than one figure")
+        headings = [figure.split("</h2>", 1)[0] for figure in figures]
+        self.assertEqual(len(set(headings)), len(headings), "each figure answers its own question")
+        for heading, figure in zip(headings, figures):
+            with self.subTest(figure=heading):
+                drawing = figure[:figure.index("</svg>")]
+                words = [w for text in re.findall(r"<text[^>]*>(.*?)</text>", drawing, re.S)
+                         for w in re.sub(r"<[^>]+>", " ", text).split() if re.search(r"[A-Za-z]", w)]
+                self.assertLessEqual(len(words), 30)
+                self.assertGreaterEqual(len(re.findall(r"<(?:rect|path|circle)\b", drawing)), 8)
+                self.assertIn("<details>", figure.split("</section>", 1)[0])
+                lead = re.search(r'</h2>\s*<p class="lead">(.*?)</p>\s*<figure>', figure, re.S)
+                self.assertIsNotNone(lead, "a lead-in sits between the heading and the drawing")
+                said = re.sub(r"<[^>]+>", "", lead.group(1))
+                self.assertLessEqual(len(said.split()), 35)
+                self.assertLessEqual(len(re.findall(r"[.?](?:\s|$)", said)), 2)
+
+    def test_the_author_decides_how_many_figures_to_draw(self):
+        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        (row,) = re.findall(r"^\| Figure \|.*$", entry, re.M)
+        self.assertIn("You decide how many", row)
+        self.assertIn("at least one", row)
+        self.assertIn("lead-in", row)
+        self.assertIn("\n## Draw the figures\n", entry)
+        for reference in sorted((SKILL / "references").glob("*.md")):
+            with self.subTest(reference=reference.name):
+                text = reference.read_text(encoding="utf-8")
+                (row,) = re.findall(r"^\| Figure \|.*$", text, re.M)
+                self.assertRegex(row, r"Then a figure for each further thing")
+                for anchor in re.findall(r"\]\(\.\./SKILL\.md#([a-z-]+)\)", text):
+                    self.assertIn(f"\n## {anchor.replace('-', ' ').capitalize()}\n", entry)
+
+    def test_the_skill_asks_for_a_lead_in_and_a_chart_of_the_numbers(self):
+        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        drawing = entry.split("## Draw the figures", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("**A lead-in before each drawing.**", drawing)
+        self.assertIn("**Chart what the subject measures.**", drawing)
+        reading = entry.split("## Brief a new subject", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Keep every number", reading)
+        self.assertIn("`p.lead`", entry)
+        self.assertIn(".lead{", self.PAGE)
+        for reference in sorted((SKILL / "references").glob("*.md")):
+            with self.subTest(reference=reference.name):
+                text = reference.read_text(encoding="utf-8")
+                self.assertIn("lead-in", text)
+                self.assertIn("chart", text)
 
     def test_a_document_brief_keeps_the_frame_and_adds_no_slots(self):
         frame = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## The frame", 1)[1].split("\n## ", 1)[0]
