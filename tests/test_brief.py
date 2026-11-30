@@ -249,7 +249,30 @@ class BriefPageTests(unittest.TestCase):
         named = re.findall(r"^\| ([A-Z][a-z ]+) \|", table, re.M)
         self.assertEqual(named[0], "Header")
         self.assertEqual(named[-1], "Footer")
-        self.assertEqual(re.findall(r'<span class="slot">([^<]+)</span>', self.PAGE), named[1:-1])
+        self.assertEqual(named[1:4], ["Summary", "Key points", "Figure"])
+        self.assertEqual(named[-4:], ["Caveats", "Read next", "Checks", "Footer"])
+        self.assertEqual(re.findall(r'<span class="slot">([^<]+)</span>', self.PAGE), named[2:-2])
+
+    def test_the_example_keeps_its_checks_closed_below_everything_in_view(self):
+        checks = self.PAGE.index("<summary>How this brief was checked</summary>")
+        self.assertLess(self.PAGE.rindex('<span class="slot">'), checks)
+        self.assertLess(checks, self.PAGE.index("<footer>"))
+        self.assertNotIn("<details open", self.PAGE)
+        for name in ("Caveats", "Read next"):
+            start = self.PAGE.index(f'<span class="slot">{name}</span>')
+            items = re.findall(r"<li", self.PAGE[start:self.PAGE.index("</section>", start)])
+            self.assertTrue(1 <= len(items) <= 3, name)
+
+    def test_the_example_opens_with_a_summary_and_key_points_before_its_figure(self):
+        summary = self.PAGE.index('<p class="summary">')
+        key = self.PAGE.index('<span class="slot">Key points</span>')
+        self.assertLess(self.PAGE.index("<h1>"), summary)
+        self.assertLess(summary, key)
+        self.assertLess(key, self.PAGE.index("<figure>"))
+        text = re.sub(r"<[^>]+>", "", self.PAGE[summary:self.PAGE.index("</p>", summary)])
+        self.assertLessEqual(len(text.split()), 50)
+        points = re.findall(r"<li", self.PAGE[key:self.PAGE.index("</ul>", key)])
+        self.assertTrue(1 <= len(points) <= 3)
 
     def test_the_skill_links_only_to_what_it_ships(self):
         for source in [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))]:
@@ -269,13 +292,38 @@ class BriefPageTests(unittest.TestCase):
 
     def test_a_worked_subject_keeps_the_frame_and_names_what_it_adds(self):
         frame = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## The frame", 1)[1].split("\n## ", 1)[0]
-        shared = [name for name in re.findall(r"^\| ([A-Z][a-z ]+) \|", frame, re.M) if name not in ("Slot", "Account")]
+        shared = [name for name in re.findall(r"^\| ([A-Z][a-z ]+) \|", frame, re.M) if name != "Slot"]
         reference = (SKILL / "references/pull-request.md").read_text(encoding="utf-8")
         named = re.findall(r"^\| ([A-Z][a-z ]+) \|", reference.split("| Slot |", 1)[1].split("\n\n", 1)[0], re.M)
-        self.assertEqual(shared, ["Header", "Proof", "Read first", "Not checked", "Footer"])
+        self.assertEqual(shared, ["Header", "Summary", "Key points", "Figure", "Caveats", "Read next", "Checks", "Footer"])
         self.assertEqual([name for name in named if name in shared], shared)
-        self.assertEqual([name for name in named if name not in shared], ["Surface", "Size", "Description"])
-        self.assertIn("Account slot is named\nDescription", reference)
+        self.assertEqual([name for name in named if name not in shared], ["Surface", "Size"])
+
+    def test_the_writing_skill_it_requires_ships_what_it_names(self):
+        writing = ROOT / "skills/write-clearly"
+        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        section = entry.split("## Write the words", 1)[1].split("\n## ", 1)[0]
+        self.assertIn("Every word on the page follows `write-clearly`", section)
+        for named in ("SKILL.md", "references/examples.md", "references/repeated-items.md"):
+            with self.subTest(named=named):
+                self.assertIn(named, section)
+                self.assertTrue((writing / named).is_file())
+
+    def test_the_example_figure_is_a_drawing_and_not_a_table_of_words(self):
+        start = self.PAGE.index('<span class="slot">Figure</span>')
+        figure = self.PAGE[start:self.PAGE.index("</svg>", start)]
+        words = [w for text in re.findall(r"<text[^>]*>(.*?)</text>", figure, re.S)
+                 for w in re.sub(r"<[^>]+>", " ", text).split() if re.search(r"[A-Za-z]", w)]
+        self.assertLessEqual(len(words), 30)
+        self.assertGreaterEqual(len(re.findall(r"<(?:rect|path|circle)\b", figure)), 8)
+
+    def test_a_document_brief_keeps_the_frame_and_adds_no_slots(self):
+        frame = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## The frame", 1)[1].split("\n## ", 1)[0]
+        shared = [name for name in re.findall(r"^\| ([A-Z][a-z ]+) \|", frame, re.M) if name != "Slot"]
+        reference = (SKILL / "references/document.md").read_text(encoding="utf-8")
+        named = re.findall(r"^\| ([A-Z][a-z ]+) \|", reference.split("| Slot |", 1)[1].split("\n\n", 1)[0], re.M)
+        self.assertEqual(named, shared)
+        self.assertIn("#:~:text=", reference)
 
     def test_the_figure_skill_it_draws_with_stays_free_of_it(self):
         figures = ROOT / "skills/visual-explainer"

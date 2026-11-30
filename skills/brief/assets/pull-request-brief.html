@@ -6,25 +6,25 @@
 <!-- A finished brief of a pull request, to start from. The change it describes is made up.
      Replace every word, number, link, and figure. For another subject, keep the styles and the parts,
      and use that subject's slots. -->
-<title>acme/storage#412 · A part that times out is sent again instead of failing the upload</title>
+<title>acme/storage#412 · The client sends a timed-out part again instead of failing the upload</title>
 <style>
 :root{color-scheme:light;--ink:#1b1d21;--quiet:#626976;--line:#8d95a1;--edge:#c9ced6;--rule:#e6e8ec;--wash:#f4f5f7;--good:#17603f;--warn:#8a5a12;--warn-wash:#fbf5ea;--link:#1d4f91}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:760px;margin:0 auto;padding:40px 20px 72px}
+main{max-width:760px;margin:0 auto;padding:64px 20px 96px}
 a{color:var(--link);text-decoration:none}
 a:hover{text-decoration:underline}
 code{font:14px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-.meta{margin:0 0 10px;font-size:14px;color:var(--quiet)}
-h1{margin:0;font-size:30px;line-height:1.18;font-weight:680;letter-spacing:-0.02em;text-wrap:balance}
-.why{margin:12px 0 0;color:var(--quiet)}
-section{margin-top:44px}
-h2{margin:0 0 12px;font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-0.01em}
-.slot{display:block;margin-bottom:4px;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
-figure{margin:20px 0 0;overflow-x:auto}
+.meta{margin:0 0 16px;font-size:14px;color:var(--quiet)}
+h1{margin:0;font-size:34px;line-height:1.15;font-weight:680;letter-spacing:-0.02em;text-wrap:balance}
+.summary{margin:24px 0 0;max-width:34em;font-size:20px;line-height:1.5}
+section{margin-top:64px}
+h2{margin:0 0 16px;font-size:19px;line-height:1.3;font-weight:650;letter-spacing:-0.01em}
+.slot{display:block;margin-bottom:6px;font-size:12px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--quiet)}
+figure{margin:0;overflow-x:auto}
 figure svg{display:block}
 .marks,.read,.files{margin:0;padding:0;list-style:none}
-.marks li,.files li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--rule)}
+.marks li,.files li{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;padding:11px 0;border-top:1px solid var(--rule)}
 .marks li>span:first-child{flex:1 1 12em}
 /* Marks: yes ✓ held or passed, no ✗ missing or failed, add + added, chg ~ changed, del − removed, unk ? not known, no class · none of these. */
 .marks li::before{content:"·";flex:none;width:14px;font-weight:700;text-align:center;color:var(--quiet)}
@@ -35,19 +35,16 @@ figure svg{display:block}
 .marks .del::before{content:"−";color:var(--warn)}
 .marks .unk::before{content:"?";color:var(--quiet)}
 .src{margin-left:auto;padding-left:12px;font-size:14px;color:var(--quiet);white-space:nowrap}
-.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px}
-.tally div{padding:10px 14px;border:1px solid var(--rule);border-radius:10px;font-size:14px;color:var(--quiet)}
-.tally b{display:block;font-size:28px;line-height:1.15;font-weight:680;color:var(--ink);font-variant-numeric:tabular-nums}
-.tally .flag{background:var(--warn-wash);border-color:var(--warn);color:var(--warn)}
-.tally .flag b{color:var(--warn)}
 .read{counter-reset:read}
-.read li{counter-increment:read;display:grid;grid-template-columns:24px 1fr;padding:8px 0;border-top:1px solid var(--rule)}
+.read li{counter-increment:read;display:grid;grid-template-columns:24px 1fr;padding:12px 0;border-top:1px solid var(--rule)}
 .read li::before{content:counter(read);font-weight:680;color:var(--quiet)}
 .read span>:first-child{display:block}
-details{margin-top:12px}
+details{margin-top:16px}
+.checks{margin-top:48px}
+.checks details{margin-top:0}
 summary{width:fit-content;cursor:pointer;font-size:14px;color:var(--quiet)}
 details[open] summary{margin-bottom:6px}
-footer{margin-top:56px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--quiet)}
+footer{margin-top:72px;padding-top:14px;border-top:1px solid var(--rule);font-size:13px;color:var(--quiet)}
 footer code{font-size:13px}
 /* One look for every figure on the page. A figure sets style="..." where it must differ. */
 .brief svg text{font:15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:#1b1d21;font-variant-numeric:tabular-nums}
@@ -77,11 +74,23 @@ footer code{font-size:13px}
 
 <header>
 <p class="meta"><a href="https://github.com/acme/storage/pull/412">acme/storage#412</a> · priya-shah · open · <code>3f5028c</code></p>
-<h1>A part that times out is sent again instead of failing the upload</h1>
-<p class="why">One timeout made users restart a large upload from the first byte. <a href="https://github.com/acme/storage/issues/388">#388</a></p>
+<h1>The client sends a timed-out part again instead of failing the upload</h1>
+<p class="summary">Today one network timeout fails a whole large upload, and the user starts again from the first byte. This change makes the storage client send the timed-out part again. It is tested and approved, but nobody has run it against a real server.</p>
+</header>
+
+<section>
+<h2><span class="slot">Key points</span></h2>
+<ul class="marks">
+<li><span>Users reported restarting large uploads after one timeout.</span><a class="src" href="https://github.com/acme/storage/issues/388">#388</a></li>
+<li><span>The client does not resend a part the server already stored.</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R71">test_upload.py:71</a></li>
+</ul>
+</section>
+
+<section>
+<h2><span class="slot">Figure</span>The same timeout before and after the change</h2>
 <figure>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 226" width="720" height="226" role="img" aria-label="The same upload drawn before and after the change. Before, the client sends part 2, the network times out, and the upload fails. After, the client sends the part again, up to three tries, and the upload completes.">
-<title>A part that times out is sent again instead of failing the upload</title>
+<title>The client sends a timed-out part again instead of failing the upload</title>
 <rect width="720" height="226" fill="#fff"/>
 <path d="M20 108H700" stroke="#e6e8ec"/>
 <path class="e" d="M144 56H167.8" marker-end="url(#m)"/><path class="e" d="M284 56H307.8" marker-end="url(#m)"/>
@@ -102,17 +111,17 @@ footer code{font-size:13px}
 <summary>The lines behind it</summary>
 <ul class="files">
 <li><span>The loop that sends a part again</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R88">upload.py:88</a></li>
-<li><span>The wait doubles after each try</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R97">upload.py:97</a></li>
-<li><span>Before: the timeout was raised to the caller</span><a class="src" href="https://github.com/acme/storage/blob/9a1c2e4/storage/upload.py#L74">upload.py:74 at base</a></li>
+<li><span>The wait that doubles after each try</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R97">upload.py:97</a></li>
+<li><span>The old code that raised the timeout to the caller</span><a class="src" href="https://github.com/acme/storage/blob/9a1c2e4/storage/upload.py#L74">upload.py:74 at base</a></li>
 </ul>
 </details>
-</header>
+</section>
 
 <section>
-<h2><span class="slot">Surface</span>One new setting, one new error</h2>
+<h2><span class="slot">Surface</span>Callers get one new setting and one new error</h2>
 <ul class="marks">
 <li class="add"><span><code>max_attempts</code>, default 3</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18">config.py:18</a></li>
-<li class="chg"><span>The last failed try raises <code>RetriesExhausted</code>, not <code>TimeoutError</code></span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-7b4551d9260b8bc2038113b64e1574694bb9910c4e24443e265be757fcad04ecR31">errors.py:31</a></li>
+<li class="chg"><span>The last failed try raises <code>RetriesExhausted</code>, not <code>TimeoutError</code>.</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-7b4551d9260b8bc2038113b64e1574694bb9910c4e24443e265be757fcad04ecR31">errors.py:31</a></li>
 </ul>
 </section>
 
@@ -183,51 +192,35 @@ footer code{font-size:13px}
 </section>
 
 <section>
-<h2><span class="slot">Proof</span>CI passes and one person approved; no one ran a real upload</h2>
+<h2><span class="slot">Caveats</span>No one has run it against a real server, and the description omits the new setting</h2>
 <ul class="marks">
-<li class="yes"><span>14 of 14 checks passed</span><a class="src" href="https://github.com/acme/storage/pull/412/checks">checks</a></li>
-<li class="yes"><span>6 tests added; one cuts the network during a part</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R40">test_upload.py:40</a></li>
-<li class="yes"><span>Approved by lee-park</span><a class="src" href="https://github.com/acme/storage/pull/412#pullrequestreview-1">review</a></li>
-<li class="no"><span>No run against a real server is recorded</span></li>
+<li><span>No one recorded an upload against a real server.</span></li>
+<li><span>The description does not mention <code>max_attempts</code>, the new setting.</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18">config.py:18</a></li>
 </ul>
 </section>
 
 <section>
-<h2><span class="slot">Description</span>It leaves out the new setting</h2>
-<div class="tally">
-<div><b>3</b>claims hold</div>
-<div><b>0</b>not in the diff</div>
-<div class="flag"><b>1</b>change unsaid</div>
-</div>
-<ul class="marks">
-<li class="add"><span><code>max_attempts</code>, the new setting</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18">config.py:18</a></li>
-</ul>
+<h2><span class="slot">Read next</span>Two places decide whether sending a part again is safe</h2>
+<ol class="read">
+<li><span><a href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R88">The loop that sends a part again, <code>upload.py:88</code></a>Can a part the server stored before the timeout be stored twice?</span></li>
+<li><span><a href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18">The limit of three tries, <code>config.py:18</code></a>Is 3 the right default for every caller?</span></li>
+</ol>
+</section>
+
+<section class="checks">
 <details>
-<summary>The 3 claims that hold</summary>
+<summary>How this brief was checked</summary>
 <ul class="marks">
-<li class="yes"><span>“Retries a failed part”</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R88">upload.py:88</a></li>
-<li class="yes"><span>“Waits longer after each attempt”</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R97">upload.py:97</a></li>
-<li class="yes"><span>“Parts that succeed are not sent twice”</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R71">test_upload.py:71</a></li>
+<li class="yes"><span>All 14 checks passed.</span><a class="src" href="https://github.com/acme/storage/pull/412/checks">checks</a></li>
+<li class="yes"><span>The change adds 6 tests; one cuts the network during a part.</span><a class="src" href="https://github.com/acme/storage/pull/412/files#diff-5e33eba69d2da2cf3ab0c64be7857ac09944988c5d623a9fad08a9fb7c034aa7R40">test_upload.py:40</a></li>
+<li class="yes"><span>lee-park approved the change.</span><a class="src" href="https://github.com/acme/storage/pull/412#pullrequestreview-1">review</a></li>
+<li class="yes"><span>The description makes three claims, and the diff shows all three.</span><a class="src" href="https://github.com/acme/storage/pull/412">description</a></li>
+<li class="unk"><span>I did not check whether a resumed upload takes the same path.</span></li>
 </ul>
 </details>
 </section>
 
-<section>
-<h2><span class="slot">Read first</span>Two places decide whether this is safe</h2>
-<ol class="read">
-<li><span><a href="https://github.com/acme/storage/pull/412/files#diff-5482a8a363d571bfe66c8b37c068e9f6f12e9ab0df092d1a006eda8227b362d4R88"><code>upload.py:88</code></a>Can a part the server stored before the timeout be stored twice?</span></li>
-<li><span><a href="https://github.com/acme/storage/pull/412/files#diff-66373715d1344979d6ad0aeffaf564c35104a8137c423955dc7e8da0c5333d9bR18"><code>config.py:18</code></a>Is 3 the right default for every caller?</span></li>
-</ol>
-</section>
-
-<section>
-<h2><span class="slot">Not checked</span>I read the change and did not run it</h2>
-<ul class="marks">
-<li class="unk"><span>Whether a resumed upload takes the same path</span></li>
-</ul>
-</section>
-
-<footer>The diff from <code>9a1c2e4</code> to <code>3f5028c</code>, read on 29 Nov 2026. Description read last, as a claim to check.</footer>
+<footer>I read the diff from <code>9a1c2e4</code> to <code>3f5028c</code> on 29 Nov 2026. I read the description last, as a claim to check.</footer>
 
 </main>
 </body>
