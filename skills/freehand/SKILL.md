@@ -1,6 +1,7 @@
 ---
 name: freehand
 description: Write or simplify task prompts, SKILL.md files, and AGENTS.md guidance while leaving the agent free to choose an effective approach.
+license: MIT
 ---
 
 # Give the model room to decide
