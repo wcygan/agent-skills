@@ -6,18 +6,55 @@ license: MIT
 
 # Visual explainer
 
-What should the reader be able to explain or decide after looking? Choose
-the simplest way to make the answer visible. Consider what the reader knows,
-where they'll see the result, and whether exploring it would help.
+What should the reader be able to explain or decide after looking? Give each
+visual one clear job. Choose a form that makes the answer easy to see.
 
-Ground the picture in the evidence. Check it at the size the reader will see.
-Can someone unfamiliar with the conversation find the answer and explain why?
+## Lead with the finding
 
-The [gallery](examples/index.html) is optional. If you consult it, look for
-what made a relationship easy to see and adapt that idea to this question.
-Choose the format, layout, shapes, icons, and colors that fit the reader's
-needs and any requested style. A good result can look entirely different
-from every example.
+When the evidence supports a conclusion, put it in the headline. Be concrete.
+“Replay p95 fell from 110 to 30 ms” names the operation, metric, and magnitude.
+For a process, a plain sentence about what happens can do the same work.
+
+Give an unfamiliar reader enough context to understand why it matters. To
+explain a scheduling change, show the usual rhythm so the gap stands out.
+In a longer explanation, it can help to show what changed first, then its
+impact, with detailed evidence available to readers who want to dig deeper.
+
+Let the question shape the picture. If readers care how much each wait
+changed, plotting paired differences around zero makes even small slowdowns
+visible. If they care how many waits met a target, show the distribution
+and label the count at the threshold. Preserve uncertainty and mixed results.
+
+## Start with a quiet, precise design
+
+Use the look developed for [Nemo](https://github.com/nu-sync/nemo/pull/63)
+as the default across subjects.
+
+- Start with white space, near-black text, a clean sans serif such as Avenir
+  Next or the system font, and light guides. Give the headline clear weight.
+- Reserve a strong blue for what deserves attention. In comparisons, a muted
+  gray baseline works well. Make the distinction readable without color.
+- Put short labels where the eye needs them. If the gap between two lines
+  is the finding, try shading the relevant region and writing the measured
+  difference inside it. Keep axes sparse, with familiar units and intervals.
+- In diagrams, use alignment to show what stays the same. For example, trace
+  a retry through a service in blue while keeping the shared path visible.
+
+Adapt the style to the medium, subject, and requested look. A map may need
+several colors. A spatial explanation may work best as an illustration.
+The [gallery](examples/index.html) offers ideas for showing relationships.
+Feel free to invent a better way to show this one.
+
+## Check what comes through
+
+Render at the intended size. Cover the headline. Can you see the relationship
+it describes? Hide the surrounding prose. Can a newcomer tell what the marks
+mean? Check the labels, scale, and emphasis against the evidence.
+
+When exploring alternatives, show rendered examples with the actual content
+and explain which you recommend. If none land, reconsider the question or
+comparison. Once a direction works, preserve what the user liked and vary
+the part still in doubt.
 
 For SVG, the [drawing guide](references/building-svg-figures.md),
 [common mistakes](references/drawn-figures.md), and
