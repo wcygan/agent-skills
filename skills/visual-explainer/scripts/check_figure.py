@@ -19,13 +19,15 @@ faults, so what one hides is checked too. It cannot judge whether the drawing
 answers the question, so look at the screenshot as well. `--zoom 3` saves the
 screenshot at three times the size, to look at the joins.
 
-Exit status: 0 clean, 1 findings, 2 nothing was checked (no file, or no Chrome,
-Chromium, or Edge on this machine; set CHROME to a browser's path to name one).
+Exit status: 0 clean, 1 findings, 2 missing file or browser. On macOS use
+Playwright’s chrome-headless-shell. Set CHROME to select its executable.
 """
 import argparse
 import html
 import json
 import os
+from pathlib import Path
+import platform
 import re
 import shutil
 import subprocess
@@ -103,19 +105,30 @@ for(const el of document.querySelectorAll("body *")){
 }
 return {findings:[...new Set(out)],height,drawings:drawn,around,words,most};"""
 
-BROWSERS = (
-    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-    "/Applications/Chromium.app/Contents/MacOS/Chromium",
-    "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
-    "google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "msedge",
+MISSING_BROWSER = (
+    "Set CHROME to Playwright's chrome-headless-shell or install it with playwright install --only-shell chromium."
+    if sys.platform == "darwin" else "Set CHROME to a Chrome, Chromium, or Edge executable."
 )
 
 
 def browser():
-    """The path of a browser that can run headless, or None."""
-    for name in (os.environ.get("CHROME", ""), *BROWSERS):
-        path = name if os.path.isfile(name) else shutil.which(name) if name else None
-        if path:
+    """Return an executable or None. Desktop apps can abort during macOS registration."""
+    override = os.environ.get("CHROME")
+    if sys.platform == "darwin":
+        if override:
+            executable = shutil.which(override)
+            if executable and Path(executable).resolve().name == "chrome-headless-shell":
+                return executable
+            return None
+        cache = Path(os.environ.get("PLAYWRIGHT_BROWSERS_PATH", "~/Library/Caches/ms-playwright")).expanduser()
+        arch = "arm64" if platform.machine() == "arm64" else "x64"
+        pattern = f"chromium_headless_shell-*/chrome-headless-shell-mac-{arch}/chrome-headless-shell"
+        for path in sorted(cache.glob(pattern), reverse=True):
+            if path.resolve().name == "chrome-headless-shell" and os.access(path, os.X_OK):
+                return str(path)
+        return None
+    for name in (override, "google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "msedge"):
+        if name and (path := shutil.which(name)):
             return path
     return None
 
@@ -127,20 +140,26 @@ def inspect(path, width=900, shot=None, zoom=1):
         text = handle.read()
     tail = ('<pre id="__probe"></pre><script>addEventListener("load",()=>{const r=(()=>{' + PROBE +
             '})();document.getElementById("__probe").textContent="@@"+JSON.stringify(r)+"@@"})</script>')
-    if "</body>" in text:
-        page = text.replace("</body>", tail + "</body>")
-    else:  # a bare SVG: show it at its own size on a white page
-        page = '<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff">' + text + tail
+    standalone = source.lower().endswith(".svg")
+    if standalone:
+        # Chrome can clamp the probe viewport to 500px even when its screenshot is narrower.
+        text = ('<!doctype html><meta charset="utf-8">'
+                '<style>body>svg[viewBox]{display:block;max-width:100%;height:auto}</style>'
+                f'<body style="margin:0;background:#fff;width:{width}px">' + text)
+    page = text.replace("</body>", tail + "</body>") if "</body>" in text else text + tail
     work = tempfile.mkdtemp(prefix="check-figure-")
     try:
         probe = os.path.join(work, "probe.html")
         with open(probe, "w", encoding="utf-8") as handle:
             handle.write(page)
-        base = [browser(), "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--user-data-dir=" + os.path.join(work, "profile")]
+        executable = browser()
+        if not executable:
+            raise RuntimeError(MISSING_BROWSER)
+        base = [executable, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--user-data-dir=" + os.path.join(work, "profile")]
         found = None
         for _ in range(2):  # a busy machine can return an empty page once
             dom = subprocess.run(base + [f"--window-size={width},900", "--virtual-time-budget=3000", "--dump-dom", "file://" + probe],
-                                 capture_output=True, text=True, timeout=90).stdout
+                                 capture_output=True, text=True, timeout=90, check=True).stdout
             found = re.search(r"@@(.*?)@@", dom, re.S)
             if found:
                 break
@@ -149,13 +168,13 @@ def inspect(path, width=900, shot=None, zoom=1):
         result = json.loads(html.unescape(found.group(1)))
         if shot:
             view = source
-            if "</body>" not in text:
+            if standalone:
                 view = os.path.join(work, "view.html")
                 with open(view, "w", encoding="utf-8") as handle:
-                    handle.write('<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff">' + text)
+                    handle.write(text)
             subprocess.run(base + [f"--window-size={width},{max(200, min(result['height'], 6000))}", f"--force-device-scale-factor={zoom:g}",
                                    "--screenshot=" + os.path.abspath(shot), "file://" + view],
-                           capture_output=True, timeout=90)
+                           capture_output=True, timeout=90, check=True)
         return result
     finally:
         shutil.rmtree(work, ignore_errors=True)
@@ -172,7 +191,7 @@ def main(argv):
         print(f"no such file: {options.file}")
         return 2
     if not browser():
-        print("no Chrome, Chromium, or Edge found: nothing was checked. Render the file another way and look at it.")
+        print(MISSING_BROWSER)
         return 2
     result = inspect(options.file, options.width, options.shot, options.zoom)
     for finding in result["findings"]:

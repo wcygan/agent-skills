@@ -1,25 +1,26 @@
-"""Keep the visual-explainer example figures in step with their lists and their shared look."""
+"""Keep the example gallery in step with its figures and shared look."""
 
 import contextlib
 import importlib.util
 import io
+import os
 import re
+import runpy
+import sys
+from unittest.mock import patch
 import shutil
 import tempfile
 import unittest
 from pathlib import Path
-
-from skill_catalog.catalog import IGNORED_DIRECTORIES
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("visuals", ROOT / "tools/visuals.py")
 visuals = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(visuals)
 
-SKILL = ROOT / visuals.SKILL
+LIBRARY = ROOT / visuals.LIBRARY
 CATEGORY = visuals.categories(ROOT)[0][0]
-FIGURE = visuals.figures(ROOT, CATEGORY)[0].relative_to(SKILL).as_posix()
-LIST = f"examples/{CATEGORY}/README.md"
+FIGURE = visuals.figures(ROOT, CATEGORY)[0].relative_to(LIBRARY).as_posix()
 NEW = """<svg xmlns="http://www.w3.org/2000/svg" aria-label="Two bars: before 9 s, after 3 s.">
 <title>The cache cut the build from 9 to 3 seconds</title>
 <g class="drawing" data-box="0 0 400 90">
@@ -42,15 +43,14 @@ def into_drawing(markup: str):
     return lambda text: text[: text.rfind("</g>")] + markup + "\n" + text[text.rfind("</g>"):]
 
 
-def add_row(text: str) -> str:
-    first = visuals.ROW.search(text)
-    return text[: first.start()] + "| what it costs | [what-it-costs](examples/what-it-costs/README.md) |\n" + text[first.start():]
+def add_category(text: str) -> str:
+    return text + '\nwhat-it-costs = "what it costs"\n'
 
 
-# (file under the skill or under tools/, how to change it, words the finding must hold)
+# (file under the gallery or under tools/, how to change it, words the finding must hold)
 DRIFT = [
     (FIGURE, swap("<title>", "<title>Now "), "out of step with its claim"),
-    (FIGURE, swap("<title>", "<title>Now "), "README.md is out of date"),
+    (FIGURE, swap("<title>", "<title>Now "), "index.html is out of date"),
     (FIGURE, swap("</title>", ".</title>"), "ends in a full stop"),
     (FIGURE, swap(' aria-label="', ' data-label="'), "has no description"),
     (FIGURE, swap('<g class="drawing"', '<g class="sketch"'), "has no drawing group"),
@@ -72,13 +72,14 @@ DRIFT = [
     (FIGURE, into_drawing('<image href="#a"/>'), "holds an image"),
     (FIGURE, into_drawing("<g>"), "not well-formed XML"),
     (FIGURE, lambda text: text.replace("</title>", " café</title>", 1).encode("latin-1"), "is not UTF-8 text"),
-    (LIST, swap("- [", "* ["), "README.md is out of date"),
     ("examples/index.html", swap("<h1>", "<h1 >"), "index.html is out of date"),
-    (f"examples/{CATEGORY}/SKILL.md", lambda _: "---\nname: nested\n---\n", "does not belong in the skill"),
-    ("kit.css", lambda _: "svg{}", "does not belong in the skill"),
-    ("examples/what-it-costs/budget.svg", lambda _: NEW, "has no row in the table"),
-    ("SKILL.md", add_row, "examples/what-it-costs/ does not exist"),
-    ("references/drawn-figures.md", lambda text: text + "\nSee [a figure](../examples/nowhere/gone.svg).\n", "links to ../examples/nowhere/gone.svg, which does not exist"),
+    (f"examples/{CATEGORY}/SKILL.md", lambda _: "---\nname: nested\n---\n", "does not belong in the gallery"),
+    ("kit.css", lambda _: "svg{}", "does not belong in the gallery"),
+    ("examples/what-it-costs/budget.svg", lambda _: NEW, "is missing from categories.toml"),
+    ("categories.toml", add_category, "examples/what-it-costs/ does not exist"),
+    ("categories.toml", lambda text: text + text, "categories.toml"),
+    ("categories.toml", lambda _: 'invalid = ""', "nonempty caption"),
+    ("categories.toml", lambda _: '"../invalid" = "caption"', "hyphenated category name"),
     ("tools/visuals/look.svg", swap("svg .s{font-size:13px", "svg .s{font-size:14px"), "out of step with its claim, its box, or the shared look"),
     ("tools/visuals/look.svg", swap("svg .b{font-weight:650}", "svg .b{font-weight:650"), "look.svg holds a style rule that is not complete on one line"),
     ("tools/visuals/look.svg", swap("svg .tg{fill:#17603f}", "svg .tg{fill:#00ff00}"), "look.svg uses the colour #00ff00"),
@@ -91,7 +92,7 @@ class VisualExampleTests(unittest.TestCase):
         """A scratch repository holding only what the tool reads."""
         scratch = Path(tempfile.mkdtemp(prefix="visual-examples-"))
         self.addCleanup(shutil.rmtree, scratch, True)
-        shutil.copytree(SKILL, scratch / visuals.SKILL, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copytree(LIBRARY, scratch / visuals.LIBRARY, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copytree(ROOT / "tools/visuals", scratch / "tools/visuals")
         return scratch
 
@@ -100,20 +101,19 @@ class VisualExampleTests(unittest.TestCase):
             return visuals.build(repo)
 
     def add(self, repo: Path, text: str, name: str = "new-figure") -> Path:
-        figure = repo / visuals.SKILL / "examples" / CATEGORY / f"{name}.svg"
+        figure = repo / visuals.LIBRARY / "examples" / CATEGORY / f"{name}.svg"
         figure.write_text(text, encoding="utf-8")
         return figure
 
     def test_the_library_is_in_step(self) -> None:
         self.assertEqual(visuals.check(ROOT), [])
 
-    def test_every_figure_has_a_list_entry(self) -> None:
-        listed = 0
-        for name, _ in visuals.categories(ROOT):
-            entries = re.findall(r"^- \[([a-z0-9-]+\.svg)\]", (SKILL / "examples" / name / "README.md").read_text(encoding="utf-8"), re.M)
-            self.assertEqual(entries, [path.name for path in visuals.figures(ROOT, name)])
-            listed += len(entries)
-        self.assertEqual(listed, len(list((SKILL / "examples").glob("*/*.svg"))))
+    def test_every_figure_has_one_gallery_entry(self) -> None:
+        examples = LIBRARY / "examples"
+        page = (examples / "index.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<a href="([^"]+)"><img src="([^"]+)"', page)
+        expected = [path.relative_to(examples).as_posix() for path in examples.glob("*/*.svg")]
+        self.assertCountEqual(cards, [(name, name) for name in expected])
 
     def test_a_second_build_changes_nothing(self) -> None:
         repo = self.copy()
@@ -125,7 +125,7 @@ class VisualExampleTests(unittest.TestCase):
         for target, change, words in DRIFT:
             with self.subTest(target=target, finding=words):
                 repo = self.copy()
-                path = repo / target if target.startswith("tools/") else repo / visuals.SKILL / target
+                path = repo / target if target.startswith("tools/") else repo / visuals.LIBRARY / target
                 path.parent.mkdir(parents=True, exist_ok=True)
                 changed = change(path.read_text(encoding="utf-8") if path.exists() else "")
                 path.write_bytes(changed if isinstance(changed, bytes) else changed.encode("utf-8"))
@@ -145,7 +145,8 @@ class VisualExampleTests(unittest.TestCase):
         self.assertIn("svg .node{", text)
         self.assertNotIn("svg .halo{", text)
         self.assertIn(f"translate({visuals.EDGE - 14} ", text)  # a narrow drawing starts under its heading
-        self.assertIn("new-figure.svg", (figure.parent / "README.md").read_text(encoding="utf-8"))
+        page = (figure.parent.parent / "index.html").read_text(encoding="utf-8")
+        self.assertIn('new-figure.svg" width="568" height="136"', page)
 
     def test_build_refuses_to_drop_what_the_author_wrote(self) -> None:
         repo = self.copy()
@@ -167,11 +168,23 @@ class VisualExampleTests(unittest.TestCase):
         self.assertEqual(self.build(repo), 0)
         self.assertEqual(visuals.check(repo), [])
 
-    def test_a_row_without_a_directory_is_reported_not_raised(self) -> None:
+    def test_invalid_later_figure_leaves_the_whole_gallery_untouched(self) -> None:
+        for bad in ("<svg>", into_drawing('<rect fill="red"/>')(NEW)):
+            with self.subTest(bad=bad):
+                repo = self.copy()
+                self.add(repo, NEW, "a-first")
+                last = visuals.categories(repo)[-1][0]
+                path = repo / visuals.LIBRARY / "examples" / last / "z-last.svg"
+                path.write_text(bad, encoding="utf-8")
+                before = {p: p.read_bytes() for p in repo.rglob("*") if p.is_file()}
+                self.assertEqual(self.build(repo), 1)
+                self.assertEqual(before, {p: p.read_bytes() for p in repo.rglob("*") if p.is_file()})
+
+    def test_a_category_without_a_directory_is_reported_not_raised(self) -> None:
         repo = self.copy()
-        entry = repo / visuals.SKILL / "SKILL.md"
-        entry.write_text(add_row(entry.read_text(encoding="utf-8")), encoding="utf-8")
-        self.assertEqual(self.build(repo), 0)
+        entry = repo / visuals.LIBRARY / "categories.toml"
+        entry.write_text(add_category(entry.read_text(encoding="utf-8")), encoding="utf-8")
+        self.assertEqual(self.build(repo), 1)
         self.assertTrue(any("does not exist" in finding for finding in visuals.check(repo)))
 
     def test_a_long_claim_wraps_inside_the_canvas(self) -> None:
@@ -181,30 +194,59 @@ class VisualExampleTests(unittest.TestCase):
         self.assertEqual(len(lines), 2)
         self.assertTrue(all(len(line) * visuals.CHAR <= 560 + 8 - 2 * visuals.EDGE for line in lines))
 
-    def test_categories_survive_distribution(self) -> None:
-        names = [name for name, _ in visuals.categories(ROOT)]
-        self.assertEqual(len(names), len(set(names)))
-        self.assertFalse(set(names) & IGNORED_DIRECTORIES)
-        self.assertEqual(list(SKILL.rglob("SKILL.md")), [SKILL / "SKILL.md"])
-        self.assertFalse([path for path in SKILL.rglob("skills") if path.is_dir()])
-
-    def test_the_entrypoint_points_at_what_ships(self) -> None:
-        entrypoint = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        for shipped in ("scripts/check_figure.py", "references/drawn-figures.md", "references/building-svg-figures.md", "examples/index.html"):
-            with self.subTest(shipped=shipped):
-                self.assertIn(shipped, entrypoint)
-                self.assertTrue((SKILL / shipped).is_file())
+    def test_only_the_entrypoint_is_discoverable(self) -> None:
+        self.assertEqual(list(LIBRARY.rglob("SKILL.md")), [LIBRARY / "SKILL.md"])
+        self.assertFalse([path for path in LIBRARY.rglob("skills") if path.is_dir()])
 
 
-class ArrowCheckTests(unittest.TestCase):
-    """The figure check reports an arrowhead that hides its line, and a line that shows past its arrowhead's tip."""
+class BrowserSelectionTests(unittest.TestCase):
+    def test_macos_never_falls_back_to_desktop_apps(self):
+        browser = runpy.run_path(str(LIBRARY / "scripts/check_figure.py"))["browser"]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(sys, "platform", "darwin"):
+            desktop = Path(tmp) / "chromium"
+            desktop.touch(mode=0o755)
+            with patch.dict(os.environ, {"PLAYWRIGHT_BROWSERS_PATH": tmp, "PATH": tmp}, clear=True):
+                self.assertIsNone(browser())
+                os.environ["CHROME"] = str(desktop)
+                self.assertIsNone(browser())
+                shell = Path(tmp) / "chrome-headless-shell"
+                shell.touch(mode=0o755)
+                os.environ["CHROME"] = str(shell)
+                self.assertEqual(browser(), str(shell))
+
+
+class BrowserTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location("check_figure", LIBRARY / "scripts/check_figure.py")
+        cls.check = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.check)
+        if not cls.check.browser():
+            raise unittest.SkipTest(cls.check.MISSING_BROWSER)
+
+    def test_standalone_preview_scales_to_the_viewport_in_both_lint_and_screenshot(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "wide.svg"
+            shot = path.with_suffix(".png")
+            figure = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240">'
+                      '<text x="850" y="120" font-size="20">right</text></svg>')
+            path.write_text(figure, encoding="utf-8")
+            result = self.check.inspect(str(path), width=480, shot=shot)
+            self.assertEqual(result["findings"], ['text "right" renders at 10px; keep text at 12px or more'])
+            narrow = shot.read_bytes()
+            shot.unlink()
+            path.write_text(figure.replace('width="960" height="240"', 'width="480" height="120"'), encoding="utf-8")
+            self.check.inspect(str(path), width=480, shot=shot)
+            self.assertEqual(narrow, shot.read_bytes(), "The right edge should match the same drawing sized to fit")
+
+    def test_inline_svg_still_reports_clipping_in_the_authors_layout(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "page.html"
+            path.write_text('<body><svg viewBox="0 0 960 240" width="960" height="240"></svg></body>', encoding="utf-8")
+            result = self.check.inspect(str(path), width=480)
+            self.assertTrue(any("cut off by its container" in message for message in result["findings"]), result)
 
     def findings(self, ref: str, *paths: str) -> list[str]:
-        spec = importlib.util.spec_from_file_location("check_figure", SKILL / "scripts/check_figure.py")
-        check = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(check)
-        if not check.browser():
-            self.skipTest("no Chrome, Chromium, or Edge on this machine")
         head = (f'<marker id="m" viewBox="0 0 10 10" refX="{ref}" refY="5" markerWidth="7" markerHeight="7" orient="auto">'
                 '<path d="M0 1.3 10 5 0 8.7z"/></marker>')
         lines = "".join(f'<path d="{d}" fill="none" stroke="#8d95a1" stroke-width="2" stroke-linecap="round" marker-end="url(#m)"/>' for d in paths)
@@ -212,7 +254,7 @@ class ArrowCheckTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "arrows.svg"
             path.write_text(figure, encoding="utf-8")
-            return [finding for finding in check.inspect(str(path))["findings"] if "arrow" in finding]
+            return [finding for finding in self.check.inspect(str(path))["findings"] if "arrow" in finding]
 
     def test_a_short_last_run_is_reported_and_a_long_one_is_not(self) -> None:
         self.assertEqual(self.findings("6", "M20 60H40V20H47", "M20 100H60V80H120"),

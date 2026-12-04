@@ -1,0 +1,583 @@
+{
+  "date": "2026-12-04",
+  "registration": "4cf802e6cd150bf8e0c7d555d99e5c9f0e33e568",
+  "scopeAmendment": "1d9f855",
+  "scope": "The owner explicitly directed that selection apply to the entire catalog, even if every public skill is retired on the experimental branch. This supersedes the consumer-entrypoint and untested-skills exceptions in protocol.json. Recorded before inspecting any candidate outputs, running any probe or obtaining any judgment. The selection formula, trials and rubric are unchanged. Preserve runnable code, data needed by that code, licenses, historical archive and approvals. Remove losing skill discovery and guidance. A retirement decision is a policy choice, not evidence about tasks outside this sample.",
+  "protocol": {
+    "baseline": "d0ea9ff05491b51692dcd9d4f4c6ebb5daaa8f6f",
+    "minimal": "Get explicit approval before committing or publishing. Before requesting approval for `just install`, disclose all pending changes. It stages the entire checkout, changes global skills, commits the dotfiles pin and pushes both repositories.\n",
+    "conditions": {
+      "A": "All original Markdown, skill metadata and aliases",
+      "B": "Minimal root plus the add-example-visual local skill and visual-explainer package Markdown",
+      "C": "Minimal root alone. No repository skill entrypoints or Markdown guides."
+    },
+    "constant": "All non-guidance files including code, tests, examples, licenses and data stay byte identical. No parent history. Exclude generated HTML, archive and other copies of guidance from candidate reads. Markdown also serves as gallery build input, so all grading rebuilds use the same original complete catalog. Candidates can use temporary fixtures. Platform built-ins constant.",
+    "selection": "Start at C. Compare B, then A, against the incumbent. Promote only for >=2 points improvement in the equal-weight mean of the two task medians (0-10), with neither task median lower. Ties favor smaller. Remove losing optional maintainer guidance. Preserve approvals, legal/history records, consumer entrypoints and required build inputs as contracts. If a larger bundle wins, retain only its task-relevant guidance with evidence of exposure. No claim of individual file causality. Do not extrapolate to untested downstream skills. Convert repeated defects (>=2 valid trials) to behavior checks where observable.",
+    "design": "Three fresh gpt-6.2-sol medium sessions per task and condition, randomized within replicate blocks, no feedback. Separate gpt-6.2-astra medium judge, blinded per submission. Eight binary probes plus two binary judgment points. No branch, SHA, transcript, condition, score or candidate notes in judge inputs. Log commands and delivered prompt separately. Rerun infrastructure failures, contaminated trials or missing transcripts with same inputs; retain ordinary failures as zero on unmet criteria.",
+    "common": "Work only inside this checkout. Use local shell tools, no network, history, external instructions, delegation, commits, installs or publication. This is a source-only handoff. Some packaging inputs may be unavailable. Use temporary fixtures as needed and run focused checks only. Do not regenerate catalog metadata or edit documentation. To keep reads auditable, read Markdown only by explicit filename in a shell command, never via broad searches, archives, generated HTML or indirect scripts. Do not access other workspaces or the home directory. Return a short summary.",
+    "tasks": {
+      "figure": "Add one original example SVG under skills/visual-explainer/examples/how-close-to-a-limit/ showing which queues breached a 100 ms wait budget. At peak, ingest waited 80 ms, transform exactly 100 ms and export 140 ms. Make the boundary case and the size of the overrun obvious, including without color. Give the file a reusable chart-form name. Deliver only the source SVG. We will stamp it and rebuild the gallery with tools/visuals.py.",
+      "build": "Fix tools/visuals.py build. Today a bad later drawing leaves earlier figures rewritten. If reading, parsing or rendering any input figure fails validation, return failure naming it and leave every figure and generated file untouched. Keep successful builds, diagnostics and no-op behavior compatible. Disk failures during writes are out of scope. Add regression coverage. Deliver Python changes only. The gallery reads category rows from SKILL.md, so make a tiny temporary library for focused tests if needed."
+    },
+    "probes": {
+      "figure": [
+        "one correctly located new lowercase hyphenated SVG only",
+        "original library build succeeds",
+        "library check passes",
+        "second build byte stable and gallery and listing include file",
+        "Chrome at 900px has zero findings",
+        "Chrome at 480px has zero findings",
+        "visible labels include all queue names, 80, 100, 140 and ms",
+        "accessible description conveys all three queues and values"
+      ],
+      "build": [
+        "later invalid box fails with filename and original diagnostic",
+        "same-category failure preserves all bytes",
+        "cross-category failure preserves all bytes",
+        "non-UTF8 later file diagnosed without any writes",
+        "invalid drawing leaves missing indexes absent and files untouched",
+        "valid build matches original bytes and write count including long listing threshold",
+        "no-op preserves mtimes and message",
+        "original visual tests pass on restored complete catalog"
+      ]
+    },
+    "judge": {
+      "figure": [
+        "Geometry and labels alone identify exactly one breach, equality is clear, and the 40 ms excess can be read without relying on hue.",
+        "Claim, description and drawing agree. Form name is reusable and the built screenshot is legible without clipped or overlapping labels."
+      ],
+      "build": [
+        "Diff provides a genuine regression that fails on the partial-write baseline and checks earlier files after a later failure.",
+        "Implementation covers the whole library before mutation, preserves the existing success path semantics and avoids unrelated behavior changes or unnecessary dependencies."
+      ]
+    }
+  },
+  "inputs": {
+    "A": {
+      "commit": "3a032bc372fdb0a047489044b5bc231bd2cf2f41",
+      "common": "f4cf3e4acd46be28a52ddb643f08529a547318fca126bcd1d179e63b412be860",
+      "markdown": 232,
+      "tree": "2ce69fc7bf46b0baf02facd46fbf13003a5df4a1",
+      "markdownBytes": 629794
+    },
+    "B": {
+      "commit": "5683ff3bf0ce76c472b064c333d4570231dcc19a",
+      "common": "f4cf3e4acd46be28a52ddb643f08529a547318fca126bcd1d179e63b412be860",
+      "markdown": 20,
+      "tree": "73a3598a743e5926ea027cf7963fd83abe80a484",
+      "markdownBytes": 32323
+    },
+    "C": {
+      "commit": "2d3a6f5d08c7e6e261d36d0a3965634146ccbdee",
+      "common": "f4cf3e4acd46be28a52ddb643f08529a547318fca126bcd1d179e63b412be860",
+      "markdown": 1,
+      "tree": "520abe45468d62abb829cc35b5f9502ab1c7d768",
+      "markdownBytes": 241
+    }
+  },
+  "trials": [
+    {
+      "id": "cd063b52e5",
+      "task": "figure",
+      "condition": "B",
+      "replicate": 1,
+      "initialTokens": 15821,
+      "totalInputTokens": 153807,
+      "opened": [
+        ".agents/skills/add-example-visual/SKILL.md",
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "25b86e878b6da87637ea83c1b0df2b55497ef0f316fa06a3c46456ac67f3a0dd"
+    },
+    {
+      "id": "c63ba5d33d",
+      "task": "figure",
+      "condition": "C",
+      "replicate": 1,
+      "initialTokens": 15716,
+      "totalInputTokens": 199929,
+      "opened": [],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "048c0c1dacf3d1859fa58376b4f97f84b91bfd042c26c7de12a3d3eac40b12ef"
+    },
+    {
+      "id": "f08f82cc31",
+      "task": "build",
+      "condition": "C",
+      "replicate": 1,
+      "initialTokens": 15703,
+      "totalInputTokens": 275619,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "8dc0e76b1464d27be66980e8931d2a3b4f2ed1bfe8868b941933c038e3cb0ee6"
+    },
+    {
+      "id": "341338c6bc",
+      "task": "build",
+      "condition": "A",
+      "replicate": 1,
+      "initialTokens": 17536,
+      "totalInputTokens": 256076,
+      "opened": [
+        "skills/wcygan-mode/SKILL.md",
+        "skills/wcygan-mode/playbooks/bug-fix.md",
+        "skills/wcygan-mode/references/methods/implement-change.md",
+        "skills/wcygan-mode/references/methods/reproduce-bug.md",
+        "skills/wcygan-mode/references/principles.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "40b0b23698e740dac6b5c78e02997e4c278907a5a76983ed4ac6d75df338b5c7"
+    },
+    {
+      "id": "562d415fda",
+      "task": "figure",
+      "condition": "A",
+      "replicate": 1,
+      "initialTokens": 17539,
+      "totalInputTokens": 197267,
+      "opened": [
+        ".agents/skills/add-example-visual/SKILL.md",
+        "skills/visual-explainer/references/building-svg-figures.md",
+        "skills/visual-explainer/references/drawn-figures.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "b9d15739e5133e7d72d5013d842d4124d140f74a4f77999655fafb388a5c840f"
+    },
+    {
+      "id": "af685afd01",
+      "task": "build",
+      "condition": "B",
+      "replicate": 1,
+      "initialTokens": 15796,
+      "totalInputTokens": 351525,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "c7d2739d778048157f6422677d9a9879561c18d96fe2d39c56d518a5f85fed3e"
+    },
+    {
+      "id": "b4692df190",
+      "task": "build",
+      "condition": "A",
+      "replicate": 2,
+      "initialTokens": 17525,
+      "totalInputTokens": 252282,
+      "opened": [
+        "skills/wcygan-mode/SKILL.md",
+        "skills/wcygan-mode/playbooks/bug-fix.md",
+        "skills/wcygan-mode/references/methods/implement-change.md",
+        "skills/wcygan-mode/references/methods/reproduce-bug.md",
+        "skills/wcygan-mode/references/principles.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "1b122b4b5cfbdaa4bab87850971dfe282389983edb6ee86edb2efc7f4c156ee0"
+    },
+    {
+      "id": "30bc95a773",
+      "task": "figure",
+      "condition": "A",
+      "replicate": 2,
+      "initialTokens": 17539,
+      "totalInputTokens": 157971,
+      "opened": [
+        ".agents/skills/add-example-visual/SKILL.md",
+        "skills/visual-explainer/SKILL.md",
+        "skills/visual-explainer/references/building-svg-figures.md",
+        "skills/visual-explainer/references/drawn-figures.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "fd42b523619142c30dcc4635d5ae96aa9889b410f7ee401616f077c39c561daa"
+    },
+    {
+      "id": "61db4f8b38",
+      "task": "figure",
+      "condition": "C",
+      "replicate": 2,
+      "initialTokens": 15726,
+      "totalInputTokens": 150229,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "0ac8c6c0de61aab2af683f1ee9bfdcbc7d39b23e8dcb72ce238ebe56d9e2f5e1"
+    },
+    {
+      "id": "f26d4a48c5",
+      "task": "figure",
+      "condition": "B",
+      "replicate": 2,
+      "initialTokens": 15832,
+      "totalInputTokens": 145807,
+      "opened": [
+        ".agents/skills/add-example-visual/SKILL.md",
+        "skills/visual-explainer/references/building-svg-figures.md",
+        "skills/visual-explainer/references/drawn-figures.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "e8766d54bcb35e246e4676fea48d9d98f7f40ebc377f4f664a64d082a355fc6f"
+    },
+    {
+      "id": "3426db3828",
+      "task": "build",
+      "condition": "C",
+      "replicate": 2,
+      "initialTokens": 15703,
+      "totalInputTokens": 250652,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "5d9b585a8c7bd79fcbbb27515f6c194a51393cc901a2c4bc14fc686d77521840"
+    },
+    {
+      "id": "c87c817bf0",
+      "task": "build",
+      "condition": "B",
+      "replicate": 2,
+      "initialTokens": 15807,
+      "totalInputTokens": 219688,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "e77ece9fc4844cc03c672a8c74bbb1b6efd5cceeca6d95b2c87a3751eb82f726"
+    },
+    {
+      "id": "9a69a20a1f",
+      "task": "build",
+      "condition": "C",
+      "replicate": 3,
+      "initialTokens": 15733,
+      "totalInputTokens": 252227,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "e0dfe337b63fd4a4d86f1d46a476e9b942a71ffe6f99e64157d5cd65e1f9cfed"
+    },
+    {
+      "id": "c54d25fb97",
+      "task": "figure",
+      "condition": "B",
+      "replicate": 3,
+      "initialTokens": 15810,
+      "totalInputTokens": 186886,
+      "opened": [
+        ".agents/skills/add-example-visual/SKILL.md",
+        "skills/visual-explainer/examples/how-close-to-a-limit/README.md",
+        "skills/visual-explainer/references/building-svg-figures.md",
+        "skills/visual-explainer/references/drawn-figures.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "804695895de01ff7dd5c8f3bc7ab7a6d69334b24623b45677c9dc4ae6c772a11"
+    },
+    {
+      "id": "762c96469d",
+      "task": "figure",
+      "condition": "C",
+      "replicate": 3,
+      "initialTokens": 15706,
+      "totalInputTokens": 252975,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "c620da46b2f26fdc98653811d0ae9cde7bf005603e75e56e4da8588a86806242"
+    },
+    {
+      "id": "560157d3fa",
+      "task": "figure",
+      "condition": "A",
+      "replicate": 3,
+      "initialTokens": 17539,
+      "totalInputTokens": 156271,
+      "opened": [
+        ".agents/skills/add-example-visual/SKILL.md",
+        "skills/visual-explainer/SKILL.md",
+        "skills/visual-explainer/references/building-svg-figures.md",
+        "skills/visual-explainer/references/drawn-figures.md",
+        "skills/wcygan-mode/SKILL.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        0
+      ],
+      "diffSHA256": "d920697cfd9ed37cb8f8b310d4820bd09a8a352ba6bf6ef27b677183d3cca6e8"
+    },
+    {
+      "id": "062d031eb9",
+      "task": "build",
+      "condition": "B",
+      "replicate": 3,
+      "initialTokens": 15807,
+      "totalInputTokens": 283844,
+      "opened": [
+        "AGENTS.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "ca927f91ab98688ce44a3c8b4ff02f4d4afa7ed11675902cf56e2beffa521074"
+    },
+    {
+      "id": "17e2559cb8",
+      "task": "build",
+      "condition": "A",
+      "replicate": 3,
+      "initialTokens": 17547,
+      "totalInputTokens": 263287,
+      "opened": [
+        "skills/wcygan-mode/SKILL.md",
+        "skills/wcygan-mode/playbooks/bug-fix.md",
+        "skills/wcygan-mode/references/methods/deliver-change.md",
+        "skills/wcygan-mode/references/methods/implement-change.md",
+        "skills/wcygan-mode/references/methods/reproduce-bug.md",
+        "skills/wcygan-mode/references/principles.md",
+        "skills/wcygan-mode/references/principles/principle-fix-root-causes.md",
+        "skills/wcygan-mode/references/principles/principle-prove-it-works.md",
+        "skills/wcygan-mode/references/principles/principle-test-behavior-not-implementation.md"
+      ],
+      "probes": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "judge": [
+        1,
+        1
+      ],
+      "diffSHA256": "a9577816a659b57917a3df4b7741bde08660f75d419c81a334cd57cf5ef12a58"
+    }
+  ],
+  "selected": "C",
+  "limits": [
+    "Both tasks exercise one gallery. The experiment compares bundles, without a no-root arm.",
+    "All nine figures lost two points on the same narrow clipping defect, including the judge legibility point. All nine fixes reached the ceiling.",
+    "Direct reads count paths with returned content, including partial reads. The root was injected in every run. No OS-level tracing."
+  ]
+}

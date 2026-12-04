@@ -4,7 +4,7 @@ default:
 
 # List the discoverable skill entrypoints.
 skills:
-    @printf '%s\n' skills/*/SKILL.md
+    @git ls-files --cached --others --exclude-standard -- ':(glob)skills/*/SKILL.md' | while IFS= read -r entry; do if [ -f "$entry" ] && [ ! -L "$entry" ] && [ ! -L "${entry%/*}" ]; then printf '%s\n' "$entry"; fi; done
 
 # Adopt the configured parent. Optional values override catalog-seed.json.
 catalog-adopt $CATALOG_REPOSITORY="" $CATALOG_REVISION="" $CATALOG_TRACKING_REF="":
@@ -49,6 +49,7 @@ parent-upgrade $CATALOG_TARGET="":
 # Commit and push this catalog, pin it in dotfiles, and install it globally.
 [positional-arguments]
 install *flags:
+    @if [ "$*" != --timings ] && [ "$*" != --help ] && [ "$*" != -h ] && [ -z "$(just skills)" ]; then echo "Refusing to install an empty catalog" >&2; exit 1; fi
     @uv run --script tools/install.py "$@"
 
 # Check the Lean proof of the install plan and compare its model with tools/install.py (needs elan).
@@ -59,11 +60,11 @@ verify-install:
 vendor-validate:
     uv run --locked tools/sync_skills.py validate
 
-# Validate public skill frontmatter and names.
+# Validate public and project-local skill frontmatter and names.
 validate-skills:
-    for entry in skills/*/SKILL.md; do uv tool run --from skills-ref==0.1.1 agentskills validate "${entry%/SKILL.md}" || exit; done
+    for entry in skills/*/SKILL.md .agents/skills/*/SKILL.md; do [ -f "$entry" ] || continue; uv tool run --from skills-ref==0.1.1 agentskills validate "${entry%/SKILL.md}" || exit; done
 
-# Stamp the visual-explainer example figures and rewrite their lists after adding or changing one.
+# Stamp example figures and rebuild the gallery.
 visuals:
     uv run --script tools/visuals.py build
     uv run --script tools/visuals.py check
@@ -73,22 +74,23 @@ visuals:
 visuals-render *files:
     @uv run --script tools/visuals.py render "$@"
 
-# Run the maintenance test suite.
-test:
-    uv run --locked python -m unittest discover -s tests -v
+# Run maintenance tests, optionally filtering with unittest flags such as -p or -k.
+[positional-arguments]
+test *flags:
+    uv run --locked python -m unittest discover -s tests -v "$@"
 
 # Run the repeatable local and CI validation gate.
 check:
     just --fmt --check
     uv lock --check
-    uv run --locked python -m unittest discover -s tests -v
+    just test
     just validate-skills
     uv run --locked tools/sync_skills.py validate
     uv run --locked tools/catalog.py verify
 
 # Run the local gate and the GitHub skill publication check.
 check-full: check
-    gh skill publish --dry-run
+    @set -- skills/*/SKILL.md; if [ -f "$1" ]; then gh skill publish --dry-run; else echo "No public skills to publish. Skipping GitHub publication check."; fi
 
 # Verify the connected design reference app (requires Bun and Playwright Chromium).
 design-reference-check:

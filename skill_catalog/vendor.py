@@ -12,6 +12,8 @@ import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from skill_catalog import catalog
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK_PATH = ROOT / "vendor" / "skills-lock.json"
@@ -96,6 +98,10 @@ def exclude_provider_manifests(_directory: str, names: list[str]) -> set[str]:
     return {name for name in names if name.lower() in {"openai.yaml", "openai.yml"}}
 
 
+def provenance(repository: str, upstream: str, revision: str) -> str:
+    return f"source={repository}\nupstream_skill={upstream}\nrevision={revision}\n"
+
+
 def sync_source(source: dict, update_lock: bool) -> tuple[str, str]:
     with tempfile.TemporaryDirectory(prefix="agent-skills-") as scratch:
         checkout = Path(scratch) / "source"
@@ -133,14 +139,14 @@ def sync_source(source: dict, update_lock: bool) -> tuple[str, str]:
             skill_text = skill_text.replace("\nname: " + upstream_skill_name + "\n", "\nname: " + local_name + "\n", 1)
             skill_file.write_text(normalize_frontmatter(skill_text, source))
             (target / ".vendored").write_text(
-                f"source={source['repository']}\nupstream_skill={upstream_name}\nrevision={revision}\n"
+                provenance(source["repository"], upstream_name, revision)
             )
         if update_lock:
             source["ref"] = revision
     return source["repository"], revision
 
 
-def write_attributions(lock: dict) -> None:
+def render_attributions(lock: dict) -> str:
     lines = ["# Vendored skill attributions", "", "These skills are copied from their upstream repositories.", ""]
     for source in lock["sources"]:
         lines.extend([f"## {source['repository']}", "", f"- License: {source['license']}", f"- Revision: `{source['ref']}`", ""])
@@ -148,12 +154,50 @@ def write_attributions(lock: dict) -> None:
             path = str(Path(source.get("skills_root", "skills")) / upstream)
             lines.append(f"- `{local}` from `{path}`")
         lines.append("")
-    ATTRIBUTIONS_PATH.write_text("\n".join(lines))
+    return "\n".join(lines)
+
+
+def write_attributions(lock: dict) -> None:
+    ATTRIBUTIONS_PATH.write_text(render_attributions(lock))
+
+
+def validate(lock: dict, selected: str | None) -> int:
+    inherited = None
+    if (ROOT / catalog.LOCK_NAME).is_file():
+        inherited = catalog.load_manifest(ROOT)["skills"]
+    seen = set()
+    for source in lock["sources"]:
+        if selected and selected not in source["repository"]:
+            continue
+        for upstream, local in source["skills"].items():
+            if inherited is not None and local not in inherited:
+                continue
+            skill = SKILLS_DIR / local
+            if local in seen:
+                raise SystemExit(f"duplicate vendored skill: {skill}")
+            seen.add(local)
+            if not (skill / "SKILL.md").is_file():
+                raise SystemExit(f"missing vendored skill: {skill}")
+            marker = skill / ".vendored"
+            if not marker.is_file():
+                raise SystemExit(f"missing provenance marker: {skill}")
+            if marker.read_text() != provenance(source["repository"], upstream, source["ref"]):
+                raise SystemExit(f"provenance marker disagrees with vendor lock: {marker}")
+            if any(path.name.lower() in {"openai.yaml", "openai.yml"} for path in skill.rglob("*")):
+                raise SystemExit(f"forbidden OpenAI manifest in vendored skill: {skill}")
+    if not selected:
+        for marker in SKILLS_DIR.glob("*/.vendored"):
+            name = marker.parent.name
+            if name not in seen and (inherited is None or name in inherited):
+                raise SystemExit(f"provenance marker without a vendor lock entry: {marker}")
+        if not ATTRIBUTIONS_PATH.is_file() or ATTRIBUTIONS_PATH.read_text() != render_attributions(lock):
+            raise SystemExit(f"{ATTRIBUTIONS_PATH} is stale. Run tools/sync_skills.py attributions")
+    return len(seen)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("update", "check", "validate"))
+    parser.add_argument("command", choices=("update", "check", "validate", "attributions"))
     parser.add_argument("source", nargs="?", help="repository URL substring to select")
     parser.add_argument("-j", "--jobs", type=positive_int, help="parallel source checks (check only; default: 4)")
     parser.add_argument("--color", choices=("auto", "always", "never"), help="check output color (default: auto)")
@@ -163,23 +207,20 @@ def main() -> int:
     if args.command != "check" and args.color is not None:
         parser.error("--color can only be used with check")
     lock = load_lock()
+    if args.command == "attributions":
+        if args.source:
+            parser.error("attributions always uses the whole lock")
+        write_attributions(lock)
+        return 0
     sources = [s for s in lock["sources"] if not args.source or args.source in s["repository"]]
     if not sources and args.source:
         raise SystemExit("no matching source")
+    if args.command == "validate":
+        count = validate(lock, args.source)
+        print(f"validated {count} vendored skills" if sources else "no vendored sources configured")
+        return 0
     if not sources:
         print("no vendored sources configured")
-        return 0
-    if args.command == "validate":
-        for source in sources:
-            for local in source["skills"].values():
-                skill = SKILLS_DIR / local
-                if not (skill / "SKILL.md").is_file():
-                    raise SystemExit(f"missing vendored skill: {skill}")
-                if not (skill / ".vendored").is_file():
-                    raise SystemExit(f"missing provenance marker: {skill}")
-                if any(path.name.lower() in {"openai.yaml", "openai.yml"} for path in skill.rglob("*")):
-                    raise SystemExit(f"forbidden OpenAI manifest in vendored skill: {skill}")
-        print(f"validated {sum(len(s['skills']) for s in sources)} vendored skills")
         return 0
     if args.command == "check":
         use_color = color_enabled(args.color or "auto")

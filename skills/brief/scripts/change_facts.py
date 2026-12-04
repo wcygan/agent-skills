@@ -429,7 +429,7 @@ def digest(facts, folder, diff_lines):
     show += ["", "commits"] + [f"  {commit['sha']} {commit['headline']}" for commit in facts["commits"]]
     words = len(facts["description"].split())
     show.append("")
-    show.append(f"description: {words} words, kept in facts.json. Read the diff first." if words else "description: none")
+    show.append(f"description: {words} words, kept in facts.json." if words else "description: none")
     if facts["comments"]:
         show.append(f"comments: {len(facts['comments'])}, kept in facts.json")
     show += ["", f"wrote    {os.path.join(folder, 'diff.txt')} ({diff_lines:,} lines)", f"         {os.path.join(folder, 'facts.json')}",

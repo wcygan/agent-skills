@@ -1,44 +1,35 @@
 # Performance measurement
 
-Use this workflow to check a performance claim, establish a baseline, diagnose
-a bottleneck, or measure candidates in an experiment.
+What difference would change the decision? A rough estimate, a tail latency
+target, and a claim about a small speedup need different evidence. Match the
+workload, metric, precision, and stopping rule to the claim. Label exploratory
+findings so a later comparison can test them independently.
 
-## Set up the measurement
+## What did the timer measure?
 
-1. State the claim or question, workload, and metric before running.
-   Record the revision, hardware, build mode, data size, concurrency, cache
-   state, warmup, and what one sample measures.
-2. Inspect the measurement path. Confirm that the intended work occurs inside
-   the timed region, outputs are correct, and errors, retries, and timeouts are
-   counted.
-3. In a separate profiling run, identify the resource that bounds latency or
-   throughput. Check plausible resource limits and whether the load generator
-   limits the measured result. Connect microbenchmarks to an end-to-end user
-   cost.
+Check where the work actually happens. Queued work may finish after the
+timer stops. Retries, dropped requests, and incorrect results can make a
+candidate look fast. A saturated load generator may hide a real improvement.
+Profiling separately can help when instrumentation changes the timing.
 
-## Measure the current revision
+For a rerun, preserve the conditions that could move the result. These often
+include revision, build mode, hardware, data size, concurrency, cache state,
+warmup, and what constitutes an independent observation.
 
-Run the same workload under the same conditions on the current revision at
-least five times. Repeat when the spread is wide. Report the median and range,
-or label a single run as an estimate if the user requested a rough figure.
-For a measurement-only request, finish with the measured baseline, profile,
-or verdict against the stated target. If the evidence is inconclusive, say why.
+## Could something else explain the gap?
 
-## Compare candidates
+Use comparable inputs and conditions. Randomizing or alternating order can
+reduce drift. Pairing runs on the same inputs can expose differences hidden by
+workload variation. Separate cold and warm results when both matter. If a
+measurement changes, rerun the affected comparisons on a common basis.
 
-1. Define the selection rule before running. Set each side up for realistic
-   use with comparable data, build modes, and warmup. Use a single harness.
-   If the method changes, remeasure every affected baseline and candidate.
-2. Run at least five samples per side, alternating the order to reduce drift.
-   Repeat beyond five when the spread is wide. Report the median and range
-   for each side. In a long benchmark, post a short progress update after
-   each side is measured.
-3. Give the comparison verdict as faster, slower, no measurable difference,
-   or inconclusive. Treat a gap within run-to-run noise as no measurable
-   difference. A winner needs repeated evidence and each side must reflect
-   realistic use and perform the intended work correctly.
+Choose repetitions and a summary that can resolve the decision within budget.
+A single run may establish feasibility. A small speedup needs evidence about
+noise. A median can hide slow requests that dominate the user experience.
 
-Include units, sample counts, variability, the measured bottleneck, errors,
-and evidence that allows a rerun.
+Give units, sample counts, variability, and relevant errors. If the evidence
+still allows both a useful gain and a meaningful loss, the comparison remains
+inconclusive. Connect a measured bottleneck or microbenchmark to the actual
+user path before claiming an end-to-end improvement.
 
 Adapted from Lauren Tan's Pstack [benchmark-checklist](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/benchmark-checklist) and [hillclimb playbook](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/poteto-mode/playbooks/hillclimb.md). [MIT license](LICENSE.txt).

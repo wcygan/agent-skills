@@ -3,9 +3,9 @@
 # requires-python = ">=3.11"
 # dependencies = []
 # ///
-"""Build and check the example figures of the visual-explainer skill.
+"""Build and check the example gallery.
 
-    uv run --script tools/visuals.py build     stamp every figure, write the lists and the gallery page
+    uv run --script tools/visuals.py build     stamp every figure, write the gallery page
     uv run --script tools/visuals.py check     report anything out of step (no browser needed)
     uv run --script tools/visuals.py render [FILE ...]   lint figures in a local browser
 
@@ -14,8 +14,7 @@ Its author writes three things: the claim in <title>, a description in the root
 aria-label, and the drawing inside <g class="drawing" data-box="x y width height">.
 `build` writes everything else from tools/visuals/look.svg: the style rules the
 drawing uses, the arrowheads and icons it refers to, the white ground, the claim
-drawn as a heading, and the canvas size. The categories and what each shows are
-the rows of the table in SKILL.md.
+drawn as a heading, and the canvas size. Gallery order and captions come from categories.toml.
 """
 from __future__ import annotations
 
@@ -23,13 +22,14 @@ import html
 import math
 import re
 import sys
+import tomllib
 import xml.etree.ElementTree as tree
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SKILL = "skills/visual-explainer"
+LIBRARY = "skills/visual-explainer"
 LOOK = "tools/visuals/look.svg"
-SHIPPED = {"SKILL.md", "references/building-svg-figures.md", "references/drawn-figures.md", "scripts/check_figure.py"}
+SHIPPED = {"SKILL.md", "categories.toml", "scripts/check_figure.py", "examples/index.html"}
 PALETTE = {
     "#fff", "#ffffff", "#f5f6f8", "#f4f5f7", "#e6e8ec", "#e3e6ea", "#c9ced6", "#8d95a1", "#626976", "#1b1d21",
     "#17603f", "#bfe3cf", "#e4f4eb", "#8a5a12", "#f1dfc0", "#f9f0e0", "#fbf5ea", "#1d4f91", "#d5e3f6", "#5b3a8c", "#e3d9f3",
@@ -39,7 +39,6 @@ PAINTS = {"fill", "stroke", "stop-color", "flood-color", "lighting-color", "colo
 BANNED = {"script": "a script", "foreignObject": "a foreignObject", "image": "an image", "style": "its own style block"}
 CHAR, LINE, EDGE, FIRST = 9.6, 24, 18, 30  # claim: width per character at 18px, line height, left edge, first baseline
 NAME = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-ROW = re.compile(r"^\| (.+?) \| \[([a-z0-9-]+)\]\(examples/\2/README\.md\) \|$", re.M)
 DRAWING = re.compile(r'<g class="drawing" data-box="([^"]*)"(?: transform="[^"]*")?>\n?')
 WRAP = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
 
@@ -226,38 +225,22 @@ def render(figure: dict, rules: list[str], defs: dict[str, str]) -> str:
 
 
 def categories(repo: Path) -> list[tuple[str, str]]:
-    """(name, what its figures show) for each row of the table in SKILL.md, in table order."""
-    return [(name, shows) for shows, name in ROW.findall(read(repo / SKILL / "SKILL.md"))]
+    entries = tomllib.loads(read(repo / LIBRARY / "categories.toml"))
+    if not entries:
+        raise ValueError("expected at least one category")
+    for name, caption in entries.items():
+        if not NAME.fullmatch(name) or not isinstance(caption, str) or not caption.strip():
+            raise ValueError(f"expected a hyphenated category name and a nonempty caption for {name!r}")
+    return list(entries.items())
 
 
 def figures(repo: Path, category: str) -> list[Path]:
-    return sorted(path for path in (repo / SKILL / "examples" / category).glob("*.svg") if path.is_file())
+    return sorted(path for path in (repo / LIBRARY / "examples" / category).glob("*.svg") if path.is_file())
 
 
-def claim_of(path: Path) -> str:
-    try:
-        found = re.search(r"<title>(.*?)</title>", read(path), re.S)
-    except ValueError:
-        found = None
-    return html.unescape(" ".join(found.group(1).split())) if found else "(no claim)"
-
-
-def listing(repo: Path, category: str, shows: str) -> str:
-    rows = []
-    for path in figures(repo, category):
-        size = path.stat().st_size
-        rows.append(f"- [{path.name}]({path.name}): {claim_of(path)}" + (f" (a long file, {round(size / 1000)} kB)" if size > 8000 else ""))
-    return f"# {category.replace('-', ' ').capitalize()}\n\nEach figure shows {shows}.\n\n" + "\n".join(rows) + "\n"
-
-
-def gallery(repo: Path) -> str:
+def gallery(sections: list[tuple[str, str, list[str]]]) -> str:
     groups, total = [], 0
-    for category, shows in categories(repo):
-        cards = []
-        for path in figures(repo, category):
-            size = re.search(r'<svg\b[^>]*\bwidth="(\d+)" height="(\d+)"', path.read_text(encoding="utf-8", errors="replace"))
-            w, h = size.groups() if size else ("568", "300")
-            cards.append(f'<a href="{category}/{path.name}"><img src="{category}/{path.name}" width="{w}" height="{h}" loading="lazy" alt="{html.escape(claim_of(path))}"></a>')
+    for category, shows, cards in sections:
         total += len(cards)
         groups.append(f'<h2 id="{category}">{html.escape(shows[0].upper() + shows[1:])} <code>{category}</code></h2>\n<div class="grid">\n' + "\n".join(cards) + "\n</div>")
     style = (
@@ -272,39 +255,6 @@ def gallery(repo: Path) -> str:
         f"<title>Example figures</title>\n<style>{style}</style>\n</head>\n<body>\n<main>\n<h1>Example figures</h1>\n"
         f"<p>{total} figures in {len(groups)} groups, by what the picture shows. Numbers are illustrative.</p>\n" + "\n".join(groups) + "\n</main>\n</body>\n</html>\n"
     )
-
-
-def generated(repo: Path) -> dict[Path, str]:
-    """Every generated file and what it should hold."""
-    examples = repo / SKILL / "examples"
-    out = {examples / name / "README.md": listing(repo, name, shows) for name, shows in categories(repo) if (examples / name).is_dir()}
-    out[examples / "index.html"] = gallery(repo)
-    return out
-
-
-def build(repo: Path = REPO) -> int:
-    rules, defs, wrong = look(repo)
-    if wrong:
-        print("\n".join(wrong))
-        return 1
-    changed = 0
-    for category, _ in categories(repo):
-        for path in figures(repo, category):
-            try:
-                text = read(path)
-                fresh = render(parse(text, defs), rules, defs)
-            except ValueError as problem:
-                print(f"{path.relative_to(repo).as_posix()} {problem}")
-                return 1
-            if fresh != text:
-                path.write_text(fresh, encoding="utf-8")
-                changed += 1
-    for path, text in generated(repo).items():
-        if not path.exists() or path.read_text(encoding="utf-8") != text:
-            path.write_text(text, encoding="utf-8")
-            changed += 1
-    print(f"{changed} files written" if changed else "everything was already in step")
-    return 0
 
 
 def blend(colour: str) -> bool:
@@ -326,21 +276,10 @@ def blend(colour: str) -> bool:
     return False
 
 
-def faults(text: str, rules: list[str], defs: dict[str, str]) -> list[str]:
-    """What is wrong inside one figure file."""
-    try:
-        whole = tree.fromstring(text)
-    except tree.ParseError as problem:
-        return [f"is not well-formed XML ({problem})"]
-    try:
-        figure = parse(text, defs)
-        uses = scan(figure["body"])
-        fresh = render(figure, rules, defs)
-    except ValueError as problem:
-        return [str(problem)]
+def faults(whole: tree.Element, figure: dict, rules: list[str]) -> list[str]:
+    """Check a freshly rendered figure, including definitions supplied by the shared look."""
+    uses = scan(figure["body"])
     found = []
-    if fresh != text:
-        found.append("is out of step with its claim, its box, or the shared look; run `just visuals`")
     claim = html.unescape(figure["claim"])
     if claim.endswith("."):
         found.append("has a claim that ends in a full stop")
@@ -372,70 +311,112 @@ def faults(text: str, rules: list[str], defs: dict[str, str]) -> list[str]:
     return found
 
 
-def check(repo: Path = REPO) -> list[str]:
-    """Everything out of step in the library, each finding naming its file. Needs no browser."""
-    skill = repo / SKILL
+def plan(repo: Path) -> tuple[dict[Path, str], list[str]]:
+    """Validate all inputs and derive the gallery from the proposed SVGs before writing anything."""
+    library = repo / LIBRARY
+    examples = library / "examples"
     rules, defs, found = look(repo)
-    if not rules:
-        return found
-    named = categories(repo)
-    examples = skill / "examples"
-    for path in sorted(skill.rglob("*")):
-        rel = path.relative_to(skill).as_posix()
-        if path.is_dir() or rel in SHIPPED or path.name == ".DS_Store" or "__pycache__" in path.parts:
+    if found:
+        return {}, found
+    try:
+        named = dict(categories(repo))
+    except (OSError, ValueError) as problem:
+        return {}, [f"{LIBRARY}/categories.toml {problem}"]
+
+    for path in sorted(library.rglob("*")):
+        rel = path.relative_to(library)
+        if path.is_dir() or rel.as_posix() in SHIPPED or path.name == ".DS_Store" or "__pycache__" in rel.parts:
             continue
-        parts = rel.split("/")
-        if rel == "examples/index.html" or (len(parts) == 3 and parts[0] == "examples" and (parts[2] == "README.md" or parts[2].endswith(".svg"))):
+        if rel.parent == Path("references") and rel.suffix == ".md":
             continue
-        found.append(f"{SKILL}/{rel} does not belong in the skill; it ships SKILL.md, two references, one script, and examples/<category>/<form>.svg")
+        if rel.parent.parent == Path("examples") and (rel.suffix == ".svg" or rel.name == "README.md"):
+            continue
+        found.append(f"{LIBRARY}/{rel} does not belong in the gallery")
+
     on_disk = {path.name for path in examples.iterdir() if path.is_dir()} if examples.is_dir() else set()
-    names = [name for name, _ in named]
-    for name in sorted({name for name in names if names.count(name) > 1}):
-        found.append(f"{SKILL}/SKILL.md has more than one row for {name}")
-    for name in sorted(on_disk - set(names)):
-        found.append(f"{SKILL}/examples/{name}/ has no row in the table in SKILL.md; add one that says what its figures show")
-    for name in dict.fromkeys(names):
+    for name in sorted(on_disk - named.keys()):
+        found.append(f"{LIBRARY}/examples/{name}/ is missing from categories.toml")
+    changes = {}
+    sections = []
+    for name, caption in named.items():
         if name not in on_disk:
-            found.append(f"{SKILL}/SKILL.md has a row for {name}, but examples/{name}/ does not exist; remove the row or create the directory")
-        elif not figures(repo, name):
-            found.append(f"{SKILL}/examples/{name}/ holds no figure; remove the directory and its row in SKILL.md")
-    for name in sorted(on_disk):
-        if not NAME.fullmatch(name):
-            found.append(f"{SKILL}/examples/{name}/ should be named in lower-case words joined by hyphens")
-        for path in figures(repo, name):
+            found.append(f"{LIBRARY}/examples/{name}/ does not exist")
+            continue
+        paths = figures(repo, name)
+        if not paths:
+            found.append(f"{LIBRARY}/examples/{name}/ holds no figure")
+        cards = []
+        for path in paths:
             rel = path.relative_to(repo).as_posix()
             if not NAME.fullmatch(path.stem):
                 found.append(f"{rel} should be named in lower-case words joined by hyphens")
             try:
-                found += [f"{rel} {fault}" for fault in faults(read(path), rules, defs)]
-            except ValueError as problem:
+                text = read(path)
+                tree.fromstring(text)
+                figure = parse(text, defs)
+                fresh = render(figure, rules, defs)
+                svg = tree.fromstring(fresh)
+                found.extend(f"{rel} {fault}" for fault in faults(svg, figure, rules))
+            except tree.ParseError as problem:
+                found.append(f"{rel} is not well-formed XML ({problem})")
+                continue
+            except (OSError, ValueError) as problem:
                 found.append(f"{rel} {problem}")
-    for path, text in generated(repo).items():
-        if not path.exists() or path.read_text(encoding="utf-8") != text:
-            found.append(f"{path.relative_to(repo).as_posix()} is out of date; run `just visuals`")
-    for path in [skill / "SKILL.md", *sorted((skill / "references").glob("*.md"))]:
-        for link in re.findall(r"\]\(([^)#\s]+)\)", read(path)):
-            if "://" not in link and not (path.parent / link).is_file():
-                found.append(f"{path.relative_to(repo).as_posix()} links to {link}, which does not exist")
+                continue
+            if text != fresh:
+                changes[path] = fresh
+            href = f"{name}/{path.name}"
+            width, height = svg.attrib["width"], svg.attrib["height"]
+            alt = html.escape(html.unescape(figure["claim"]))
+            cards.append(f'<a href="{href}"><img src="{href}" width="{width}" height="{height}" loading="lazy" alt="{alt}"></a>')
+        sections.append((name, caption, cards))
+
+    index = examples / "index.html"
+    page = gallery(sections)
+    if not index.exists() or index.read_bytes() != page.encode("utf-8"):
+        changes[index] = page
+    return changes, found
+
+
+def check(repo: Path = REPO) -> list[str]:
+    changes, found = plan(repo)
+    for path in changes:
+        issue = "out of step with its claim, its box, or the shared look" if path.suffix == ".svg" else "out of date"
+        found.append(f"{path.relative_to(repo).as_posix()} is {issue}; run `just visuals`")
     return found
 
 
+def build(repo: Path = REPO) -> int:
+    changes, found = plan(repo)
+    if found:
+        print("\n".join(found))
+        return 1
+    for path, text in changes.items():
+        path.write_text(text, encoding="utf-8")
+    print(f"{len(changes)} files written" if changes else "everything was already in step")
+    return 0
+
+
 def browser_lint(repo: Path, targets: list[str]) -> int:
-    """Run the skill's own check script on figures, in a local browser."""
+    """Check figures in a local browser."""
     import importlib.util
     from concurrent.futures import ThreadPoolExecutor
 
-    sys.dont_write_bytecode = True  # importing the shipped script must not leave a cache inside the skill
-    spec = importlib.util.spec_from_file_location("check_figure", repo / SKILL / "scripts/check_figure.py")
+    sys.dont_write_bytecode = True
+    spec = importlib.util.spec_from_file_location("check_figure", repo / LIBRARY / "scripts/check_figure.py")
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    paths = [Path(target) for target in targets] or [path for name, _ in categories(repo) for path in figures(repo, name)]
+    try:
+        paths = [Path(target) for target in targets] or [path for name, _ in categories(repo) for path in figures(repo, name)]
+    except (OSError, ValueError) as problem:
+        print(f"{LIBRARY}/categories.toml {problem}")
+        return 2
     missing = [str(path) for path in paths if not path.is_file()]
     if missing:
         print("no such file: " + ", ".join(missing))
         return 2
     if not module.browser():
-        print("no Chrome, Chromium or Edge found: nothing was checked")
+        print(module.MISSING_BROWSER)
         return 2
     with ThreadPoolExecutor(max_workers=4) as pool:
         results = list(pool.map(lambda path: module.inspect(str(path)), paths))

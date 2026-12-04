@@ -1,23 +1,19 @@
 # Building an SVG figure
 
-How to lay out and write a hand-drawn SVG so it reads cleanly and survives
-being moved. These are techniques, taken from what worked in the examples.
-The numbers are defaults. The user's direction and the project's design
-system decide colours and type.
+Use these techniques when they solve a drawing problem. The measurements,
+colours, and shapes describe particular examples. Choose values that fit
+your subject, the surrounding design, and the size people will read.
 
-## Plan before you write markup
+## Layout
 
-1. Write the claim. Decide the one thing the drawing will mark.
-2. Pick a frame: a width in units that equals CSS pixels at full size (640 to
-   720 suits a document column), and margins of about 16.
-3. Put the parts on a grid before you place anything: a few column positions
-   and a row pitch (36 to 48 units), so edges and baselines line up. The eye
-   reads a 3-unit misalignment as a mistake.
-4. When position means a quantity, define the scale once (`x = x0 + value * k`)
-   and compute every mark from it. Past a dozen marks, generate the markup
-   with a short script.
+- Working at the intended display width makes it easier to judge type and
+  spacing. A document column might be 640 to 720 CSS pixels wide.
+- Shared baselines and regular spacing help readers compare rows. Try a
+  pitch of 36 to 48 units for single-line labels at that width.
+- When position means a quantity, define the scale once (`x = x0 + value * k`)
+  and compute every mark from it. A short script can do this for many marks.
 
-## Structure the file
+## One possible file structure
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260"
@@ -28,91 +24,68 @@ system decide colours and type.
 <rect width="640" height="260" fill="#fff"/>
 <g><!-- guides and grid --></g>
 <g><!-- connectors --></g>
-<g><!-- shapes, then labels, then the one highlight --></g>
+<g><!-- shapes, then labels, then emphasis --></g>
 </svg>
 ```
 
 - `viewBox` plus `width` and `height` gives the file a natural size and lets
   it scale down.
-- Paint a ground rectangle. A transparent figure turns unreadable on a dark
-  page.
-- Later elements paint on top, so order the file back to front: guides,
-  connectors, shapes, labels, highlight.
-- Put what repeats in a few classes (two text sizes, one weight, the semantic
-  colours) and keep one-off values as attributes. A class rule beats an
-  attribute, so override a class with `style="..."`.
-- Give each lane, row, or series its own `<g transform="translate(x y)">` and
-  draw inside it in local coordinates.
+- A background can preserve contrast when the surrounding page changes.
+  Transparency can help a figure blend into a known surface.
+- Later elements paint on top. For example, drawing connectors before
+  labels can keep the words readable.
+- Classes help repeated styles stay consistent. A class rule can override
+  a presentation attribute. Inline styles can resolve a local conflict.
+- A group such as `<g transform="translate(x y)">` lets a lane, row, or
+  series use local coordinates.
 
 ## Text
 
-SVG neither measures nor wraps text, so text is where figures break.
+Font metrics vary. In one 15px example, ordinary characters averaged
+about 7.5 units and bold ones about 8.2. Allow for padding and check the
+actual render. Wrapping a long label across lines can preserve legibility.
 
-- Estimate width before drawing a box: about 7.5 units per character at 15px
-  and 8.2 when bold. A monospace character is 0.6 of its size, so 8.4 at
-  14px. Add 20 of padding, and 10% more because the system font differs
-  between machines.
-- `y` is the baseline. To centre a label in a box, use the box's middle plus
-  about 0.4 of the font size: +6 at 15px, +5 at 13px.
-- Choose the anchor on purpose: `text-anchor="middle"` on a box or a point,
-  `end` for anything near the right edge or a right-aligned column of numbers.
-- Use two sizes and two weights at most. Set numbers in tabular figures
-  (`font-variant-numeric:tabular-nums`) so columns line up.
-- Keep a label about 8 units clear of any line. Where a label must cross a
-  line, give it a halo: `paint-order:stroke;stroke:#fff;stroke-width:6px`.
-- Break a long label into two `<text>` lines yourself. Do not shrink it.
+By default `y` sets the baseline. An offset of about 0.4 times the font size
+below the midpoint can approximate vertical centering. The right adjustment
+depends on the typeface and glyphs. `text-anchor="middle"` centers text on
+a point. An `end` anchor and `font-variant-numeric:tabular-nums` can help
+readers compare numbers in a column.
+
+Where text crosses a line, moving it or adding a halo in the background
+color can separate them. On white, one example is
+`paint-order:stroke;stroke:#fff;stroke-width:6px`.
 
 ## Lines, arrows, and shapes
 
-- One stroke width for structure (2), one neutral grey, round caps and joins.
-- Route flows with horizontal and vertical segments (`M115 97V222H386`).
-  Keep diagonals for charts and for messages between lanes.
-- Define an arrowhead once as a marker. A marker does not take the line's
-  colour, so define one per colour.
-- Set `refX` so the line ends well inside the head, at 6 of the head's 10
-  below. The head narrows to a point, so a line that ends near the tip shows
-  its edges and its round cap past it. The tip then lands 4.2 units beyond
-  the line's end on a 2-unit line, so end the line 7 to 10 units short of
-  its target.
-- An arrowhead is `markerWidth` times the stroke width long: 14 units for the
-  marker below on a 2-unit line, 8.4 of them over the line. Make the last
-  straight run of an arrow at least 23 units, so a head's length of line
-  shows behind it. Leave room for it when you place the parts: two boxes an
-  arrow joins sit at least 34 apart. Where an arrow forks, put the fork close
-  to its source, so each branch keeps its run.
+- Give readers a way to follow a connection from end to end. In a crowded
+  grid, a right-angle bend (`M115 97V222H386`) can clear a label. Elsewhere
+  a direct line may be easier to trace.
+- A marker can reuse an arrowhead. Check its fill against the line color.
+  Separate markers can help when a renderer lacks inherited stroke support.
+- The example below scales with stroke width. On a two-unit line the marker
+  spans 14 units. Its `refX` puts the line end inside the head so the cap
+  stays hidden. The tip extends about four units past that end. A short
+  final segment can disappear under the head, especially near a fork.
 
   ```svg
   <marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1.3 10 5 0 8.7z" fill="#8d95a1"/></marker>
   ```
 
-- Dashes mean something: later, optional, or not yet. Do not use them as
-  decoration.
-- One corner radius (6 to 8) and a small set of sizes. A numbered step is a
-  filled circle of radius 11 with a white 13px numeral.
-- Pair a tinted fill with a darker stroke of the same hue. Keep structure
-  grey and spend the accent on the point.
+- Readers look for meaning in a change of shape, stroke, or colour. Use
+  that expectation to show which things belong together and what differs.
+  For example, a tinted fill and darker outline can keep a group visible
+  without competing with its labels.
 
 ## Joins and separation
 
-Where two shapes meet is where a figure looks rough. Zoom in to three times
-the reading size and look at each join. The check script's `--zoom 3` saves
-its screenshot at that size.
+A shared edge or a visible gap helps distinguish connected and separate
+parts. An outline on a band can double a border where the two meet. Inspect
+the join closely if it reads ambiguously. The checker supports `--zoom 3`.
 
-- Give every pair of neighbours either a shared edge or a clear gap, never a
-  near miss. A constant gap of 4 to 6 units between a box and what leaves it,
-  and between siblings, reads as deliberate.
-- Fill a connecting shape or outline it, not both. An outlined band doubles
-  the border of the box it touches and leaves stray diagonal lines.
-- Link two spans with a curved band, not a straight-sided trapezoid: a cubic
-  whose ends leave and arrive vertically,
-  `M x0 y0 C x0 ym, x1 ym, x1 y1`. Give it about 40 units of height, or the
-  curve flattens into a wedge.
-- Paint connectors first, so boxes and badges sit on top of them with clean
-  edges.
-- Carry a highlighted path through every level as one colour in one unbroken
-  shape. Mark the chosen item by its fill, at the same size as its peers. An
-  item made larger overlaps what is next to it.
-- Size a badge to fit inside its container with a few units to spare.
+To link two spans smoothly, a cubic such as `M x0 y0 C x0 ym, x1 ym, x1 y1`
+can leave and arrive vertically. A shallow curve can flatten into a wedge.
+A continuous highlight can make a path easier to follow across levels.
+Changing fill can preserve position when a selection changes.
 
 ## Reuse
 
@@ -124,31 +97,26 @@ its screenshot at that size.
   a custom property on the `<use>` and read it in the rule with a fallback:
   `fill:var(--box,#f4f5f7)`.
 
-## Make it stand alone
+## Portability
 
-- No scripts, web fonts, images, or links to other files. Use a system font
-  stack.
-- Scope rules under `svg` (`svg .s{...}`) so the figure cannot restyle a page
-  it is pasted into.
-- Ids are global once several figures share a page. Keep them few, and
-  identical where they mean the same thing.
-- A rule in the page beats an attribute on a figure pasted into it, so a
-  page's `svg text{...}` resets the figure's type. Set `style="..."` on what
-  must keep its look in a page you do not control.
-- Check it both opened alone and at the width of the column it will sit in.
-  If text would fall under 12px there, let the figure scroll sideways instead
-  of shrinking.
+If a file needs to travel alone, external fonts, images, or scripts can break
+when the reader opens it. System fonts and embedded resources are options.
+For inline SVG, document-wide IDs and styles can collide across figures.
+Unique IDs and selectors scoped to the figure help isolate them.
 
-## Where to see each technique
+Check legibility at the intended size. Reflow, a different composition,
+zoom, or a scrollable detail view can help when the available width is tight.
 
-| Technique | Example |
+## What the examples make easy to see
+
+| Why it works | Example |
 | --- | --- |
-| Icons with labelled, routed arrows | [request-path.svg](../examples/how-parts-connect/request-path.svg) |
-| Lifelines with numbered steps | [sequence-oauth.svg](../examples/what-happens-in-order/sequence-oauth.svg) |
-| A scale, an axis, and bars computed from data | [trace-waterfall.svg](../examples/where-time-goes/trace-waterfall.svg) |
-| Fifty marks generated from one scale | [trace-comparison.svg](../examples/where-time-goes/trace-comparison.svg) |
-| A curve computed from its formula | [curve-marked-points.svg](../examples/how-values-spread/curve-marked-points.svg) |
-| A grid of rows and columns with marks | [feature-matrix.svg](../examples/which-option-fits/feature-matrix.svg) |
-| The same layout drawn twice for a change | [routing-before-after.svg](../examples/what-changed/routing-before-after.svg) |
-| Small multiples that share one layout | [small-multiples-steps.svg](../examples/what-happens-in-order/small-multiples-steps.svg) |
-| Symbols placed with `<use>` | [icon-sheet.svg](../examples/how-parts-connect/icon-sheet.svg) |
+| Labels at the branch let readers follow a cache hit or a miss. | [Request path](../examples/how-parts-connect/request-path.svg) |
+| Showing who receives each message answers who sees the password. | [Sign-in sequence](../examples/what-happens-in-order/sequence-oauth.svg) |
+| Scaling each step to its duration reveals where most of the wait occurs. | [Request timing](../examples/where-time-goes/trace-waterfall.svg) |
+| A shared time scale shows how small repeated costs add up. | [Two traces](../examples/where-time-goes/trace-comparison.svg) |
+| Marking a few values makes the consequences of the formula tangible. | [Probability curve](../examples/how-values-spread/curve-marked-points.svg) |
+| Aligning options by requirement lets readers rule out unsuitable choices. | [Feature comparison](../examples/which-option-fits/feature-matrix.svg) |
+| Keeping components in place makes the change in traffic easy to spot. | [Routing change](../examples/what-changed/routing-before-after.svg) |
+| Showing intermediate states lets readers check capacity throughout a rollout. | [Rolling update](../examples/what-happens-in-order/small-multiples-steps.svg) |
+| Pairing symbols with names saves readers from guessing what each represents. | [Labelled icons](../examples/how-parts-connect/icon-sheet.svg) |

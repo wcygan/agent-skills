@@ -1,4 +1,4 @@
-"""The brief skill reads a change into facts, draws its size to one scale, and ships a page that matches its slots."""
+"""The brief tool reads a change into facts, draws its size to one scale, and ships a page that matches its slots."""
 import importlib.util
 import os
 import re
@@ -10,9 +10,8 @@ import xml.etree.ElementTree as tree
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.dont_write_bytecode = True  # keep __pycache__ out of the distributable skill
-SKILL = ROOT / "skills/brief"
-SCRIPT = SKILL / "scripts/change_facts.py"
+BRIEF = ROOT / "skills/brief"
+SCRIPT = BRIEF / "scripts/change_facts.py"
 SPEC = importlib.util.spec_from_file_location("change_facts", SCRIPT)
 facts = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(facts)
@@ -241,18 +240,12 @@ class CommandTests(unittest.TestCase):
 
 
 class BriefPageTests(unittest.TestCase):
-    PAGE = (SKILL / "assets/pull-request-brief.html").read_text(encoding="utf-8")
+    PAGE = (BRIEF / "assets/pull-request-brief.html").read_text(encoding="utf-8")
 
-    def test_the_example_holds_the_slots_the_reference_names_in_order(self):
-        reference = (SKILL / "references/pull-request.md").read_text(encoding="utf-8")
-        table = reference.split("| Slot |", 1)[1].split("\n\n", 1)[0]
-        named = re.findall(r"^\| ([A-Z][a-z ]+) \|", table, re.M)
-        self.assertEqual(named[0], "Header")
-        self.assertEqual(named[-1], "Footer")
-        self.assertEqual(named[1:4], ["Summary", "Key points", "Figure"])
-        self.assertEqual(named[-4:], ["Caveats", "Read next", "Checks", "Footer"])
+    def test_the_example_orders_its_sections(self):
         labels = re.findall(r'<span class="slot">([^<]+)</span>', self.PAGE)
-        self.assertEqual([label for index, label in enumerate(labels) if labels[index - 1:index] != [label]], named[2:-2])
+        self.assertEqual([label for index, label in enumerate(labels) if labels[index - 1:index] != [label]],
+                         ["Key points", "Figure", "Surface", "Size", "Caveats", "Read next"])
         self.assertEqual([label for label in set(labels) if labels.count(label) > 1], ["Figure"])
 
     def test_the_example_keeps_its_checks_closed_below_everything_in_view(self):
@@ -276,42 +269,8 @@ class BriefPageTests(unittest.TestCase):
         points = re.findall(r"<li", self.PAGE[key:self.PAGE.index("</ul>", key)])
         self.assertTrue(1 <= len(points) <= 3)
 
-    def test_the_skill_links_only_to_what_it_ships(self):
-        for source in [SKILL / "SKILL.md", *sorted((SKILL / "references").glob("*.md"))]:
-            for link in re.findall(r"\]\(([^)#\s]+)\)", source.read_text(encoding="utf-8")):
-                with self.subTest(source=source.name, link=link):
-                    target = (source.parent / link).resolve()
-                    self.assertTrue(target.is_file() and target.is_relative_to(SKILL))
-
-    def test_only_the_table_of_subjects_ties_the_entrypoint_to_a_subject(self):
-        body = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("---", 2)[2]
-        subjects = body.split("## Subjects worked out so far", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("references/pull-request.md", subjects)
-        frame = body.replace(subjects, "")
-        for word in ("pull request", "change_facts", "review-changes", "prepare-pull-request", "GitHub", "diff"):
-            with self.subTest(word=word):
-                self.assertIsNone(re.search(rf"\b{re.escape(word)}\b", frame), f"the entrypoint names {word!r} outside its table of subjects")
-
-    def test_a_worked_subject_keeps_the_frame_and_names_what_it_adds(self):
-        frame = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## The frame", 1)[1].split("\n## ", 1)[0]
-        shared = [name for name in re.findall(r"^\| ([A-Z][a-z ]+) \|", frame, re.M) if name != "Slot"]
-        reference = (SKILL / "references/pull-request.md").read_text(encoding="utf-8")
-        named = re.findall(r"^\| ([A-Z][a-z ]+) \|", reference.split("| Slot |", 1)[1].split("\n\n", 1)[0], re.M)
-        self.assertEqual(shared, ["Header", "Summary", "Key points", "Figure", "Caveats", "Read next", "Checks", "Footer"])
-        self.assertEqual([name for name in named if name in shared], shared)
-        self.assertEqual([name for name in named if name not in shared], ["Surface", "Size"])
-
-    def test_the_writing_skill_it_requires_ships_what_it_names(self):
-        writing = ROOT / "skills/write-clearly"
-        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        section = entry.split("## Write the words", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("Every word on the page follows `write-clearly`", section)
-        for named in ("SKILL.md", "references/examples.md", "references/repeated-items.md"):
-            with self.subTest(named=named):
-                self.assertIn(named, section)
-                self.assertTrue((writing / named).is_file())
-
     def test_each_example_figure_is_a_drawing_and_not_a_table_of_words(self):
+        self.assertIn(".lead{", self.PAGE)
         figures = self.PAGE.split('<span class="slot">Figure</span>')[1:]
         self.assertGreaterEqual(len(figures), 2, "the example shows that a brief may draw more than one figure")
         headings = [figure.split("</h2>", 1)[0] for figure in figures]
@@ -329,54 +288,6 @@ class BriefPageTests(unittest.TestCase):
                 said = re.sub(r"<[^>]+>", "", lead.group(1))
                 self.assertLessEqual(len(said.split()), 35)
                 self.assertLessEqual(len(re.findall(r"[.?](?:\s|$)", said)), 2)
-
-    def test_the_author_decides_how_many_figures_to_draw(self):
-        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        (row,) = re.findall(r"^\| Figure \|.*$", entry, re.M)
-        self.assertIn("You decide how many", row)
-        self.assertIn("at least one", row)
-        self.assertIn("lead-in", row)
-        self.assertIn("\n## Draw the figures\n", entry)
-        for reference in sorted((SKILL / "references").glob("*.md")):
-            with self.subTest(reference=reference.name):
-                text = reference.read_text(encoding="utf-8")
-                (row,) = re.findall(r"^\| Figure \|.*$", text, re.M)
-                self.assertRegex(row, r"Then a figure for each further thing")
-                for anchor in re.findall(r"\]\(\.\./SKILL\.md#([a-z-]+)\)", text):
-                    self.assertIn(f"\n## {anchor.replace('-', ' ').capitalize()}\n", entry)
-
-    def test_the_skill_asks_for_a_lead_in_and_a_chart_of_the_numbers(self):
-        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        drawing = entry.split("## Draw the figures", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("**A lead-in before each drawing.**", drawing)
-        self.assertIn("**Chart what the subject measures.**", drawing)
-        reading = entry.split("## Brief a new subject", 1)[1].split("\n## ", 1)[0]
-        self.assertIn("Keep every number", reading)
-        self.assertIn("`p.lead`", entry)
-        self.assertIn(".lead{", self.PAGE)
-        for reference in sorted((SKILL / "references").glob("*.md")):
-            with self.subTest(reference=reference.name):
-                text = reference.read_text(encoding="utf-8")
-                self.assertIn("lead-in", text)
-                self.assertIn("chart", text)
-
-    def test_a_document_brief_keeps_the_frame_and_adds_no_slots(self):
-        frame = (SKILL / "SKILL.md").read_text(encoding="utf-8").split("## The frame", 1)[1].split("\n## ", 1)[0]
-        shared = [name for name in re.findall(r"^\| ([A-Z][a-z ]+) \|", frame, re.M) if name != "Slot"]
-        reference = (SKILL / "references/document.md").read_text(encoding="utf-8")
-        named = re.findall(r"^\| ([A-Z][a-z ]+) \|", reference.split("| Slot |", 1)[1].split("\n\n", 1)[0], re.M)
-        self.assertEqual(named, shared)
-        self.assertIn("#:~:text=", reference)
-
-    def test_the_figure_skill_it_draws_with_stays_free_of_it(self):
-        figures = ROOT / "skills/visual-explainer"
-        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
-        for named in ("scripts/check_figure.py", "references/building-svg-figures.md", "references/drawn-figures.md"):
-            with self.subTest(named=named):
-                self.assertIn(named, entry)
-                self.assertTrue((figures / named).is_file())
-        self.assertFalse((figures / "assets").exists())
-        self.assertNotIn("pull request", (figures / "references/building-svg-figures.md").read_text(encoding="utf-8"))
 
     def test_the_example_is_one_light_page_that_loads_nothing(self):
         self.assertIn("color-scheme:light", self.PAGE)

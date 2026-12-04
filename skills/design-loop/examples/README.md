@@ -54,9 +54,9 @@ Ctrl-C stops the server. The optional `bun run dev:portless` needs Portless and
 serves **https://forma-reference.localhost** on loopback. Use the direct listener
 for Tailscale. Both development and production respect `HOST` and `PORT` overrides.
 
-For the Browser Use workflow and the route-to-pattern map, read the skill's
-`references/reference-app.md`. Inspect this implementation, record why a pattern
-fits the target task, and adapt it in the target app's stack.
+The skill's `references/reference-app.md` maps routes to design questions
+and includes optional browser inspection commands. Forma illustrates one
+way to handle those interactions.
 
 ## Connected pages
 

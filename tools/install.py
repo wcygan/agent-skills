@@ -147,7 +147,6 @@ MULTIPLEX = ["-o", "ControlMaster=auto", "-o", "ControlPersist=600",
 def git_environment() -> dict[str, str]:
     env = {key: value for key, value in os.environ.items() if key != "VIRTUAL_ENV"}
     if OWN_SSH:
-        SOCKETS.mkdir(parents=True, exist_ok=True)
         env["GIT_SSH_COMMAND"] = " ".join(["ssh", *MULTIPLEX])
     return env
 
@@ -162,6 +161,7 @@ def warm_connection(root: Path) -> None:
         return
     match = re.match(r"(?:ssh://)?([^/:]+@[^/:]+)[:/]", git(root, "remote", "get-url", "--push", "origin"))
     if match:
+        SOCKETS.mkdir(parents=True, exist_ok=True)
         subprocess.Popen(["ssh", *MULTIPLEX, "-o", "BatchMode=yes", "-N", "-f", match.group(1)],
                          stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                          stderr=subprocess.DEVNULL)
@@ -337,6 +337,7 @@ def publish(common: Path, provider: Path, consumer: Path, queued: int) -> None:
         commit, seconds, errors = "", {}, {}
         try:
             commit = git(provider, "rev-parse", "HEAD")
+            catalog_at_head(provider)
             running = []
             for label, root in (("catalog", provider), ("dotfiles", consumer)):
                 branch, _, ahead = read_head(root)
@@ -370,6 +371,17 @@ def spawn_publisher(common: Path, consumer: Path) -> None:
                          stderr=subprocess.DEVNULL)
 
 
+def require_installable_skill(provider: Path) -> None:
+    """Count what git add -A can include, excluding deleted and ignored entrypoints."""
+    paths = git(provider, "ls-files", "-z", "--cached", "--others", "--exclude-standard",
+                "--", ":(glob)skills/*/SKILL.md")
+    for name in paths.split("\0"):
+        path = provider / name
+        if path.is_file() and not path.is_symlink() and not path.parent.is_symlink():
+            return
+    raise Stop("refusing to install an empty catalog")
+
+
 def catalog_at_head(provider: Path) -> dict[str, tuple[str, list[str]]]:
     """Each skill at HEAD: its git tree and the tracked files beneath it."""
     entries = [line.split("\t", 1) for line in
@@ -385,7 +397,10 @@ def catalog_at_head(provider: Path) -> dict[str, tuple[str, list[str]]]:
             raise Stop(f"{path} is a symlink; a skill may hold only files and directories")
         if name in files:
             files[name].append(relative)
-    return {name: (tree, files[name]) for name, tree in trees.items() if "SKILL.md" in files[name]}
+    catalog = {name: (tree, files[name]) for name, tree in trees.items() if "SKILL.md" in files[name]}
+    if not catalog:
+        raise Stop("refusing to install or publish an empty catalog")
+    return catalog
 
 
 def stamp(text: str, name: str, commit: str, tree: str) -> str:
@@ -748,6 +763,7 @@ def main() -> None:
     if args.publish is not None:
         publish(common, provider, consumer, args.publish)
         return
+    require_installable_skill(provider)
     last = last_publish(common)
     publish_failed = bool(last) and last["outcome"] == "failed"
     if publish_failed:

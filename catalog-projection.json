@@ -1,9 +1,7 @@
 {
   "managed_paths": [
     ".github/workflows/ci.yml",
-    "BOOTSTRAP.md",
     "catalog-projection.json",
-    "docs/catalog-inheritance.md",
     "justfile",
     "pyproject.toml",
     "skill_catalog/__init__.py",
@@ -16,10 +14,9 @@
     "uv.lock",
     "vendor/ATTRIBUTIONS.md",
     "vendor/LOCAL-ATTRIBUTIONS.md",
+    "vendor/PlanetScale-LICENSE.txt",
     "vendor/skills-lock.json",
-    "archive/2026-10-14",
-    "tests/test_mode_tools.py",
-    "tests/test_principle_catalog.py"
+    "archive/2026-10-14"
   ],
   "schema": 1
 }

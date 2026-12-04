@@ -1,48 +1,21 @@
-# Delivery and the next iteration
+# Helping someone use or review the result
 
-Read when handing off artifacts, opening a PR, deploying, or continuing from feedback.
+What can the recipient do with the work as delivered? For a prototype, a
+working link and a note about simulated behavior may be enough. For an
+implementation, identify what changed in the user task, how you checked it,
+and any gaps. If delivery includes deployment, check the version and task at
+the destination. Report a failed handoff even if local checks passed.
 
-## Match the requested destination
+Respect the requested destination, repository rules, and existing approvals.
+Drafting, committing, publishing, merging, deploying, and contacting people
+have different consequences. Stay within the authority granted and preserve
+unrelated work.
 
-- Artifact request: return the usable wireframe/prototype and its location.
-- Implementation request: finish the change and required checks; summarize the diff.
-- PR request: prepare a focused diff, commit/push as needed for that PR, and create
-  the requested draft or reviewable PR using repository conventions.
-- Deployment request: use the designated environment and established deployment
-  workflow; verify the delivered version and primary task at its destination.
+Choose evidence that helps someone make a decision. A screenshot can show
+whether an action is visible. A working example or recorded state change
+can show what it does. Capture rationale when a tradeoff would otherwise
+be hard to understand later.
 
-A go-ahead given with the request covers the action it names and holds through
-every phase. Committing, pushing, opening or merging a PR, deploying, or posting
-in the user's name without one needs an explicit go-ahead first: finish the
-reviewable candidate, verification evidence, and concrete action details, then
-ask only for the missing decision.
-
-Keep unrelated work intact and stage only task-owned changes. Inspect the final
-diff and follow repository-required checks. Report failed delivery separately from
-a verified implementation; a created PR does not imply deployment success.
-
-## Make review easy
-
-Lead the handoff or PR with the user problem and resulting behavior. Include:
-
-- The primary task and what became easier, clearer, or more consistent.
-- The recommended structure and any material tradeoff.
-- Relevant reference evidence and adaptations when they explain a decision.
-- Before/after screenshots at useful widths and interaction evidence where needed.
-- Checks performed, results, and remaining verification or research gaps.
-- Artifact, PR, preview, or deployment links as applicable.
-
-Use established documentation locations. Keep exploratory notes in task state
-unless a durable brief or rationale benefits maintainers. Avoid adding process
-documents merely to demonstrate that phases ran.
-
-## Close the loop deliberately
-
-Stop once the agreed criteria pass and the requested delivery is complete. Record
-future research questions without extending the task automatically.
-
-When actual feedback or usage data is available, compare it with the original
-success criteria. Distinguish one user's preference from a recurring task failure.
-Choose the next bounded improvement by user impact and confidence in the evidence,
-then return to investigation with a new or updated brief. Evaluate conventions
-against the selected design mode and the current user goal.
+If feedback arrives, distinguish a personal preference from a recurring
+obstacle. Either can matter. The task and the people affected determine
+which change is worth pursuing.

@@ -295,10 +295,13 @@ def load_manifest(root: Path) -> dict[str, Any]:
 def generate_snapshot(root: Path) -> dict[str, Any]:
     projection = load_projection(root)
     skills_dir = root / "skills"
-    if not skills_dir.is_dir() or skills_dir.is_symlink():
+    # Git omits empty directories in fresh clones of inherited catalogs.
+    empty_child = (not skills_dir.exists() and (root / MANIFEST_NAME).is_file()
+                   and not load_manifest(root)["skills"])
+    if skills_dir.is_symlink() or not (skills_dir.is_dir() or empty_child):
         raise CatalogError(f"expected a regular skills directory: {skills_dir}")
     skills: dict[str, str] = {}
-    for skill in sorted(skills_dir.iterdir(), key=lambda path: path.name):
+    for skill in sorted(skills_dir.glob("*")):
         if not skill.is_dir() or skill.is_symlink():
             continue
         if not (skill / "SKILL.md").is_file():
