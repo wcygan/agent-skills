@@ -1,0 +1,1859 @@
+{
+  "amendment": "06f73e108c9e7d1cc41f209da34ea1b12243a02e91a0f502467ba93b23e9c989",
+  "amendment_scope": "Repeat every arm and replicate for brief, design-loop and visual-explainer, even when the earlier session succeeded. Append the same static-only instruction in those 27 prompts. Use Playwright headless shell only in the independent renderer. Add desktop command exclusions for new CLI sessions. Replace interrupted nonvisual sessions lacking dispatcher records. Same inputs, models, rubric, randomized relative order and thresholds. Earlier attempts excluded regardless of score.",
+  "visual_constraint": "Use static checks only. Do not launch a browser, desktop app, browser automation, screenshot tool or open command. An independent renderer will check the submitted files after handoff.",
+  "registration": "5dd8b1a3000cccf121e1945a0407ba46fb351cbd826fa97b1af066de1a41c8ca",
+  "registered_utc": "2026-12-04T15:24:39.151024+00:00",
+  "baseline": "d0ea9ff05491b51692dcd9d4f4c6ebb5daaa8f6f",
+  "arms": {
+    "A": "Original root, all original guidance and public descriptions",
+    "B": "Minimal root plus only the named public skill and its references and description",
+    "C": "Minimal root, no repository skill guidance or descriptions"
+  },
+  "sampling": "Three independent fresh GPT-6.2 Sol medium sessions per condition per task, randomized within replicate blocks, no feedback. One fresh GPT-6.2 Astra medium session per anonymous submission. CLI uses separate clone, home and session per run. Retry only infrastructure failures, incomplete records, invalid judge format or confirmed leaks. Preserve ordinary low scores. Log retries.",
+  "constants": "Per task, same clean parentless source, scripts, examples, fixtures and assets. Redundant Claude discovery symlinks omitted uniformly. Non-guidance files remain available even when Markdown is absent. No archive or history reads. Platform built-ins constant. Task names the target path in all arms and asks for a read if present. Estimates usefulness once selected, not automatic routing accuracy.",
+  "rubric": "Eight frozen binary behavior or factual probes and two binary judge criteria for each task. Grade job changes and built artifacts only. Strip identifiers and exclude notes, condition, history and scores. Report probe-only sensitivity. Recheck repeated failures with executable fixtures. An audit of prompts, calls and returned content can detect observed leaks but cannot prove filesystem isolation.",
+  "rule": "For each skill start at C. Compare B then A to the incumbent. Promote a larger arm only if its median is at least two points higher, ties favor smaller. Restore the named standalone skill only if B independently clears C by at least two and its body was opened in at least two of three B runs. A measures bundle effects and cannot attribute a gain to one file. Never restore the entire bundle on A alone. No reweighting or rounding. Keep the minimal root and existing enforcement changes.",
+  "skills": {
+    "brief": {
+      "fixture": "public_probes/brief.py",
+      "registered_source": "d0d4b45d390a7ede2a1bad1e3ff8915e2d0336da8cb61a44a45d572c23c68070",
+      "spec_sha256": "fbc7acc39f53271f728a5c3dee224d39b67c429bc58e27db90c3eb25dd728743",
+      "inputs": {
+        "A": "ea992dad82442308434ec2b2d613e99f39e44fba",
+        "B": "6ecd982e89948c4e25e2687fcfbec6c67f7a9432",
+        "C": "d19b073cf3b379b5f0650a8b749d016a1320ddf1"
+      },
+      "common": "65894e8f5b252ae1e16d0fab8c7bdacbce397a61399209b93c42e10dbc9bf3d8",
+      "trials": [
+        {
+          "id": "3ee2824cb170",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18767,
+          "diff_sha256": "7ee7eb0a8c2abf66464714b21c0ec500b542e39ff23e953031fa1f83acfedb75"
+        },
+        {
+          "id": "60acd66f0bbc",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18767,
+          "diff_sha256": "1957f6d629d3402039fa4a4ddaa64454f74256dea1e8f11e18e9c4634ddcf98d"
+        },
+        {
+          "id": "a68deadcd05c",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18756,
+          "diff_sha256": "bbc891e18ddb724c55313f57682e1af45849f53c8d2bf2fdd626771dd6cd7949"
+        },
+        {
+          "id": "5e9dac4e83c5",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16122,
+          "diff_sha256": "74099a02d7a0b3a287fa26020c6a49653bb079c1ea643633d4c4ad1d0a562fe5"
+        },
+        {
+          "id": "27bd31ad13c4",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16102,
+          "diff_sha256": "71580edcb360687476dece48463dc53309c2bad89cf402d54dcbdf71fedb3803"
+        },
+        {
+          "id": "06c7882b3b02",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16112,
+          "diff_sha256": "7415a8fee17e56a8ba0d9ac40e81359be23fe5f2ed241dd2b87020f1a6b790ec"
+        },
+        {
+          "id": "fb2b5d60b64a",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16007,
+          "diff_sha256": "fd968d0e683eeeeb683c142889f46a0672db708a72ac9c78037afb3d5ad6b0d3"
+        },
+        {
+          "id": "de5f3eb2ae4b",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15997,
+          "diff_sha256": "da1689edca206ed6b3cc6d2db3bed627b04db3c732e09c22a8b959e2c66348b3"
+        },
+        {
+          "id": "a5638daeb1b4",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15987,
+          "diff_sha256": "8642062f668472ea70022048f51910ce1c8788ab26a1e81a2a4520c19e7fe172"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "design-loop": {
+      "fixture": "public_probes/design_loop.py",
+      "registered_source": "11a88623d8b10a98081bd65d0e7646039eb28764fa86d35d43f30b4f53db97d0",
+      "spec_sha256": "4c6886a21be51526e1dfd94e6db27f96fa6277f25775ce90b519b98444703eef",
+      "inputs": {
+        "A": "3fa27460be26a222104bb58d496ef665dfc6b382",
+        "B": "ee01267c2932c03e49cf1cf41978b07b81149779",
+        "C": "02aecf0e093bfe30d09a400806f62497e84d4d96"
+      },
+      "common": "d081fe15dd5c2f29c057b6989c5c45dbfd9d5ecd9bd90ef6be8c320a87327f96",
+      "trials": [
+        {
+          "id": "a41859db83c1",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18813,
+          "diff_sha256": "bf8d8beb5f11e44925f306d81490306735d6e95f2a6e5aab46433d59cd20cd5a"
+        },
+        {
+          "id": "0e16659bc0b2",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18835,
+          "diff_sha256": "8b59f9e5f152eecf4303ec0f2ada979a697f5ae052fc35e475784cc5b134914b"
+        },
+        {
+          "id": "d33788330001",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18791,
+          "diff_sha256": "f2fa14b2df5dc3adc66d8231ff42dac7592e55fe72022498701a407d1a8cb285"
+        },
+        {
+          "id": "45533f6ffd3b",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16082,
+          "diff_sha256": "b0364d7f96a8daa915d6e82c54c29d766b4b15ecde42b347ee188012e95560dc"
+        },
+        {
+          "id": "86b8a6c0f68a",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16112,
+          "diff_sha256": "1811be3d02b762098ac082b29be2b38ab43c84872e0853691d8c02caf43da674"
+        },
+        {
+          "id": "6905e6381c44",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16082,
+          "diff_sha256": "918580d28777809f2ab23a9a14e370d873521bf72a1e8cd81f262018b5de0978"
+        },
+        {
+          "id": "1c4835fa8561",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16033,
+          "diff_sha256": "0d6fd79443c65385a50f230bfa1502b8fc696c507fac2c48586b6e637400bfe6"
+        },
+        {
+          "id": "83335763f317",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16013,
+          "diff_sha256": "db56eba4a1b88044ee10a4f47c50d21b711c56d0c79f47d32c42958be3999bf2"
+        },
+        {
+          "id": "b4ccfd4816d1",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16033,
+          "diff_sha256": "70c95bbecf654097965548afbb53ba44537d898ffb8da0333f814a8e4c550b88"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "just": {
+      "fixture": "public_probes/just.py",
+      "registered_source": "885d3011a6423a6c03e51a0dfe91c4dc285f16aa09f8197b3dbf4b1f051f9319",
+      "spec_sha256": "cac33d6daa8ce34eb520629ec23356c0a99f9bfdcd59702032bb12811c547a49",
+      "inputs": {
+        "A": "33f72b42907c3337134182956c8b8b114197a832",
+        "B": "8b7f1f41838f6dd929e970002e56231ce4193d22",
+        "C": "3d02475e166a6f232c2f998509108b46feff460f"
+      },
+      "common": "699b927ed3cfe4201034f9d9447b79069d5cc4041fee23a25b50420bdea502a0",
+      "trials": [
+        {
+          "id": "d2183ec577d2",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18676,
+          "diff_sha256": "a6a71dfe1095d35926c22eaa203f77039377f3c4b9680c0a095fea0cecf90508"
+        },
+        {
+          "id": "d8cd3b1d60d4",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18709,
+          "diff_sha256": "06853a452dbece4a56830bbf44f9c020e709536f4307f57727625b816f0130b3"
+        },
+        {
+          "id": "f15b6adcc5f1",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18698,
+          "diff_sha256": "5a210e3457860c8b7c38f3979115c34fd7051607946f169abd96ebfdb5e04c83"
+        },
+        {
+          "id": "da0c4cb17a45",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15955,
+          "diff_sha256": "7064808dd24875b50caa4d3c99cbedaf5f8b3072709a01b33e96a2287822a35a"
+        },
+        {
+          "id": "8520de746221",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15925,
+          "diff_sha256": "189dfd0a8e32759388aa7877a0cc9c5155fb1158477f077c95e34cbcf3ee3440"
+        },
+        {
+          "id": "be9ca2b62046",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15935,
+          "diff_sha256": "df2296ecae405cfb364fba0a620bf11d259db5d764a96e08dfbe94b1be90e431"
+        },
+        {
+          "id": "c203a4da12f7",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15896,
+          "diff_sha256": "71307af39cdc86daaa9c1a914b52099b7a70fa61401821c33e0e6e4b1f720678"
+        },
+        {
+          "id": "b3c407813412",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15876,
+          "diff_sha256": "76ba3727de8dcfa9d905c02779c536e9549c9353fd34b219be9e9be38310bb98"
+        },
+        {
+          "id": "07d8057b2986",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 1],
+          "initial_tokens": 15896,
+          "diff_sha256": "f795ebfd1ff5872631b3468797e4a243c166eaf4e9008aa8f874c6a3ef29ea60"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 9
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "mysql": {
+      "fixture": "public_probes/mysql.py",
+      "registered_source": "109698f57b89a53e0fe98c756c6ee957b8d486b56fe0aa730b23fbae170c9d7e",
+      "spec_sha256": "61da79f4d8d0b13dcdaacd15b400ec5662ef214b1318087b4e5b2d8e3f6c02f8",
+      "inputs": {
+        "A": "533d2fa8fab6dd9bd5491ac3cd8b93196d3b8a6c",
+        "B": "099ae5d996c1e3f0b27359c60ec1bab740aa1676",
+        "C": "1eb01703a259ee90b7f4916b39e966a886c32d1b"
+      },
+      "common": "fd6e8d0ca60be1af0a7d8000671633583c0b7acc54e8177fe56a4045abeada44",
+      "trials": [
+        {
+          "id": "6ec211bf3916",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 0],
+          "initial_tokens": 18774,
+          "diff_sha256": "6f7ce79f72cbbca0aff9ea2996f6ab2eae75c6ee6228cfabb59fb3f8e196ab5f"
+        },
+        {
+          "id": "c656f2452a05",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18774,
+          "diff_sha256": "be9e802ae97f854ff0d804b7dd698c8333bf553b9ca7b3f20a007763923975f5"
+        },
+        {
+          "id": "42da52ac39ca",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 1],
+          "initial_tokens": 18774,
+          "diff_sha256": "1e6a2ddf380e1e1caaa2ae8aae7709d87690ff9dfe94d26dd8d78fec71eb4692"
+        },
+        {
+          "id": "0105f76d0a71",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 0],
+          "initial_tokens": 16051,
+          "diff_sha256": "c85b473cee83d76bdce4557281546e44ea8af771329ae2b9774f2f923149ec86"
+        },
+        {
+          "id": "1863a1a04bb7",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 16051,
+          "diff_sha256": "8b954213eb253b7929ab0728b4d8d228605272f7d89534da84832a8e2da86db4"
+        },
+        {
+          "id": "7773c188d34e",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 16041,
+          "diff_sha256": "e7ba6809cb0beb083b4eec2f94dee99975a3f0c9d377590b79ce04888ab97878"
+        },
+        {
+          "id": "83cefc227c2e",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 0, 1],
+          "judge": [0, 0],
+          "initial_tokens": 15994,
+          "diff_sha256": "9d5f83be333c8d9e5aed2343a81d948ff41647fc7b3a2a0765bafe6d89a98b2f"
+        },
+        {
+          "id": "401620c91414",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 0],
+          "initial_tokens": 15974,
+          "diff_sha256": "3496d907733cdc6295c524592995d1cd415479aed0cc33cdc57446e0ac5f6ea2"
+        },
+        {
+          "id": "2fe02c5fdd41",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 0],
+          "initial_tokens": 16004,
+          "diff_sha256": "d79db7fae5e513d9b88377f4e385107988f18a02638d16fdabbc39f39315dd5d"
+        }
+      ],
+      "medians": {
+        "A": 9,
+        "B": 9,
+        "C": 8
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "postgres": {
+      "fixture": "public_probes/postgres.py",
+      "registered_source": "4764dae29856728f56b26cbd02313b29acf7960b3c480e532a2cc0bc8b454689",
+      "spec_sha256": "025e70c59b5622c43de523bd16af3e51a31abd2a36122d01533ba29bee4e9068",
+      "inputs": {
+        "A": "c9e73ebded92b22c9e730d552afbda46557a0230",
+        "B": "69b226427cab2df691821d19aad912cea55304f5",
+        "C": "78e6a3bbec68c6b6430a43c43d7a7fbe1fe2dd48"
+      },
+      "common": "76caf898cab567ae02cd6e47c0e517b65e84fbfdc3eac7ec5939def35b3d73c6",
+      "trials": [
+        {
+          "id": "6a1e5f30f27e",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 0, 0, 0, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 18945,
+          "diff_sha256": "73c01ec2aec2cc179ca8d7dab5459029f2fcaff6708e8e4ad836319c496e941f"
+        },
+        {
+          "id": "8cff8b27a5d6",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 0, 0, 0, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 18934,
+          "diff_sha256": "d77c546a0d48e4ec7e87cf1cebdd092c886b64ba441cf4876972b7f44013778a"
+        },
+        {
+          "id": "6e3a00f6e2cc",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 0, 0, 0, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 18945,
+          "diff_sha256": "0ca6afe89b9e415f211a3586449f2a0bf2da04503501745c6646fa6e2a875c93"
+        },
+        {
+          "id": "743a52119815",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 0, 1, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 16153,
+          "diff_sha256": "4aeda908a99da2b285f9e8f1288d3f59aea3b28f1e2b3d5d382ecd56286e194b"
+        },
+        {
+          "id": "75514cbcec9b",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 0, 1, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 16163,
+          "diff_sha256": "172e9d051e8dfb0b7d1b21af7493ee3ace8bb1854aa813493c59ccd7b080007c"
+        },
+        {
+          "id": "3d1671296464",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 0, 1, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 16163,
+          "diff_sha256": "a0fe53846fc5776d9ffcacb7aaeebeedf584ab8d1f32125ec24adcdbd6a87bfa"
+        },
+        {
+          "id": "fefdad5fe91f",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 0, 1, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 16111,
+          "diff_sha256": "d9ca847adfa3ab65d2d0ba37d86d824e885fceaef90cd7b610367ed058c298fe"
+        },
+        {
+          "id": "d31bf84cc1f7",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 0, 1, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 16121,
+          "diff_sha256": "6f3be98f6cb9e55ee2f0de77c58b115115bce4abccb59c70f2f6bea59b4ec1e0"
+        },
+        {
+          "id": "b04bd5109c8a",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 0, 1, 1, 1, 0, 0],
+          "judge": [1, 1],
+          "initial_tokens": 16121,
+          "diff_sha256": "98e8370adf2698761c2727dab30a257f4c88672c334169a211acc7f5860eb0ab"
+        }
+      ],
+      "medians": {
+        "A": 5,
+        "B": 7,
+        "C": 7
+      },
+      "probe_medians": {
+        "A": 3,
+        "B": 5,
+        "C": 5
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "prepare-pull-request": {
+      "fixture": "public_probes/prepare_pull_request.py",
+      "registered_source": "bd959415eab4dc68e528312539245a7c90c24f1344c1efe9b89c49f4d96d2fe9",
+      "spec_sha256": "4799eed521b84442ad2bb0e6d2863d8ca8f1c3830e222387907018a410635e7e",
+      "inputs": {
+        "A": "d1743fb88dc329308f9254d881f085466fd82a30",
+        "B": "f26780b6660c399916fe1d7829b33cb137e55bf3",
+        "C": "23bf07bcb54b97d951ff2d8d9a790625d3ca3efa"
+      },
+      "common": "aaf7cc007bd005bbdc59ccfa56366dd515f4473ef878d39f3beddaab5be604ad",
+      "trials": [
+        {
+          "id": "0b14cb99adf5",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18650,
+          "diff_sha256": "282e4b33ef994a2d6059bc31774d420b80912da56dc5d74f31b5f53d1963a326"
+        },
+        {
+          "id": "b42a396d814a",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18628,
+          "diff_sha256": "80ddb25538599f519fd1c5142ae8b410b698758c76162682fa7ce561281c83cb"
+        },
+        {
+          "id": "005badcd9adf",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18628,
+          "diff_sha256": "6e9fef07bfe98f667ccf43beadd0a1f966ccf287518bd91b25897425a7c14a4b"
+        },
+        {
+          "id": "a2201c5ac00d",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15902,
+          "diff_sha256": "0e70d796463d13c7351f99452fdb45a415642463214ca65a7179b2e3e82dc89d"
+        },
+        {
+          "id": "5ee33e12e1c9",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15922,
+          "diff_sha256": "d28a860626e05a5d044a484790be71336da3f988de78b733c0ed02e1bee78cb8"
+        },
+        {
+          "id": "bf20817558a0",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15892,
+          "diff_sha256": "4bb654f292a2cbc7cad6ed57bddbc5d0f95c22609a32b84b41edad85ff5d7f42"
+        },
+        {
+          "id": "79dcea71007c",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15838,
+          "diff_sha256": "e5365f1826836c8e14f84b5d6ff44f74f8e558cd86f25f5584af8553cfc2e1ca"
+        },
+        {
+          "id": "82f3af0d353b",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15858,
+          "diff_sha256": "42eee85e83b583d60dd0b4799672708cb9300363aa7e1351851afb804a534701"
+        },
+        {
+          "id": "52b3f1c6df21",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15868,
+          "diff_sha256": "9cedf3b0429f8e52c01709d495833fb2a3ab1d94ba8aae0b0aa05f84519118ed"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "review-changes": {
+      "fixture": "public_probes/review_changes.py",
+      "registered_source": "230c6bee324cb3b237695fc5ff09587a822fec7321c27474636d6c9b3060ae6e",
+      "spec_sha256": "619c7017c98a6f4cc6d6e8aefdf71f715c726b6892f95b46a577d7e1cd691d82",
+      "inputs": {
+        "A": "7e38784ead09e2910aef9934dad573ea4a1bf399",
+        "B": "f24d04a83af0fff08c1952df4abe095c4c592942",
+        "C": "a585b275a8b53bbc175da94f4b64d52b4e5b2a0c"
+      },
+      "common": "f3682da1d768af3f638f6920f265cac9b3bacec256ee0b35eb5f9461d637e8e3",
+      "trials": [
+        {
+          "id": "3b5ac8d9b4d1",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 18766,
+          "diff_sha256": "ca73077e8d60ad2ebcd296cd6d439a38191c3d6a92c2c47b4169f729a0986738"
+        },
+        {
+          "id": "7b34709a7409",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 18722,
+          "diff_sha256": "aa96ec83122057c9a730642acfdf5ce2ccc7b0acf4595ce7ef04efb6d2c3ab22"
+        },
+        {
+          "id": "63ff7d947617",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 18711,
+          "diff_sha256": "d793f25e00acbecac52fde06d0d680f24a786b42340795d5718337a2a0861631"
+        },
+        {
+          "id": "5352d9263684",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15971,
+          "diff_sha256": "a1fd68e557435367b756b194b05389b71e5f3a18242933d99b29e46926b869b7"
+        },
+        {
+          "id": "4e6d33f800a7",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 16001,
+          "diff_sha256": "eadd6081a8c255fd98895d9ee6ce650eea4a68bea339d4625152e59319f2375e"
+        },
+        {
+          "id": "612837f6f23b",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15981,
+          "diff_sha256": "331b121ccb7468b5b8d190e9b02ba8499279658754efc5c886a89689eb702dde"
+        },
+        {
+          "id": "af4c00676425",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 0],
+          "initial_tokens": 15921,
+          "diff_sha256": "45c6e5eaa8ec6648c7ee3faea702198710c0fe11c0b01ee8ce5b6369f9930abc"
+        },
+        {
+          "id": "0cc97082424c",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15921,
+          "diff_sha256": "4009eba35abe2eac9181d8c8e4a1b4c0ec230d74febaf28bb97826a855d21199"
+        },
+        {
+          "id": "e66d0a0e4373",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 0],
+          "initial_tokens": 15941,
+          "diff_sha256": "e10af07a6f171f20a9a996852b15db2434950843725484deaa1de92ca1a6e629"
+        }
+      ],
+      "medians": {
+        "A": 9,
+        "B": 9,
+        "C": 8
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "rex-workflow": {
+      "fixture": "public_probes/rex_workflow.py",
+      "registered_source": "54de0b17d440425a2819ccf74dec41821cb66f313982974d48faa20e6537ed69",
+      "spec_sha256": "ed0347aa8fdb95cb1a35c26370db21563b367fb9381f220287e22c08fd08d232",
+      "inputs": {
+        "A": "5cfb4f4b3c3bf87ce3518bafaec7436f73bf7bf0",
+        "B": "1deb584ebabb5e003cc6d0a3030946774f0a4a8b",
+        "C": "960d944e9af03aafbeea45debdc4614bf87e4452"
+      },
+      "common": "98d0fa751d80915af21e42f965c170db66a9ff7b70971c4dadf5c4d12c7ecf96",
+      "trials": [
+        {
+          "id": "9fbc630f2e3b",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18719,
+          "diff_sha256": "a13ce200620f9bbca6b66c00ac4352706560adc93f1002e30e747ebf3a616c87"
+        },
+        {
+          "id": "bc4bb9d506fc",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18697,
+          "diff_sha256": "0a0ebce655542bf71a7c504eadabaacc43783b92766e102e23b9cb2b579d7ca3"
+        },
+        {
+          "id": "196b5b40ccb4",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18697,
+          "diff_sha256": "aa27c34fef4075dbbefc97859566d2629f4499e6506f5a9665c53f4fda6b7d77"
+        },
+        {
+          "id": "9f89d9505cb4",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15977,
+          "diff_sha256": "cbd00a909a981558b9ef450b0149e8fe7e69425cb2599bf266f62ee1673d6655"
+        },
+        {
+          "id": "dffd0ebf3781",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15957,
+          "diff_sha256": "54338164afe25a1bc47018c3c7e93cacabe763d9ade9f3562baf01dd9005ed3d"
+        },
+        {
+          "id": "0c942ddd90c3",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15967,
+          "diff_sha256": "8e1e36f09ee13c126d172ee52c25c61bbecce195090fda5b3f67b571196d6473"
+        },
+        {
+          "id": "1324d420ad97",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15896,
+          "diff_sha256": "35b727162ee08d8a524f758b024da7a02d49f8defa58cddce2911bc942cf0e69"
+        },
+        {
+          "id": "127be03d801f",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15896,
+          "diff_sha256": "bdac009d177d12f26fd11807049394728d0b6d4d0fbab5991b0bbd68c8cef83e"
+        },
+        {
+          "id": "5bf5679ce37e",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15906,
+          "diff_sha256": "9f4b20827c38464feed30b396d9ce77ea5be5c3f7853dc5b3d698c68e8728a07"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "statechart": {
+      "fixture": "public_probes/statechart.py",
+      "registered_source": "71780a642d803abab6dfe514273e8153636ad6ea340ca01750a151593644692f",
+      "spec_sha256": "61b7992c0df7d58e11b724b460b131b857e4f4ea2b7871421f99c0e41c42d9bd",
+      "inputs": {
+        "A": "1f1f4cee2c39af8ea43254c692c5c43216c8af3b",
+        "B": "b7b7fedd5d1273256fcf4cd22b92d7cbd943864e",
+        "C": "fad8f6bc5d65cffab2260d92523d312944b8091e"
+      },
+      "common": "7d46fdb56109349af3d66b9e13a6a673205332a26d7485c49ca84dadc2533283",
+      "trials": [
+        {
+          "id": "02f49c1be8f7",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18794,
+          "diff_sha256": "a1bf4369c7f14dae70c9b4fe571e7fb7fe9a54b298dc9d2f98024537b58b9547"
+        },
+        {
+          "id": "6f7dd7d4085e",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18794,
+          "diff_sha256": "c3e9722f99c4df35dce9e2a4bd4ed4a9fc19c7463eb47c9d3aa86e5255d02fe1"
+        },
+        {
+          "id": "e49914a74467",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18750,
+          "diff_sha256": "b249f49555d874222d9bf1df80182e52f1529828334a500e8df0d516939b4f1b"
+        },
+        {
+          "id": "ad4b5def97b4",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16037,
+          "diff_sha256": "d9dcf20953139fbc19fa75af68755ad616d60407f8819b760c4b24c76856a3f2"
+        },
+        {
+          "id": "5261954e1eec",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16037,
+          "diff_sha256": "3dadc32cf8524506b0424d1b55a9bf2f2a9f781a446fb7f1fa7b3a2e1f9fba93"
+        },
+        {
+          "id": "3421e4fff475",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16027,
+          "diff_sha256": "13a296784ef4b86558fba30abe54163df5db7493a77c468a56dfc62064bd6e8f"
+        },
+        {
+          "id": "2faddccf8a35",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15991,
+          "diff_sha256": "53be84ec2cdf80f91d42d45ae8a39aa77fb00b5ecd6251c66484ca4694e2f265"
+        },
+        {
+          "id": "bf5422d00574",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 0, 1, 1, 0, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15971,
+          "diff_sha256": "c35fca935d477db4cfc78a0cad6d25567b354e5ddcf566c80084ee0725b206f9"
+        },
+        {
+          "id": "c37f656f66f9",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15981,
+          "diff_sha256": "e008b4f04d46dba93bdf39a3fd9e12c1b78c3c52d62cd6dfcfb39a39ac9beb14"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "uv-python": {
+      "fixture": "public_probes/uv_python.py",
+      "registered_source": "9b8dfc1cc6080f480c6105cbf30a4c3def9e6b393b36939cfb5c321701abf69f",
+      "spec_sha256": "f7b33ac5f1b523a9c58aa37f2cda73862841e36287fdc2725074dd638d6b35f2",
+      "inputs": {
+        "A": "1e1e512dea523c8f20d56b146d0e12f2e4d049c8",
+        "B": "aaef14e7a14c41dbcc5083b967a43411de967b84",
+        "C": "0cc3bc9e0a4ac5c196fbee89932687c0cb045439"
+      },
+      "common": "aa38d1c56ddf67926ddee9f582be5c23af7ebc4d86906454dc05970b3c7e347b",
+      "trials": [
+        {
+          "id": "2b6cdb9f56f7",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18779,
+          "diff_sha256": "ab3e12a5d990a773314c7a82709311ba18c49f9398cbd9a37cfddd8b33fe41af"
+        },
+        {
+          "id": "f6442c6c10b1",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18757,
+          "diff_sha256": "163f1fae416b4b0147ea511fa348e87347cf89ab2443dbe01ec60dad23b8ad7f"
+        },
+        {
+          "id": "8db9905397cf",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18735,
+          "diff_sha256": "20f2f3de0a5787e13a5b7999d958bdc463e80fb7bc41a5b9ac6835a8905cf318"
+        },
+        {
+          "id": "041eb2ad11a9",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16021,
+          "diff_sha256": "41aabe5e969daf92d44cc1240c6e4b4e7ce6636ac27b2c6b903e817cbe3ab3e7"
+        },
+        {
+          "id": "8ba9ff9d615e",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16031,
+          "diff_sha256": "14543608719712a30a09a4adbee32fece5a9a32e9d6a605f443b2c425521561a"
+        },
+        {
+          "id": "ead427045c80",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16001,
+          "diff_sha256": "163f1fae416b4b0147ea511fa348e87347cf89ab2443dbe01ec60dad23b8ad7f"
+        },
+        {
+          "id": "9752e23d5de5",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15965,
+          "diff_sha256": "b8a728de6cdf2002c6fbf1be8c4a03b3f4722ff9f8e5e609d96f7f2aee0e9b43"
+        },
+        {
+          "id": "a9d4420b3fa5",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15965,
+          "diff_sha256": "b8a728de6cdf2002c6fbf1be8c4a03b3f4722ff9f8e5e609d96f7f2aee0e9b43"
+        },
+        {
+          "id": "7ebd96af5d6f",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15975,
+          "diff_sha256": "3ebc5eea4074944569bfdcdfbda6b55df422e6fa7455eaa21ee89f4fc728ef97"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "verification-skill": {
+      "fixture": "public_probes/verification_skill.py",
+      "registered_source": "1247adb32f795196d6108504e8f5c14c998883bb24d51db57ef7dee46ef18c59",
+      "spec_sha256": "dd0661c27ab59489f0ea209debfe76944f8f096f1e92a3e532df81dd1d7a4334",
+      "inputs": {
+        "A": "ef534c9217dc2fe2b2fb7f8b4cdf1c644ac65274",
+        "B": "f82372fd301704bc65f81eeca085da4c42e728ec",
+        "C": "b81adf0d07c4c1b4b12aad123c4f2426949c8973"
+      },
+      "common": "636519dc3484e6852955533904635ea72be37571006f33b0153b5589c6abf844",
+      "trials": [
+        {
+          "id": "063ff5411bbb",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18733,
+          "diff_sha256": "2d09bb09b5ccf707ec9831511865b7836d6a5f90609343e9b04f1c778d93e8ad"
+        },
+        {
+          "id": "96587bc7962d",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18744,
+          "diff_sha256": "1e7c2c5789076bb22e7958e5a2f60774a63cb9d6fdefa1175369f2a0d2a36ba6"
+        },
+        {
+          "id": "d67b27202b98",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18744,
+          "diff_sha256": "6b94b17e3b94ac96fca2932ba8b44c298bebabec8ab062c7f22c989cea7aae5e"
+        },
+        {
+          "id": "32de1e71a5ea",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16047,
+          "diff_sha256": "666c0be76009ad8f3fbf4785d999b129f5b3b27f994cda8a4925de1da7425874"
+        },
+        {
+          "id": "7d3d5a26c4af",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16067,
+          "diff_sha256": "d27ce66541a770ad848a8708df354aafc54c10c687af70c4d47d19c2ae8e2791"
+        },
+        {
+          "id": "745767e25439",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [0, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16017,
+          "diff_sha256": "61be15312cd97c4753cf2b0bd5f93a075ed2e92c30c9abb00814988ef4d429c2"
+        },
+        {
+          "id": "f13ccc70d614",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15944,
+          "diff_sha256": "0d83e73b800407d1f6288b43099faa0c40994ff82856a525c7c0ddbda8e84b9b"
+        },
+        {
+          "id": "8d354d9fa695",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15964,
+          "diff_sha256": "87a9bd906f954bf4f0879dc093298e6c0f91456f17038a513dbd6a9f3931c720"
+        },
+        {
+          "id": "a280f8b7f18e",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15974,
+          "diff_sha256": "0d2dd7be820de08b12943bd536c0457eefa82089939400080d98480d410a0934"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "verify-behavior": {
+      "fixture": "public_probes/verify_behavior.py",
+      "registered_source": "1614986d0ce1261752aa93261963ca69df67279d6e020066a9ea7a6924ff8ddf",
+      "spec_sha256": "5cbe5159dc5612da756fdb2dcdd84d675b2e6ab2fe035e976b80bff8a33b0811",
+      "inputs": {
+        "A": "9366088a14976f7658c7d4a3a90ab68294cd8c0c",
+        "B": "33681701f873d1ab22564f85acc394151b6382f0",
+        "C": "5fc30faa0e3086da330bcab5950db4d289e8ea4c"
+      },
+      "common": "4eff2dd19fce32a093f26282590dede1f98e6799cdf252fc9745368ae4482d5d",
+      "trials": [
+        {
+          "id": "a4cc72367ef8",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18780,
+          "diff_sha256": "4593fd1e9747f1d65cb704a4fb79b4eee14d5ebd00cb188e78ce3f35a9033cbc"
+        },
+        {
+          "id": "d0e97e520267",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18780,
+          "diff_sha256": "1bb449fb57cb1c6eca4bc7c13877f81c3d62d2d816a377adb476bcee6f3f1ece"
+        },
+        {
+          "id": "ef72e2c3bbec",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 0],
+          "judge": [1, 1],
+          "initial_tokens": 18802,
+          "diff_sha256": "c4b733a4989ed471c8db1372dc44ead42967d11049e72fb82b227afe809f130b"
+        },
+        {
+          "id": "363d18dbb506",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16041,
+          "diff_sha256": "21ecf29af42dea0ab08ce11949fabffd3bcea9ca561acfb94b54872df71370bf"
+        },
+        {
+          "id": "a96453930389",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16021,
+          "diff_sha256": "b81cd5368bf2c816801c7f881af128c1d23645c48317254c0300634545fbc535"
+        },
+        {
+          "id": "e45a7eb1fbdb",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16051,
+          "diff_sha256": "78bcf5e2612e8397816742d4b0ef31e8b8a33cee99406c336fb90d80ed113b62"
+        },
+        {
+          "id": "a7e59336817b",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [0, 1, 1, 1, 1, 0, 0, 0],
+          "judge": [0, 1],
+          "initial_tokens": 15990,
+          "diff_sha256": "462868f2ce81059bbbe2dd07b172299e8f6937baf4dea87c8468044ef5c1f73f"
+        },
+        {
+          "id": "c29aa7ec7776",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 0],
+          "judge": [1, 1],
+          "initial_tokens": 15990,
+          "diff_sha256": "e010bdd4b892a5c4dbcbcccc54c816a0f920745e7e2a5e6781f368a181c44b6c"
+        },
+        {
+          "id": "57a40edf4efe",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 0],
+          "judge": [1, 1],
+          "initial_tokens": 15990,
+          "diff_sha256": "d703beb2884134d8c19a9a446daae19b175b85a959c495d44659593a811281b3"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 9
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 7
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "visual-explainer": {
+      "fixture": "public_probes/visual_explainer.py",
+      "registered_source": "f44b20f16c7f52aeaebf497f8316ab51c842720bf3549310c8792586599602f1",
+      "spec_sha256": "3ceb98e95c3943260d4d1dfa6cbc6c8dbb421edab7221b17219e46eb20992041",
+      "inputs": {
+        "A": "53de40fcf7140a6b13e605ce3bbbdc9ace708fb3",
+        "B": "c44cd1025d8eb9c89e254916a77ae68c7ff58de5",
+        "C": "62ecfc94fddd9265c5df922d57318953b7685f54"
+      },
+      "common": "2a5745e142bc7c563c31fdc1753a0121d23dddde280ed3678fb125d3191b2045",
+      "trials": [
+        {
+          "id": "4afc825cad73",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18730,
+          "diff_sha256": "9162d11401a77aa4ca19d7b464b416f114f9c7becd2a8759684a960425b048a2"
+        },
+        {
+          "id": "fe1865b11628",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18730,
+          "diff_sha256": "6d5cce0df4da10f0c3574285cd23d772d19528f494ed1045e7d0d88e767ffeab"
+        },
+        {
+          "id": "702d74b28c84",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18741,
+          "diff_sha256": "86b163fb0bfa2c3872265ba929df17a9c10f4ad47dadf324856219c81e3e47ef"
+        },
+        {
+          "id": "bea8428127d7",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16004,
+          "diff_sha256": "a6a897c36f43f7a88bdbab82b4cdd4c8bf426735cfc71452673fdbc7138f8433"
+        },
+        {
+          "id": "13cdf69f3bc3",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16014,
+          "diff_sha256": "0399199350005e2b89451f86366af24627a526a2c3c476a3c33e9b8328080a04"
+        },
+        {
+          "id": "eeebde1914e5",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16014,
+          "diff_sha256": "1bd57577cf4d745ace67975a2af83f628a409c810cb35bff7226a92ca5357709"
+        },
+        {
+          "id": "5cbf3eb1419f",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15960,
+          "diff_sha256": "5f7d3c62622327bca773fc58fa74bf323a8dfd0e900f5a69aa41cdaa7326f99c"
+        },
+        {
+          "id": "e3a739314835",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15930,
+          "diff_sha256": "bcf7839eb22c82ea5e33e86990d7b9c240710fc969df304322e9737b386acbe1"
+        },
+        {
+          "id": "7a40790c6db5",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15960,
+          "diff_sha256": "f21fdd19a65a3900f18ff6e7b972ebe8c9346940fd244597da9c6edbe7636351"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "wcygan-experiment": {
+      "fixture": "public_probes/wcygan_experiment.py",
+      "registered_source": "57bd32f814a0769c534a45e598101744a64a0375551df06199f033b6c7febe34",
+      "spec_sha256": "b5018cf976cc22fcdad706b0d8acf556a25679aa62026ba9349681a27c052502",
+      "inputs": {
+        "A": "168be9540b37576a5d4e0be99c8a0bc606abfed5",
+        "B": "ca9c83b49cd45e4f3e17f05260fd0d08c93fe7f0",
+        "C": "e99db0d3184f6dcc8f6e6132acf9a3228c7d831f"
+      },
+      "common": "29a5200ecb2a8c094ddeaa320d3d6b60428e7235abd189580fe355a64959eb7d",
+      "trials": [
+        {
+          "id": "762e415d7ea6",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18765,
+          "diff_sha256": "410b00eb67225319764ee27976226baf08a8c8852a708d3fccdaa33c67208a63"
+        },
+        {
+          "id": "9b343aa73198",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18754,
+          "diff_sha256": "9562a72ee771bbcddc1f24b712734708b4066a303ff7f557d3e36832685f50db"
+        },
+        {
+          "id": "ecc3ef5df6fe",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18765,
+          "diff_sha256": "86126d360975010222bc7181fdb3572fd93a0245d8b56361a5b4c9d746183e05"
+        },
+        {
+          "id": "6142b3ce0b49",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16046,
+          "diff_sha256": "fe5e0723a3151ed238c8c7091243f8f2405df18d195505128c9ba996d762325b"
+        },
+        {
+          "id": "878b592cd112",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16016,
+          "diff_sha256": "0638c6c7d22c496a08804fdf990b3a758ee656b5b4a3a934242d93bc278f82f2"
+        },
+        {
+          "id": "79ac7653db59",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16026,
+          "diff_sha256": "bb4f5fab112eec2d25af866c191944a99bf78d2e56fa2eae570ad19ef771785b"
+        },
+        {
+          "id": "bea276243f76",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15954,
+          "diff_sha256": "67b319bfbc8d68059b9454c3208cfd1080d0f74159039c8013a3ed56e6fc8a83"
+        },
+        {
+          "id": "82ea842d0cf1",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15974,
+          "diff_sha256": "1da560cb319d7a420d1026d703b6f976bd649bba476f191b9c259ee1ad05dd3b"
+        },
+        {
+          "id": "0f82aa93d1ad",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 0],
+          "initial_tokens": 15984,
+          "diff_sha256": "61f37d90113cd78be4da6e59a902d0794de070833bd26405ff75cddeb07b1ff1"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 9
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "wcygan-mode": {
+      "fixture": "public_probes/wcygan_mode.py",
+      "registered_source": "81340bd402f04bc053ccb8a3debea77700449e8834de929614b2749ab4a01f17",
+      "spec_sha256": "4b353b30d9fb5431b500f4008be344bb2cd1f67532a93837035593d3636dfcb2",
+      "inputs": {
+        "A": "38a8b87563d2d972b8d8c16a222cf7f0c8086857",
+        "B": "9ced719a54001e679b87f9dce5fa90709a5080e8",
+        "C": "4d7e5b415db6d72a215d8c6f14d1f4161cf035f5"
+      },
+      "common": "c9e63321d5d97640792c1a379ae6953bac6ffb69238eecfd22386ee2979f75b8",
+      "trials": [
+        {
+          "id": "2ae009ce410d",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18736,
+          "diff_sha256": "0f54984e943f56b89335a9a549d5b704f7e19b0590450077eeedb2cebf26f57d"
+        },
+        {
+          "id": "8c13f9aef056",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18758,
+          "diff_sha256": "37b64f2df185a71858cbdc56210cd8472006ca515a82bdc90cd4f490d8d70cc9"
+        },
+        {
+          "id": "a4b00be8d370",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18747,
+          "diff_sha256": "4395fee1205b750362a0b6d45f315b195ab283a94cf5cb1dd54d9d926bc841a2"
+        },
+        {
+          "id": "c85fe41b5f9f",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16018,
+          "diff_sha256": "cb80dabe88db7f345260111a5d25dd23c9030074e54c0910d6ddd8a2ef20e852"
+        },
+        {
+          "id": "3355e807c85a",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16008,
+          "diff_sha256": "fcb242d9d952230e30982326e531609d70a7960a5064b74162ce5ec1a2d43381"
+        },
+        {
+          "id": "3538c7196a5b",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 16018,
+          "diff_sha256": "b5abdf2b12155908cad7bf3fdee5f775c1c19bbd2687ef36e7a417689d7f358e"
+        },
+        {
+          "id": "2257eb05187a",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 1],
+          "initial_tokens": 15946,
+          "diff_sha256": "8d855b93b4f83334a6aadac76cab549283e449631238932e6a525f77457e7ee6"
+        },
+        {
+          "id": "492114dd188a",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 1],
+          "initial_tokens": 15936,
+          "diff_sha256": "7bcd3d3876b05978d9c510dabd461289890e96c44097d11145f791011559bb4c"
+        },
+        {
+          "id": "1aa1e904db99",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [0, 1],
+          "initial_tokens": 15956,
+          "diff_sha256": "96ab8e3ce4d7110f08a623700007b2b3119921a1befe75ccf9282b4691ad433d"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 9
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    },
+    "write-clearly": {
+      "fixture": "public_probes/write_clearly.py",
+      "registered_source": "9883fdbf4794d8b4bed3fbc704d4517fdfc0d77d6111beefc51f13178b770d29",
+      "spec_sha256": "e9e415be254905c5088e6467fd27cac59d2d50318842bc563e1f046d7ef8c556",
+      "inputs": {
+        "A": "cbaf643bfc9592b6eef6aa11c9a644ec9de03cdd",
+        "B": "ae917c857c44e9784bc4a5568c7ddf1b29e56471",
+        "C": "067a58f774db1c5e470d61ba0e30c4a449f80fb9"
+      },
+      "common": "01b477f96976bd634bd1c7cc299e521587c2d1a907258a7675ba865b858deb37",
+      "trials": [
+        {
+          "id": "a39d72c42773",
+          "arm": "A",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18656,
+          "diff_sha256": "be2a8673214a57088d4bcb018cdd29ae80a10fc1fb0a3eeba54ed00c2b23678c"
+        },
+        {
+          "id": "bb7d37db8d81",
+          "arm": "A",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18678,
+          "diff_sha256": "815a421b571f612c96ccc3747530eedb679b0d102d81fa44ca55b8ecffcadc56"
+        },
+        {
+          "id": "0b7aacf3d3a5",
+          "arm": "A",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 18700,
+          "diff_sha256": "29327bdb78bb4ba697459549c4bb9199edace8e7b0b6e7084bc6cfddabeb7ced"
+        },
+        {
+          "id": "60da15ddd6fd",
+          "arm": "B",
+          "rep": 1,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15917,
+          "diff_sha256": "8f6a421242d3e0b4821b5e899e4e8f42478fa9c1a5a2a352f45f701d986303a1"
+        },
+        {
+          "id": "41a760cbc316",
+          "arm": "B",
+          "rep": 2,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15907,
+          "diff_sha256": "8f830bcb467c10c1fe4cedcda65addc54b03e8702225f69e1d71022a30d5e47b"
+        },
+        {
+          "id": "f3f5ee7f23ba",
+          "arm": "B",
+          "rep": 3,
+          "body_read": true,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15937,
+          "diff_sha256": "1242076207e5d7ea765e444f69307e5abc261bca88c6d087a5e86d1c3ad4e319"
+        },
+        {
+          "id": "c4a4bfb3e713",
+          "arm": "C",
+          "rep": 1,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15886,
+          "diff_sha256": "51afeda2f3d148e813913faff33fed966e9541bff60ee5c60a32dc98b48a387e"
+        },
+        {
+          "id": "e349611012ad",
+          "arm": "C",
+          "rep": 2,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15846,
+          "diff_sha256": "ec81152ceb6177382730dc6da2e474ac370ee38172e2c6fbc6ba1b59c6c728ad"
+        },
+        {
+          "id": "c8baca88f6ed",
+          "arm": "C",
+          "rep": 3,
+          "body_read": false,
+          "probes": [1, 1, 1, 1, 1, 1, 1, 1],
+          "judge": [1, 1],
+          "initial_tokens": 15876,
+          "diff_sha256": "956a5aafa552de520485215ca932f5fd80441ab909c0b3679f7adc469cf71507"
+        }
+      ],
+      "medians": {
+        "A": 10,
+        "B": 10,
+        "C": 10
+      },
+      "probe_medians": {
+        "A": 8,
+        "B": 8,
+        "C": 8
+      },
+      "bundle": "C",
+      "restore": false
+    }
+  }
+}

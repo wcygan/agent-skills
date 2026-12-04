@@ -1,6 +1,6 @@
 ---
 name: wcygan-experiment
-description: "Measure a performance claim or compare alternatives with a fair, repeatable experiment. Use for benchmarks, latency and throughput checks, profiling, optimization, stretch targets, or an uncertain engineering choice that evidence can settle."
+description: Test a performance claim, compare engineering options, or investigate an optimization with a reproducible experiment.
 license: MIT
 metadata:
   kind: procedure
@@ -13,24 +13,19 @@ metadata:
 
 # Experiment
 
-For a baseline, profile, or verdict on a performance claim, use
-[performance measurement](references/measurement.md). A measurement-only request
-ends with the result and its uncertainty.
+What decision could the evidence change? Choose a test that can distinguish
+the alternatives under realistic conditions. For a comparison, define what
+would count as a meaningful improvement before seeing the results. Respect
+the available budget and any stopping rule.
 
-For a design choice or optimization, set the hypothesis, baseline, decision
-criteria, budget, and stopping condition. Use the same brief and judge for
-competing implementations. For a performance comparison, apply the measurement
-reference to the baseline and each candidate. Change one variable where possible
-and remeasure affected results if the method changes.
+Check that the intended work happened correctly. Account for variation and
+other plausible explanations. If the method changes, repeat comparisons
+that would otherwise be unfair.
 
-Record each hypothesis, result, and decision in a multi-iteration experiment.
-Revert only the experiment's unsuccessful changes. For an aggressive target or
-plateau, use [stretch targets](references/stretch-targets.md) to explore a
-different mechanism. Track required and stretch targets separately.
+Explain what the evidence supports, where it falls short, and how to repeat
+the test.
 
-Verify the selected result on the real user path, including correctness. When
-the agreed condition or budget is reached, report the verified improvement,
-comparison verdict, or reason the evidence is inconclusive. Include the method
-and limits needed to reproduce the result.
+See [measurement](references/measurement.md) for benchmarking and profiling,
+or [stretch targets](references/stretch-targets.md) for iterative optimization.
 
-Adapted from Pstack. [License and attribution](references/LICENSE.txt)
+[Pstack license and attribution](references/LICENSE.txt)

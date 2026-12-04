@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import os
+import shutil
 import signal
 import subprocess
 import sys
@@ -131,6 +132,33 @@ class InstallTests(unittest.TestCase):
     def installed(self):
         return sorted(path.name for path in self.box.shared.iterdir())
 
+    @unittest.skipUnless(shutil.which("just") and os.name == "posix", "requires just and a shell")
+    def test_inherited_recipe_guards_even_an_older_installer(self):
+        root = self.box.provider
+        shutil.copy(SCRIPT.parents[1] / "justfile", root)
+        # Stand in for a child-owned installer that would accept an empty catalog.
+        stub = root / "uv"
+        stub.write_text('#!/bin/sh\nprintf "%s\\n" "$@" > invoked\n')
+        stub.chmod(0o755)
+        env = {**os.environ, "PATH": str(root) + os.pathsep + os.environ["PATH"]}
+
+        def recipe(*args):
+            return subprocess.run(["just", *args], cwd=root, env=env, text=True, capture_output=True)
+
+        shutil.rmtree(root / "skills")
+        (root / ".gitignore").write_text("skills/ignored/\n")
+        self.box.skill("ignored")
+        self.assertEqual(recipe("skills").stdout, "")
+        refused = recipe("install", "--wait")
+        self.assertNotEqual(refused.returncode, 0)
+        self.assertIn("empty catalog", refused.stderr)
+        self.assertFalse((root / "invoked").exists())
+        self.assertEqual(recipe("install", "--timings").returncode, 0)
+        self.box.skill("new")
+        self.assertEqual(recipe("skills").stdout, "skills/new/SKILL.md\n")
+        self.assertEqual(recipe("install", "-m", "two words").returncode, 0)
+        self.assertEqual((root / "invoked").read_text().splitlines()[-2:], ["-m", "two words"])
+
     def test_first_run_commits_pushes_pins_installs_and_links(self):
         self.box.skill("gamma")
         result = self.box.run()
@@ -174,6 +202,39 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(untouched, (self.box.shared / "beta").stat().st_ino)
         head = git(self.box.provider, "rev-parse", "HEAD")
         self.assertIn(f"github-pinned: {head}", (self.box.shared / "beta" / "SKILL.md").read_text())
+
+    def test_empty_catalog_refuses_before_staging_pushing_or_archiving_installs(self):
+        self.assertEqual(0, self.box.run().returncode)
+        provider, consumer = self.box.provider, self.box.consumer
+        shutil.rmtree(provider / "skills")
+        (provider / "skills").mkdir()
+        (provider / "skills/.gitkeep").touch()
+        (provider / ".gitignore").write_text("skills/ignored/\n")
+        self.box.skill("ignored")
+
+        def state():
+            return (
+                [(git(repo, "rev-parse", "HEAD"), git(repo, "status", "--porcelain"))
+                 for repo in (provider, consumer)],
+                [git(self.box.remote(name), "rev-parse", "main") for name in ("agent-skills", "dotfiles")],
+                (consumer / install.LOCK_FILE).read_bytes(),
+                (provider / ".git" / install.TIMINGS_FILE).read_bytes(),
+                self.box.publishes(),
+            )
+
+        for committed in (False, True):
+            with self.subTest(committed=committed):
+                if committed:
+                    git(provider, "add", "-A")
+                    git(provider, "commit", "-qm", "retire all")
+                before = state()
+                result = self.box.run("--full", wait=committed)
+                self.assertNotEqual(0, result.returncode)
+                self.assertIn("refusing to install an empty catalog", result.stderr)
+                self.assertEqual(state(), before)
+                self.assertEqual(["alpha", "beta"], self.installed())
+                self.assertEqual(self.box.shared / "alpha", (self.box.claude / "alpha").resolve())
+                self.assertFalse((self.box.home / ".local/state/dotfiles/agent-skills-archives").exists())
 
     def test_a_retired_skill_is_archived_and_unlinked_while_foreign_entries_stay(self):
         self.box.run()

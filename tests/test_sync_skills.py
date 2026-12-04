@@ -9,7 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from skill_catalog import vendor
+from skill_catalog import catalog, vendor
 
 from tools import sync_skills
 
@@ -73,10 +73,59 @@ class SyncSkillsCharacterizationTests(unittest.TestCase):
         )
 
         sources = sync_skills.load_lock()["sources"]
-        count = sum(len(source["skills"]) for source in sources)
+        names = {name for source in sources for name in source["skills"].values()}
+        if (ROOT / catalog.LOCK_NAME).exists():
+            names.intersection_update(catalog.load_manifest(ROOT)["skills"])
+        count = len(names)
         expected = (f"validated {count} vendored skills\n" if sources
                     else "no vendored sources configured\n")
         self.assertEqual(result.stdout, expected)
+
+    def test_attributions_travel_with_the_catalog(self) -> None:
+        files = catalog.load_snapshot(ROOT)["files"]
+        for name in ("vendor/ATTRIBUTIONS.md", "vendor/LOCAL-ATTRIBUTIONS.md", "vendor/skills-lock.json"):
+            self.assertIn(name, files)
+
+    def test_conversion_of_last_vendor_requires_clean_marker_and_offline_attribution_refresh(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            skill = root / "skills/demo"
+            skill.mkdir(parents=True)
+            (skill / "SKILL.md").write_text("demo")
+            marker = skill / ".vendored"
+            marker.write_text("source=example/repo\nupstream_skill=old\nrevision=abc\n")
+            lock = {"sources": [{"repository": "example/repo", "ref": "abc", "license": "MIT",
+                                 "skills": {"old": "demo"}}]}
+            with patch.multiple(vendor, ROOT=root, SKILLS_DIR=skill.parent,
+                                ATTRIBUTIONS_PATH=root / "ATTRIBUTIONS.md", load_lock=lambda: lock):
+                vendor.write_attributions(lock)
+                self.assertEqual(vendor.validate(lock, None), 1)
+                marker.write_text(marker.read_text().replace("abc", "def"))
+                with self.assertRaisesRegex(SystemExit, "disagrees"):
+                    vendor.validate(lock, None)
+                lock["sources"].clear()
+                with self.assertRaisesRegex(SystemExit, "without a vendor lock entry"):
+                    vendor.validate(lock, None)
+                marker.unlink()
+                with self.assertRaisesRegex(SystemExit, "is stale"):
+                    vendor.validate(lock, None)
+                with patch.object(sys, "argv", ["sync_skills.py", "attributions"]):
+                    self.assertEqual(vendor.main(), 0)
+                self.assertEqual(vendor.validate(lock, None), 0)
+
+    def test_child_owned_markers_and_blocked_skills_are_outside_parent_vendor_validation(self) -> None:
+        with tempfile.TemporaryDirectory() as scratch:
+            root = Path(scratch)
+            (root / catalog.LOCK_NAME).touch()
+            local = root / "skills/local"
+            local.mkdir(parents=True)
+            (local / ".vendored").write_text("child source")
+            lock = {"sources": [{"repository": "example/repo", "ref": "abc", "license": "MIT",
+                                 "skills": {"old": "blocked"}}]}
+            with patch.multiple(vendor, ROOT=root, SKILLS_DIR=local.parent, ATTRIBUTIONS_PATH=root / "ATTRIBUTIONS.md"), \
+                    patch.object(catalog, "load_manifest", return_value={"skills": {}}):
+                vendor.write_attributions(lock)
+                self.assertEqual(vendor.validate(lock, None), 0)
 
     def test_root_skill_import_is_selective_pinned_and_preserves_license(self) -> None:
         source = {

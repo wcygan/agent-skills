@@ -9,10 +9,9 @@ The neutral styling adapts the design-loop prototypes: canvas `#fafafa`, surface
 accent `#5755ce`. Complete steps use pale green, waiting pale yellow, failed pale
 red; each has a text label and status dot so color is not the only cue.
 
-Use system fonts, 14px body text, 26px desktop headings, and 6px control/surface
-radii. Most content is flat, separated by hairline borders. Forms and bounded
-content panels use a single white surface. Avoid unrelated recommendation columns,
-fabricated metrics, or decorative gradients.
+Forma uses system fonts, 14px body text, 26px desktop headings, and 6px
+control and surface radii. Hairline borders separate most content. Forms
+and bounded panels use a single white surface.
 
 Header and content gutters use 32–40px desktop; mobile uses a 16px header
 gutter and 20px content gutter. Forms and feed

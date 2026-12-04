@@ -1,0 +1,48 @@
+{
+  "title": "Retry failed uploads",
+  "target": "acme/storage#412",
+  "url": "https://github.com/acme/storage/pull/412",
+  "problem": "A network timeout during a multipart upload fails the full upload. Users must start large uploads again.",
+  "intent": "The client tries a failed part again, with a delay that increases after each attempt.",
+  "picture": {
+    "before": ["Client sends a part", "Network times out", "Upload fails"],
+    "after": ["Client sends a part", "Network times out", "Client sends the part again", "Upload completes"]
+  },
+  "alignment": [
+    "Ticket STOR-88 records the request from the support team.",
+    "Priya Shah approved the design in the ticket."
+  ],
+  "proof": {
+    "level": "live",
+    "steps": [
+      {"source": "reviewer", "text": "I uploaded a 200 MB file to a local server and stopped the network for 5 seconds."},
+      {"source": "reported", "text": "The author ran `pytest tests/test_upload.py`. All 14 tests passed."}
+    ],
+    "live": {
+      "tool": "storage-client",
+      "command": "storage-client@{version} upload big.bin --drop-network 5s",
+      "input": "A 200 MB file with a 5 second network stop",
+      "before": {"version": "2.3.0", "result": "Upload fails", "output": "error: part 2 timed out"},
+      "after": {"version": "2.4.0", "result": "Upload completes with 3 parts", "output": "uploaded big.bin (3 parts)"}
+    }
+  },
+  "changes": [
+    {
+      "kind": "changed",
+      "what": "`upload_part` tries a failed part again",
+      "detail": "It tries three times at most, with a longer delay each time."
+    },
+    {"kind": "added", "what": "A `max_attempts` setting", "detail": "It controls the number of attempts."}
+  ],
+  "feedback": [
+    {
+      "severity": "act-on",
+      "title": "A second attempt sends a part that the server already stored",
+      "location": "storage/upload.py:88",
+      "detail": "A timeout can occur after the server stores the part. The second attempt then stores a second copy.",
+      "evidence": "The live upload with version 2.4.0 completed with 3 parts, not 2.",
+      "fix": "Send the part number as an idempotency key."
+    }
+  ],
+  "summary": "The upload no longer fails, but a second attempt stores a part twice."
+}

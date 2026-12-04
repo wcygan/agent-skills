@@ -1,12 +1,13 @@
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 import shutil
 import subprocess
 import tempfile
 import tarfile
 import unittest
+from datetime import date
 from pathlib import Path
 from unittest.mock import patch
 
@@ -201,18 +202,63 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(resolved, self.parent.revision_one)
         catalog.verify_child(child)
 
-    def test_dated_archive_preserves_the_catalog_without_discoverable_entrypoints(self) -> None:
-        root = Path(__file__).resolve().parents[1]
-        archive = root / "archive" / "2026-10-14"
-        manifest = json.loads(archive.joinpath("manifest.json").read_text())
-        bundle = archive / manifest["bundle"]
-        self.assertEqual(hashlib.sha256(bundle.read_bytes()).hexdigest(), manifest["bundle_sha256"])
-        self.assertEqual(len(manifest["skills"]), 116)
-        self.assertEqual(len(manifest["retired_skills"]), 113)
-        self.assertFalse(list(archive.rglob("SKILL.md")))
-        with tarfile.open(bundle) as contents:
-            for name in manifest["skills"]:
-                self.assertTrue(contents.getmember(f"skills/{name}/SKILL.md").isfile())
+    def test_dated_archives_preserve_catalogs_without_discoverable_entrypoints(self) -> None:
+        archives = Path(__file__).resolve().parents[1] / "archive"
+        self.assertFalse(list(archives.rglob("SKILL.md")))
+        self.assertFalse(list(archives.rglob("skills")))
+        reset = json.loads((archives / "2026-10-14/manifest.json").read_text())
+        self.assertEqual(reset["bundle_sha256"], "850670c4136a3ca6d9820729e9e2767bf7ad81e34cdfeb998961f7ca15b6cc10")
+        self.assertEqual(len(reset["skills"]), 116)
+        self.assertEqual(len(reset["retired_skills"]), 113)
+        for archive in archives.iterdir():
+            if not archive.is_dir():
+                continue
+            with self.subTest(archive=archive.name):
+                manifest = json.loads((archive / "manifest.json").read_text())
+                self.assertEqual(date.fromisoformat(manifest["date"]).isoformat(), archive.name)
+                self.assertRegex(manifest["commit"], r"^[0-9a-f]{40}$")
+                inventory = json.loads((archive / "skill-inventory.json").read_text())
+                self.assertEqual(inventory["catalog_revision"], manifest["commit"])
+                self.assertCountEqual([s["name"] for s in inventory["skills"]], manifest["skills"])
+                bundle = archive / manifest["bundle"]
+                self.assertEqual(hashlib.sha256(bundle.read_bytes()).hexdigest(), manifest["bundle_sha256"])
+                with tarfile.open(bundle, "r:gz") as contents:
+                    for name in ("LICENSE", "vendor/ATTRIBUTIONS.md", "vendor/LOCAL-ATTRIBUTIONS.md"):
+                        self.assertTrue(contents.getmember(name).isfile())
+                    entries = (Path(member.name).parts for member in contents if member.isfile())
+                    self.assertCountEqual(
+                        [p[1] for p in entries if len(p) == 3 and p[0] == "skills" and p[2] == "SKILL.md"],
+                        manifest["skills"],
+                    )
+
+    def test_upgrade_to_zero_skills_survives_a_fresh_clone_and_can_be_reversed(self) -> None:
+        child = self.adopt_child("child", initialize_git=True)
+        shutil.rmtree(self.parent.root / "skills/base")
+        (self.parent.root / "skills/.gitkeep").touch()
+        catalog.snapshot(self.parent.root, check=False)
+        revision = self.parent.commit("retire the last skill")
+
+        catalog.upgrade(child, revision, dry_run=False)
+        _, manifest = catalog.verify_child(child)
+        self.assertEqual(manifest["skills"], {})
+        self.assertNotIn("skills/.gitkeep", manifest["files"])
+        run_git(child, "add", ".")
+        run_git(child, "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-m", "upgrade")
+        run_git(self.root, "clone", str(child), "fresh")
+        fresh = self.root / "fresh"
+        self.assertFalse((fresh / "skills").exists())
+        catalog.verify_snapshot(fresh, require_fresh=True)
+        catalog.verify_child(fresh)
+        catalog.sync(fresh)
+        catalog.upgrade(fresh, self.parent.revision_one, dry_run=False)
+        self.assertFalse((fresh / "skills/.gitkeep").exists())
+        self.assertTrue((fresh / "skills/base/SKILL.md").is_file())
+        catalog.verify_child(fresh)
+
+    def test_missing_skills_directory_is_not_an_empty_catalog(self) -> None:
+        shutil.rmtree(self.parent.root / "skills")
+        with self.assertRaisesRegex(catalog.CatalogError, "regular skills directory"):
+            catalog.snapshot(self.parent.root, check=False)
 
     def test_reset_upgrade_removes_inherited_skills_and_preserves_child_additions(self) -> None:
         child = self.adopt_child("reset")

@@ -1,33 +1,28 @@
 # Faults that have reached review in drawn figures
 
-Each fault below got past its author in this skill's own example figures, or
-in a trial of the skill, and was caught by a check or by a second reader. Look
-for them in your render.
+These examples come from reviewing earlier figures. The useful question
+is whether a reader could miss or misinterpret something important.
 
 ## The claim
 
-- The title names a topic instead of stating the answer.
-- The drawing leans on the title. Cover the title: if the point can only be
-  inferred, state it on the drawing in a few words, as the examples do with
-  labels such as "6, not 7" and "write lost".
-- The claim is stronger than the fact, such as "deadlocks" for "can deadlock".
-  Check a technical statement against the product's documentation or the
-  original paper.
-- A number in the title disagrees with the drawing, or two numbers on the
-  drawing disagree with each other.
+- A reader sees the topic but misses the answer. Covering the heading can
+  reveal where a direct label would help. Sometimes the caption is the
+  clearest place to explain the point.
+- The claim is stronger than the evidence. A possible deadlock and an
+  inevitable deadlock call for different wording.
+- Numbers or units disagree across the drawing, caption, or source.
 
 ## The words
 
-- More than about 30 label words inside one figure, not counting its heading
-  or its numbers. Keep labels and units, and cut captions, legends that repeat
-  labels, and sentences.
+- Text crowds out the relationship the reader needs to see. Keep labels
+  and units. Look for captions or legends that repeat what's already clear.
 - A number without its unit.
 - A fact stated twice, such as a tick mark with "yes" written under it, or a
   value in a label and again in the box beside it.
 
 ## The drawing
 
-- More than about seven parts, or more than one highlighted thing.
+- Competing highlights make it hard to tell where to look or what to compare.
 - A bar, curve, or time span that is not to scale with the number on it.
   Compute positions from the data.
 - A position that the data does not give, drawn as if it were known. Say on
@@ -43,8 +38,8 @@ for them in your render.
 
 - A label wider than its box. Size the box from the label, not the label
   from the box.
-- A label that sits on a line, an arrowhead, or another label. Keep about 8
-  units clear.
+- A label that sits on a line, an arrowhead, or another label. Leave enough
+  separation to read it at the intended size.
 - A drawing wider than the column it sits in, so its right edge is cut off.
 - A reference line that crosses the value labels. Give the values their own
   column.
@@ -55,4 +50,5 @@ for them in your render.
 - A line that shows past the tip of its arrowhead, because the marker's
   `refX` puts the line's end where the head is narrower than the line. It
   shows at twice size and on a thick line. The check reports it.
-- Text that renders under 12px at the width it will be read.
+- Text that becomes hard to read at the intended width. The checker flags
+  text under 12px as a prompt for inspection.

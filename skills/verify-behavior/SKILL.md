@@ -1,6 +1,6 @@
 ---
 name: verify-behavior
-description: "Verify acceptance criteria on the real artifact. Use for smoke tests, QA, end-to-end journeys, fix confirmation, or evidence that a completed change works."
+description: Check whether a change works on the actual artifact. Use for acceptance tests, smoke tests, release QA, and bug fix verification.
 license: MIT
 metadata:
   kind: procedure
@@ -13,23 +13,15 @@ metadata:
 
 # Verify behavior
 
-Match each acceptance criterion to an observable result on the exact artifact
-or revision. Use the project's normal entry points and established verification
-guidance. Exercise relevant success and failure paths and inspect outputs and
-side effects directly. A build, readiness check, or secondhand report gives
-supporting context. Claim verification for the behavior actually exercised.
+What could look like success even if the change failed? Choose checks that
+can tell the difference on the build under review. A successful exit can hide a lost write. A retry can reveal a
+duplicate that a single run misses.
 
-Confirm prerequisites and ownership before running checks. Use shared resources
-within their intended scope and leave their processes and data in place. Clean up
-resources this run created, including after failure, and preserve the evidence.
+Exercise the path the claim depends on. Protect shared resources and clean
+up disposable test data. If the build changes, revisit the affected evidence.
 
-Finish with an evidenced disposition for each criterion: **verified**, **failed**,
-or **inconclusive**. Keep the artifact identity, actions, and observed results.
-Name simulated boundaries, missing prerequisites, and gaps. Continue with
-independent criteria when one is blocked and renew affected evidence after a
-revision changes.
-
-For reusable project verification guidance or a requested proof or model check
-over a defined scope, use the appropriate workflow in `verification-skill`.
+Give enough evidence to reproduce the result. Make clear what worked, what
+failed, and what remains uncertain, including where a simulation limits the
+claim.
 
 [Pstack license and attribution](references/LICENSE.txt)

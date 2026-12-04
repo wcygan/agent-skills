@@ -13,7 +13,7 @@ gives the guard in the reader's words. In a region chart, let the tool derive a
 guard on other regions because a manual bracket replaces it. If hidden values
 affect the destination, name the outcome in the label so the arrows differ.
 
-Aim for roughly 20 arrows. Share labels only where the resulting chart preserves
+Let the question determine which distinctions matter. Group labels where that preserves
 the behavior the reader needs, including counterexample steps and rule marks.
 A transition within one label is invisible. Split the label when that step
 matters. In particular, retain the distinction between a `breaks` state and a
@@ -22,4 +22,4 @@ matters. In particular, retain the distinction between a `breaks` state and a
 If the chart is still crowded, return `null` from `step()` for dispensable
 arrows. Hide all steps of an arrow together so its guard stays accurate. Keep
 every label reachable from a start state and leave an outgoing arrow wherever
-the model can leave the label. List the hidden steps in the handoff.
+the model can leave the label. Explain omissions that affect how someone reads the chart.

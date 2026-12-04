@@ -5,7 +5,6 @@ import importlib.util
 import io
 import json
 import os
-import re
 import subprocess
 import sys
 import tempfile
@@ -14,10 +13,9 @@ from datetime import datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.dont_write_bytecode = True  # keep __pycache__ out of the distributable skill
-SKILL = ROOT / "skills/review-changes"
-RENDERER = SKILL / "scripts/render_report.py"
-REFERENCE = SKILL / "references/html-report.md"
+TOOL = ROOT / "tools/review-changes"
+RENDERER = TOOL / "scripts/render_report.py"
+EXAMPLE = TOOL / "example.json"
 SPEC = importlib.util.spec_from_file_location("render_report", RENDERER)
 render = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(render)
@@ -61,21 +59,10 @@ def run_main(argv: list[str]) -> tuple[int, str, str]:
 
 
 class FormatTests(unittest.TestCase):
-    def test_the_skill_example_fits_the_format(self):
-        example = json.loads(re.search(r"```json\n(.*?)```", REFERENCE.read_text(), re.DOTALL).group(1))
+    def test_the_example_validates_and_renders(self):
+        example = json.loads(EXAMPLE.read_text(encoding="utf-8"))
         self.assertEqual(render.problems(example), [])
-
-    def test_the_skill_documents_exactly_the_fields_the_script_accepts(self):
-        text = REFERENCE.read_text()
-        fields, rest = text.split("## Fields")[1].split("Each feedback item:")
-        feedback = rest.split("## Proof")[0]
-        live = text.split("`proof.live` records")[1].split("## Writing rules")[0]
-
-        def first_column(table: str) -> set:
-            return set(re.findall(r"`(\w+)`", "\n".join(re.findall(r"^\| ([^|]+) \|", table, re.MULTILINE))))
-        self.assertEqual(first_column(fields), render.REVIEW_KEYS)
-        self.assertEqual(first_column(feedback), render.FEEDBACK_KEYS)
-        self.assertEqual(first_column(live), render.LIVE_KEYS)
+        self.assertIn(example["title"], render.render(example, datetime(2026, 1, 2)))
 
     def test_each_format_problem_is_named(self):
         broken = review(sumary="typo", url="javascript:alert(1)", changes=[], alignment=[],
