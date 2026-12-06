@@ -10,6 +10,7 @@
 | [Relational Databases](skills/relational-databases/SKILL.md) | Work on SQL, schemas, performance, and operations with MySQL and PostgreSQL references. |
 | [Verify Behavior](skills/verify-behavior/SKILL.md) | Check acceptance criteria against a real build and record evidence. |
 | [Experiment](skills/wcygan-experiment/SKILL.md) | Test a claim or compare engineering alternatives. |
+| [GitHub](skills/github/SKILL.md) | Open pull requests a reviewer can trust: evidence, attached images and video, stacks. |
 | [Statechart](skills/statechart/SKILL.md) | Check a TLA+ model and explain its behavior with a diagram. |
 | [Rex Workflow](skills/rex-workflow/SKILL.md) | Organize terminal sessions, layouts, agents, and remote work in Rex. |
 
