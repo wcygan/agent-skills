@@ -146,8 +146,12 @@ class RecordedExperimentTests(unittest.TestCase):
             "uv_python",
             "just",
         }
+        # The retirement probe's crash driver limits file size with the POSIX-only `resource` module.
+        posix_only = {"wcygan_mode"}
         for path in sorted((EXPERIMENTS / "public_probes").glob("*.py")):
             if path.stem in external:
                 continue
             with self.subTest(task=path.stem):
+                if os.name != "posix" and path.stem in posix_only:
+                    self.skipTest("the probe's crash driver needs the POSIX resource module")
                 subprocess.run([sys.executable, path], timeout=90, check=True)

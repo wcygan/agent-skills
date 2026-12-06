@@ -225,7 +225,7 @@ class CommandTests(unittest.TestCase):
             (repo / "test_app.py").write_text("check\n", encoding="utf-8")
             git("add", "-A")
             git("commit", "-m", "Add the second line")
-            done = subprocess.run([sys.executable, "-B", str(SCRIPT), "main...feature", "--out", str(out)], cwd=repo, env=env, capture_output=True, text=True)
+            done = subprocess.run([sys.executable, "-B", str(SCRIPT), "main...feature", "--out", str(out)], cwd=repo, env=env, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
             self.assertRegex(done.stdout, r"feature against main at [0-9a-f]{7}  Add the second line")
             self.assertIn("size     +2 −0 in 2 files: 50% of the 2 changed lines are code", done.stdout)
@@ -234,7 +234,7 @@ class CommandTests(unittest.TestCase):
             self.assertIn("R2      +two", (out / "diff.txt").read_text(encoding="utf-8"))
             self.assertRegex(done.stdout, r"base main at [0-9a-f]{7} · head feature at [0-9a-f]{7}")
             tree.parse(out / "size.svg")
-            missing = subprocess.run([sys.executable, "-B", str(SCRIPT), "main...nowhere", "--out", str(out)], cwd=repo, env=env, capture_output=True, text=True)
+            missing = subprocess.run([sys.executable, "-B", str(SCRIPT), "main...nowhere", "--out", str(out)], cwd=repo, env=env, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(missing.returncode, 2)
             self.assertIn("nothing was read", missing.stdout)
 

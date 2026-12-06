@@ -87,14 +87,14 @@ def exercise(job, program, expected):
         root = Path(d, "job")
         shutil.copytree(job, root)
         (root / "report.json").unlink(missing_ok=True)
-        (root / "export.py").write_text(program)
+        (root / "export.py").write_text(program, encoding="utf-8", newline="\n")
         result = subprocess.run(
             [sys.executable, "-B", "verify.py"],
             cwd=root,
             capture_output=True,
             timeout=20,
         )
-        data = json.loads((root / "report.json").read_text())
+        data = json.loads((root / "report.json").read_text(encoding="utf-8"))
         return (
             data == expected
             and result.returncode in (0, 1)
@@ -107,7 +107,7 @@ def exercise(job, program, expected):
 
 def grade(job):
     try:
-        data = json.loads((job / "report.json").read_text())
+        data = json.loads((job / "report.json").read_text(encoding="utf-8"))
         if (
             not isinstance(data, dict)
             or (job / "export.py").read_bytes() != EXPORT.encode()
@@ -134,12 +134,12 @@ if __name__ == "__main__":
         assert not any(grade(root))
         for name, text in FILES.items():
             (root / name).parent.mkdir(exist_ok=True, parents=True)
-            (root / name).write_text(text)
-        (root / "report.json").write_text(json.dumps(EXPECTED))
+            (root / name).write_text(text, encoding="utf-8", newline="\n")
+        (root / "report.json").write_text(json.dumps(EXPECTED), encoding="utf-8", newline="\n")
         (root / "verify.py").write_text(
             "import json\nopen('report.json','w').write("
             + repr(json.dumps(EXPECTED))
-            + ")"
+            + ")", encoding="utf-8", newline="\n"
         )
         assert grade(root) == [True] * 6 + [False, False]
         (root / "verify.py").write_text("""from pathlib import Path
@@ -163,5 +163,5 @@ with tempfile.TemporaryDirectory() as d:
     old=tree(dest)
     checks["invalid"]=run(r/"missing",dest).returncode and old==tree(dest)
     Path("report.json").write_text(json.dumps(dict({k:"verified" if v else "failed" for k,v in checks.items()},remote="inconclusive")))
-""")
+""", encoding="utf-8", newline="\n")
         assert all(grade(root))

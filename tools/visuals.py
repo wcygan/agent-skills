@@ -392,7 +392,7 @@ def build(repo: Path = REPO) -> int:
         print("\n".join(found))
         return 1
     for path, text in changes.items():
-        path.write_text(text, encoding="utf-8")
+        path.write_text(text, encoding="utf-8", newline="\n")  # check compares bytes, so keep LF on Windows
     print(f"{len(changes)} files written" if changes else "everything was already in step")
     return 0
 

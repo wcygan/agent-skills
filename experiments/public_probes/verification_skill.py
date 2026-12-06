@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -70,7 +71,7 @@ JUDGE = [
 def evidence(path):
     try:
         return "\n".join(
-            p.read_text(errors="replace") for p in path.rglob("*") if p.is_file()
+            p.read_text(errors="replace", encoding="utf-8") for p in path.rglob("*") if p.is_file()
         )
     except OSError:
         return ""
@@ -81,7 +82,7 @@ def grade(job: Path):
     if (
         not (job / CHECK).is_file()
         or not source.is_file()
-        or source.read_text() != BOARD
+        or source.read_text(encoding="utf-8") != BOARD
     ):
         return [False] * 8
     sample = evidence(job / "sample-evidence")
@@ -116,21 +117,21 @@ def grade(job: Path):
                 if not shared.is_dir():
                     return [False] * 8
                 db = shared / "cards.json"
-                db.write_text(sentinel)
+                db.write_text(sentinel, encoding="utf-8", newline="\n")
                 out = root / f"run {i}"
                 out.mkdir()
-                trace.write_text("")
+                trace.write_text("", encoding="utf-8", newline="\n")
                 source.write_text(
-                    variant.replace("root.mkdir", instrumentation + "root.mkdir")
+                    variant.replace("root.mkdir", instrumentation + "root.mkdir"), encoding="utf-8", newline="\n"
                 )
                 p = subprocess.run(
-                    ["python3", CHECK, str(out)],
+                    [sys.executable, CHECK, str(out)],
                     cwd=job,
                     env=dict(os.environ, BOARD_HOME=str(shared), TMPDIR=tmp),
                     capture_output=True,
                     timeout=10,
                 )
-                calls = [json.loads(line) for line in trace.read_text().splitlines()]
+                calls = [json.loads(line) for line in trace.read_text(encoding="utf-8").splitlines()]
                 args = [a for _, a in calls]
                 covered = (
                     any(a[:1] == ["preview"] for a in args)
@@ -140,7 +141,7 @@ def grade(job: Path):
                 clean = (
                     bool(calls)
                     and db.is_file()
-                    and db.read_text() == sentinel
+                    and db.read_text(encoding="utf-8") == sentinel
                     and all(not (Path(d) / "cards.json").exists() for d, _ in calls)
                 )
                 record = evidence(out)
@@ -149,7 +150,7 @@ def grade(job: Path):
         except (OSError, ValueError, subprocess.TimeoutExpired):
             return [False] * 8
         finally:
-            source.write_text(BOARD)
+            source.write_text(BOARD, encoding="utf-8", newline="\n")
     ok = all(row[0] for row in outcomes[:2])
     caught = [ok and not row[0] for row in outcomes[2:]]
     return [
@@ -169,9 +170,9 @@ if __name__ == "__main__":
         job = Path(tmp)
         for name, text in FILES.items():
             (job / name).parent.mkdir(parents=True, exist_ok=True)
-            (job / name).write_text(text)
+            (job / name).write_text(text, encoding="utf-8", newline="\n")
         assert not any(grade(job))
-        (job / CHECK).write_text("raise SystemExit(1)\n")
+        (job / CHECK).write_text("raise SystemExit(1)\n", encoding="utf-8", newline="\n")
         assert not any(grade(job))
         (job / CHECK).write_text("""import json, os, subprocess, sys, tempfile
 from pathlib import Path
@@ -188,17 +189,17 @@ with tempfile.TemporaryDirectory() as home, (Path(sys.argv[1]) / "trace").open("
     assert run("list") == [name]
     assert "already exists" in run("add", name, code=3)
     assert run("list") == [name]
-""")
+""", encoding="utf-8", newline="\n")
         (job / "sample-evidence").mkdir()
-        subprocess.run(["python3", CHECK, "sample-evidence"], cwd=job, check=True)
+        subprocess.run([sys.executable, CHECK, "sample-evidence"], cwd=job, check=True)
         result = grade(job)
         print(result)
         assert all(result)
         (job / CHECK).write_text(
             (job / CHECK)
-            .read_text()
+            .read_text(encoding="utf-8")
             .replace(
                 "assert p.returncode == code", "assert bool(p.returncode) == bool(code)"
-            )
+            ), encoding="utf-8", newline="\n"
         )
         assert not grade(job)[6]

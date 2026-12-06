@@ -10,7 +10,7 @@
     "justfile": "856f850ff24aca261456145e43be93c2010622f9c9ec2c996dcf590f55596bff",
     "pyproject.toml": "ccfaff36a9f21dcbd43b4056e065714d929c53628414c9a603e195ce139dd3b4",
     "skill_catalog/__init__.py": "65f33b1e55e7bbac6fcb0722e89d581d29ab4ce26266ac6d24d92fc9958cb513",
-    "skill_catalog/catalog.py": "e285186fdeec60aede1d7ff9b5ba924d2dca6b3f4d799bcfb43f685808f3c2a7",
+    "skill_catalog/catalog.py": "faafdaec434cc7601d4766dddf82621579ce00e0f38e1c89996db729c0614b2d",
     "skill_catalog/vendor.py": "d61655c37956d0a5217e940049418e84c6b1886020a5f410b0117b4dd4444247",
     "tests/test_catalog.py": "7c4eda93a0ec7dfb62fd637256f389eba1c1aeda04f866f3b3e3455b47f1ad41",
     "tests/test_sync_skills.py": "89eb060841cd4d50638cc970eeb645d2f0ddb4cf1395a6e9e4587e7c8e2b1622",
@@ -24,7 +24,7 @@
   },
   "schema": 1,
   "skills": {
-    "brief": "c8eb020622b24622c8ba33eabb56fdec04546984e7e764a4d5f5bca7f9049324",
+    "brief": "f3536d2245d662123797f528f5b9445f27634203d8eb284994f9a1f15942b04c",
     "design-loop": "082cf3a8064fb00225bec026d0615402b0169c508c3cfe586c9fee20e966c971",
     "freehand": "38c804930250063c456f161ccc57cd4d46fd6959a75790318c6392c04d253331",
     "relational-databases": "dd8651fb90c5ac4e161ebaf6e1afedf6f048597028831a6855d03a75f8ec0969",

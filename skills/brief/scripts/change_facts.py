@@ -465,4 +465,5 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # the digest has − and ·, which a Windows code page cannot encode
     sys.exit(main(sys.argv[1:]))

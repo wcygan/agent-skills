@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import os
@@ -136,9 +137,42 @@ def _check_regular_file(path: Path) -> None:
         raise CatalogError(f"expected a regular file: {path}")
 
 
+@functools.lru_cache(maxsize=None)
+def _git_toplevel(directory: Path) -> Path | None:
+    done = subprocess.run(
+        ["git", "-C", str(directory), "rev-parse", "--show-toplevel"],
+        capture_output=True,
+        text=True,
+    )
+    return Path(done.stdout.strip()).resolve() if done.returncode == 0 else None
+
+
+@functools.lru_cache(maxsize=None)
+def _git_executables(toplevel: Path) -> frozenset[Path]:
+    done = subprocess.run(
+        ["git", "-C", str(toplevel), "ls-files", "-s", "-z"],
+        capture_output=True,
+        check=True,
+    )
+    return frozenset(
+        (toplevel / entry.split(b"\t", 1)[1].decode()).resolve()
+        for entry in done.stdout.split(b"\0")
+        if entry.startswith(b"100755 ")
+    )
+
+
+def _is_executable(path: Path) -> bool:
+    if os.name != "nt":
+        return bool(stat.S_IMODE(path.stat().st_mode) & 0o111)
+    # Windows files have no executable bit, so use the git index, as git does with core.filemode=false.
+    path = path.resolve()
+    toplevel = _git_toplevel(path.parent)
+    return toplevel is not None and path in _git_executables(toplevel)
+
+
 def _file_digest(path: Path) -> str:
     _check_regular_file(path)
-    executable = bool(stat.S_IMODE(path.stat().st_mode) & 0o111)
+    executable = _is_executable(path)
     digest = hashlib.sha256()
     digest.update(b"executable\0" if executable else b"regular\0")
     with path.open("rb") as source:
