@@ -1,0 +1,2719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seeing Exponential Moving Averages — Field Notes</title>
+<style>
+:root {
+  color-scheme: light;
+  --d-bg: #ffffff;
+  --d-header-bg: hsl(200, 60%, 15%);
+  --d-footer-bg: hsl(180, 5%, 15%);
+  --d-ink-strong: rgba(0, 0, 0, 1);
+  --d-ink: rgba(0, 0, 0, 0.8);
+  --d-ink-abstract: rgba(0, 0, 0, 0.7);
+  --d-ink-appendix-h: rgba(0, 0, 0, 0.65);
+  --d-ink-secondary: rgba(0, 0, 0, 0.6);
+  --d-ink-muted: rgba(0, 0, 0, 0.5);
+  --d-ink-faint: rgba(0, 0, 0, 0.3);
+  --d-hairline: rgba(0, 0, 0, 0.1);
+  --d-rule: rgba(0, 0, 0, 0.2);
+  --d-rule-subtle: rgba(0, 0, 0, 0.05);
+  --d-accent: hsla(206, 90%, 20%, 0.7);
+  --d-link-outside: #004276;
+  --d-control-accent: hsl(24, 100%, 50%);
+  --d-hover-bg: rgba(250, 250, 250, 0.96);
+  --d-band-bg: hsl(0, 0%, 97%);
+  --d-band-cool: hsl(200, 20%, 97%);
+  --d-plot-bg: rgb(252, 252, 252);
+  --d-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  --d-font-mono: ui-monospace, SFMono-Regular, Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  --d-font-serif: Georgia, "Times New Roman", Times, serif;
+  /* Semantic article palette: carried identically across prose, math, and SVGs */
+  --c-history: #0571b0;
+  --c-sample: #ca0020;
+  --c-corrected: #d95f02;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  line-height: 1.6em;
+  font-family: var(--d-font-sans);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  background: var(--d-bg);
+  color: var(--d-ink);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--d-bg);
+  color: var(--d-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--d-link-outside);
+}
+
+/* ==========================================================================
+   Distill v2 14-Track Responsive CSS Grid
+   ========================================================================== */
+
+.base-grid,
+.d-header,
+distill-header,
+d-title,
+d-abstract,
+d-byline,
+d-article,
+d-appendix,
+d-footnote-list,
+d-citation-list,
+.d-footer,
+distill-footer {
+  display: grid;
+  justify-items: stretch;
+  grid-template-columns:
+    [screen-start] 8px
+    [page-start kicker-start text-start gutter-start middle-start]
+    repeat(8, minmax(0, 1fr))
+    [text-end page-end gutter-end kicker-end middle-end]
+    8px [screen-end];
+  grid-column-gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-column-gap: 8px;
+}
+
+.subgrid {
+  grid-column: screen;
+  display: grid;
+  grid-template-columns: inherit;
+  grid-column-gap: inherit;
+}
+
+.base-grid {
+  grid-column: screen;
+}
+
+@media (min-width: 768px) {
+  .base-grid,
+  .d-header,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-byline,
+  d-article,
+  d-appendix,
+  d-footnote-list,
+  d-citation-list,
+  .d-footer,
+  distill-footer {
+    grid-template-columns:
+      [screen-start] 1fr
+      [page-start kicker-start middle-start text-start]
+      repeat(8, 45px)
+      [kicker-end text-end gutter-start]
+      45px [middle-end]
+      45px [page-end gutter-end]
+      1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+
+  .grid {
+    grid-column-gap: 16px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .base-grid,
+  .d-header,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-byline,
+  d-article,
+  d-appendix,
+  d-footnote-list,
+  d-citation-list,
+  .d-footer,
+  distill-footer {
+    grid-template-columns:
+      [screen-start] 1fr
+      [page-start kicker-start] 50px
+      [middle-start] 50px
+      [text-start kicker-end]
+      repeat(8, 50px)
+      [text-end gutter-start] 50px
+      [middle-end] 50px
+      [page-end gutter-end]
+      1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .base-grid,
+  .d-header,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-byline,
+  d-article,
+  d-appendix,
+  d-footnote-list,
+  d-citation-list,
+  .d-footer,
+  distill-footer {
+    grid-template-columns:
+      [screen-start] 1fr
+      [page-start kicker-start] 60px
+      [middle-start] 60px
+      [text-start kicker-end]
+      repeat(8, 60px)
+      [text-end gutter-start] 60px
+      [middle-end] 60px
+      [page-end gutter-end]
+      1fr [screen-end];
+    grid-column-gap: 32px;
+  }
+
+  .grid {
+    grid-column-gap: 32px;
+  }
+}
+
+:where(.base-grid, .subgrid, d-title, d-abstract, d-byline, d-article, d-appendix, d-footnote-list, d-citation-list) > * {
+  grid-column: text;
+  min-width: 0;
+}
+
+.l-body,
+.l-text {
+  grid-column: text;
+}
+
+.l-body-outset,
+.l-middle {
+  grid-column: middle;
+}
+
+.l-page {
+  grid-column: page;
+}
+
+.l-page-outset {
+  grid-column: page;
+}
+
+@media (min-width: 1280px) {
+  .l-page-outset {
+    grid-column: screen;
+    width: min(1200px, calc(100% - 64px));
+    justify-self: center;
+  }
+}
+
+.l-screen {
+  grid-column: screen;
+}
+
+.l-screen-inset {
+  grid-column: screen;
+  padding-inline: 16px;
+  box-sizing: border-box;
+}
+
+.l-gutter {
+  grid-column: gutter;
+}
+
+.shaded-figure {
+  background-color: var(--d-band-bg);
+  border-top: 1px solid var(--d-hairline);
+  border-bottom: 1px solid var(--d-hairline);
+  padding: 28px 0;
+  margin: 2rem 0;
+}
+
+.shaded-figure-cool {
+  background-color: var(--d-band-cool);
+  border-top: 1px solid var(--d-hairline);
+  border-bottom: 1px solid var(--d-hairline);
+  padding: 28px 0;
+  margin: 2rem 0;
+}
+
+d-figure {
+  display: block;
+  margin: 1.5rem 0 2.25rem;
+}
+
+d-figure.base-grid,
+d-figure.subgrid {
+  display: grid;
+}
+
+/* ==========================================================================
+   Header & Footer Chrome
+   ========================================================================== */
+
+.d-header,
+distill-header {
+  position: relative;
+  height: 60px;
+  background-color: var(--d-header-bg);
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  z-index: 2;
+}
+
+@media (min-width: 1080px) {
+  .d-header,
+  distill-header {
+    height: 70px;
+  }
+}
+
+.d-header .content,
+distill-header .content {
+  grid-column: page;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.d-header .logo,
+distill-header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.d-header .logo:hover {
+  color: #ffffff;
+}
+
+.d-header .logo svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+}
+
+.d-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 20px;
+  font-size: 12px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 520px) {
+  .d-header nav {
+    gap: 4px 12px;
+    font-size: 11px;
+  }
+}
+
+.d-header nav a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.d-header nav a:hover {
+  color: #ffffff;
+}
+
+.d-footer,
+distill-footer {
+  background-color: var(--d-footer-bg);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 2.25rem 0;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.6em;
+  text-align: left;
+}
+
+.d-footer .footer-container {
+  grid-column: text;
+  min-width: 0;
+}
+
+.d-footer .footer-brand {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 300;
+  text-decoration: none;
+  margin-right: 10px;
+}
+
+.d-footer .footer-nav {
+  margin-top: 1.25em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.9em;
+}
+
+.d-footer .footer-nav a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.d-footer .footer-nav a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Title & Byline
+   ========================================================================== */
+
+d-title {
+  padding: 2rem 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  d-title {
+    padding: 4rem 0 1.5rem;
+  }
+}
+
+d-title h1 {
+  grid-column: text;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1em;
+  margin: 0 0 0.55rem;
+  color: var(--d-ink-strong);
+}
+
+@media (min-width: 768px) {
+  d-title h1 {
+    font-size: 50px;
+  }
+}
+
+@media (min-width: 1024px) {
+  d-title h1 span {
+    display: block;
+  }
+}
+
+d-title p {
+  grid-column: text;
+  font-weight: 300;
+  font-size: 1.2rem;
+  line-height: 1.55em;
+  margin: 0 0 0.75em;
+  color: var(--d-ink);
+}
+
+d-byline {
+  padding: 1.5rem 0;
+  min-height: 1.8em;
+  border-top: 1px solid var(--d-hairline);
+  font-size: 0.8rem;
+  line-height: 1.8em;
+  color: var(--d-ink);
+}
+
+d-byline .byline {
+  grid-column: text;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 1em;
+}
+
+@media (min-width: 768px) {
+  d-byline .byline {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    row-gap: 0;
+  }
+}
+
+d-byline .authors-affiliations {
+  grid-column-end: span 2;
+  grid-template-columns: 1fr 1fr;
+}
+
+d-byline h3 {
+  font-size: 0.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--d-ink-muted);
+  margin: 0;
+  line-height: 1.8em;
+}
+
+d-byline p {
+  margin: 0;
+}
+
+d-byline p.author {
+  font-weight: 500;
+}
+
+d-byline a {
+  color: var(--d-ink);
+  text-decoration: none;
+}
+
+d-byline a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Article Body, TOC & Semantic Color Spans
+   ========================================================================== */
+
+d-article {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  border-top: 1px solid var(--d-hairline);
+  color: var(--d-ink);
+  font-size: 14px;
+  line-height: 1.6em;
+  contain: layout style;
+}
+
+@media (min-width: 768px) {
+  d-article {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  d-article {
+    font-size: 1.06rem;
+    line-height: 1.7em;
+  }
+}
+
+d-article a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+d-article a:hover {
+  border-bottom-color: rgba(0, 0, 0, 0.8);
+}
+
+d-article h2 {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25em;
+  margin: 2.5rem 0 1.5rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--d-hairline);
+  color: var(--d-ink-strong);
+  scroll-margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  d-article h2 {
+    font-size: 36px;
+  }
+}
+
+d-article h3 {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4em;
+  margin: 2em 0 0.85em;
+  color: var(--d-ink-strong);
+  scroll-margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  d-article h3 {
+    font-size: 20px;
+  }
+}
+
+d-article p,
+d-article ul,
+d-article ol,
+d-article blockquote {
+  margin: 0 0 1em;
+}
+
+d-article ul,
+d-article ol {
+  padding-left: 24px;
+}
+
+d-article li {
+  margin-bottom: 0.8em;
+}
+
+d-article li:last-child {
+  margin-bottom: 0;
+}
+
+.c-history {
+  color: var(--c-history);
+  font-weight: 600;
+}
+
+.c-sample {
+  color: var(--c-sample);
+  font-weight: 600;
+}
+
+.c-corrected {
+  color: var(--c-corrected);
+  font-weight: 600;
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 3px;
+  border-radius: 1px;
+  vertical-align: 0.25em;
+  margin: 0 3px 0 1px;
+}
+
+/* Left-margin TOC */
+d-contents {
+  display: block;
+  grid-column: text;
+  padding-bottom: 0.75em;
+  margin-bottom: 1.5em;
+  border-bottom: 1px solid var(--d-hairline);
+}
+
+d-contents nav {
+  font-size: 13px;
+  line-height: 1.45em;
+  color: var(--d-ink-secondary);
+}
+
+d-contents nav h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 0.75em;
+  color: var(--d-ink-secondary);
+}
+
+d-contents nav > div {
+  margin-bottom: 0.55em;
+}
+
+d-contents nav > div > a {
+  font-weight: 600;
+  color: var(--d-ink);
+  border-bottom: none;
+}
+
+d-contents nav ul {
+  list-style: none;
+  padding-left: 1em;
+  margin: 0.25em 0 0.6em;
+}
+
+d-contents nav ul li {
+  margin-bottom: 0.25em;
+}
+
+d-contents nav ul a {
+  font-weight: 400;
+  color: var(--d-ink-secondary);
+  border-bottom: none;
+}
+
+d-contents nav a:hover,
+d-contents nav a.is-active {
+  color: var(--d-ink-strong);
+  text-decoration: underline;
+}
+
+@media (min-width: 1000px) {
+  d-contents {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    max-width: 280px;
+    padding: 0 2.5em 0 1.5em;
+    margin-bottom: 0;
+    border-bottom: none;
+    border-right: 1px solid var(--d-hairline);
+  }
+}
+
+/* Margin notes & figures */
+d-article aside {
+  grid-column: gutter;
+  font-size: 12px;
+  line-height: 1.6em;
+  color: var(--d-ink-secondary);
+  margin: 0 0 1em;
+}
+
+@media (max-width: 767px) {
+  d-article aside {
+    padding-left: 12px;
+    border-left: 2px solid var(--d-hairline);
+  }
+}
+
+figure {
+  position: relative;
+  margin: 1.5em 0 2.25em;
+}
+
+d-figure > figure {
+  margin: 0;
+}
+
+figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figcaption,
+.figcaption {
+  color: var(--d-ink-secondary);
+  font-size: 12px;
+  line-height: 1.5em;
+  text-align: left;
+  margin-top: 0.75em;
+}
+
+@media (min-width: 1024px) {
+  figcaption,
+  .figcaption {
+    font-size: 13px;
+  }
+}
+
+figcaption b,
+figcaption strong,
+.figcaption b,
+.figcaption strong {
+  font-weight: 600;
+  color: var(--d-ink-strong);
+}
+
+/* ==========================================================================
+   Math, Annotated Equations, Code & Optional Details Box
+   ========================================================================== */
+
+.equation-mimic {
+  font-family: var(--d-font-serif);
+  font-style: italic;
+  font-size: 1.06em;
+}
+
+.math-block {
+  font-family: var(--d-font-serif);
+  font-size: 1.15em;
+  line-height: 1.6;
+  text-align: left;
+  padding: 6px 0;
+  margin: 0.5em 0 1em 1em;
+  overflow-x: auto;
+}
+
+.math-dim {
+  color: #aaaaaa;
+}
+
+.math-focus {
+  color: var(--d-ink-strong);
+  font-weight: 600;
+}
+
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15em;
+  font-size: 0.9em;
+  line-height: 1.25;
+}
+
+.math-frac > span:first-child {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.25em 0.1em;
+}
+
+.math-frac > span:last-child {
+  padding: 0.1em 0.25em 0;
+}
+
+.eq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.15fr) minmax(0, 1.3fr);
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: start;
+  margin: 1.25em 0 1.75em;
+}
+
+.eq-grid .eq-term {
+  font-family: var(--d-font-serif);
+  font-size: 1.22em;
+  text-align: center;
+  padding: 4px 2px;
+}
+
+.eq-grid .expansion-marker {
+  border: 1px solid #cccccc;
+  border-top: none;
+  height: 0.5em;
+  margin: 0 8px 4px;
+}
+
+.eq-grid .eq-gloss {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--d-ink-secondary);
+  text-align: center;
+}
+
+details.math-details {
+  background-color: var(--d-band-bg);
+  border: 1px solid var(--d-hairline);
+  border-radius: 3px;
+  padding: 0.85em 1.25em;
+  margin: 1.5em 0 1.75em;
+}
+
+details.math-details summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--d-ink);
+}
+
+details.math-details[open] summary {
+  margin-bottom: 0.85em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--d-hairline);
+}
+
+d-article code {
+  font-family: var(--d-font-mono);
+  font-size: 0.88em;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--d-ink-secondary);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+d-article pre {
+  margin: 0.75rem 0 1.25rem;
+  overflow-x: auto;
+  border-left: 2px solid var(--d-hairline);
+  padding: 2px 0 2px 20px;
+  font-family: var(--d-font-mono);
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--d-ink);
+}
+
+d-article pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.token.comment { color: #708090; }
+.token.punctuation { color: #777777; }
+.token.keyword { color: #0077aa; }
+.token.string { color: #669900; }
+.token.number { color: #990055; }
+.token.function { color: #dd4a68; }
+.token.operator { color: #9a6e3a; }
+
+/* ==========================================================================
+   Interactive Controls, Small Multiples & Linked Terms
+   ========================================================================== */
+
+.d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--d-ink-secondary);
+}
+
+.d-control-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+}
+
+.d-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.d-control-group label {
+  font-weight: 500;
+  color: var(--d-ink);
+  white-space: nowrap;
+}
+
+.d-control-group output {
+  font-family: var(--d-font-mono);
+  font-size: 12.5px;
+  color: var(--d-ink);
+}
+
+input[type="range"].d-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 150px;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type="range"].d-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--d-rule);
+}
+
+input[type="range"].d-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--d-control-accent);
+  border: none;
+  transition: transform 0.16s ease;
+}
+
+input[type="range"].d-slider:active::-webkit-slider-thumb {
+  transform: scale(1.35);
+}
+
+input[type="range"].d-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--d-rule);
+}
+
+input[type="range"].d-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--d-control-accent);
+  border: none;
+}
+
+input[type="range"].d-slider:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.d-presets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.d-btn {
+  appearance: none;
+  background: #ffffff;
+  color: var(--d-ink-secondary);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 3px;
+  padding: 4px 10px;
+  font: 500 12px/1.3 var(--d-font-sans);
+  cursor: pointer;
+}
+
+.d-btn:hover {
+  color: var(--d-ink-strong);
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+.d-btn[aria-pressed="true"] {
+  background: rgba(15, 46, 61, 0.08);
+  color: var(--d-ink-strong);
+  border-color: rgba(15, 46, 61, 0.45);
+}
+
+.plot-surface {
+  background: var(--d-plot-bg);
+  border: 1px solid var(--d-hairline);
+  border-radius: 2px;
+}
+
+#hero-svg {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.small-multiples {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .small-multiples {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .small-multiples {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+.sm-card {
+  appearance: none;
+  display: block;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  background: var(--d-plot-bg);
+  border: 1px solid var(--d-hairline);
+  border-radius: 2px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.14s ease;
+}
+
+.sm-card:hover,
+.sm-card:focus-visible {
+  border-color: rgba(5, 113, 176, 0.65);
+  outline: none;
+}
+
+.sm-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Linked equation expansion under Figure 3 */
+.weight-eq-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: #fafafa;
+  border: 1px solid var(--d-hairline);
+  border-radius: 2px;
+  font-family: var(--d-font-serif);
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--d-ink-secondary);
+}
+
+.weight-term {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  padding: 2px 5px;
+  font: inherit;
+  color: var(--d-ink);
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+
+.weight-term.is-active {
+  background: rgba(202, 0, 32, 0.08);
+  border-color: rgba(202, 0, 32, 0.45);
+  color: var(--c-sample);
+  font-weight: 600;
+}
+
+.weight-term.is-dim {
+  opacity: 0.42;
+}
+
+.metric-inline {
+  font-family: var(--d-font-mono);
+  font-size: 12px;
+  color: var(--d-ink);
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--d-hairline);
+  border-radius: 2px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Footnotes, Citations & Shared Hover Popover
+   ========================================================================== */
+
+d-footnote,
+d-cite {
+  display: inline;
+}
+
+.d-fn-trigger,
+.d-cite-trigger {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 1px;
+  font-family: var(--d-font-sans);
+  color: var(--d-accent);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.d-fn-trigger sup {
+  font-size: 0.75em;
+  position: relative;
+  top: -0.45em;
+  vertical-align: baseline;
+}
+
+.d-cite-trigger {
+  font-size: 0.78em;
+  position: relative;
+  top: -0.15em;
+  white-space: nowrap;
+}
+
+.d-fn-trigger:hover,
+.d-cite-trigger:hover {
+  color: hsla(206, 90%, 20%, 1);
+  text-decoration: underline;
+}
+
+.d-fn-trigger:focus-visible,
+.d-cite-trigger:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.d-hover-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: min(704px, calc(100vw - 32px));
+  background: var(--d-hover-bg);
+  border: 1px solid var(--d-hairline);
+  border-radius: 4px;
+  box-shadow: 0 0 7px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: var(--d-ink);
+  font-family: var(--d-font-sans);
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5em;
+  text-align: left;
+  padding: 12px 14px;
+}
+
+.d-hover-box[hidden] {
+  display: none;
+}
+
+.d-hover-box a {
+  color: var(--d-link-outside);
+  border-bottom: none;
+  text-decoration: none;
+}
+
+.d-hover-box a:hover {
+  text-decoration: underline;
+}
+
+.d-hover-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.d-hover-box li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--d-hairline);
+}
+
+.d-hover-box li:first-child { padding-top: 0; }
+.d-hover-box li:last-child { padding-bottom: 0; border-bottom: none; }
+
+/* ==========================================================================
+   Appendix & Print
+   ========================================================================== */
+
+d-appendix {
+  margin-top: 60px;
+  padding: 48px 0 48px;
+  border-top: 1px solid var(--d-hairline);
+  font-size: 0.85rem;
+  line-height: 1.7em;
+  color: var(--d-ink-muted);
+}
+
+d-appendix a {
+  color: var(--d-ink-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+d-appendix a:hover {
+  color: var(--d-ink-strong);
+  border-bottom-color: rgba(0, 0, 0, 0.7);
+}
+
+d-appendix p {
+  margin: 0 0 1em;
+}
+
+d-footnote-list,
+d-citation-list {
+  grid-column: screen;
+  margin: 0;
+}
+
+d-footnote-list[hidden],
+d-citation-list[hidden] {
+  display: none;
+}
+
+d-appendix h3,
+d-footnote-list h3,
+d-citation-list h3 {
+  grid-column: text;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7em;
+  color: var(--d-ink-appendix-h);
+  margin: 1.75em 0 0.4em;
+}
+
+@media (min-width: 1000px) {
+  d-appendix h3,
+  d-footnote-list h3,
+  d-citation-list h3 {
+    grid-column: page-start / text-start;
+    font-size: 13px;
+    margin: 0 0 1em;
+    align-self: start;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (min-width: 1180px) {
+  d-appendix h3,
+  d-footnote-list h3,
+  d-citation-list h3 {
+    font-size: 15px;
+  }
+}
+
+d-appendix ol {
+  margin: 0 0 1.5em;
+  padding-left: 20px;
+}
+
+@media (min-width: 768px) {
+  d-appendix ol {
+    padding-left: 30px;
+    margin-left: -30px;
+  }
+}
+
+d-appendix ol li {
+  margin-bottom: 0.85em;
+}
+
+.references .title {
+  font-weight: 500;
+  color: var(--d-ink);
+}
+
+.footnote-backlink {
+  color: var(--d-ink-faint);
+  border-bottom: none;
+  padding-left: 0.45em;
+  text-decoration: none;
+}
+
+.footnote-backlink:hover {
+  color: var(--d-ink);
+}
+
+d-appendix pre.citation {
+  font-family: var(--d-font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--d-hairline);
+  border-radius: 3px;
+  padding: 10px 16px;
+  margin: 0 0 1.25em;
+  color: var(--d-ink-secondary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
+}
+
+@media print {
+  .d-header,
+  distill-header,
+  .d-footer,
+  distill-footer,
+  .d-hover-box,
+  .d-controls,
+  .d-presets {
+    display: none !important;
+  }
+
+  html { font-size: 11pt; }
+  d-article h2, d-article h3 { break-after: avoid; }
+  figure, d-figure { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<header class="d-header">
+  <div class="content">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 17 C8 17, 10 7, 15 7 C18 7, 19.5 11, 21 11"></path>
+        <line x1="3" y1="19" x2="21" y2="19" stroke-opacity="0.45"></line>
+      </svg>
+      <span>Field Notes</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#one-knob">Regimes</a>
+      <a href="#bias-correction">Bias</a>
+      <a href="#limits">Limits</a>
+      <a href="#references">References</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <d-title>
+    <h1><span>Seeing Exponential</span> <span>Moving Averages</span></h1>
+    <p>How one decay constant couples smoothing, lag, and the startup bias that Adam’s correction removes.</p>
+  </d-title>
+
+  <d-byline>
+    <div class="byline grid">
+      <div class="authors-affiliations grid">
+        <h3>Authors</h3>
+        <h3>Affiliations</h3>
+        <p class="author"><a href="#top">William Cygan</a></p>
+        <p class="affiliation">Agent Skills Worked Example</p>
+      </div>
+      <div>
+        <h3>Published</h3>
+        <p>December 2026</p>
+      </div>
+      <div>
+        <h3>Reading Time</h3>
+        <p>7 min</p>
+      </div>
+    </div>
+  </d-byline>
+
+  <d-article>
+    <d-contents>
+      <nav class="l-text figcaption" aria-label="Table of contents">
+        <h3 data-no-toc>Contents</h3>
+      </nav>
+    </d-contents>
+
+    <div>
+      <p>
+        Most engineers first meet an exponential moving average (EMA) as a
+        one-line trick for smoothing noisy numbers—monitoring service latency,
+        charting training loss, or accumulating gradient moments inside
+        Adam<d-cite key="kingma2015adam"></d-cite>. Because the update fits in a
+        single assignment, it is tempting to treat its decay parameter
+        <span class="equation-mimic">&beta;</span> as a vague "smoothness knob."
+      </p>
+      <p>
+        In practice, <span class="equation-mimic">&beta;</span> locks three
+        distinct behaviors together: how much noise averages away, how far
+        behind a sudden change the tracker lags, and how badly a
+        zero-initialized estimate understates the opening steps<d-footnote>Exponential
+        smoothing began in operational forecasting with Robert G. Brown’s 1956
+        Navy inventory work and Charles Holt’s 1957 trend extensions, decades
+        before stochastic optimization adopted it as a constant-memory running
+        average.</d-footnote>. Watch all three act at once below.
+      </p>
+    </div>
+
+    <d-figure id="fig-hero" class="l-body-outset">
+      <div class="d-controls" aria-label="Signal and decay controls">
+        <div class="d-presets" role="group" aria-label="Signal preset">
+          <button type="button" class="d-btn" data-preset="step" aria-pressed="true">Step change</button>
+          <button type="button" class="d-btn" data-preset="ramp" aria-pressed="false">Linear ramp</button>
+          <button type="button" class="d-btn" data-preset="spike" aria-pressed="false">Single spike</button>
+          <button type="button" class="d-btn" data-preset="constant" aria-pressed="false">Noisy constant</button>
+        </div>
+        <div class="d-control-group">
+          <label for="hero-beta">Decay <span class="equation-mimic">&beta;</span></label>
+          <input id="hero-beta" class="d-slider" type="range" min="0" max="0.98" step="0.01" value="0.88">
+          <output id="hero-beta-out" for="hero-beta">0.88</output>
+        </div>
+      </div>
+      <figure>
+        <svg id="hero-svg" class="plot-surface" viewBox="0 0 760 318" role="img" aria-label="Interactive plot comparing raw observations, true signal, raw EMA, and bias-corrected EMA across 60 steps"></svg>
+        <figcaption>
+          <strong>One parameter couples smoothing, lag, and startup bias.</strong>
+          With zero initialization, the <span class="c-history">raw EMA</span>
+          <span class="swatch" style="background: var(--c-history);"></span>
+          starts far below the true signal, while the
+          <span class="c-corrected">bias-corrected EMA</span>
+          <span class="swatch" style="background: var(--c-corrected);"></span>
+          tracks the opening mean immediately yet trails the later jump by the
+          exact same lag. Drag <span class="equation-mimic">&beta;</span>,
+          switch presets, or click anywhere on the plot to move the step.
+        </figcaption>
+      </figure>
+    </d-figure>
+
+    <h2 id="one-knob">One Knob, Five Regimes</h2>
+
+    <p>
+      Sliders make continuous tradeoffs tactile, but a side-by-side strip lets
+      you see phase transitions at a glance. Holding the input trace fixed while
+      sweeping <span class="equation-mimic">&beta;</span> from
+      <code>0.00</code> to <code>0.98</code> exposes why choosing a decay
+      constant is never free: every step that suppresses jitter stretches the
+      time required to recognize a genuine regime shift.
+    </p>
+    <aside>
+      Rule of thumb for <span class="equation-mimic">&beta;</span> near 1:
+      average lag behind a step is
+      <span class="equation-mimic">&beta; / (1 &minus; &beta;)</span> steps, and
+      the half-life is roughly
+      <span class="equation-mimic">0.69 / (1 &minus; &beta;)</span>.
+    </aside>
+
+    <figure id="fig-multiples" class="l-page">
+      <div class="small-multiples" id="sm-grid"></div>
+      <figcaption>
+        <strong>Small multiples sweeping <span class="equation-mimic">&beta;</span> on the same step change.</strong>
+        At <span class="equation-mimic">&beta; = 0</span> the tracker simply echoes
+        noisy inputs; by <span class="equation-mimic">&beta; = 0.98</span>
+        noise nearly vanishes, but half the step’s weight takes 34 steps to
+        arrive. Click any panel to load its <span class="equation-mimic">&beta;</span>
+        into the interactive plot above.
+      </figcaption>
+    </figure>
+
+    <h2 id="decaying-weights">Unrolling the Memory</h2>
+
+    <p>
+      Why does a single scalar produce both smooth denoising and sluggish
+      response? Each step forms a convex combination of the
+      <span class="c-history">previous estimate</span> and the
+      <span class="c-sample">newest observation</span><d-cite key="brown1956exponential,holt1957forecasting"></d-cite>:
+    </p>
+
+    <div class="eq-grid" aria-label="Annotated exponential moving average update equation">
+      <div class="eq-term" style="color: var(--c-history);">v<sub>t</sub></div>
+      <div class="eq-term" style="color: var(--c-history);">= &beta; &middot; v<sub>t&minus;1</sub></div>
+      <div class="eq-term" style="color: var(--c-sample);">+ (1 &minus; &beta;) &middot; x<sub>t</sub></div>
+      <div class="expansion-marker"></div>
+      <div class="expansion-marker"></div>
+      <div class="expansion-marker"></div>
+      <div class="eq-gloss">Updated estimate at step <em>t</em></div>
+      <div class="eq-gloss">Carried history; decays older values geometrically</div>
+      <div class="eq-gloss">Fresh observation; sets responsiveness and noise intake</div>
+    </div>
+
+    <p>
+      If we substitute the same rule for <span class="equation-mimic">v<sub>t&minus;1</sub></span>,
+      then <span class="equation-mimic">v<sub>t&minus;2</sub></span>, and keep
+      unrolling backward, the recursion turns into a direct weighted average of
+      the past. An observation from <span class="equation-mimic">k</span> steps
+      ago enters with exact weight
+      <span class="equation-mimic">w<sub>k</sub> = (1 &minus; &beta;)&beta;<sup>k</sup></span>.
+      Instead of dropping old samples abruptly at the edge of a sliding window,
+      an EMA fades every sample along an exponential curve.
+    </p>
+
+    <d-figure id="fig-weights" class="l-body-outset">
+      <div class="d-controls" aria-label="Weight kernel controls">
+        <div class="d-control-group">
+          <label for="weight-beta">Decay <span class="equation-mimic">&beta;</span></label>
+          <input id="weight-beta" class="d-slider" type="range" min="0.20" max="0.96" step="0.01" value="0.80">
+          <output id="weight-beta-out" for="weight-beta">0.80</output>
+        </div>
+        <span id="weight-summary" style="font-size: 12.5px;">Half-life: 3.1 steps</span>
+      </div>
+      <figure>
+        <svg id="weights-svg" class="plot-surface" viewBox="0 0 760 238" role="img" aria-label="Bar chart of geometric EMA weights for the twenty most recent observations"></svg>
+        <div id="weight-eq-strip" class="weight-eq-strip" aria-label="Expanded weighted sum terms linked to bars"></div>
+        <figcaption>
+          <strong>Every past sample receives weight <span class="equation-mimic">(1 &minus; &beta;)&beta;<sup>k</sup></span>.</strong>
+          The dashed marker splits total weight in half: every sample to its
+          left accounts for 50% of <span class="equation-mimic">v<sub>t</sub></span>.
+          Hover any bar—or any term in the expanded sum—to inspect its exact
+          contribution and cumulative share.
+        </figcaption>
+      </figure>
+    </d-figure>
+
+    <h2 id="bias-correction">Why Startup Bias Happens—and How Adam Removes It</h2>
+
+    <p>
+      Unrolling all the way back to <span class="equation-mimic">t = 1</span>
+      exposes a subtle accounting error whenever we start from
+      <span class="equation-mimic">v<sub>0</sub> = 0</span>. Across the first
+      <span class="equation-mimic">t</span> real observations, the geometric
+      weights do not yet sum to one:
+    </p>
+
+    <div class="math-block" aria-label="Sum of finite geometric weights equals one minus beta to the t">
+      <span class="math-dim">&sum;<sub>k=0..t&minus;1</sub> (1 &minus; &beta;)&beta;<sup>k</sup> = </span>
+      <span class="math-focus">1 &minus; &beta;<sup>t</sup></span>
+      <span class="math-dim">&nbsp;&nbsp;&rArr;&nbsp;&nbsp;</span>
+      <span class="c-corrected">v&#770;<sub>t</sub></span>
+      <span> = </span>
+      <span class="math-frac">
+        <span style="color: var(--c-history);">v<sub>t</sub></span>
+        <span style="color: var(--c-corrected);">1 &minus; &beta;<sup>t</sup></span>
+      </span>
+    </div>
+
+    <p>
+      The missing fraction <span class="equation-mimic">&beta;<sup>t</sup></span>
+      does not disappear—it sits silently on the synthetic zero
+      <span class="equation-mimic">v<sub>0</sub> = 0</span>, pulling early
+      estimates toward the origin<d-footnote>In Adam, the second-moment decay
+      defaults to &beta;<sub>2</sub> = 0.999. Even after ten optimization steps,
+      &beta;<sub>2</sub><sup>10</sup> &approx; 0.990, so an uncorrected tracker
+      still places 99% of its weight on zero and underestimates variance by
+      100&times;.</d-footnote>. Dividing by
+      <span class="c-corrected">1 &minus; &beta;<sup>t</sup></span> renormalizes
+      the weights on real observations so they sum to 1 from the very first
+      step—the bias correction introduced in Adam<d-cite key="kingma2015adam"></d-cite>.
+    </p>
+    <aside>
+      For a dense scalar stream, setting
+      <span class="equation-mimic">v<sub>1</sub> = x<sub>1</sub></span> also
+      removes startup bias. Zero initialization plus bias correction stays
+      cleaner when early vectors are sparse.
+    </aside>
+
+    <d-figure id="fig-bias-band" class="base-grid shaded-figure-cool">
+      <div class="l-body-outset">
+        <div class="d-controls" aria-label="Startup bias explorer controls">
+          <div class="d-presets" role="group" aria-label="Optimizer decay presets">
+            <button type="button" class="d-btn" data-bias-beta="0.90" aria-pressed="true">Adam &beta;<sub>1</sub> = 0.90</button>
+            <button type="button" class="d-btn" data-bias-beta="0.98" aria-pressed="false">Slow &beta; = 0.98</button>
+            <button type="button" class="d-btn" data-bias-beta="0.60" aria-pressed="false">Fast &beta; = 0.60</button>
+          </div>
+          <div class="d-control-row">
+            <div class="d-control-group">
+              <label for="bias-beta">&beta;</label>
+              <input id="bias-beta" class="d-slider" type="range" min="0.50" max="0.99" step="0.01" value="0.90">
+              <output id="bias-beta-out" for="bias-beta">0.90</output>
+            </div>
+            <div class="d-control-group">
+              <label for="bias-noise">Noise &sigma;</label>
+              <input id="bias-noise" class="d-slider" type="range" min="0.00" max="0.40" step="0.02" value="0.16">
+              <output id="bias-noise-out" for="bias-noise">0.16</output>
+            </div>
+          </div>
+        </div>
+        <figure>
+          <svg id="bias-svg" class="plot-surface" viewBox="0 0 760 278" role="img" aria-label="Two-panel chart showing ghost-zero weight share beside raw versus bias-corrected EMA over the first thirty steps"></svg>
+          <figcaption>
+            <strong>Bias correction removes drift toward zero without inventing extra samples.</strong>
+            Left: share of total weight on real data (<span class="c-corrected">1 &minus; &beta;<sup>t</sup></span>)
+            versus the ghost initial zero (<span class="equation-mimic">&beta;<sup>t</sup></span>).
+            Right: on a constant mean of <code>1.0</code>, the
+            <span class="c-corrected">corrected curve</span> lands near the
+            true level immediately, though its earliest steps remain noisier
+            because only a handful of observations exist.
+            <span id="bias-metrics" style="display: block; margin-top: 6px;"></span>
+          </figcaption>
+        </figure>
+      </div>
+    </d-figure>
+
+    <details class="math-details">
+      <summary>Details for the Interested Reader: Variance, Effective Window, and Reference Code</summary>
+      <p>
+        For independent observations with variance <span class="equation-mimic">&sigma;<sup>2</sup></span>,
+        summing the squared geometric weights gives the steady-state variance of
+        the EMA:
+      </p>
+      <div class="math-block" style="margin-left: 0;">
+        Var(v<sub>&infin;</sub>) = &sigma;<sup>2</sup> &sum;<sub>k=0..&infin;</sub> (1 &minus; &beta;)<sup>2</sup> &beta;<sup>2k</sup>
+        = <span class="math-frac"><span>1 &minus; &beta;</span><span>1 + &beta;</span></span> &sigma;<sup>2</sup>
+      </div>
+      <p>
+        A simple moving average of <span class="equation-mimic">N</span> samples
+        has variance <span class="equation-mimic">&sigma;<sup>2</sup> / N</span>,
+        so matching variances yields an effective sample size of
+        <span class="equation-mimic">N<sub>eff</sub> = (1 + &beta;) / (1 &minus; &beta;)</span>
+        (for <span class="equation-mimic">&beta; = 0.9</span>,
+        <span class="equation-mimic">N<sub>eff</sub> = 19</span>).
+      </p>
+      <pre><code><span class="token keyword">def</span> <span class="token function">update_ema</span><span class="token punctuation">(</span>v<span class="token punctuation">,</span> x<span class="token punctuation">,</span> step<span class="token punctuation">,</span> beta<span class="token operator">=</span><span class="token number">0.9</span><span class="token punctuation">):</span>
+    <span class="token comment"># Discrete-step EMA with Adam-style bias correction</span>
+    v <span class="token operator">=</span> beta <span class="token operator">*</span> v <span class="token operator">+</span> <span class="token punctuation">(</span><span class="token number">1.0</span> <span class="token operator">-</span> beta<span class="token punctuation">)</span> <span class="token operator">*</span> x
+    v_hat <span class="token operator">=</span> v <span class="token operator">/</span> <span class="token punctuation">(</span><span class="token number">1.0</span> <span class="token operator">-</span> beta <span class="token operator">**</span> step<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> v<span class="token punctuation">,</span> v_hat
+
+<span class="token comment"># Irregular timestamps: anchor decay to wall-clock time constant tau</span>
+beta_dt <span class="token operator">=</span> math<span class="token punctuation">.</span><span class="token function">exp</span><span class="token punctuation">(</span><span class="token operator">-</span>dt <span class="token operator">/</span> tau<span class="token punctuation">)</span></code></pre>
+    </details>
+
+    <h2 id="limits">Where Exponential Smoothing Misleads</h2>
+
+    <p>
+      Bias correction fixes initialization, not the structural assumptions built
+      into exponential decay. Three recurring situations break the simple EMA
+      mental model:
+    </p>
+
+    <ol>
+      <li>
+        <strong>Sustained trends create permanent lag.</strong> Switch the
+        opening figure to <em>Linear ramp</em> and notice that the bias-corrected
+        curve never catches the dashed line. On a steady slope
+        <span class="equation-mimic">m</span>, an EMA trails forever by
+        <span class="equation-mimic">m &middot; &beta; / (1 &minus; &beta;)</span>.
+        Tracking a drifting trend requires maintaining a second state for the
+        slope, as in Holt’s double exponential
+        smoothing<d-cite key="holt1957forecasting"></d-cite>.
+      </li>
+      <li>
+        <strong>Single outliers linger linearly.</strong> Because every input
+        enters additively, one corrupted 100&times; measurement pulls the
+        estimate off course for roughly
+        <span class="equation-mimic">ln(100) / (&minus;ln &beta;)</span> steps
+        (44 steps at <span class="equation-mimic">&beta; = 0.9</span>)<d-footnote>In
+        statistical quality control, Hunter (1986) showed that EWMA charts catch
+        small persistent shifts faster than Shewhart charts precisely because
+        they accumulate history—a strength that becomes a liability under
+        heavy-tailed spikes unless inputs are winsorized or clipped.</d-footnote><d-cite key="hunter1986ewma"></d-cite>.
+      </li>
+      <li>
+        <strong>Irregular timestamps distort fixed <span class="equation-mimic">&beta;</span>.</strong>
+        In telemetry streams where traffic bursts tenfold, applying a fixed
+        per-event decay compresses the effective time window by 10&times;.
+        Replacing constant <span class="equation-mimic">&beta;</span> with
+        <span class="equation-mimic">&beta;(&Delta;t) = exp(&minus;&Delta;t / &tau;)</span>
+        keeps the half-life anchored to wall-clock time.
+      </li>
+    </ol>
+    <aside>
+      With <span class="equation-mimic">&beta;(&Delta;t) = exp(&minus;&Delta;t / &tau;)</span>,
+      the EMA becomes an exact discrete-time first-order RC low-pass filter with
+      time constant <span class="equation-mimic">&tau;</span>.
+    </aside>
+  </d-article>
+
+  <d-appendix>
+    <h3>Acknowledgments</h3>
+    <p>
+      This self-contained interactive essay serves as a worked example for the
+      <code>distill</code> skill, applying the layout grid, visual restraint,
+      and interactive pedagogy pioneered by
+      <a href="https://distill.pub/" target="_blank" rel="noopener">Distill</a>.
+    </p>
+
+    <d-footnote-list></d-footnote-list>
+    <d-citation-list></d-citation-list>
+
+    <h3>Reuse</h3>
+    <p>
+      Text, diagrams, and interactive code in this worked example are licensed
+      under MIT / CC-BY 4.0 and require no external scripts or fonts to view
+      offline.
+    </p>
+
+    <h3>Citation</h3>
+    <p>For attribution in technical notes, cite this example as:</p>
+    <pre class="citation short">Cygan, W., "Seeing Exponential Moving Averages", Field Notes, 2026.</pre>
+    <p>BibTeX citation:</p>
+    <pre class="citation long">@article{cygan2026ema,
+  author = {Cygan, William},
+  title  = {Seeing Exponential Moving Averages},
+  year   = {2026},
+  note   = {Worked example for the distill agent skill}
+}</pre>
+  </d-appendix>
+</main>
+
+<footer class="d-footer">
+  <div class="footer-container">
+    <div>
+      <a class="footer-brand" href="#top">Field Notes</a>
+      <span>Self-contained interactive explanations of technical systems.</span>
+    </div>
+    <div class="footer-nav">
+      <a href="#top">Top</a>
+      <a href="#one-knob">Regimes</a>
+      <a href="#decaying-weights">Weights</a>
+      <a href="#bias-correction">Bias Correction</a>
+      <a href="#limits">Limits</a>
+      <a href="#references">References</a>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="d-bibliography">
+{
+  "kingma2015adam": {
+    "title": "Adam: A Method for Stochastic Optimization",
+    "authors": "D. P. Kingma, J. Ba",
+    "authorsFull": "Kingma, D. P. and Ba, J.",
+    "venue": "International Conference on Learning Representations (ICLR)",
+    "year": "2015",
+    "url": "https://arxiv.org/pdf/1412.6980.pdf",
+    "linkLabel": "PDF"
+  },
+  "brown1956exponential": {
+    "title": "Exponential Smoothing for Predicting Demand",
+    "authors": "R. G. Brown",
+    "authorsFull": "Brown, R. G.",
+    "venue": "Arthur D. Little, Operations Research Office",
+    "year": "1956"
+  },
+  "holt1957forecasting": {
+    "title": "Forecasting Seasonals and Trends by Exponentially Weighted Moving Averages",
+    "authors": "C. C. Holt",
+    "authorsFull": "Holt, C. C.",
+    "venue": "Office of Naval Research Memorandum No. 52 (reprinted in Int. J. Forecasting, 2004)",
+    "year": "1957",
+    "doi": "10.1016/j.ijforecast.2003.09.015"
+  },
+  "hunter1986ewma": {
+    "title": "The Exponentially Weighted Moving Average",
+    "authors": "J. S. Hunter",
+    "authorsFull": "Hunter, J. S.",
+    "venue": "Journal of Quality Technology, Vol. 18(4), pp. 203-210",
+    "year": "1986",
+    "doi": "10.1080/00224065.1986.11979014"
+  }
+}
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const escapeHtml = (str) =>
+    String(str).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[ch]));
+
+  /* ========================================================================
+     A. Distill Reading Shell (Hover Popovers, Footnotes, Citations, TOC)
+     ======================================================================== */
+  const hoverBox = document.createElement("div");
+  hoverBox.id = "d-hover-box";
+  hoverBox.className = "d-hover-box";
+  hoverBox.setAttribute("role", "tooltip");
+  hoverBox.hidden = true;
+  document.body.appendChild(hoverBox);
+
+  let activeTrigger = null;
+  let hideTimer = null;
+
+  const cancelHide = () => {
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
+  };
+
+  const hidePopover = () => {
+    cancelHide();
+    hoverBox.hidden = true;
+    if (activeTrigger) {
+      activeTrigger.setAttribute("aria-expanded", "false");
+      activeTrigger = null;
+    }
+  };
+
+  const scheduleHide = (delay) => {
+    cancelHide();
+    hideTimer = setTimeout(hidePopover, delay);
+  };
+
+  const showPopover = (trigger, html) => {
+    cancelHide();
+    if (activeTrigger && activeTrigger !== trigger) {
+      activeTrigger.setAttribute("aria-expanded", "false");
+    }
+    activeTrigger = trigger;
+    trigger.setAttribute("aria-expanded", "true");
+    hoverBox.innerHTML = html;
+    hoverBox.hidden = false;
+
+    const margin = 16;
+    const vw = document.documentElement.clientWidth;
+    const triggerRect = trigger.getBoundingClientRect();
+    const boxRect = hoverBox.getBoundingClientRect();
+    const articleEl = document.querySelector("d-article");
+    const center = articleEl
+      ? articleEl.getBoundingClientRect().left + articleEl.getBoundingClientRect().width / 2
+      : vw / 2;
+    let left = Math.round(center - boxRect.width / 2);
+    left = Math.max(margin, Math.min(left, vw - boxRect.width - margin));
+
+    let top = Math.round(triggerRect.bottom + window.scrollY + 10);
+    if (triggerRect.bottom + 10 + boxRect.height > window.innerHeight - 12 &&
+        triggerRect.top - 10 - boxRect.height > 12) {
+      top = Math.round(triggerRect.top + window.scrollY - boxRect.height - 10);
+    }
+    hoverBox.style.left = `${left}px`;
+    hoverBox.style.top = `${Math.max(8, top)}px`;
+  };
+
+  hoverBox.addEventListener("mouseenter", cancelHide);
+  hoverBox.addEventListener("mouseleave", () => scheduleHide(500));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !hoverBox.hidden) hidePopover();
+  });
+  document.addEventListener("click", (e) => {
+    if (hoverBox.hidden) return;
+    if (hoverBox.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+    hidePopover();
+  });
+
+  const bindPopover = (trigger, getHtml) => {
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.addEventListener("mouseenter", () => showPopover(trigger, getHtml()));
+    trigger.addEventListener("mouseleave", () => scheduleHide(300));
+    trigger.addEventListener("focus", () => showPopover(trigger, getHtml()));
+    trigger.addEventListener("blur", () => scheduleHide(300));
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!hoverBox.hidden && activeTrigger === trigger) hidePopover();
+      else showPopover(trigger, getHtml());
+    });
+  };
+
+  // Footnotes
+  const footnotes = [...document.querySelectorAll("d-footnote")];
+  const fnListHost = document.querySelector("d-footnote-list");
+  if (footnotes.length && fnListHost) {
+    const h3 = document.createElement("h3");
+    h3.id = "footnotes";
+    h3.textContent = "Footnotes";
+    const ol = document.createElement("ol");
+    ol.className = "d-footnotes";
+
+    footnotes.forEach((fn, idx) => {
+      const num = idx + 1;
+      const bodyHtml = fn.innerHTML.trim();
+      fn.id = `d-footnote-${num}`;
+      fn.innerHTML = "";
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "d-fn-trigger";
+      btn.id = `fn-${num}`;
+      btn.setAttribute("aria-label", `Footnote ${num}`);
+      btn.innerHTML = `<sup>${num}</sup>`;
+      fn.appendChild(btn);
+      bindPopover(btn, () => bodyHtml);
+
+      const li = document.createElement("li");
+      li.id = `d-footnote-${num}-listing`;
+      li.innerHTML = `${bodyHtml} <a class="footnote-backlink" href="#fn-${num}" aria-label="Back to footnote ${num}">[&#8617;]</a>`;
+      ol.appendChild(li);
+    });
+    fnListHost.append(h3, ol);
+    fnListHost.hidden = false;
+  } else if (fnListHost) {
+    fnListHost.hidden = true;
+  }
+
+  // Citations
+  const bibData = JSON.parse(document.getElementById("d-bibliography").textContent);
+  const citeOrder = [];
+  const citeIndex = new Map();
+
+  const linkTag = (entry) => {
+    if (!entry.url) return "";
+    const label = entry.linkLabel || (/\.pdf($|\?)/i.test(entry.url) ? "PDF" : "link");
+    return ` &ensp;<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener">[${escapeHtml(label)}]</a>`;
+  };
+
+  const formatHoverCite = (entry) => {
+    const title = `<strong>${escapeHtml(entry.title)}</strong>${linkTag(entry)}`;
+    const authors = entry.authors ? `${escapeHtml(entry.authors)}.` : "";
+    const venue = [entry.venue, entry.year].filter(Boolean).map(escapeHtml).join(", ");
+    const doi = entry.doi
+      ? `<br><a href="https://doi.org/${encodeURIComponent(entry.doi)}" target="_blank" rel="noopener">DOI: ${escapeHtml(entry.doi)}</a>`
+      : "";
+    return `${title}${authors ? `<br>${authors}` : ""}${venue ? `<br>${venue}.` : ""}${doi}`;
+  };
+
+  const formatBibCite = (entry) => {
+    const title = `<span class="title">${escapeHtml(entry.title)}</span>${linkTag(entry)}`;
+    const authors = escapeHtml(entry.authorsFull || entry.authors || "");
+    const year = entry.year ? `, ${escapeHtml(entry.year)}.` : ".";
+    const venue = entry.venue ? ` ${escapeHtml(entry.venue)}.` : "";
+    const doi = entry.doi
+      ? ` <a href="https://doi.org/${encodeURIComponent(entry.doi)}" target="_blank" rel="noopener">DOI: ${escapeHtml(entry.doi)}</a>`
+      : "";
+    return `${title}<br>${authors}${year}${venue}${doi}`;
+  };
+
+  document.querySelectorAll("d-cite").forEach((node) => {
+    const keys = (node.getAttribute("key") || "").split(",").map((k) => k.trim()).filter(Boolean);
+    const nums = keys.map((key) => {
+      if (!bibData[key]) return "?";
+      if (!citeIndex.has(key)) {
+        citeOrder.push(key);
+        citeIndex.set(key, citeOrder.length);
+      }
+      return String(citeIndex.get(key));
+    });
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "d-cite-trigger";
+    btn.textContent = `[${nums.join(", ")}]`;
+    btn.setAttribute("aria-label", `Citation ${nums.join(", ")}`);
+    node.textContent = "";
+    node.appendChild(btn);
+    bindPopover(btn, () => `<ul>${keys.map((k) => `<li>${bibData[k] ? formatHoverCite(bibData[k]) : escapeHtml(k)}</li>`).join("")}</ul>`);
+  });
+
+  const citeListHost = document.querySelector("d-citation-list");
+  if (citeOrder.length && citeListHost) {
+    const h3 = document.createElement("h3");
+    h3.id = "references";
+    h3.textContent = "References";
+    const ol = document.createElement("ol");
+    ol.id = "references-list";
+    ol.className = "references";
+    citeOrder.forEach((key) => {
+      const li = document.createElement("li");
+      li.id = `ref-${key}`;
+      li.innerHTML = formatBibCite(bibData[key]);
+      ol.appendChild(li);
+    });
+    citeListHost.append(h3, ol);
+    citeListHost.hidden = false;
+  }
+
+  // TOC auto-build + scroll-spy
+  const tocNav = document.querySelector("d-contents nav");
+  if (tocNav && !tocNav.querySelector("a")) {
+    const headings = [...document.querySelectorAll("d-article h2:not([data-no-toc]), d-article h3:not([data-no-toc])")]
+      .filter((h) => !h.closest("d-contents"));
+    let subList = null;
+    headings.forEach((h) => {
+      if (h.tagName === "H2") {
+        const div = document.createElement("div");
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        div.appendChild(a);
+        tocNav.appendChild(div);
+        subList = null;
+      } else {
+        if (!subList) {
+          subList = document.createElement("ul");
+          tocNav.appendChild(subList);
+        }
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        subList.appendChild(li);
+      }
+    });
+
+    if ("IntersectionObserver" in window && headings.length) {
+      const linkMap = new Map(
+        [...tocNav.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a])
+      );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              linkMap.forEach((a) => a.classList.remove("is-active"));
+              const active = linkMap.get(entry.target.id);
+              if (active) active.classList.add("is-active");
+            }
+          });
+        },
+        { rootMargin: "0px 0px -75% 0px", threshold: 0 }
+      );
+      headings.forEach((h) => observer.observe(h));
+    }
+  }
+
+  /* ========================================================================
+     B. Exact EMA Math & Deterministic Noise Generator
+     ======================================================================== */
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, text = null) => {
+    const node = document.createElementNS(SVG_NS, tag);
+    for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+    if (text !== null) node.textContent = text;
+    return node;
+  };
+
+  // Deterministic Box-Muller-like noise sequence so figures are crisp & reproducible
+  const NOISE = Array.from({ length: 80 }, (_, i) => {
+    const s1 = Math.sin((i + 1) * 12.9898) * 43758.5453;
+    const s2 = Math.sin((i + 37) * 78.233) * 19341.231;
+    const u1 = s1 - Math.floor(s1);
+    const u2 = s2 - Math.floor(s2);
+    return ((u1 + u2) - 1.0) * 0.28;
+  });
+
+  const generateSignal = (preset, n, jumpStep) => {
+    const truth = [];
+    const obs = [];
+    for (let i = 0; i < n; i++) {
+      const t = i + 1;
+      let y = 1.0;
+      if (preset === "step") {
+        y = t < jumpStep ? 0.65 : 1.75;
+      } else if (preset === "ramp") {
+        y = 0.45 + 1.45 * (i / (n - 1));
+      } else if (preset === "spike") {
+        y = t === jumpStep ? 2.15 : 0.85;
+      } else {
+        y = 1.15;
+      }
+      truth.push(y);
+      const jitter = preset === "spike" && t === jumpStep ? 0 : NOISE[i] * 0.72;
+      obs.push(Math.max(0.05, Math.min(2.35, y + jitter)));
+    }
+    return { truth, obs };
+  };
+
+  const computeEma = (obs, beta) => {
+    const raw = [];
+    const corr = [];
+    let v = 0;
+    for (let i = 0; i < obs.length; i++) {
+      v = beta * v + (1 - beta) * obs[i];
+      const denom = 1 - Math.pow(beta, i + 1);
+      raw.push(v);
+      corr.push(denom > 1e-9 ? v / denom : obs[i]);
+    }
+    return { raw, corr };
+  };
+
+  const halfLife = (beta) => (beta <= 0 ? 0 : Math.log(2) / -Math.log(beta));
+
+  const polylinePath = (xs, ys) =>
+    xs.map((x, i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
+
+  /* ========================================================================
+     C. Figure 1 — Direct-Manipulation Interactive Hero Plot
+     ======================================================================== */
+  const heroSvg = document.getElementById("hero-svg");
+  const heroBetaSlider = document.getElementById("hero-beta");
+  const heroBetaOut = document.getElementById("hero-beta-out");
+  const presetBtns = [...document.querySelectorAll("[data-preset]")];
+
+  const heroState = { preset: "step", beta: 0.88, jumpStep: 28, n: 60 };
+
+  const renderHero = () => {
+    const W = 760, H = 318;
+    const pad = { top: 30, right: 148, bottom: 54, left: 48 };
+    const pw = W - pad.left - pad.right;
+    const ph = H - pad.top - pad.bottom;
+    const yMax = 2.4;
+
+    const xOf = (t) => pad.left + ((t - 1) / (heroState.n - 1)) * pw;
+    const yOf = (val) => pad.top + (1 - val / yMax) * ph;
+
+    const { truth, obs } = generateSignal(heroState.preset, heroState.n, heroState.jumpStep);
+    const { raw, corr } = computeEma(obs, heroState.beta);
+    const xs = Array.from({ length: heroState.n }, (_, i) => xOf(i + 1));
+
+    const hl = halfLife(heroState.beta);
+    heroBetaOut.textContent = heroState.beta === 0
+      ? "0.00 (no memory)"
+      : `${heroState.beta.toFixed(2)} (t\u2081/\u2082 = ${hl.toFixed(1)})`;
+
+    heroSvg.innerHTML = "";
+    heroSvg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fcfcfc" }));
+
+    // Horizontal gridlines & y-axis ticks
+    [0, 0.5, 1.0, 1.5, 2.0].forEach((yv) => {
+      const y = yOf(yv);
+      heroSvg.appendChild(el("line", {
+        x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+        stroke: yv === 0 ? "rgba(0,0,0,0.22)" : "rgba(0,0,0,0.08)",
+        "stroke-width": 1,
+      }));
+      heroSvg.appendChild(el("text", {
+        x: pad.left - 8, y: y + 4, "text-anchor": "end",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, yv.toFixed(1)));
+    });
+
+    // X-axis ticks (generous vertical gap before axis title)
+    [1, 10, 20, 30, 40, 50, 60].forEach((tv) => {
+      const x = xOf(tv);
+      heroSvg.appendChild(el("line", {
+        x1: x, y1: H - pad.bottom, x2: x, y2: H - pad.bottom + 5,
+        stroke: "rgba(0,0,0,0.25)", "stroke-width": 1,
+      }));
+      heroSvg.appendChild(el("text", {
+        x, y: H - pad.bottom + 21, "text-anchor": "middle",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, String(tv)));
+    });
+    heroSvg.appendChild(el("text", {
+      x: pad.left + pw / 2, y: H - 9, "text-anchor": "middle",
+      "font-size": 13, fill: "rgba(0,0,0,0.55)",
+    }, "Time step t"));
+
+    // Interactive jump marker on step/spike presets
+    if (heroState.preset === "step" || heroState.preset === "spike") {
+      const jx = xOf(heroState.jumpStep);
+      heroSvg.appendChild(el("line", {
+        x1: jx, y1: pad.top, x2: jx, y2: H - pad.bottom,
+        stroke: "rgba(0,0,0,0.28)", "stroke-width": 1.2, "stroke-dasharray": "3 3",
+      }));
+      heroSvg.appendChild(el("circle", {
+        cx: jx, cy: pad.top + 6, r: 5,
+        fill: "#ffffff", stroke: "rgba(0,0,0,0.55)", "stroke-width": 1.5,
+      }));
+      const cueX = Math.max(pad.left + 86, Math.min(W - pad.right - 86, jx));
+      heroSvg.appendChild(el("text", {
+        x: cueX, y: pad.top - 10, "text-anchor": "middle",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, `${heroState.preset === "step" ? "Step" : "Spike"} at t = ${heroState.jumpStep} (click to move)`));
+    }
+
+    // Raw noisy observations (subtle dots + hairline trace)
+    heroSvg.appendChild(el("path", {
+      d: polylinePath(xs, obs.map(yOf)),
+      fill: "none", stroke: "rgba(0,0,0,0.14)", "stroke-width": 1,
+    }));
+    obs.forEach((v, i) => {
+      heroSvg.appendChild(el("circle", {
+        cx: xs[i].toFixed(1), cy: yOf(v).toFixed(1), r: 2.3,
+        fill: "rgba(0,0,0,0.28)",
+      }));
+    });
+
+    // True signal (dashed neutral)
+    heroSvg.appendChild(el("path", {
+      d: polylinePath(xs, truth.map(yOf)),
+      fill: "none", stroke: "#444444", "stroke-width": 1.6, "stroke-dasharray": "5 4",
+    }));
+
+    // Raw EMA (cobalt blue)
+    heroSvg.appendChild(el("path", {
+      d: polylinePath(xs, raw.map(yOf)),
+      fill: "none", stroke: "#0571b0", "stroke-width": 2.4, "stroke-linejoin": "round",
+    }));
+
+    // Bias-corrected EMA (vermilion orange)
+    heroSvg.appendChild(el("path", {
+      d: polylinePath(xs, corr.map(yOf)),
+      fill: "none", stroke: "#d95f02", "stroke-width": 2.4, "stroke-linejoin": "round",
+    }));
+
+    // Startup bias callout at early steps when visible
+    if (heroState.beta >= 0.55) {
+      const k = 3;
+      const sx = xs[k];
+      const yTop = yOf(corr[k]);
+      const yBot = yOf(raw[k]);
+      if (yBot - yTop > 22) {
+        heroSvg.appendChild(el("line", {
+          x1: sx, y1: yTop + 3, x2: sx, y2: yBot - 3,
+          stroke: "#ca0020", "stroke-width": 1.4, "stroke-dasharray": "2 2",
+        }));
+        heroSvg.appendChild(el("text", {
+          x: sx + 8, y: (yTop + yBot) / 2 + 4,
+          "font-size": 13, "font-weight": 600, fill: "#ca0020",
+          style: "paint-order: stroke; stroke: #fcfcfc; stroke-width: 4px;",
+        }, "Startup bias"));
+      }
+    }
+
+    // Direct end-of-line labels with vertical collision avoidance
+    const endX = W - pad.right + 10;
+    const labels = [
+      { y: yOf(truth[heroState.n - 1]), text: "True signal", color: "#444444", weight: 500 },
+      { y: yOf(corr[heroState.n - 1]), text: "Bias-corrected v\u0302", color: "#d95f02", weight: 600 },
+      { y: yOf(raw[heroState.n - 1]), text: "Raw EMA v", color: "#0571b0", weight: 600 },
+    ].sort((a, b) => a.y - b.y);
+
+    const minGap = 20;
+    for (let i = 1; i < labels.length; i++) {
+      if (labels[i].y - labels[i - 1].y < minGap) {
+        labels[i].y = labels[i - 1].y + minGap;
+      }
+    }
+    const maxY = H - pad.bottom - 4;
+    for (let i = labels.length - 1; i >= 0; i--) {
+      if (labels[i].y > maxY) labels[i].y = maxY;
+      if (i > 0 && labels[i].y - labels[i - 1].y < minGap) {
+        labels[i - 1].y = labels[i].y - minGap;
+      }
+    }
+
+    const trueYs = [
+      yOf(truth[heroState.n - 1]),
+      yOf(corr[heroState.n - 1]),
+      yOf(raw[heroState.n - 1]),
+    ];
+    labels.forEach((lbl) => {
+      const originY = lbl.text.startsWith("True")
+        ? trueYs[0]
+        : lbl.text.startsWith("Bias") ? trueYs[1] : trueYs[2];
+      heroSvg.appendChild(el("line", {
+        x1: W - pad.right + 1, y1: originY, x2: endX - 3, y2: lbl.y - 4,
+        stroke: lbl.color, "stroke-width": 1, "stroke-opacity": 0.45,
+      }));
+      heroSvg.appendChild(el("text", {
+        x: endX, y: lbl.y, "font-size": 13, "font-weight": lbl.weight, fill: lbl.color,
+      }, lbl.text));
+    });
+  };
+
+  heroBetaSlider.addEventListener("input", () => {
+    heroState.beta = parseFloat(heroBetaSlider.value);
+    renderHero();
+  });
+
+  presetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      heroState.preset = btn.dataset.preset;
+      presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      renderHero();
+    });
+  });
+
+  const moveJumpFromPointer = (evt) => {
+    if (heroState.preset !== "step" && heroState.preset !== "spike") return;
+    const rect = heroSvg.getBoundingClientRect();
+    const svgX = ((evt.clientX - rect.left) / rect.width) * 760;
+    const frac = (svgX - 48) / (760 - 48 - 148);
+    const step = Math.round(1 + frac * (heroState.n - 1));
+    heroState.jumpStep = Math.max(8, Math.min(heroState.n - 6, step));
+    renderHero();
+  };
+
+  let draggingHero = false;
+  heroSvg.addEventListener("pointerdown", (e) => {
+    draggingHero = true;
+    moveJumpFromPointer(e);
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (draggingHero) moveJumpFromPointer(e);
+  });
+  window.addEventListener("pointerup", () => { draggingHero = false; });
+
+  /* ========================================================================
+     D. Figure 2 — Small-Multiple Comparison Strip (β sweep)
+     ======================================================================== */
+  const smGrid = document.getElementById("sm-grid");
+  const SM_BETAS = [0.0, 0.5, 0.8, 0.9, 0.98];
+
+  const renderSmallMultiples = () => {
+    const { truth, obs } = generateSignal("step", 60, 28);
+    smGrid.innerHTML = "";
+    SM_BETAS.forEach((beta) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sm-card";
+      btn.setAttribute("aria-label", `Inspect beta ${beta.toFixed(2)} in the main plot`);
+
+      const W = 206, H = 148;
+      const pad = { top: 38, right: 10, bottom: 16, left: 10 };
+      const pw = W - pad.left - pad.right;
+      const ph = H - pad.top - pad.bottom;
+      const xOf = (i) => pad.left + (i / (obs.length - 1)) * pw;
+      const yOf = (v) => pad.top + (1 - v / 2.35) * ph;
+      const xs = obs.map((_, i) => xOf(i));
+      const { raw, corr } = computeEma(obs, beta);
+
+      const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `EMA with beta ${beta.toFixed(2)}` });
+      svg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fcfcfc" }));
+
+      const lag = beta >= 1 ? 0 : beta / (1 - beta);
+      const hl = halfLife(beta);
+      svg.appendChild(el("text", { x: 10, y: 17, "font-size": 13, "font-weight": 600, fill: "#111111" },
+        `\u03b2 = ${beta.toFixed(2)}`));
+      svg.appendChild(el("text", { x: 10, y: 31, "font-size": 11.5, fill: "rgba(0,0,0,0.58)" },
+        beta === 0 ? "no smoothing · lag 0" : `t\u2081/\u2082 ${hl.toFixed(1)} · lag ${lag.toFixed(1)}`));
+
+      svg.appendChild(el("line", {
+        x1: pad.left, y1: H - pad.bottom, x2: W - pad.right, y2: H - pad.bottom,
+        stroke: "rgba(0,0,0,0.12)", "stroke-width": 1,
+      }));
+      obs.forEach((v, i) => {
+        svg.appendChild(el("circle", { cx: xs[i].toFixed(1), cy: yOf(v).toFixed(1), r: 1.5, fill: "rgba(0,0,0,0.22)" }));
+      });
+      svg.appendChild(el("path", {
+        d: polylinePath(xs, truth.map(yOf)),
+        fill: "none", stroke: "#555555", "stroke-width": 1.1, "stroke-dasharray": "3 2.5",
+      }));
+      svg.appendChild(el("path", {
+        d: polylinePath(xs, raw.map(yOf)),
+        fill: "none", stroke: "#0571b0", "stroke-width": 1.8,
+      }));
+      svg.appendChild(el("path", {
+        d: polylinePath(xs, corr.map(yOf)),
+        fill: "none", stroke: "#d95f02", "stroke-width": 1.8,
+      }));
+
+      btn.appendChild(svg);
+      btn.addEventListener("click", () => {
+        heroState.preset = "step";
+        heroState.beta = beta;
+        heroBetaSlider.value = String(beta);
+        presetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.preset === "step")));
+        renderHero();
+        document.getElementById("fig-hero").scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      smGrid.appendChild(btn);
+    });
+  };
+
+  /* ========================================================================
+     E. Figure 3 — Linked Hover-Highlighting Weight Spectrum
+     ======================================================================== */
+  const weightsSvg = document.getElementById("weights-svg");
+  const weightSlider = document.getElementById("weight-beta");
+  const weightOut = document.getElementById("weight-beta-out");
+  const weightSummary = document.getElementById("weight-summary");
+  const weightEqStrip = document.getElementById("weight-eq-strip");
+
+  const weightState = { beta: 0.80, hoverK: null, weights: [] };
+  let weightBars = [];
+  let weightXLabels = new Map();
+  let weightTermBtns = [];
+  let weightNoteEl = null;
+
+  const updateWeightHighlight = () => {
+    const hoverK = weightState.hoverK;
+    const beta = weightState.beta;
+
+    weightBars.forEach((rect, k) => {
+      const isHover = hoverK === k;
+      const isDim = hoverK !== null && !isHover;
+      rect.setAttribute("fill", isHover || k === 0 ? "#ca0020" : "#0571b0");
+      rect.setAttribute("fill-opacity", String(isDim ? 0.24 : (isHover ? 1.0 : (k === 0 ? 0.85 : 0.72))));
+    });
+
+    weightXLabels.forEach((lbl, k) => {
+      const isHover = hoverK === k;
+      lbl.setAttribute("fill", isHover ? "#ca0020" : "rgba(0,0,0,0.55)");
+      lbl.setAttribute("font-weight", isHover ? "600" : "400");
+    });
+
+    weightTermBtns.forEach((btn, k) => {
+      btn.classList.toggle("is-active", hoverK === k);
+      btn.classList.toggle("is-dim", hoverK !== null && hoverK !== k);
+    });
+
+    if (weightNoteEl) {
+      if (hoverK !== null) {
+        const w = weightState.weights[hoverK];
+        const cum = 1 - Math.pow(beta, hoverK + 1);
+        weightNoteEl.textContent = `Lag k = ${hoverK}: weight = ${(w * 100).toFixed(2)}% · cumulative 0..${hoverK} = ${(cum * 100).toFixed(1)}%`;
+        weightNoteEl.setAttribute("fill", "#ca0020");
+        weightNoteEl.setAttribute("font-weight", "600");
+      } else {
+        weightNoteEl.textContent = "Hover a bar or equation term to inspect exact weight";
+        weightNoteEl.setAttribute("fill", "rgba(0,0,0,0.55)");
+        weightNoteEl.setAttribute("font-weight", "400");
+      }
+    }
+  };
+
+  const renderWeights = () => {
+    const beta = weightState.beta;
+    const K = 20;
+    const W = 760, H = 238;
+    const pad = { top: 36, right: 20, bottom: 54, left: 50 };
+    const pw = W - pad.left - pad.right;
+    const ph = H - pad.top - pad.bottom;
+
+    const weights = Array.from({ length: K }, (_, k) => (1 - beta) * Math.pow(beta, k));
+    weightState.weights = weights;
+    const maxW = Math.max(0.25, weights[0] * 1.12);
+    const hl = halfLife(beta);
+
+    weightOut.textContent = beta.toFixed(2);
+    weightSummary.textContent = `Half-life: ${hl.toFixed(1)} steps · newest weight: ${(weights[0] * 100).toFixed(1)}%`;
+
+    weightsSvg.innerHTML = "";
+    weightBars = [];
+    weightXLabels = new Map();
+    weightsSvg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fcfcfc" }));
+
+    // Y ticks
+    const step = maxW > 0.55 ? 0.2 : 0.1;
+    for (let yv = 0; yv <= maxW + 1e-6; yv += step) {
+      const y = pad.top + (1 - yv / maxW) * ph;
+      weightsSvg.appendChild(el("line", {
+        x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+        stroke: yv === 0 ? "rgba(0,0,0,0.22)" : "rgba(0,0,0,0.08)",
+      }));
+      weightsSvg.appendChild(el("text", {
+        x: pad.left - 8, y: y + 4, "text-anchor": "end",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, `${Math.round(yv * 100)}%`));
+    }
+
+    const slotW = pw / K;
+    const barW = slotW * 0.68;
+
+    weights.forEach((w, k) => {
+      const x = pad.left + k * slotW + (slotW - barW) / 2;
+      const barH = (w / maxW) * ph;
+      const y = pad.top + ph - barH;
+
+      const rect = el("rect", {
+        x: x.toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: Math.max(1, barH).toFixed(1),
+        rx: 1.5, fill: k === 0 ? "#ca0020" : "#0571b0", "fill-opacity": k === 0 ? 0.85 : 0.72,
+        style: "cursor: pointer;",
+      });
+      weightBars.push(rect);
+      weightsSvg.appendChild(rect);
+
+      // Generous invisible hover hit column
+      const hit = el("rect", {
+        x: (pad.left + k * slotW).toFixed(1), y: pad.top, width: slotW.toFixed(1), height: ph,
+        fill: "transparent", style: "cursor: pointer;",
+      });
+      hit.addEventListener("mouseenter", () => { weightState.hoverK = k; updateWeightHighlight(); });
+      hit.addEventListener("mouseleave", () => { weightState.hoverK = null; updateWeightHighlight(); });
+      weightsSvg.appendChild(hit);
+
+      if (k === 0 || k % 2 === 0 || k === K - 1) {
+        const lbl = el("text", {
+          x: (x + barW / 2).toFixed(1), y: H - pad.bottom + 20, "text-anchor": "middle",
+          "font-size": 13, fill: "rgba(0,0,0,0.55)",
+        }, k === 0 ? "t" : `t\u2212${k}`);
+        weightXLabels.set(k, lbl);
+        weightsSvg.appendChild(lbl);
+      }
+    });
+
+    weightsSvg.appendChild(el("text", {
+      x: pad.left + pw / 2, y: H - 9, "text-anchor": "middle",
+      "font-size": 13, fill: "rgba(0,0,0,0.55)",
+    }, "Sample age (steps behind current time t)"));
+
+    // Exact 50% cumulative-weight boundary: bars span [k, k+1], so 1 - beta^u = 0.5 at u = hl
+    if (hl < K - 0.5) {
+      const hlX = pad.left + hl * slotW;
+      weightsSvg.appendChild(el("line", {
+        x1: hlX, y1: pad.top, x2: hlX, y2: H - pad.bottom,
+        stroke: "rgba(0,0,0,0.45)", "stroke-width": 1.2, "stroke-dasharray": "3 3",
+      }));
+      const anchor = hlX > W - 260 ? "end" : "start";
+      const dx = anchor === "end" ? -8 : 8;
+      weightsSvg.appendChild(el("text", {
+        x: hlX + dx, y: pad.top + 16, "text-anchor": anchor,
+        "font-size": 13, "font-weight": 600, fill: "rgba(0,0,0,0.7)",
+        style: "paint-order: stroke; stroke: #fcfcfc; stroke-width: 4px;",
+      }, `50% of weight in newest ${hl.toFixed(1)} steps`));
+    }
+
+    // Active hover readout at top-right (updated in place without DOM teardown)
+    weightNoteEl = el("text", {
+      x: W - pad.right, y: 21, "text-anchor": "end",
+      "font-size": 13, fill: "rgba(0,0,0,0.55)",
+    }, "Hover a bar or equation term to inspect exact weight");
+    weightsSvg.appendChild(weightNoteEl);
+
+    // Linked equation strip below bars (mounted once per beta change so focus stays intact)
+    weightEqStrip.innerHTML = "";
+    weightTermBtns = [];
+    const lead = document.createElement("span");
+    lead.innerHTML = `<span style="color: var(--c-history); font-weight: 600;">v<sub>t</sub></span> = `;
+    weightEqStrip.appendChild(lead);
+
+    for (let k = 0; k < 6; k++) {
+      if (k > 0) {
+        const plus = document.createElement("span");
+        plus.textContent = "+";
+        weightEqStrip.appendChild(plus);
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "weight-term";
+      const sub = k === 0 ? "t" : `t&minus;${k}`;
+      btn.innerHTML = `${weights[k].toFixed(3)}&middot;x<sub>${sub}</sub>`;
+      btn.addEventListener("mouseenter", () => { weightState.hoverK = k; updateWeightHighlight(); });
+      btn.addEventListener("mouseleave", () => { weightState.hoverK = null; updateWeightHighlight(); });
+      btn.addEventListener("focus", () => { weightState.hoverK = k; updateWeightHighlight(); });
+      btn.addEventListener("blur", () => { weightState.hoverK = null; updateWeightHighlight(); });
+      weightTermBtns.push(btn);
+      weightEqStrip.appendChild(btn);
+    }
+    const tail = document.createElement("span");
+    const tailSum = Math.pow(beta, 6);
+    tail.textContent = `+ … (${(tailSum * 100).toFixed(1)}% in older terms)`;
+    weightEqStrip.appendChild(tail);
+
+    updateWeightHighlight();
+  };
+
+  weightSlider.addEventListener("input", () => {
+    weightState.beta = parseFloat(weightSlider.value);
+    renderWeights();
+  });
+
+  /* ========================================================================
+     F. Figure 4 — Full-Bleed Shaded Band: Startup Bias Explorer
+     ======================================================================== */
+  const biasSvg = document.getElementById("bias-svg");
+  const biasBetaSlider = document.getElementById("bias-beta");
+  const biasBetaOut = document.getElementById("bias-beta-out");
+  const biasNoiseSlider = document.getElementById("bias-noise");
+  const biasNoiseOut = document.getElementById("bias-noise-out");
+  const biasPresetBtns = [...document.querySelectorAll("[data-bias-beta]")];
+  const biasMetrics = document.getElementById("bias-metrics");
+
+  const biasState = { beta: 0.90, noise: 0.16 };
+
+  const renderBiasExplorer = () => {
+    const { beta, noise } = biasState;
+    const T = 30;
+    const W = 760, H = 278;
+    const leftBox = { x: 48, y: 36, w: 304, h: 184 };
+    const rightBox = { x: 422, y: 36, w: 320, h: 184 };
+
+    biasBetaOut.textContent = beta.toFixed(2);
+    biasNoiseOut.textContent = noise.toFixed(2);
+
+    const hl = halfLife(beta);
+    const nEff = (1 + beta) / (1 - beta);
+    const miss10 = Math.pow(beta, 10) * 100;
+    biasMetrics.innerHTML =
+      `<span class="metric-inline">half-life ${hl.toFixed(1)} steps</span> ` +
+      `<span class="metric-inline">N<sub>eff</sub> = ${nEff.toFixed(1)} samples</span> ` +
+      `<span class="metric-inline">missing weight at t=10: ${miss10.toFixed(1)}%</span>`;
+
+    biasSvg.innerHTML = "";
+    biasSvg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fcfcfc" }));
+
+    // ---- Left Panel: Real Data Weight (1 - beta^t) vs Ghost Zero Weight (beta^t) ----
+    biasSvg.appendChild(el("text", {
+      x: leftBox.x, y: 22, "font-size": 13.5, "font-weight": 600, fill: "#111111",
+    }, "Weight budget across opening steps"));
+
+    const lx = (t) => leftBox.x + ((t - 1) / (T - 1)) * leftBox.w;
+    const ly = (pct) => leftBox.y + (1 - pct) * leftBox.h;
+
+    const realPts = Array.from({ length: T }, (_, i) => {
+      const t = i + 1;
+      return [lx(t), ly(1 - Math.pow(beta, t))];
+    });
+
+    // Ghost zero fill (top region)
+    biasSvg.appendChild(el("rect", {
+      x: leftBox.x, y: leftBox.y, width: leftBox.w, height: leftBox.h,
+      fill: "rgba(0,0,0,0.055)",
+    }));
+
+    // Real data area (bottom region)
+    const areaD = [
+      `M${lx(1).toFixed(1)},${ly(0).toFixed(1)}`,
+      ...realPts.map(([x, y]) => `L${x.toFixed(1)},${y.toFixed(1)}`),
+      `L${lx(T).toFixed(1)},${ly(0).toFixed(1)} Z`,
+    ].join(" ");
+    biasSvg.appendChild(el("path", { d: areaD, fill: "rgba(217,95,2,0.16)" }));
+    biasSvg.appendChild(el("path", {
+      d: realPts.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" "),
+      fill: "none", stroke: "#d95f02", "stroke-width": 2.2,
+    }));
+
+    [0, 0.5, 1.0].forEach((p) => {
+      const y = ly(p);
+      biasSvg.appendChild(el("line", {
+        x1: leftBox.x, y1: y, x2: leftBox.x + leftBox.w, y2: y,
+        stroke: p === 0 ? "rgba(0,0,0,0.25)" : "rgba(0,0,0,0.08)",
+      }));
+      biasSvg.appendChild(el("text", {
+        x: leftBox.x - 8, y: y + 4, "text-anchor": "end",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, `${Math.round(p * 100)}%`));
+    });
+
+    [1, 10, 20, 30].forEach((t) => {
+      biasSvg.appendChild(el("text", {
+        x: lx(t), y: leftBox.y + leftBox.h + 20, "text-anchor": "middle",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, String(t)));
+    });
+    biasSvg.appendChild(el("text", {
+      x: leftBox.x + leftBox.w / 2, y: H - 10, "text-anchor": "middle",
+      "font-size": 13, fill: "rgba(0,0,0,0.55)",
+    }, "Step t"));
+
+    // Direct region labels
+    biasSvg.appendChild(el("text", {
+      x: leftBox.x + 12, y: leftBox.y + 24,
+      "font-size": 13, "font-weight": 600, fill: "rgba(0,0,0,0.62)",
+      style: "paint-order: stroke; stroke: #f2f2f2; stroke-width: 3px;",
+    }, "Weight on ghost zero (\u03b2\u1d57)"));
+    biasSvg.appendChild(el("text", {
+      x: leftBox.x + leftBox.w - 10, y: leftBox.y + leftBox.h - 16, "text-anchor": "end",
+      "font-size": 13, "font-weight": 600, fill: "#b34d00",
+      style: "paint-order: stroke; stroke: #faf0e8; stroke-width: 4px;",
+    }, "Weight on real samples (1 \u2212 \u03b2\u1d57)"));
+
+    // ---- Right Panel: Constant True Mean 1.0 + Noise ----
+    biasSvg.appendChild(el("text", {
+      x: rightBox.x, y: 22, "font-size": 13.5, "font-weight": 600, fill: "#111111",
+    }, "Tracking a constant mean (\u03bc = 1.0) from v\u2080 = 0"));
+
+    const rx = (t) => rightBox.x + ((t - 1) / (T - 1)) * rightBox.w;
+    const ry = (val) => rightBox.y + (1 - val / 1.5) * rightBox.h;
+
+    const samples = Array.from({ length: T }, (_, i) => Math.max(0.05, Math.min(1.48, 1.0 + NOISE[i + 5] * (noise / 0.16))));
+    const { raw, corr } = computeEma(samples, beta);
+    const rxs = Array.from({ length: T }, (_, i) => rx(i + 1));
+
+    [0, 0.5, 1.0, 1.5].forEach((yv) => {
+      const y = ry(yv);
+      biasSvg.appendChild(el("line", {
+        x1: rightBox.x, y1: y, x2: rightBox.x + rightBox.w, y2: y,
+        stroke: yv === 0 ? "rgba(0,0,0,0.25)" : (yv === 1.0 ? "#444444" : "rgba(0,0,0,0.08)"),
+        "stroke-dasharray": yv === 1.0 ? "4 3" : "none",
+        "stroke-width": yv === 1.0 ? 1.3 : 1,
+      }));
+      biasSvg.appendChild(el("text", {
+        x: rightBox.x - 8, y: y + 4, "text-anchor": "end",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, yv.toFixed(1)));
+    });
+
+    [1, 10, 20, 30].forEach((t) => {
+      biasSvg.appendChild(el("text", {
+        x: rx(t), y: rightBox.y + rightBox.h + 20, "text-anchor": "middle",
+        "font-size": 13, fill: "rgba(0,0,0,0.55)",
+      }, String(t)));
+    });
+    biasSvg.appendChild(el("text", {
+      x: rightBox.x + rightBox.w / 2, y: H - 10, "text-anchor": "middle",
+      "font-size": 13, fill: "rgba(0,0,0,0.55)",
+    }, "Step t"));
+
+    samples.forEach((v, i) => {
+      biasSvg.appendChild(el("circle", {
+        cx: rxs[i].toFixed(1), cy: ry(v).toFixed(1), r: 2.3, fill: "rgba(0,0,0,0.26)",
+      }));
+    });
+
+    biasSvg.appendChild(el("path", {
+      d: polylinePath(rxs, raw.map(ry)),
+      fill: "none", stroke: "#0571b0", "stroke-width": 2.3,
+    }));
+    biasSvg.appendChild(el("path", {
+      d: polylinePath(rxs, corr.map(ry)),
+      fill: "none", stroke: "#d95f02", "stroke-width": 2.3,
+    }));
+
+    // Direct curve labels inside right panel
+    biasSvg.appendChild(el("text", {
+      x: rightBox.x + rightBox.w - 6, y: ry(1.0) - 14, "text-anchor": "end",
+      "font-size": 13, "font-weight": 600, fill: "#d95f02",
+      style: "paint-order: stroke; stroke: #fcfcfc; stroke-width: 4px;",
+    }, "Corrected v\u0302"));
+    biasSvg.appendChild(el("text", {
+      x: rightBox.x + rightBox.w - 6, y: Math.min(rightBox.y + rightBox.h - 10, ry(raw[T - 1]) + 20), "text-anchor": "end",
+      "font-size": 13, "font-weight": 600, fill: "#0571b0",
+      style: "paint-order: stroke; stroke: #fcfcfc; stroke-width: 4px;",
+    }, "Raw EMA v"));
+  };
+
+  biasBetaSlider.addEventListener("input", () => {
+    biasState.beta = parseFloat(biasBetaSlider.value);
+    biasPresetBtns.forEach((b) => b.setAttribute("aria-pressed", String(Math.abs(parseFloat(b.dataset.biasBeta) - biasState.beta) < 0.005)));
+    renderBiasExplorer();
+  });
+
+  biasNoiseSlider.addEventListener("input", () => {
+    biasState.noise = parseFloat(biasNoiseSlider.value);
+    renderBiasExplorer();
+  });
+
+  biasPresetBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      biasState.beta = parseFloat(btn.dataset.biasBeta);
+      biasBetaSlider.value = String(biasState.beta);
+      biasPresetBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      renderBiasExplorer();
+    });
+  });
+
+  // Initial synchronous renders (static legibility before any click)
+  renderHero();
+  renderSmallMultiples();
+  renderWeights();
+  renderBiasExplorer();
+})();
+</script>
+</body>
+</html>

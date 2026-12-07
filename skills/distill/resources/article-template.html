@@ -1,0 +1,1856 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Self-contained Distill v2 article starter template.
+     Zero runtime dependencies; works offline via file:// and in print.
+     Replace the publication mark, title, byline, sections, figures, bibliography, and appendix.
+     Keep the 14-track CSS Grid, ink-alpha tokens, and direct-child layout rules intact. -->
+<title>Article Title — Publication Name</title>
+<style>
+:root {
+  color-scheme: light;
+  --d-bg: #ffffff;
+  --d-header-bg: hsl(200, 60%, 15%);
+  --d-footer-bg: hsl(180, 5%, 15%);
+  --d-ink-strong: rgba(0, 0, 0, 1);
+  --d-ink: rgba(0, 0, 0, 0.8);
+  --d-ink-abstract: rgba(0, 0, 0, 0.7);
+  --d-ink-appendix-h: rgba(0, 0, 0, 0.65);
+  --d-ink-secondary: rgba(0, 0, 0, 0.6);
+  --d-ink-muted: rgba(0, 0, 0, 0.5);
+  --d-ink-faint: rgba(0, 0, 0, 0.3);
+  --d-hairline: rgba(0, 0, 0, 0.1);
+  --d-rule: rgba(0, 0, 0, 0.2);
+  --d-rule-subtle: rgba(0, 0, 0, 0.05);
+  --d-accent: hsla(206, 90%, 20%, 0.7);
+  --d-link-outside: #004276;
+  --d-control-accent: hsl(24, 100%, 50%);
+  --d-hover-bg: rgba(250, 250, 250, 0.96);
+  --d-band-bg: hsl(0, 0%, 97%);
+  --d-band-cool: hsl(200, 20%, 97%);
+  --d-plot-bg: rgb(252, 252, 252);
+  --d-font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, sans-serif;
+  --d-font-mono: ui-monospace, SFMono-Regular, Consolas, Monaco, "Andale Mono", "Ubuntu Mono", monospace;
+  --d-font-serif: Georgia, "Times New Roman", Times, serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  line-height: 1.6em;
+  font-family: var(--d-font-sans);
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  background: var(--d-bg);
+  color: var(--d-ink);
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--d-bg);
+  color: var(--d-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--d-link-outside);
+}
+
+/* ==========================================================================
+   Distill v2 14-Track Responsive CSS Grid
+   ========================================================================== */
+
+.base-grid,
+.d-header,
+distill-header,
+d-title,
+d-abstract,
+d-byline,
+d-article,
+d-appendix,
+d-footnote-list,
+d-citation-list,
+.d-footer,
+distill-footer {
+  display: grid;
+  justify-items: stretch;
+  grid-template-columns:
+    [screen-start] 8px
+    [page-start kicker-start text-start gutter-start middle-start]
+    repeat(8, minmax(0, 1fr))
+    [text-end page-end gutter-end kicker-end middle-end]
+    8px [screen-end];
+  grid-column-gap: 8px;
+}
+
+.grid {
+  display: grid;
+  grid-column-gap: 8px;
+}
+
+.subgrid {
+  grid-column: screen;
+  display: grid;
+  grid-template-columns: inherit;
+  grid-column-gap: inherit;
+}
+
+.base-grid {
+  grid-column: screen;
+}
+
+@media (min-width: 768px) {
+  .base-grid,
+  .d-header,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-byline,
+  d-article,
+  d-appendix,
+  d-footnote-list,
+  d-citation-list,
+  .d-footer,
+  distill-footer {
+    grid-template-columns:
+      [screen-start] 1fr
+      [page-start kicker-start middle-start text-start]
+      repeat(8, 45px)
+      [kicker-end text-end gutter-start]
+      45px [middle-end]
+      45px [page-end gutter-end]
+      1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+
+  .grid {
+    grid-column-gap: 16px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .base-grid,
+  .d-header,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-byline,
+  d-article,
+  d-appendix,
+  d-footnote-list,
+  d-citation-list,
+  .d-footer,
+  distill-footer {
+    grid-template-columns:
+      [screen-start] 1fr
+      [page-start kicker-start] 50px
+      [middle-start] 50px
+      [text-start kicker-end]
+      repeat(8, 50px)
+      [text-end gutter-start] 50px
+      [middle-end] 50px
+      [page-end gutter-end]
+      1fr [screen-end];
+    grid-column-gap: 16px;
+  }
+}
+
+@media (min-width: 1180px) {
+  .base-grid,
+  .d-header,
+  distill-header,
+  d-title,
+  d-abstract,
+  d-byline,
+  d-article,
+  d-appendix,
+  d-footnote-list,
+  d-citation-list,
+  .d-footer,
+  distill-footer {
+    grid-template-columns:
+      [screen-start] 1fr
+      [page-start kicker-start] 60px
+      [middle-start] 60px
+      [text-start kicker-end]
+      repeat(8, 60px)
+      [text-end gutter-start] 60px
+      [middle-end] 60px
+      [page-end gutter-end]
+      1fr [screen-end];
+    grid-column-gap: 32px;
+  }
+
+  .grid {
+    grid-column-gap: 32px;
+  }
+}
+
+/* Default child placement (zero specificity so layout classes always win) */
+:where(.base-grid, .subgrid, d-title, d-abstract, d-byline, d-article, d-appendix, d-footnote-list, d-citation-list) > * {
+  grid-column: text;
+  min-width: 0;
+}
+
+.l-body,
+.l-text {
+  grid-column: text;
+}
+
+.l-body-outset,
+.l-middle {
+  grid-column: middle;
+}
+
+.l-page {
+  grid-column: page;
+}
+
+.l-page-outset {
+  grid-column: page;
+}
+
+@media (min-width: 1280px) {
+  .l-page-outset {
+    grid-column: screen;
+    width: min(1200px, calc(100% - 64px));
+    justify-self: center;
+  }
+}
+
+.l-screen {
+  grid-column: screen;
+}
+
+/* Fix #1: symmetric inline padding instead of upstream duplicate padding-left */
+.l-screen-inset {
+  grid-column: screen;
+  padding-inline: 16px;
+  box-sizing: border-box;
+}
+
+.l-gutter {
+  grid-column: gutter;
+}
+
+.l-right-bleed {
+  grid-column: text;
+}
+
+@media (min-width: 1000px) {
+  .l-right-bleed {
+    grid-column: text-start / page-end;
+  }
+}
+
+.shaded-figure {
+  background-color: var(--d-band-bg);
+  border-top: 1px solid var(--d-hairline);
+  border-bottom: 1px solid var(--d-hairline);
+  padding: 28px 0;
+  margin: 2rem 0;
+}
+
+.shaded-figure-cool {
+  background-color: var(--d-band-cool);
+  border-top: 1px solid var(--d-hairline);
+  border-bottom: 1px solid var(--d-hairline);
+  padding: 28px 0;
+  margin: 2rem 0;
+}
+
+d-figure {
+  display: block;
+}
+
+d-figure.base-grid,
+d-figure.subgrid {
+  display: grid;
+}
+
+/* ==========================================================================
+   Header & Footer Chrome
+   ========================================================================== */
+
+.d-header,
+distill-header {
+  position: relative;
+  height: 60px;
+  background-color: var(--d-header-bg);
+  color: rgba(255, 255, 255, 0.8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.05);
+  z-index: 2;
+}
+
+@media (min-width: 1080px) {
+  .d-header,
+  distill-header {
+    height: 70px;
+  }
+}
+
+.d-header .content,
+distill-header .content {
+  grid-column: page;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.d-header .logo,
+distill-header .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 17px;
+  font-weight: 200;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.d-header .logo:hover,
+distill-header .logo:hover {
+  color: #ffffff;
+}
+
+.d-header .logo svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.d-header nav,
+distill-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px 20px;
+  font-size: 12px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 520px) {
+  .d-header nav,
+  distill-header nav {
+    gap: 4px 12px;
+    font-size: 11px;
+  }
+}
+
+.d-header nav a,
+distill-header nav a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.d-header nav a:hover,
+distill-header nav a:hover {
+  color: #ffffff;
+}
+
+.d-footer,
+distill-footer {
+  background-color: var(--d-footer-bg);
+  color: rgba(255, 255, 255, 0.5);
+  padding: 2.25rem 0;
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.6em;
+  text-align: left;
+}
+
+.d-footer .footer-container,
+distill-footer .footer-container {
+  grid-column: text;
+  min-width: 0;
+}
+
+.d-footer .footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 300;
+  text-decoration: none;
+  margin-right: 12px;
+}
+
+.d-footer .footer-nav {
+  margin-top: 1.25em;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 0.9em;
+}
+
+.d-footer .footer-nav a {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+}
+
+.d-footer .footer-nav a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Title & Byline
+   ========================================================================== */
+
+d-title {
+  padding: 2rem 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+  d-title {
+    padding: 4rem 0 1.5rem;
+  }
+}
+
+d-title h1 {
+  grid-column: text;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1em;
+  margin: 0 0 0.5rem;
+  color: var(--d-ink-strong);
+}
+
+@media (min-width: 768px) {
+  d-title h1 {
+    font-size: 50px;
+  }
+}
+
+@media (min-width: 1024px) {
+  d-title h1 span {
+    display: block;
+  }
+}
+
+d-title p {
+  grid-column: text;
+  font-weight: 300;
+  font-size: 1.2rem;
+  line-height: 1.55em;
+  margin: 0 0 1em;
+  color: var(--d-ink);
+}
+
+d-title .status {
+  grid-column: text;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #009688;
+  opacity: 0.85;
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 1000px) {
+  d-title .status {
+    grid-column: kicker;
+    padding-top: 10px;
+  }
+}
+
+d-byline {
+  padding: 1.5rem 0;
+  min-height: 1.8em;
+  border-top: 1px solid var(--d-hairline);
+  font-size: 0.8rem;
+  line-height: 1.8em;
+  color: var(--d-ink);
+}
+
+d-byline .byline {
+  grid-column: text;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 1em;
+}
+
+@media (min-width: 768px) {
+  d-byline .byline {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    row-gap: 0;
+  }
+}
+
+d-byline .authors-affiliations {
+  grid-column-end: span 2;
+  grid-template-columns: 1fr 1fr;
+}
+
+d-byline h3 {
+  font-size: 0.6rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--d-ink-muted);
+  margin: 0;
+  line-height: 1.8em;
+}
+
+d-byline p {
+  margin: 0;
+}
+
+d-byline p.author {
+  font-weight: 500;
+}
+
+d-byline a {
+  color: var(--d-ink);
+  text-decoration: none;
+  border-bottom: none;
+}
+
+d-byline a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Article Body, Typography & Left-Margin TOC
+   ========================================================================== */
+
+d-article {
+  padding-top: 2rem;
+  padding-bottom: 1rem;
+  border-top: 1px solid var(--d-hairline);
+  color: var(--d-ink);
+  font-size: 14px;
+  line-height: 1.6em;
+  contain: layout style;
+}
+
+@media (min-width: 768px) {
+  d-article {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  d-article {
+    font-size: 1.06rem;
+    line-height: 1.7em;
+  }
+}
+
+d-article a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.4);
+}
+
+d-article a:hover {
+  border-bottom-color: rgba(0, 0, 0, 0.8);
+}
+
+d-article h2 {
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25em;
+  margin: 2.25rem 0 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--d-hairline);
+  color: var(--d-ink-strong);
+  scroll-margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  d-article h2 {
+    font-size: 36px;
+  }
+}
+
+d-article h3 {
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.4em;
+  margin: 2em 0 1em;
+  color: var(--d-ink-strong);
+  scroll-margin-top: 24px;
+}
+
+@media (min-width: 1024px) {
+  d-article h3 {
+    font-size: 20px;
+  }
+}
+
+d-article h4 {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.4em;
+  text-transform: uppercase;
+  margin: 1.75em 0 0.75em;
+  color: var(--d-ink);
+}
+
+d-article p,
+d-article ul,
+d-article ol,
+d-article blockquote {
+  margin: 0 0 1em;
+}
+
+d-article ul,
+d-article ol {
+  padding-left: 24px;
+}
+
+d-article li {
+  margin-bottom: 0.75em;
+}
+
+d-article li:last-child {
+  margin-bottom: 0;
+}
+
+d-article blockquote {
+  border-left: 2px solid var(--d-rule);
+  padding-left: 1.75em;
+  font-style: italic;
+  color: var(--d-ink-secondary);
+}
+
+d-article hr {
+  grid-column: screen;
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--d-hairline);
+  margin: 48px 0;
+}
+
+/* Tables */
+d-article table {
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--d-rule);
+  width: 100%;
+}
+
+d-article table th,
+d-article table td {
+  font-size: 15px;
+  padding: 6px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+d-article table th {
+  font-weight: 700;
+  border-bottom: 1px solid var(--d-rule);
+}
+
+d-article table td {
+  border-bottom: 1px solid var(--d-rule-subtle);
+}
+
+d-article table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Left-margin TOC (<d-contents>) */
+d-contents {
+  display: block;
+  grid-column: text;
+  padding-bottom: 0.75em;
+  margin-bottom: 1.5em;
+  border-bottom: 1px solid var(--d-hairline);
+}
+
+d-contents nav {
+  font-size: 13px;
+  line-height: 1.45em;
+  color: var(--d-ink-secondary);
+}
+
+d-contents nav h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 0.75em;
+  color: var(--d-ink-secondary);
+}
+
+d-contents nav > div {
+  margin-bottom: 0.55em;
+}
+
+d-contents nav > div > a {
+  font-weight: 600;
+  color: var(--d-ink);
+  border-bottom: none;
+}
+
+d-contents nav ul {
+  list-style: none;
+  padding-left: 1em;
+  margin: 0.25em 0 0.6em;
+}
+
+d-contents nav ul li {
+  margin-bottom: 0.25em;
+}
+
+d-contents nav ul a {
+  font-weight: 400;
+  color: var(--d-ink-secondary);
+  border-bottom: none;
+}
+
+d-contents nav a:hover,
+d-contents nav a.is-active {
+  color: var(--d-ink-strong);
+  text-decoration: underline;
+}
+
+@media (min-width: 1000px) {
+  d-contents {
+    grid-column: 1 / 4;
+    grid-row: 1;
+    align-self: start;
+    justify-self: end;
+    max-width: 280px;
+    padding: 0 2.5em 0 1.5em;
+    margin-bottom: 0;
+    border-bottom: none;
+    border-right: 1px solid var(--d-hairline);
+  }
+}
+
+/* Margin notes (<aside>) & figures */
+d-article aside {
+  grid-column: gutter;
+  font-size: 12px;
+  line-height: 1.6em;
+  color: var(--d-ink-secondary);
+  margin: 0 0 1em;
+}
+
+@media (max-width: 767px) {
+  d-article aside {
+    padding-left: 12px;
+    border-left: 2px solid var(--d-hairline);
+  }
+}
+
+figure {
+  position: relative;
+  margin: 1.5em 0 2.25em;
+}
+
+d-figure > figure {
+  margin: 0;
+}
+
+figure img,
+figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Fix #2: valid figcaption strong/b rule without trailing comma */
+figcaption,
+.figcaption {
+  color: var(--d-ink-secondary);
+  font-size: 12px;
+  line-height: 1.5em;
+  text-align: left;
+  margin-top: 0.75em;
+}
+
+@media (min-width: 1024px) {
+  figcaption,
+  .figcaption {
+    font-size: 13px;
+  }
+}
+
+figcaption a,
+.figcaption a {
+  color: var(--d-ink-secondary);
+}
+
+figcaption b,
+figcaption strong,
+.figcaption b,
+.figcaption strong {
+  font-weight: 600;
+  color: var(--d-ink-strong);
+}
+
+/* ==========================================================================
+   Callouts, Math, Annotated Equations & Code
+   ========================================================================== */
+
+.callout-note {
+  background-color: hsla(206, 90%, 20%, 0.03);
+  border-left: 3px solid hsla(206, 50%, 20%, 0.8);
+  padding: 1em 1.5em;
+  margin: 1.5em 0;
+}
+
+.callout-warm {
+  background-color: hsl(54, 78%, 96%);
+  border-left: 2px solid hsl(54, 33%, 67%);
+  padding: 1em 1.25em;
+  margin: 1.5em 0;
+  color: rgba(0, 0, 0, 0.72);
+}
+
+details.math-details {
+  background-color: var(--d-band-bg);
+  border: 1px solid var(--d-hairline);
+  border-radius: 3px;
+  padding: 0.85em 1.25em;
+  margin: 1.5em 0;
+}
+
+details.math-details summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--d-ink);
+}
+
+details.math-details[open] summary {
+  margin-bottom: 0.75em;
+  padding-bottom: 0.5em;
+  border-bottom: 1px solid var(--d-hairline);
+}
+
+/* Math (offline semantic fallback + optional KaTeX hooks) */
+.equation-mimic,
+.math-inline {
+  font-family: var(--d-font-serif);
+  font-style: italic;
+  font-size: 1.08em;
+}
+
+.math-block {
+  font-family: var(--d-font-serif);
+  font-size: 1.15em;
+  line-height: 1.5;
+  text-align: left;
+  padding: 8px 0;
+  margin: 0.5em 0 1em 1em;
+  overflow-x: auto;
+}
+
+.math-dim {
+  color: #aaaaaa;
+}
+
+.math-focus {
+  color: var(--d-ink-strong);
+  font-weight: 600;
+}
+
+.math-frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 0.15em;
+  font-size: 0.92em;
+  line-height: 1.2;
+}
+
+.math-frac > span:first-child {
+  border-bottom: 1px solid currentColor;
+  padding: 0 0.25em 0.1em;
+}
+
+.math-frac > span:last-child {
+  padding: 0.1em 0.25em 0;
+}
+
+/* Column-aligned annotated equation (Distill CTC / post--example pattern) */
+.eq-grid {
+  display: grid;
+  column-gap: 16px;
+  row-gap: 4px;
+  align-items: start;
+  margin: 1.25em 0 1.75em;
+}
+
+.eq-grid .eq-term {
+  font-family: var(--d-font-serif);
+  font-size: 1.2em;
+  text-align: center;
+  padding: 4px 2px;
+}
+
+.eq-grid .expansion-marker {
+  border: 1px solid #cccccc;
+  border-top: none;
+  height: 0.5em;
+  margin: 0 6px 4px;
+}
+
+.eq-grid .eq-gloss {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--d-ink-secondary);
+  text-align: center;
+}
+
+span.katex {
+  font-size: 1.18em;
+  color: var(--d-ink);
+}
+
+span.katex-display {
+  text-align: left;
+  padding: 8px 0;
+  margin: 0.5em 0 0.5em 1em;
+  overflow-x: auto;
+}
+
+/* Inline & block code (Distill v2 + Prism token classes) */
+d-article code {
+  font-family: var(--d-font-mono);
+  font-size: 0.88em;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--d-ink-secondary);
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+d-article pre {
+  margin: 0 0 1.5rem;
+  overflow-x: auto;
+  border-left: 2px solid var(--d-hairline);
+  padding: 2px 0 2px 24px;
+  font-family: var(--d-font-mono);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--d-ink);
+}
+
+d-article pre code {
+  background: transparent;
+  padding: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.token.comment { color: #708090; }
+.token.punctuation { color: #777777; }
+.token.keyword { color: #0077aa; }
+.token.string { color: #669900; }
+.token.number { color: #990055; }
+.token.function { color: #dd4a68; }
+.token.operator { color: #9a6e3a; }
+
+/* ==========================================================================
+   Editorial Controls (Fix #8: styled native range input)
+   ========================================================================== */
+
+.d-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--d-ink-secondary);
+}
+
+.d-control-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.d-control-group label {
+  font-weight: 500;
+  color: var(--d-ink);
+  white-space: nowrap;
+}
+
+.d-control-group output {
+  font-family: var(--d-font-mono);
+  font-size: 12.5px;
+  color: var(--d-ink);
+  min-width: 3.2em;
+}
+
+input[type="range"].d-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 150px;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+  margin: 0;
+}
+
+input[type="range"].d-slider::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--d-rule);
+}
+
+input[type="range"].d-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--d-control-accent);
+  border: none;
+  transition: transform 0.16s ease;
+}
+
+input[type="range"].d-slider:active::-webkit-slider-thumb {
+  transform: scale(1.35);
+}
+
+input[type="range"].d-slider::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: var(--d-rule);
+}
+
+input[type="range"].d-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--d-control-accent);
+  border: none;
+}
+
+input[type="range"].d-slider:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.d-presets {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.d-btn {
+  appearance: none;
+  background: #ffffff;
+  color: var(--d-ink-secondary);
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: 3px;
+  padding: 4px 10px;
+  font: 500 12px/1.3 var(--d-font-sans);
+  cursor: pointer;
+}
+
+.d-btn:hover {
+  color: var(--d-ink-strong);
+  border-color: rgba(0, 0, 0, 0.35);
+}
+
+.d-btn[aria-pressed="true"],
+.d-btn.is-active {
+  background: rgba(15, 46, 61, 0.08);
+  color: var(--d-ink-strong);
+  border-color: rgba(15, 46, 61, 0.45);
+}
+
+.plot-surface {
+  background: var(--d-plot-bg);
+  border: 1px solid var(--d-hairline);
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   Inline Footnotes, Citations & Shared Hover Popover
+   ========================================================================== */
+
+d-footnote,
+d-cite {
+  display: inline;
+}
+
+.d-fn-trigger,
+.d-cite-trigger {
+  appearance: none;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0 1px;
+  font-family: var(--d-font-sans);
+  color: var(--d-accent);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.d-fn-trigger sup {
+  font-size: 0.75em;
+  position: relative;
+  top: -0.45em;
+  vertical-align: baseline;
+}
+
+.d-cite-trigger {
+  font-size: 0.78em;
+  position: relative;
+  top: -0.15em;
+  white-space: nowrap;
+}
+
+.d-fn-trigger:hover,
+.d-cite-trigger:hover {
+  color: hsla(206, 90%, 20%, 1);
+  text-decoration: underline;
+}
+
+.d-fn-trigger:focus-visible,
+.d-cite-trigger:focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Fix #6: viewport-clamped popover with explicit normal font-style */
+.d-hover-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10000;
+  width: min(704px, calc(100vw - 32px));
+  background: var(--d-hover-bg);
+  border: 1px solid var(--d-hairline);
+  border-radius: 4px;
+  box-shadow: 0 0 7px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  color: var(--d-ink);
+  font-family: var(--d-font-sans);
+  font-size: 0.95rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 1.5em;
+  text-align: left;
+  padding: 12px 14px;
+}
+
+.d-hover-box[hidden] {
+  display: none;
+}
+
+.d-hover-box a {
+  color: var(--d-link-outside);
+  border-bottom: none;
+  text-decoration: none;
+}
+
+.d-hover-box a:hover {
+  text-decoration: underline;
+}
+
+.d-hover-box ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.d-hover-box li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--d-hairline);
+}
+
+.d-hover-box li:first-child {
+  padding-top: 0;
+}
+
+.d-hover-box li:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* ==========================================================================
+   Appendix, Footnote List, Citation List & BibTeX
+   ========================================================================== */
+
+d-appendix {
+  margin-top: 60px;
+  padding: 48px 0 48px;
+  border-top: 1px solid var(--d-hairline);
+  font-size: 0.85rem;
+  line-height: 1.7em;
+  color: var(--d-ink-muted);
+}
+
+d-appendix a {
+  color: var(--d-ink-secondary);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.3);
+}
+
+d-appendix a:hover {
+  color: var(--d-ink-strong);
+  border-bottom-color: rgba(0, 0, 0, 0.7);
+}
+
+d-appendix p {
+  margin: 0 0 1em;
+}
+
+d-footnote-list,
+d-citation-list {
+  grid-column: screen;
+  margin: 0;
+}
+
+d-footnote-list[hidden],
+d-citation-list[hidden] {
+  display: none;
+}
+
+/* Fix #3: appendix h3 stays full text-width below 1000px, left margin at >=1000px */
+d-appendix h3,
+d-footnote-list h3,
+d-citation-list h3 {
+  grid-column: text;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.7em;
+  color: var(--d-ink-appendix-h);
+  margin: 1.75em 0 0.4em;
+}
+
+@media (min-width: 1000px) {
+  d-appendix h3,
+  d-footnote-list h3,
+  d-citation-list h3 {
+    grid-column: page-start / text-start;
+    font-size: 13px;
+    margin: 0 0 1em;
+    align-self: start;
+    overflow-wrap: break-word;
+  }
+}
+
+@media (min-width: 1180px) {
+  d-appendix h3,
+  d-footnote-list h3,
+  d-citation-list h3 {
+    font-size: 15px;
+  }
+}
+
+d-appendix ol {
+  margin: 0 0 1.5em;
+  padding-left: 20px;
+}
+
+@media (min-width: 768px) {
+  d-appendix ol {
+    padding-left: 30px;
+    margin-left: -30px;
+  }
+}
+
+d-appendix ol li {
+  margin-bottom: 0.85em;
+}
+
+.references .title {
+  font-weight: 500;
+  color: var(--d-ink);
+}
+
+.footnote-backlink {
+  color: var(--d-ink-faint);
+  border-bottom: none;
+  padding-left: 0.45em;
+  text-decoration: none;
+}
+
+.footnote-backlink:hover {
+  color: var(--d-ink);
+}
+
+/* Fix #7: WCAG-AA contrast rgba(0,0,0,0.6) instead of upstream #969696 */
+d-appendix pre.citation {
+  font-family: var(--d-font-mono);
+  font-size: 12px;
+  line-height: 1.45;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--d-hairline);
+  border-radius: 3px;
+  padding: 10px 16px;
+  margin: 0 0 1.25em;
+  color: var(--d-ink-secondary);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: auto;
+}
+
+/* ==========================================================================
+   Print Stylesheet (Fix #4: hides both semantic and custom header/footer)
+   ========================================================================== */
+
+@media print {
+  .d-header,
+  distill-header,
+  .d-footer,
+  distill-footer,
+  .d-hover-box,
+  .d-controls,
+  .d-presets {
+    display: none !important;
+  }
+
+  html {
+    font-size: 11pt;
+  }
+
+  d-article h2,
+  d-article h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  figure,
+  d-figure {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="d-header">
+  <div class="content">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="8"></circle>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+      <span>Publication Name</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#section-1">Overview</a>
+      <a href="#references">References</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <d-title>
+    <h1><span>A Clear, Declarative Title</span> <span>Naming the Mental Shift</span></h1>
+    <p>One plain sentence explaining what the reader will understand by the end of the article.</p>
+  </d-title>
+
+  <d-byline>
+    <div class="byline grid">
+      <div class="authors-affiliations grid">
+        <h3>Authors</h3>
+        <h3>Affiliations</h3>
+        <p class="author"><a href="#top">Author Name</a></p>
+        <p class="affiliation">Organization or Independent</p>
+      </div>
+      <div>
+        <h3>Published</h3>
+        <p>Month Day, Year</p>
+      </div>
+      <div>
+        <h3>Reading Time</h3>
+        <p>8 min</p>
+      </div>
+    </div>
+  </d-byline>
+
+  <d-article>
+    <d-contents>
+      <nav class="l-text figcaption" aria-label="Table of contents">
+        <h3 data-no-toc>Contents</h3>
+      </nav>
+    </d-contents>
+
+    <div>
+      <p>
+        Open with a concrete phenomenon, mystery, or everyday scenario before
+        introducing formal definitions. Keep paragraphs focused and readable,
+        offloading edge cases into hover footnotes<d-footnote>Footnotes stay out
+        of the reading path until hovered, focused, or tapped, and automatically
+        collect in the appendix with backlinks.</d-footnote> and citing prior work
+        cleanly with numerical markers<d-cite key="olah2017debt"></d-cite>.
+      </p>
+      <p>
+        Wrap the opening paragraphs immediately following
+        <code>&lt;d-contents&gt;</code> inside a single <code>&lt;div&gt;</code>
+        so the left-margin table of contents shares row 1 without leaving a
+        vertical gap.
+      </p>
+    </div>
+
+    <h2 id="section-1">First Building Block</h2>
+
+    <p>
+      Isolate one variable or mechanism at a time. Place brief contextual
+      remarks in an <code>&lt;aside&gt;</code> immediately after the paragraph
+      they annotate so CSS Grid aligns them horizontally in the right gutter.
+    </p>
+    <aside>
+      Margin notes sit beside their anchor paragraph at 768px and wider, and
+      flow cleanly inline on mobile screens.
+    </aside>
+
+    <figure class="l-body-outset">
+      <svg class="plot-surface" viewBox="0 0 760 176" role="img" aria-label="Sample layout grid diagram showing reading column and outset figure widths">
+        <rect x="0" y="0" width="760" height="176" fill="#fcfcfc"/>
+        <line x1="32" y1="126" x2="728" y2="126" stroke="rgba(0,0,0,0.18)" stroke-width="1"/>
+        <rect x="88" y="42" width="584" height="32" rx="2" fill="rgba(5,113,176,0.12)" stroke="#0571b0" stroke-width="1.2"/>
+        <text x="380" y="63" text-anchor="middle" font-size="14" font-weight="600" fill="#0571b0">l-body / text column (704px at desktop)</text>
+        <rect x="32" y="88" width="696" height="28" rx="2" fill="rgba(0,0,0,0.04)" stroke="rgba(0,0,0,0.25)" stroke-dasharray="3 3"/>
+        <text x="380" y="107" text-anchor="middle" font-size="13.5" fill="rgba(0,0,0,0.65)">l-body-outset / middle track (888px at desktop)</text>
+        <text x="32" y="152" font-size="13" fill="rgba(0,0,0,0.6)">Replace with a subject-specific diagram or interactive SVG.</text>
+      </svg>
+      <figcaption>
+        <strong>Step width intentionally.</strong> Keep prose in
+        <code>l-body</code> and step figures out to <code>l-body-outset</code>,
+        <code>l-page</code>, or a full-bleed <code>shaded-figure</code> band
+        when the diagram needs room to breathe.
+      </figcaption>
+    </figure>
+
+    <h2 id="section-2">Earning the Formalism</h2>
+
+    <p>
+      Introduce equations once intuition is clear, and annotate each piece
+      directly underneath it instead of leaving symbols unexplained.
+    </p>
+
+    <div class="eq-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+      <div class="eq-term" style="color: #0571b0;">y<sub>t</sub></div>
+      <div class="eq-term" style="color: rgba(0,0,0,0.8);">= &alpha; &middot; y<sub>t&minus;1</sub></div>
+      <div class="eq-term" style="color: #ca0020;">+ (1 &minus; &alpha;) &middot; x<sub>t</sub></div>
+      <div class="expansion-marker"></div>
+      <div class="expansion-marker"></div>
+      <div class="expansion-marker"></div>
+      <div class="eq-gloss">Updated estimate at step <em>t</em></div>
+      <div class="eq-gloss">Carried history weight</div>
+      <div class="eq-gloss">New observation weight</div>
+    </div>
+
+    <details class="math-details">
+      <summary>Details for the Interested Reader</summary>
+      <p>
+        Place optional proofs, edge cases, or longer derivations inside a quiet
+        collapsible band so readers seeking rigor can open them without stalling
+        the main explanation.
+      </p>
+    </details>
+
+    <h2 id="limits">Where the Model Breaks</h2>
+
+    <p>
+      Close by stating the assumptions, edge cases, and practical limits where
+      the intuition stops holding.
+    </p>
+  </d-article>
+
+  <d-appendix>
+    <h3>Acknowledgments</h3>
+    <p>Credit reviewers, collaborators, datasets, and inspiring prior explanations.</p>
+
+    <d-footnote-list></d-footnote-list>
+    <d-citation-list></d-citation-list>
+
+    <h3>Reuse</h3>
+    <p>Diagrams and text are licensed under Creative Commons Attribution CC-BY 4.0 unless noted otherwise.</p>
+
+    <h3>Citation</h3>
+    <p>For attribution in academic or technical contexts, please cite this work as:</p>
+    <pre class="citation short">Author Name, "A Clear, Declarative Title Naming the Mental Shift", Year.</pre>
+    <p>BibTeX citation:</p>
+    <pre class="citation long">@article{authorYearTitle,
+  author = {Name, Author},
+  title  = {A Clear, Declarative Title Naming the Mental Shift},
+  year   = {2026}
+}</pre>
+  </d-appendix>
+</main>
+
+<footer class="d-footer">
+  <div class="footer-container">
+    <div>
+      <a class="footer-brand" href="#top">Publication Name</a>
+      <span>Clear interactive explanations of technical ideas.</span>
+    </div>
+    <div class="footer-nav">
+      <a href="#top">Top</a>
+      <a href="#section-1">Overview</a>
+      <a href="#references">References</a>
+    </div>
+  </div>
+</footer>
+
+<script type="application/json" id="d-bibliography">
+{
+  "olah2017debt": {
+    "title": "Research Debt",
+    "authors": "C. Olah, S. Carter",
+    "authorsFull": "Olah, C. and Carter, S.",
+    "venue": "Distill",
+    "year": "2017",
+    "url": "https://distill.pub/2017/research-debt/",
+    "doi": "10.23915/distill.00005",
+    "linkLabel": "HTML"
+  }
+}
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const escapeHtml = (str) =>
+    String(str).replace(/[&<>"']/g, (ch) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[ch]));
+
+  /* ------------------------------------------------------------------------
+     1. Shared Hover Popover (viewport-clamped, mouse + touch + keyboard)
+     ------------------------------------------------------------------------ */
+  const hoverBox = document.createElement("div");
+  hoverBox.id = "d-hover-box";
+  hoverBox.className = "d-hover-box";
+  hoverBox.setAttribute("role", "tooltip");
+  hoverBox.hidden = true;
+  document.body.appendChild(hoverBox);
+
+  let activeTrigger = null;
+  let hideTimer = null;
+
+  const cancelHide = () => {
+    if (hideTimer) {
+      clearTimeout(hideTimer);
+      hideTimer = null;
+    }
+  };
+
+  const hidePopover = () => {
+    cancelHide();
+    hoverBox.hidden = true;
+    if (activeTrigger) {
+      activeTrigger.setAttribute("aria-expanded", "false");
+      activeTrigger = null;
+    }
+  };
+
+  const scheduleHide = (delay) => {
+    cancelHide();
+    hideTimer = setTimeout(hidePopover, delay);
+  };
+
+  const showPopover = (trigger, html) => {
+    cancelHide();
+    if (activeTrigger && activeTrigger !== trigger) {
+      activeTrigger.setAttribute("aria-expanded", "false");
+    }
+    activeTrigger = trigger;
+    trigger.setAttribute("aria-expanded", "true");
+    hoverBox.innerHTML = html;
+    hoverBox.hidden = false;
+
+    const margin = 16;
+    const vw = document.documentElement.clientWidth;
+    const triggerRect = trigger.getBoundingClientRect();
+    const boxRect = hoverBox.getBoundingClientRect();
+
+    const articleEl = document.querySelector("d-article");
+    const anchorCenter = articleEl
+      ? articleEl.getBoundingClientRect().left + articleEl.getBoundingClientRect().width / 2
+      : vw / 2;
+    let left = Math.round(anchorCenter - boxRect.width / 2);
+    left = Math.max(margin, Math.min(left, vw - boxRect.width - margin));
+
+    let top = Math.round(triggerRect.bottom + window.scrollY + 10);
+    const belowBottom = triggerRect.bottom + 10 + boxRect.height;
+    if (belowBottom > window.innerHeight - 12 && triggerRect.top - 10 - boxRect.height > 12) {
+      top = Math.round(triggerRect.top + window.scrollY - boxRect.height - 10);
+    }
+
+    hoverBox.style.left = `${left}px`;
+    hoverBox.style.top = `${Math.max(8, top)}px`;
+  };
+
+  hoverBox.addEventListener("mouseenter", cancelHide);
+  hoverBox.addEventListener("mouseleave", () => scheduleHide(500));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !hoverBox.hidden) hidePopover();
+  });
+  document.addEventListener("click", (e) => {
+    if (hoverBox.hidden) return;
+    if (hoverBox.contains(e.target) || (activeTrigger && activeTrigger.contains(e.target))) return;
+    hidePopover();
+  });
+
+  const bindPopover = (trigger, getHtml) => {
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.addEventListener("mouseenter", () => showPopover(trigger, getHtml()));
+    trigger.addEventListener("mouseleave", () => scheduleHide(300));
+    trigger.addEventListener("focus", () => showPopover(trigger, getHtml()));
+    trigger.addEventListener("blur", () => scheduleHide(300));
+    trigger.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (!hoverBox.hidden && activeTrigger === trigger) {
+        hidePopover();
+      } else {
+        showPopover(trigger, getHtml());
+      }
+    });
+  };
+
+  /* ------------------------------------------------------------------------
+     2. Auto-numbered Footnotes (<d-footnote> -> <d-footnote-list>)
+     ------------------------------------------------------------------------ */
+  const footnotes = [...document.querySelectorAll("d-footnote")];
+  const fnListHost = document.querySelector("d-footnote-list");
+  if (footnotes.length && fnListHost) {
+    const heading = document.createElement("h3");
+    heading.id = "footnotes";
+    heading.textContent = "Footnotes";
+    const ol = document.createElement("ol");
+    ol.className = "d-footnotes";
+
+    footnotes.forEach((fn, idx) => {
+      const num = idx + 1;
+      const bodyHtml = fn.innerHTML.trim();
+      fn.id = `d-footnote-${num}`;
+      fn.innerHTML = "";
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "d-fn-trigger";
+      btn.id = `fn-${num}`;
+      btn.setAttribute("aria-label", `Footnote ${num}`);
+      btn.innerHTML = `<sup>${num}</sup>`;
+      fn.appendChild(btn);
+
+      bindPopover(btn, () => bodyHtml);
+
+      const li = document.createElement("li");
+      li.id = `d-footnote-${num}-listing`;
+      li.innerHTML = `${bodyHtml} <a class="footnote-backlink" href="#fn-${num}" aria-label="Back to footnote ${num}">[&#8617;]</a>`;
+      ol.appendChild(li);
+    });
+
+    fnListHost.innerHTML = "";
+    fnListHost.append(heading, ol);
+    fnListHost.hidden = false;
+  } else if (fnListHost) {
+    fnListHost.hidden = true;
+  }
+
+  /* ------------------------------------------------------------------------
+     3. Numerical Citations (<d-cite> + #d-bibliography -> <d-citation-list>)
+     ------------------------------------------------------------------------ */
+  let bibData = {};
+  const bibScript = document.getElementById("d-bibliography");
+  if (bibScript) {
+    try {
+      bibData = JSON.parse(bibScript.textContent);
+    } catch {
+      bibData = {};
+    }
+  }
+
+  const citeOrder = [];
+  const citeIndex = new Map();
+  const citeNodes = [...document.querySelectorAll("d-cite")];
+
+  const linkTag = (entry) => {
+    if (!entry.url) return "";
+    const label = entry.linkLabel || (/\.pdf($|\?)/i.test(entry.url) ? "PDF" : "link");
+    return ` &ensp;<a href="${escapeHtml(entry.url)}" target="_blank" rel="noopener">[${escapeHtml(label)}]</a>`;
+  };
+
+  const formatHoverCite = (entry) => {
+    const title = `<strong>${escapeHtml(entry.title || "Untitled")}</strong>${linkTag(entry)}`;
+    const authors = entry.authors ? `${escapeHtml(entry.authors)}.` : "";
+    const venueParts = [entry.venue, entry.year].filter(Boolean).map(escapeHtml).join(", ");
+    const doi = entry.doi
+      ? `<br><a href="https://doi.org/${encodeURIComponent(entry.doi)}" target="_blank" rel="noopener">DOI: ${escapeHtml(entry.doi)}</a>`
+      : "";
+    return `${title}${authors ? `<br>${authors}` : ""}${venueParts ? `<br>${venueParts}.` : ""}${doi}`;
+  };
+
+  const formatBibCite = (entry) => {
+    const title = `<span class="title">${escapeHtml(entry.title || "Untitled")}</span>${linkTag(entry)}`;
+    const authors = escapeHtml(entry.authorsFull || entry.authors || "");
+    const year = entry.year ? `, ${escapeHtml(entry.year)}.` : ".";
+    const venue = entry.venue ? ` ${escapeHtml(entry.venue)}.` : "";
+    const doi = entry.doi
+      ? ` <a href="https://doi.org/${encodeURIComponent(entry.doi)}" target="_blank" rel="noopener">DOI: ${escapeHtml(entry.doi)}</a>`
+      : "";
+    return `${title}<br>${authors}${year}${venue}${doi}`;
+  };
+
+  citeNodes.forEach((node) => {
+    const keys = (node.getAttribute("key") || "")
+      .split(",")
+      .map((k) => k.trim())
+      .filter(Boolean);
+    const nums = keys.map((key) => {
+      if (!bibData[key]) return "?";
+      if (!citeIndex.has(key)) {
+        citeOrder.push(key);
+        citeIndex.set(key, citeOrder.length);
+      }
+      return String(citeIndex.get(key));
+    });
+
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "d-cite-trigger";
+    btn.textContent = `[${nums.join(", ")}]`;
+    btn.setAttribute("aria-label", `Citation ${nums.join(", ")}`);
+    node.textContent = "";
+    node.appendChild(btn);
+
+    bindPopover(btn, () => {
+      const items = keys.map((key) => {
+        const entry = bibData[key];
+        return `<li>${entry ? formatHoverCite(entry) : `Unknown reference: <code>${escapeHtml(key)}</code>`}</li>`;
+      });
+      return `<ul>${items.join("")}</ul>`;
+    });
+  });
+
+  const citeListHost = document.querySelector("d-citation-list");
+  if (citeOrder.length && citeListHost) {
+    const heading = document.createElement("h3");
+    heading.id = "references";
+    heading.textContent = "References";
+    const ol = document.createElement("ol");
+    ol.id = "references-list";
+    ol.className = "references";
+
+    citeOrder.forEach((key) => {
+      const li = document.createElement("li");
+      li.id = `ref-${key}`;
+      li.innerHTML = formatBibCite(bibData[key]);
+      ol.appendChild(li);
+    });
+
+    citeListHost.innerHTML = "";
+    citeListHost.append(heading, ol);
+    citeListHost.hidden = false;
+  } else if (citeListHost) {
+    citeListHost.hidden = true;
+  }
+
+  /* ------------------------------------------------------------------------
+     4. Auto-populate <d-contents> TOC if empty + quiet scroll-spy
+     ------------------------------------------------------------------------ */
+  const tocNav = document.querySelector("d-contents nav");
+  if (tocNav && !tocNav.querySelector("a")) {
+    const headings = [...document.querySelectorAll("d-article h2:not([data-no-toc]), d-article h3:not([data-no-toc])")]
+      .filter((h) => !h.closest("d-contents"));
+    let currentSublist = null;
+    headings.forEach((h, i) => {
+      if (!h.id) {
+        h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `sec-${i + 1}`;
+      }
+      if (h.tagName === "H2") {
+        const div = document.createElement("div");
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        div.appendChild(a);
+        tocNav.appendChild(div);
+        currentSublist = null;
+      } else if (h.tagName === "H3") {
+        if (!currentSublist) {
+          currentSublist = document.createElement("ul");
+          tocNav.appendChild(currentSublist);
+        }
+        const li = document.createElement("li");
+        const a = document.createElement("a");
+        a.href = `#${h.id}`;
+        a.textContent = h.textContent;
+        li.appendChild(a);
+        currentSublist.appendChild(li);
+      }
+    });
+
+    if ("IntersectionObserver" in window && headings.length) {
+      const linkMap = new Map(
+        [...tocNav.querySelectorAll("a")].map((a) => [a.getAttribute("href").slice(1), a])
+      );
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              linkMap.forEach((a) => a.classList.remove("is-active"));
+              const active = linkMap.get(entry.target.id);
+              if (active) active.classList.add("is-active");
+            }
+          });
+        },
+        { rootMargin: "0px 0px -75% 0px", threshold: 0 }
+      );
+      headings.forEach((h) => observer.observe(h));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     5. <d-figure> Visibility Lifecycle (figure:ready / onscreen / offscreen)
+     ------------------------------------------------------------------------ */
+  const figures = [...document.querySelectorAll("d-figure")];
+  if ("IntersectionObserver" in window && figures.length) {
+    const readyFired = new WeakSet();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const el = entry.target;
+          if (entry.isIntersecting) {
+            if (!readyFired.has(el)) {
+              readyFired.add(el);
+              el.dispatchEvent(new CustomEvent("figure:ready", { bubbles: false }));
+            }
+            el.dispatchEvent(new CustomEvent("figure:onscreen", { bubbles: false }));
+          } else if (readyFired.has(el)) {
+            el.dispatchEvent(new CustomEvent("figure:offscreen", { bubbles: false }));
+          }
+        });
+      },
+      { rootMargin: "200px 0px", threshold: 0 }
+    );
+    figures.forEach((el) => observer.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
