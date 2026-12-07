@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import importlib.util
+import html
+import json
 import os
 import re
 import subprocess
@@ -41,13 +43,17 @@ class DistillStaticTests(unittest.TestCase):
                 # All four Distill v2 responsive grid breakpoints
                 for bp in ("min-width: 768px", "min-width: 1000px", "min-width: 1180px"):
                     self.assertIn(bp, text)
-                # Upstream template.v2.js bug fixes
+                # Upstream template.v2.js bug fixes & cold-test hardening
                 css = re.search(r"<style>(.*?)</style>", text, re.S).group(1)
                 self.assertIn("padding-inline: 16px", css)
                 self.assertNotRegex(css, r",\s*\{")
                 self.assertRegex(css, r"@media print\s*\{[^}]*distill-header")
                 self.assertRegex(css, r"@media print\s*\{[^}]*distill-footer")
                 self.assertIn("font-style: normal", css)
+                self.assertIn("min-height: 60px", css)
+                self.assertIn("min-height: 70px", css)
+                self.assertIn("pinnedByClick", text)
+                self.assertIn("appendSafeTocNodes", text)
                 # Offline self-containedness (no external scripts/stylesheets/imports)
                 self.assertNotRegex(text, r'<script[^>]+src=["\']https?://')
                 self.assertNotRegex(text, r'<link[^>]+href=["\']https?://')
@@ -122,6 +128,39 @@ class DistillBrowserTests(unittest.TestCase):
         if not checker.browser():
             raise unittest.SkipTest(checker.MISSING_BROWSER)
 
+    def _run_browser_probe(self, html_text: str, probe_js: str, *, width: int = 1440) -> dict:
+        executable = checker.browser()
+        assert executable is not None
+        error_hook = '<script>window.__dErrors=[];addEventListener("error",e=>window.__dErrors.push(e.message));</script>'
+        probed = html_text.replace("<head>", "<head>" + error_hook, 1)
+        tail = (
+            '<pre id="__test_probe" style="display:none"></pre>'
+            '<script>addEventListener("load",async()=>{'
+            'const res=await (async()=>{' + probe_js + '})();'
+            'document.getElementById("__test_probe").textContent="@@"+JSON.stringify({errors:window.__dErrors,res})+"@@";'
+            '});</script>'
+        )
+        probed = probed.replace("</body>", tail + "</body>")
+        with tempfile.TemporaryDirectory(prefix="distill-test-") as tmp:
+            probe_file = Path(tmp) / "probe.html"
+            probe_file.write_text(probed, encoding="utf-8")
+            cmd = [
+                executable,
+                "--headless=new",
+                "--disable-gpu",
+                "--hide-scrollbars",
+                "--no-first-run",
+                "--user-data-dir=" + str(Path(tmp) / "profile"),
+                f"--window-size={width},900",
+                "--virtual-time-budget=3000",
+                "--dump-dom",
+                "file://" + str(probe_file),
+            ]
+            dom = subprocess.run(cmd, capture_output=True, text=True, timeout=90, check=True).stdout
+            match = re.search(r"@@(.*?)@@", dom, re.S)
+            self.assertIsNotNone(match, f"probe marker missing from DOM output:\n{dom[:500]}")
+            return json.loads(html.unescape(match.group(1)))
+
     def test_template_and_example_render_cleanly_across_breakpoints(self) -> None:
         for path in (TEMPLATE, EXAMPLE):
             for width, expected_prose in ((1440, 704), (1100, 512), (900, 472), (390, 358)):
@@ -130,6 +169,188 @@ class DistillBrowserTests(unittest.TestCase):
                     self.assertEqual(result["findings"], [], result)
                     self.assertEqual(result["proseWidth"], expected_prose)
                     self.assertTrue(result["popoverChecked"])
+
+    def test_popover_real_click_pinning_on_template_and_example(self) -> None:
+        probe_js = r"""
+        const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+        const box = document.getElementById("d-hover-box");
+        const results = {};
+        for (const [label, sel] of [["footnote", ".d-fn-trigger"], ["cite", ".d-cite-trigger"]]) {
+          const trigger = document.querySelector(sel);
+          // Real mouse click fires mouseenter + focus immediately before click
+          trigger.dispatchEvent(new MouseEvent("mouseenter", { bubbles: false }));
+          trigger.focus();
+          const openAfterHoverFocus = !box.hidden;
+          trigger.click();
+          const openAfterFirstClick = !box.hidden;
+          const expandedAfterFirstClick = trigger.getAttribute("aria-expanded");
+
+          // Leaving and blurring a click-pinned popover must keep it open
+          trigger.dispatchEvent(new MouseEvent("mouseleave", { bubbles: false }));
+          trigger.blur();
+          await wait(500);
+          const stillOpenAfterLeaveBlur = !box.hidden;
+
+          // Re-entering and clicking the same pinned trigger closes it
+          trigger.dispatchEvent(new MouseEvent("mouseenter", { bubbles: false }));
+          trigger.click();
+          const closedAfterSecondClick = box.hidden;
+          const expandedAfterSecondClick = trigger.getAttribute("aria-expanded");
+
+          // Unpinned hover still auto-hides after mouseleave grace timer
+          trigger.dispatchEvent(new MouseEvent("mouseenter", { bubbles: false }));
+          const openOnHoverOnly = !box.hidden;
+          trigger.dispatchEvent(new MouseEvent("mouseleave", { bubbles: false }));
+          await wait(450);
+          const closedAfterUnpinnedLeave = box.hidden;
+
+          // Escape and outside click dismiss and unpin
+          trigger.click();
+          const openBeforeEscape = !box.hidden;
+          document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+          const closedAfterEscape = box.hidden;
+
+          trigger.click();
+          const openBeforeOutside = !box.hidden;
+          document.querySelector("d-title").click();
+          const closedAfterOutside = box.hidden;
+
+          results[label] = {
+            openAfterHoverFocus,
+            openAfterFirstClick,
+            expandedAfterFirstClick,
+            stillOpenAfterLeaveBlur,
+            closedAfterSecondClick,
+            expandedAfterSecondClick,
+            openOnHoverOnly,
+            closedAfterUnpinnedLeave,
+            openBeforeEscape,
+            closedAfterEscape,
+            openBeforeOutside,
+            closedAfterOutside,
+          };
+        }
+        return results;
+        """
+        for path in (TEMPLATE, EXAMPLE):
+            with self.subTest(file=path.name):
+                data = self._run_browser_probe(path.read_text(encoding="utf-8"), probe_js)
+                self.assertEqual(data["errors"], [])
+                for label in ("footnote", "cite"):
+                    state = data["res"][label]
+                    self.assertTrue(state["openAfterHoverFocus"], (label, state))
+                    self.assertTrue(state["openAfterFirstClick"], (label, state))
+                    self.assertEqual(state["expandedAfterFirstClick"], "true", (label, state))
+                    self.assertTrue(state["stillOpenAfterLeaveBlur"], (label, state))
+                    self.assertTrue(state["closedAfterSecondClick"], (label, state))
+                    self.assertEqual(state["expandedAfterSecondClick"], "false", (label, state))
+                    self.assertTrue(state["openOnHoverOnly"], (label, state))
+                    self.assertTrue(state["closedAfterUnpinnedLeave"], (label, state))
+                    self.assertTrue(state["openBeforeEscape"], (label, state))
+                    self.assertTrue(state["closedAfterEscape"], (label, state))
+                    self.assertTrue(state["openBeforeOutside"], (label, state))
+                    self.assertTrue(state["closedAfterOutside"], (label, state))
+
+    def test_checker_detects_mobile_header_vertical_clipping_and_allows_wrapped_min_height(self) -> None:
+        many_nav_links = (
+            '<nav aria-label="Primary">'
+            '<a href="#section-1">Overview</a>'
+            '<a href="#section-2">Scaled Attention</a>'
+            '<a href="#section-2">Multi-Head</a>'
+            '<a href="#section-2">Positional</a>'
+            '<a href="#limits">Benchmarks</a>'
+            '<a href="#references">References</a>'
+            "</nav>"
+        )
+        base_html = re.sub(
+            r'<nav aria-label="Primary">.*?</nav>',
+            many_nav_links,
+            TEMPLATE.read_text(encoding="utf-8"),
+            count=1,
+            flags=re.S,
+        )
+        clipped_visible_html = base_html.replace(
+            "min-height: 60px;\n  padding-block: 10px;",
+            "height: 60px;",
+            1,
+        )
+        clipped_hidden_html = base_html.replace(
+            "min-height: 60px;\n  padding-block: 10px;",
+            "height: 60px;\n  overflow: hidden;",
+            1,
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            ok_path = Path(tmp) / "wrapped-ok.html"
+            ok_path.write_text(base_html, encoding="utf-8")
+            ok_res = checker.inspect_browser(ok_path, width=390)
+            self.assertEqual(ok_res["findings"], [], ok_res)
+
+            for variant, html_doc in (
+                ("fixed-height-visible", clipped_visible_html),
+                ("fixed-height-hidden", clipped_hidden_html),
+            ):
+                with self.subTest(variant=variant):
+                    clipped_path = Path(tmp) / f"{variant}.html"
+                    clipped_path.write_text(html_doc, encoding="utf-8")
+                    clipped_res = checker.inspect_browser(clipped_path, width=390)
+                    self.assertTrue(
+                        any(
+                            "overflows vertically" in f or "overflows <header> bounds" in f
+                            for f in clipped_res["findings"]
+                        ),
+                        clipped_res,
+                    )
+
+    def test_toc_preserves_inline_math_tags_and_strips_unsafe_markup(self) -> None:
+        extra_headings = """
+        <h2 id="scaled-dk">Why Divide by &radic;d<sub class="evil" id="dup-sub" onclick="window.__tocXss=1">k</sub> and O(n<sup style="color:red">2</sup>)?</h2>
+        <h3 id="inline-safe">Using <span class="equation-mimic"><code>&beta;<sub data-x="1">1</sub></code></span>, <em style="color:red">fast</em> <i title="hint">paths</i> <a href="javascript:alert(1)">unwrapped</a><style>.leak{display:none}</style><svg><title>SVG_TITLE_LEAK</title><style>.svg_style_leak{fill:red}</style><text>SVG_TEXT_LEAK</text></svg><d-footnote>Heading note</d-footnote></h3>
+        <h3>Auto Slug d<sub>k</sub><svg><title>SVG_SLUG_LEAK</title></svg><d-footnote>Slug note</d-footnote></h3>
+        </d-article>
+        """
+        probe_js = r"""
+        const a1 = document.querySelector('d-contents nav a[href="#scaled-dk"]');
+        const a2 = document.querySelector('d-contents nav a[href="#inline-safe"]');
+        const autoH3 = [...document.querySelectorAll("d-article h3")].at(-1);
+        const a3 = autoH3 ? document.querySelector(`d-contents nav a[href="#${autoH3.id}"]`) : null;
+        return {
+          h2Html: a1 ? a1.innerHTML : null,
+          h3Html: a2 ? a2.innerHTML : null,
+          h2SubAttrs: a1 && a1.querySelector("sub") ? a1.querySelector("sub").attributes.length : -1,
+          h2SupAttrs: a1 && a1.querySelector("sup") ? a1.querySelector("sup").attributes.length : -1,
+          h3HasSpan: Boolean(a2 && a2.querySelector("span")),
+          h3HasNestedA: Boolean(a2 && a2.querySelector("a")),
+          h3HasStyle: Boolean(a2 && a2.querySelector("style")),
+          h3HasSvg: Boolean(a2 && a2.querySelector("svg")),
+          h3HasButton: Boolean(a2 && a2.querySelector("button")),
+          h3AllChildAttrCount: a2 ? [...a2.querySelectorAll("*")].reduce((n, el) => n + el.attributes.length, 0) : -1,
+          autoSlugId: autoH3 ? autoH3.id : null,
+          autoSlugHtml: a3 ? a3.innerHTML : null,
+        };
+        """
+        for path in (TEMPLATE, EXAMPLE):
+            with self.subTest(file=path.name):
+                injected = path.read_text(encoding="utf-8").replace("</d-article>", extra_headings, 1)
+                data = self._run_browser_probe(injected, probe_js)
+                self.assertEqual(data["errors"], [])
+                res = data["res"]
+                self.assertEqual(res["h2Html"], "Why Divide by √d<sub>k</sub> and O(n<sup>2</sup>)?")
+                self.assertEqual(res["h2SubAttrs"], 0)
+                self.assertEqual(res["h2SupAttrs"], 0)
+                self.assertIn("<code>β<sub>1</sub></code>", res["h3Html"])
+                self.assertIn("<em>fast</em>", res["h3Html"])
+                self.assertIn("<i>paths</i>", res["h3Html"])
+                self.assertIn("unwrapped", res["h3Html"])
+                for leaked in (".leak", "SVG_TITLE_LEAK", "svg_style_leak", "SVG_TEXT_LEAK", "Heading note"):
+                    self.assertNotIn(leaked, res["h3Html"])
+                self.assertFalse(res["h3HasSpan"])
+                self.assertFalse(res["h3HasNestedA"])
+                self.assertFalse(res["h3HasStyle"])
+                self.assertFalse(res["h3HasSvg"])
+                self.assertFalse(res["h3HasButton"])
+                self.assertEqual(res["h3AllChildAttrCount"], 0)
+                self.assertEqual(res["autoSlugId"], "auto-slug-dk")
+                self.assertEqual(res["autoSlugHtml"], "Auto Slug d<sub>k</sub>")
 
     def test_checker_detects_overflow_inside_contained_d_article(self) -> None:
         html_with_overflow = TEMPLATE.read_text(encoding="utf-8").replace(

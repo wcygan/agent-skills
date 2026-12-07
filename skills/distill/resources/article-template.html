@@ -286,7 +286,8 @@ d-figure.subgrid {
 .d-header,
 distill-header {
   position: relative;
-  height: 60px;
+  min-height: 60px;
+  padding-block: 10px;
   background-color: var(--d-header-bg);
   color: rgba(255, 255, 255, 0.8);
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
@@ -297,7 +298,7 @@ distill-header {
 @media (min-width: 1080px) {
   .d-header,
   distill-header {
-    height: 70px;
+    min-height: 70px;
   }
 }
 
@@ -305,9 +306,10 @@ distill-header {
 distill-header .content {
   grid-column: page;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px 16px;
   min-width: 0;
 }
 
@@ -721,6 +723,12 @@ d-contents nav a:hover,
 d-contents nav a.is-active {
   color: var(--d-ink-strong);
   text-decoration: underline;
+}
+
+d-contents nav sub,
+d-contents nav sup {
+  font-size: 0.75em;
+  line-height: 0;
 }
 
 @media (min-width: 1000px) {
@@ -1549,6 +1557,7 @@ d-appendix pre.citation {
   document.body.appendChild(hoverBox);
 
   let activeTrigger = null;
+  let pinnedByClick = false;
   let hideTimer = null;
 
   const cancelHide = () => {
@@ -1561,6 +1570,7 @@ d-appendix pre.citation {
   const hidePopover = () => {
     cancelHide();
     hoverBox.hidden = true;
+    pinnedByClick = false;
     if (activeTrigger) {
       activeTrigger.setAttribute("aria-expanded", "false");
       activeTrigger = null;
@@ -1568,16 +1578,19 @@ d-appendix pre.citation {
   };
 
   const scheduleHide = (delay) => {
+    if (pinnedByClick) return;
     cancelHide();
     hideTimer = setTimeout(hidePopover, delay);
   };
 
-  const showPopover = (trigger, html) => {
+  const showPopover = (trigger, html, { pin = false } = {}) => {
     cancelHide();
     if (activeTrigger && activeTrigger !== trigger) {
       activeTrigger.setAttribute("aria-expanded", "false");
+      pinnedByClick = false;
     }
     activeTrigger = trigger;
+    if (pin) pinnedByClick = true;
     trigger.setAttribute("aria-expanded", "true");
     hoverBox.innerHTML = html;
     hoverBox.hidden = false;
@@ -1605,7 +1618,9 @@ d-appendix pre.citation {
   };
 
   hoverBox.addEventListener("mouseenter", cancelHide);
-  hoverBox.addEventListener("mouseleave", () => scheduleHide(500));
+  hoverBox.addEventListener("mouseleave", () => {
+    if (!pinnedByClick) scheduleHide(500);
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !hoverBox.hidden) hidePopover();
   });
@@ -1617,17 +1632,25 @@ d-appendix pre.citation {
 
   const bindPopover = (trigger, getHtml) => {
     trigger.setAttribute("aria-expanded", "false");
-    trigger.addEventListener("mouseenter", () => showPopover(trigger, getHtml()));
-    trigger.addEventListener("mouseleave", () => scheduleHide(300));
-    trigger.addEventListener("focus", () => showPopover(trigger, getHtml()));
-    trigger.addEventListener("blur", () => scheduleHide(300));
+    trigger.addEventListener("mouseenter", () => {
+      if (!pinnedByClick) showPopover(trigger, getHtml());
+    });
+    trigger.addEventListener("mouseleave", () => {
+      if (!pinnedByClick) scheduleHide(300);
+    });
+    trigger.addEventListener("focus", () => {
+      if (!pinnedByClick) showPopover(trigger, getHtml());
+    });
+    trigger.addEventListener("blur", () => {
+      if (!pinnedByClick) scheduleHide(300);
+    });
     trigger.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      if (!hoverBox.hidden && activeTrigger === trigger) {
+      if (!hoverBox.hidden && activeTrigger === trigger && pinnedByClick) {
         hidePopover();
       } else {
-        showPopover(trigger, getHtml());
+        showPopover(trigger, getHtml(), { pin: true });
       }
     });
   };
@@ -1776,18 +1799,41 @@ d-appendix pre.citation {
      ------------------------------------------------------------------------ */
   const tocNav = document.querySelector("d-contents nav");
   if (tocNav && !tocNav.querySelector("a")) {
+    const TOC_ALLOWED_TAGS = new Set(["SUB", "SUP", "CODE", "EM", "I"]);
+    const TOC_SKIP_TAGS = new Set([
+      "SCRIPT", "STYLE", "NOSCRIPT", "IFRAME", "OBJECT", "EMBED", "SVG", "TEMPLATE",
+      "BUTTON", "D-FOOTNOTE", "D-CITE",
+    ]);
+    const appendSafeTocNodes = (src, dst) => {
+      for (const node of src.childNodes) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          dst.appendChild(document.createTextNode(node.nodeValue));
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          const tag = node.tagName.toUpperCase();
+          if (TOC_SKIP_TAGS.has(tag)) continue;
+          if (TOC_ALLOWED_TAGS.has(tag)) {
+            const clone = document.createElement(tag.toLowerCase());
+            appendSafeTocNodes(node, clone);
+            dst.appendChild(clone);
+          } else {
+            appendSafeTocNodes(node, dst);
+          }
+        }
+      }
+    };
+
     const headings = [...document.querySelectorAll("d-article h2:not([data-no-toc]), d-article h3:not([data-no-toc])")]
       .filter((h) => !h.closest("d-contents"));
     let currentSublist = null;
     headings.forEach((h, i) => {
+      const a = document.createElement("a");
+      appendSafeTocNodes(h, a);
       if (!h.id) {
-        h.id = h.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `sec-${i + 1}`;
+        h.id = a.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `sec-${i + 1}`;
       }
+      a.href = `#${h.id}`;
       if (h.tagName === "H2") {
         const div = document.createElement("div");
-        const a = document.createElement("a");
-        a.href = `#${h.id}`;
-        a.textContent = h.textContent;
         div.appendChild(a);
         tocNav.appendChild(div);
         currentSublist = null;
@@ -1797,9 +1843,6 @@ d-appendix pre.citation {
           tocNav.appendChild(currentSublist);
         }
         const li = document.createElement("li");
-        const a = document.createElement("a");
-        a.href = `#${h.id}`;
-        a.textContent = h.textContent;
         li.appendChild(a);
         currentSublist.appendChild(li);
       }

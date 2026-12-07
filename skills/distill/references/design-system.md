@@ -53,6 +53,13 @@ vertically down the whole page.
   `.base-grid` (or `.subgrid`) and `.shaded-figure` so its tinted surface spans
   `screen` while its internal figures and captions still snap to `text`,
   `middle`, or `page`.
+- **Size SVG `viewBox` and labels for the `1000–1179px` squeeze:** At `1100px`,
+  `.l-body` narrows to `512px`, `.l-body-outset` to `644px`, and `.l-page` to
+  `776px`, while desktop legibility (`>= 11px`) still applies. Check
+  `rendered_px = font_px * container_px / viewBox_width >= 11px` at `1100px`
+  (for example, `font-size: 13` in a `760px` `viewBox` inside `.l-body-outset`
+  renders at `13 * 644 / 760 ≈ 11.0px`). Prefer responsive CSS-grid multi-panel
+  cards (each with a compact `viewBox`) over a single ultra-wide SVG.
 
 ## Typography
 
@@ -91,7 +98,7 @@ calibrated alpha levels on pure `#ffffff` paper.
 | Role | Exact value | Usage |
 | :--- | :--- | :--- |
 | Page canvas | `#ffffff` | Article background (`color-scheme: light`) |
-| Header bar | `hsl(200, 60%, 15%)` (`#0f2e3d`) | Top publication bar (`60px` → `70px` at `>=1080px`) |
+| Header bar | `hsl(200, 60%, 15%)` (`#0f2e3d`) | Top publication bar (`min-height: 60px` → `70px` at `>=1080px`) |
 | Footer bar | `hsl(180, 5%, 15%)` (`#242828`) | Bottom footer (`text`-aligned content) |
 | Strong ink | `rgba(0, 0, 0, 1.0)` | `d-title h1`, `figcaption strong`, active math terms |
 | Body ink | `rgba(0, 0, 0, 0.8)` | Prose, headings, byline links, math, TOC links |

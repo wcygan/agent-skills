@@ -109,7 +109,10 @@ interactivity is a tool for lowering cognitive load—not decoration:
   self-explanatory state. A reader who never clicks still sees the main lesson.
 - **1–3 high-leverage knobs + curated presets:** Reveal interesting regimes in
   one click instead of expecting readers to hunt through parameter space.
-- **Zero "Apply" latency:** Update continuously during drags and hovers.
+- **Zero "Apply" latency with persistent DOM:** Update classes, attributes, and
+  text on already-mounted SVG and button nodes during drags, hovers, and focus
+  rather than rebuilding `innerHTML`, which detaches hovered elements and drops
+  keyboard focus.
 - **Whisper-quiet affordances:** Signal interactivity with subtle cursor cues,
   dashed handles, or a terse caption sentence—never garish "INTERACTIVE DEMO!"
   banners.

@@ -37,12 +37,15 @@ vanilla `<script>` reproduce Distill v2’s structure and hover interactions cle
 ## Structural components
 
 ### Header and footer
-- **Header (`.d-header` / `distill-header`):** `hsl(200, 60%, 15%)`, `60px`
-  height (`70px` at `>=1080px`), inner `.content` aligned to `grid-column: page`.
-  Place your own site, project, or author mark on the left (`17px`, weight `200`,
-  `rgba(255,255,255,0.8)`) and up to 3–4 short uppercase links on the right
-  (`12px`, weight `300`, `24px` spacing). Do not reuse Distill’s journal masthead
-  or claim publication in *Distill*.
+- **Header (`.d-header` / `distill-header`):** `hsl(200, 60%, 15%)`,
+  `min-height: 60px` (`70px` at `>=1080px`) with balanced vertical padding
+  (`padding-block: 10px`) rather than fixed `height` so wrapped nav links on
+  narrow mobile widths expand cleanly instead of clipping. Align `.content` to
+  `grid-column: page` with `flex-wrap: wrap`, placing your own site, project, or
+  author mark on the left (`17px`, weight `200`, `rgba(255,255,255,0.8)`) and up
+  to 3–4 short uppercase links on the right (`12px`, weight `300`, `24px`
+  spacing). Do not reuse Distill’s journal masthead or claim publication in
+  *Distill*.
 - **Footer (`.d-footer` / `distill-footer`):** Charcoal `hsl(180, 5%, 15%)`,
   content left-aligned to `grid-column: text` so it lines up with the article body.
 
@@ -69,7 +72,10 @@ vanilla `<script>` reproduce Distill v2’s structure and hover interactions cle
   creating a large blank gap after the first paragraph.
 - In the bundled template, an empty `<nav>` inside `<d-contents>` is populated
   automatically from `d-article h2, h3` (skipping `[data-no-toc]`) with a subtle
-  scroll-spy highlight.
+  scroll-spy highlight. Instead of flattening headings via `textContent`, the
+  TOC builder safely clones inline `<sub>`, `<sup>`, `<code>`, `<em>`, and `<i>`
+  nodes (stripping attributes and skipping unsafe tags) so math notation such as
+  `√d<sub>k</sub>` stays formatted.
 
 ### Margin notes (`<aside>`) and figures (`<figure>`, `<d-figure>`)
 - Put `<aside>` directly after the `<p>` it annotates so it aligns horizontally
@@ -93,10 +99,14 @@ vanilla `<script>` reproduce Distill v2’s structure and hover interactions cle
   ```
 - The inline script auto-numbers triggers sequentially (`1`, `2`, ...), renders
   superscript triggers in `hsla(206, 90%, 20%, 0.7)`, opens a shared `704px`
-  translucent hover card (`300ms` trigger-leave / `500ms` card-leave grace
-  timers, plus click/tap toggle, keyboard focus, and `Escape` dismiss), and
-  clones every footnote into `<d-footnote-list>` in `<d-appendix>` with a `[↩]`
-  backlink. If an article has no footnotes, `<d-footnote-list>` stays hidden.
+  translucent hover card, and clones every footnote into `<d-footnote-list>` in
+  `<d-appendix>` with a `[↩]` backlink. Because real mouse clicks fire
+  `mouseenter` and `focus` immediately before `click`, `bindPopover` tracks a
+  `pinnedByClick` flag: hover/focus opens the card unpinned (`300ms`
+  trigger-leave / `500ms` card-leave grace timers), the first click pins it open
+  (suppressing `mouseleave`/`blur` auto-hide), and a second click on the same
+  trigger, an outside click, or `Escape` dismisses and unpins it. If an article
+  has no footnotes, `<d-footnote-list>` stays hidden.
 
 ### Numerical citations (`<d-cite>` + `<d-citation-list>`)
 - Store bibliographic entries in a single inline JSON block (`<script
@@ -138,6 +148,12 @@ vanilla `<script>` reproduce Distill v2’s structure and hover interactions cle
 - Keep preset chips and toggle buttons small, flat, and muted (`1px solid
   rgba(0,0,0,0.15)`, neutral background, subtle active outline) so they sit
   quietly beside the figure rather than dominating it.
+- **Persistent DOM during hover and focus:** Mount interactive SVG elements
+  (bars, matrix cells, clickable tokens) and control buttons once on load—or
+  only when structural state such as a preset changes—and mutate classes,
+  attributes, or readout text in place on hover, focus, or selection. Wiping
+  `innerHTML` on hover/click detaches elements under the pointer and drops
+  keyboard focus back to `<body>`.
 
 ## Appendix and print rules
 - Inside `<d-appendix>`, keep `<h3>` headings concise (`Acknowledgments`,

@@ -17,9 +17,10 @@ wrappers, or an unwrapped <p> after <d-contents>), and offline self-containednes
 
 Browser checks render the file in Playwright's chrome-headless-shell at each
 viewport width (default: 1440,390) and verify zero runtime JS errors, zero
-sideways scroll, desktop prose measure (~704px), appendix heading width,
-hydrated footnotes/citations, viewport-clamped hover popovers with normal font
-style, and SVG clipping or label overlap.
+sideways scroll, zero header vertical clipping/overflow, desktop prose measure
+(~704px), appendix heading width, hydrated footnotes/citations, click-pinned
+viewport-clamped hover popovers with normal font style, and SVG clipping or
+label overlap.
 
 Exit status: 0 clean, 1 findings, 2 missing file or browser. On macOS, only
 Playwright's chrome-headless-shell is used. Set CHROME to select its executable.
@@ -70,10 +71,29 @@ for (const err of (window.__dErrors || [])) out.push(`runtime error: ${err}`);
 if (page.scrollWidth > page.clientWidth + 1) {
   out.push(`page scrolls sideways at ${vw}px (${page.scrollWidth - page.clientWidth}px too wide)`);
 }
-for (const sel of ["d-title", "d-byline", "d-article", "d-appendix", ".d-header", "distill-header", ".d-footer", "distill-footer"]) {
-  for (const band of document.querySelectorAll(sel)) {
-    if (band.scrollWidth > band.clientWidth + 1) {
-      out.push(`<${band.tagName.toLowerCase()}> overflows horizontally at ${vw}px (${band.scrollWidth - band.clientWidth}px too wide)`);
+for (const band of new Set(document.querySelectorAll("d-title, d-byline, d-article, d-appendix, header, .d-header, distill-header, .d-footer, distill-footer"))) {
+  if (band.scrollWidth > band.clientWidth + 1) {
+    out.push(`<${band.tagName.toLowerCase()}> overflows horizontally at ${vw}px (${band.scrollWidth - band.clientWidth}px too wide)`);
+  }
+}
+for (const hdr of new Set(document.querySelectorAll("header, .d-header, distill-header"))) {
+  const hr = hdr.getBoundingClientRect();
+  if (hr.width < 2 || hr.height < 2) continue;
+  if (hdr.scrollHeight > hdr.clientHeight + 1) {
+    out.push(`<${hdr.tagName.toLowerCase()}> overflows vertically at ${vw}px (${hdr.scrollHeight - hdr.clientHeight}px too tall)`);
+  }
+  for (const wrap of hdr.querySelectorAll(":scope > *")) {
+    if (wrap.scrollHeight > wrap.clientHeight + 1) {
+      out.push(`<${hdr.tagName.toLowerCase()}> clips inner content vertically at ${vw}px (${wrap.scrollHeight - wrap.clientHeight}px too tall)`);
+      break;
+    }
+  }
+  for (const link of hdr.querySelectorAll("a")) {
+    const lr = link.getBoundingClientRect();
+    if (lr.width < 1 || lr.height < 1) continue;
+    if (lr.bottom > hr.bottom + 1 || lr.top < hr.top - 1 || lr.right > hr.right + 1 || lr.left < hr.left - 1) {
+      out.push(`header link ${q(link.textContent.trim())} overflows <${hdr.tagName.toLowerCase()}> bounds at ${vw}px`);
+      break;
     }
   }
 }
@@ -122,6 +142,8 @@ const trigger = document.querySelector(".d-cite-trigger, .d-fn-trigger");
 const hoverBox = document.getElementById("d-hover-box");
 let popoverChecked = false;
 if (trigger && hoverBox) {
+  trigger.dispatchEvent(new MouseEvent("mouseenter", { bubbles: false }));
+  trigger.focus();
   trigger.click();
   if (hoverBox.hidden) {
     out.push("clicking a footnote or citation trigger did not open #d-hover-box");
@@ -135,8 +157,13 @@ if (trigger && hoverBox) {
     if (hcs.fontStyle !== "normal") {
       out.push(`hover popover inherited font-style:${hcs.fontStyle} instead of normal`);
     }
-    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    trigger.click();
+    if (!hoverBox.hidden) {
+      out.push("clicking a pinned footnote or citation trigger a second time did not close #d-hover-box");
+      document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    }
   }
+  trigger.blur();
 }
 const clips = el => {
   const found = [];
