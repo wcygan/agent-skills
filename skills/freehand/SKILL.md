@@ -26,16 +26,29 @@ say so. That fact changes the answer.
 
 ## Authoring a reusable skill
 
-Describe when someone would reach for the skill. Keep the judgment, personal
-taste, and local knowledge that carry across those requests. The retry scenario
+Keep one skill to one job. If a file covers unrelated workflows, split it so
+each stays short and triggers cleanly.
+
+Treat `description` as routing metadata loaded on every turn. State what the
+skill does and when to reach for it in a few concrete words. When another skill
+shares its vocabulary, add a brief exclusion pointing to the right alternative.
+
+Keep the judgment, personal taste, and local knowledge that carry across
+requests, and drop generic advice the model already knows. The retry scenario
 belongs in the prompt. The visual skill might say this.
 
 > Choose the simplest picture that answers the reader’s question. Label the
 > important relationship directly so the reader can see it at a glance.
 
-Link to examples, tools, and references so the model can consult them as
-needed. Explain what makes an example useful. Put repeatable checks in code.
-Reserve AGENTS.md for guidance that applies across the project.
+Keep `SKILL.md` short enough to load in one read. Move bulky tables, schemas,
+examples, and sub-workflows one level down into `references/`, and say when to
+open each file. Put repeatable checks and recipes in `scripts/` with `--help`
+so the agent can run them as black boxes instead of reading their source. Only
+add branching guidance where the situation changes which constraints or tools
+apply. Reserve `AGENTS.md` for guidance that applies across the project.
+
+For size ceilings, token budgets, and triggering examples when writing or
+trimming a `SKILL.md`, read [skill mechanics](references/skill-mechanics.md).
 
 ## Does a rule help?
 
