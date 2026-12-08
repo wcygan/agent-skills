@@ -55,4 +55,6 @@ first candidate for eviction.
 When a skill bundles scripts in `scripts/`, give each script a clear `--help`
 output and instruct the agent to run it instead of reading its source code.
 That keeps implementation details out of the conversation context while still
-giving the agent deterministic checks and repeatable workflows.
+giving the agent deterministic checks and repeatable workflows. Have each
+check print what it skipped or could not run, because an agent that never
+reads the source will take `0 findings` as a pass.

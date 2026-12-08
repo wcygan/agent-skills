@@ -12,7 +12,7 @@ Physical replication streams WAL to compatible standbys, which can serve reads i
 
 ## Replication Slots
 
-Postgres supports Physical slots (streaming) and logical slots (logical replication). Slots prevent WAL deletion even if standby is offline — can exhaust `pg_wal/` disk. Use `max_slot_wal_keep_size` to cap retained WAL per slot. Use `idle_replication_slot_timeout` (PG 17+) to auto-invalidate idle slots. `wal_keep_size` is a simpler alternative to slots for WAL retention. Drop inactive slots immediately to prevent disk exhaustion.
+Postgres supports Physical slots (streaming) and logical slots (logical replication). Slots prevent WAL deletion even if standby is offline — can exhaust `pg_wal/` disk. Use `max_slot_wal_keep_size` to cap retained WAL per slot. Use `idle_replication_slot_timeout` (PG 18+) to auto-invalidate idle slots. `wal_keep_size` is a simpler alternative to slots for WAL retention. An inactive slot keeps retaining WAL until its consumer reconnects or the slot is dropped or invalidated. Before proposing a drop, find out what consumes the slot and whether that consumer is coming back, because dropping a slot that is still needed can force a standby rebuild or a logical re-sync.
 
 Slot lag (MB behind): `SELECT slot_name, pg_wal_lsn_diff(pg_current_wal_lsn(), restart_lsn)/1024/1024 AS mb_behind FROM pg_replication_slots;`
 

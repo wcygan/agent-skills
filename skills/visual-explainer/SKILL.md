@@ -43,13 +43,19 @@ as the default across subjects.
 Adapt the style to the medium, subject, and requested look. A map may need
 several colors. A spatial explanation may work best as an illustration.
 The [gallery](examples/index.html) offers ideas for showing relationships.
-Feel free to invent a better way to show this one.
+Borrow its forms rather than its colors, which predate this look. Feel free
+to invent a better way to show this one.
 
 ## Check what comes through
 
-Render at the intended size. Cover the headline. Can you see the relationship
-it describes? Hide the surrounding prose. Can a newcomer tell what the marks
-mean? Check the labels, scale, and emphasis against the evidence.
+Render at the intended size. If neither the request nor the medium fixes a
+width, say in your reply which widths you checked. Type drawn at 15px on a
+720-unit canvas is 10px on a 480px phone, so a figure that must read there
+needs its own check.
+
+Cover the headline. Can you see the relationship it describes? Hide the
+surrounding prose. Can a newcomer tell what the marks mean? Check the labels,
+scale, and emphasis against the evidence.
 
 When exploring alternatives, show rendered examples with the actual content
 and explain which you recommend. If none land, reconsider the question or

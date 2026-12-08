@@ -19,7 +19,7 @@ SELECT id, name, email FROM users WHERE status = 'active';
 A correlated subquery can repeat work. A join and aggregate can process more rows up front. Compare plans for the expected cardinalities.
 ```sql
 -- Correlated count
-SELECT id, (SELECT COUNT(*) FROM orders WHERE orders.user_id = users.id) FROM user;
+SELECT id, (SELECT COUNT(*) FROM orders WHERE orders.user_id = users.id) FROM users;
 -- Grouped count
 SELECT u.id, COUNT(o.id) FROM users u LEFT JOIN orders o ON o.user_id = u.id GROUP BY u.id;
 ```

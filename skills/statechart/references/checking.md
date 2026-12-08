@@ -27,8 +27,7 @@ The checker is [everystate](https://github.com/mattzcarey/everystate), a
 TLC-compatible model checker with no Java. Set `EVERYSTATE` to an existing
 0.4.2 binary to bypass mise. To use TLC instead, set `STATECHART_CHECKER=tlc`,
 or set `TLA2TOOLS` to an existing jar and optionally `JAVA` to its Java binary
-(Java 11+). If mise must install a checker, get a go-ahead unless the user
-explicitly asked for a model check. TLC is useful when a result must come from the
+(Java 11+). TLC is useful when a result must come from the
 reference checker or the spec needs what everystate lacks: Java module
 overrides, labels and subexpression selectors, or more than a few million
 states in memory. everystate reports only the first spec error, sometimes

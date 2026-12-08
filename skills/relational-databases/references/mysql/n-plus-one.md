@@ -44,7 +44,7 @@ Also check the slow query log sorted by `count` for frequently repeated simple S
 A single `WHERE id IN (...)` can replace many lookups when results can be associated with their parents.
 
 Practical limits:
-- Total statement size is capped by `max_allowed_packet` (often 4MB by default).
+- Total statement size is capped by `max_allowed_packet` (server default 64MB on 8.0 and later, 4MB on 5.7).
 - Very large IN lists increase parsing/planning overhead and can hurt performance.
 
 Choose batch size from packet size, plan cost, memory, and latency. Chunked lists or a temporary table and join can help when one list becomes unwieldy.

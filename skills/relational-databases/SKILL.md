@@ -19,7 +19,9 @@ may still enforce a constraint or serve an infrequent job. For a production
 change, identify how to detect a regression and recover.
 
 EXPLAIN ANALYZE can execute the statement. Get approval before destructive
-operations outside disposable data you created.
+operations outside disposable data you created. That includes ones that may
+not look destructive: ending another session, resetting statistics, detaching
+a partition, or dropping a replication slot.
 
 The [MySQL and InnoDB](references/mysql/index.md) and
 [PostgreSQL](references/postgres/index.md) guides cover engine-specific

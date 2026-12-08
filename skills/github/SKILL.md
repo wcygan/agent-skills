@@ -75,5 +75,6 @@ says where it sits in the stack, and the checks are run on each branch, not only
 
 ## Afterwards
 
-Wait on events (`gh event listen --help`) and read the pull request again after each. When review changes the
-code, run the checks again and bring the description back in line with what is now true.
+Wait on events (`gh event listen --help`) and read the pull request again after each. Stop when it merges or
+closes, or when the next move is the user's: an approval, the merge, a question only they can answer. When
+review changes the code, run the checks again and bring the description back in line with what is now true.

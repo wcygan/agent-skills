@@ -5,7 +5,7 @@
 # ///
 """Verify a Distill-style HTML article for structure, links, layout, and legibility.
 
-    uv run --script check_article.py FILE.html [--widths 1440,390] [--shot-dir DIR]
+    uv run --script check_article.py FILE.html [--widths 1440,1100,390] [--shot-dir DIR]
     uv run --script check_article.py FILE.html --static-only
     uv run --script check_article.py FILE.html --hover-shot hover.png
 
@@ -16,11 +16,14 @@ wrappers, or an unwrapped <p> after <d-contents>), and offline self-containednes
 (pass --allow-external when intentionally using CDN assets such as KaTeX).
 
 Browser checks render the file in Playwright's chrome-headless-shell at each
-viewport width (default: 1440,390) and verify zero runtime JS errors, zero
+viewport width (default: 1440,1100,390) and verify zero runtime JS errors, zero
 sideways scroll, zero header vertical clipping/overflow, desktop prose measure
 (~704px), appendix heading width, hydrated footnotes/citations, click-pinned
 viewport-clamped hover popovers with normal font style, and SVG clipping or
 label overlap.
+
+Does not check: SVG label size below 1000px, any popover beyond the first
+trigger, sliders and other controls, or whether a figure teaches its point.
 
 Exit status: 0 clean, 1 findings, 2 missing file or browser. On macOS, only
 Playwright's chrome-headless-shell is used. Set CHROME to select its executable.
@@ -55,7 +58,7 @@ VOID_TAGS = {
     "link", "meta", "param", "source", "track", "wbr",
 }
 
-MISSING_BROWSER = (
+MISSING_BROWSER = "No headless browser found, so the rendered checks did not run. " + (
     "Set CHROME to Playwright's chrome-headless-shell or install it with "
     "playwright install --only-shell chromium."
     if sys.platform == "darwin"
@@ -467,7 +470,7 @@ def inspect_browser(
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("file", help="Path to the HTML article to check")
-    parser.add_argument("--widths", default="1440,390", help="Comma-separated viewport widths in px (default: 1440,390)")
+    parser.add_argument("--widths", default="1440,1100,390", help="Comma-separated viewport widths in px (default: 1440,1100,390)")
     parser.add_argument("--shot-dir", help="Optional directory to write rendered screenshots per width")
     parser.add_argument("--hover-shot", help="Optional PNG path to capture a triggered citation/footnote hover card at the first width")
     parser.add_argument("--allow-external", action="store_true", help="Allow external http(s) scripts, stylesheets, or images")
@@ -483,6 +486,7 @@ def main(argv: list[str]) -> int:
     all_findings = [f"[static] {msg}" for msg in check_static(raw_html, allow_external=args.allow_external)]
 
     summaries: list[str] = []
+    untested: list[str] = []
     if not args.static_only:
         if not browser():
             print(MISSING_BROWSER, file=sys.stderr)
@@ -499,15 +503,24 @@ def main(argv: list[str]) -> int:
             res = inspect_browser(target, width=width, shot=shot, hover_shot=hover)
             for msg in res.get("findings", []):
                 all_findings.append(f"[{width}px] {msg}")
+            has_notes = res.get("footnotes", 0) or res.get("cites", 0)
+            tried = res.get("popoverChecked") or any("did not open" in msg for msg in res.get("findings", []))
+            if has_notes and not tried:
+                untested.append(f"{width}px")
             summaries.append(
                 f"{width}px: prose {res.get('proseWidth', 0)}px, {res.get('svgCount', 0)} SVGs, "
                 f"{res.get('footnotes', 0)} footnotes, {res.get('cites', 0)} cites"
             )
 
+    if untested:
+        all_findings.append(
+            f"[{', '.join(untested)}] hover card not tested: no .d-fn-trigger or .d-cite-trigger, or no #d-hover-box"
+        )
+
     for finding in all_findings:
         print("FINDING:", finding)
 
-    detail = "; ".join(summaries) if summaries else "static checks only"
+    detail = "; ".join(summaries) if summaries else "static checks only; rendered checks did not run"
     print(f"{len(all_findings)} findings ({detail})")
     return 1 if all_findings else 0
 

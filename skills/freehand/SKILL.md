@@ -13,9 +13,9 @@ it decide better once it sees the task?**
 
 ## Asking for something
 
-Describe what someone should be able to do with the result. Preserve explicit
-choices, permissions, and real limits on time or cost. Leave room to change
-tools or strategy as evidence comes in.
+Describe what someone should be able to do with the result and how to
+recognize success. Preserve explicit choices, permissions, and real limits on
+time or cost. Leave room to change tools or strategy as evidence comes in.
 
 > Help a new teammate see how a request moves through this system. Make it
 > simple enough that they can point to where a retry could duplicate a write.
@@ -42,10 +42,13 @@ belongs in the prompt. The visual skill might say this.
 
 Keep `SKILL.md` short enough to load in one read. Move bulky tables, schemas,
 examples, and sub-workflows one level down into `references/`, and say when to
-open each file. Put repeatable checks and recipes in `scripts/` with `--help`
-so the agent can run them as black boxes instead of reading their source. Only
-add branching guidance where the situation changes which constraints or tools
-apply. Reserve `AGENTS.md` for guidance that applies across the project.
+open each file. Keep approvals, boundaries, and anything that should apply by
+default in `SKILL.md` itself: a reference is opened to answer a question, and
+an agent about to act rarely has one. Put repeatable checks and recipes in
+`scripts/` with `--help` so the agent can run them as black boxes instead of
+reading their source. Only add branching guidance where the situation changes
+which constraints or tools apply. Reserve `AGENTS.md` for guidance that applies
+across the project.
 
 For size ceilings, token budgets, and triggering examples when writing or
 trimming a `SKILL.md`, read [skill mechanics](references/skill-mechanics.md).

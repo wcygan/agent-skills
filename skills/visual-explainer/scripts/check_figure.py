@@ -105,7 +105,7 @@ for(const el of document.querySelectorAll("body *")){
 }
 return {findings:[...new Set(out)],height,drawings:drawn,around,words,most};"""
 
-MISSING_BROWSER = (
+MISSING_BROWSER = "No headless browser found, so the figure was not rendered. " + (
     "Set CHROME to Playwright's chrome-headless-shell or install it with playwright install --only-shell chromium."
     if sys.platform == "darwin" else "Set CHROME to a Chrome, Chromium, or Edge executable."
 )

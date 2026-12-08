@@ -66,11 +66,17 @@ Inspect the finished page at desktop and mobile widths, test hover footnotes and
 citations, and exercise every interactive control. Verify that equations, margin
 notes, and wide figures stay legible without sideways scrolling.
 
-Run the [article checker](scripts/check_article.py) with `--help` rather than
-reading its source to verify structure, links, and rendered layout in a headless
-browser. Start from the [article template](resources/article-template.html) or
-study the [worked example](examples/exponential-moving-averages.html). Consult
-the guides when you need exact details on the
+The article is done when that inspection is clean and the
+[article checker](scripts/check_article.py) reports no findings. Run it with
+`--help` rather than reading its source. If a finding is wrong for this
+article, keep your design and say why in your reply.
+
+Start by copying the [article template](resources/article-template.html) and
+editing the copy rather than retyping it: about 1,700 of its 1,900 lines are
+the grid, popover, and contents styles and script, and the checker finds
+landmarks and popover triggers by the template's names. The
+[worked example](examples/exponential-moving-averages.html) (86 KB) shows the
+standard to aim for. Consult the guides when you need exact details on the
 [design system](references/design-system.md),
 [components and layout](references/components-and-layout.md), or
 [editorial craft](references/editorial-craft.md).

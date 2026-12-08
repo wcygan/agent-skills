@@ -1,8 +1,10 @@
 """Verify the distill skill's starter template, worked example, and checker script."""
 from __future__ import annotations
 
+import contextlib
 import importlib.util
 import html
+import io
 import json
 import os
 import re
@@ -351,6 +353,45 @@ class DistillBrowserTests(unittest.TestCase):
                 self.assertEqual(res["h3AllChildAttrCount"], 0)
                 self.assertEqual(res["autoSlugId"], "auto-slug-dk")
                 self.assertEqual(res["autoSlugHtml"], "Auto Slug d<sub>k</sub>")
+
+    def _run_cli(self, html_doc: str, *flags: str) -> tuple[int, str]:
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "article.html"
+            target.write_text(html_doc, encoding="utf-8")
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out):
+                status = checker.main([str(target), *flags])
+            return status, out.getvalue()
+
+    def test_default_widths_catch_labels_squeezed_at_1100px(self) -> None:
+        squeezed_figure = (
+            '<figure class="l-body-outset">'
+            '<svg viewBox="0 0 900 200" style="width:100%;height:auto" role="img" aria-label="probe">'
+            '<text x="20" y="55" style="font-size:13px">a 13px label in a 900-unit viewBox</text>'
+            "</svg><figcaption>Probe figure.</figcaption></figure>"
+        )
+        html_doc = TEMPLATE.read_text(encoding="utf-8").replace(
+            '<h2 id="section-1">', squeezed_figure + '<h2 id="section-1">', 1
+        )
+        self.assertIn(squeezed_figure, html_doc)
+        status, out = self._run_cli(html_doc)
+        self.assertEqual(status, 1, out)
+        self.assertIn("[1100px] SVG label", out)
+        self.assertNotIn("[1440px]", out)
+
+    def test_cli_reports_a_hover_card_it_could_not_test(self) -> None:
+        renamed = (
+            TEMPLATE.read_text(encoding="utf-8")
+            .replace("d-fn-trigger", "x-fn-trigger")
+            .replace("d-cite-trigger", "x-cite-trigger")
+        )
+        status, out = self._run_cli(renamed, "--widths", "1440")
+        self.assertEqual(status, 1, out)
+        self.assertIn("hover card not tested", out)
+
+        status, out = self._run_cli(TEMPLATE.read_text(encoding="utf-8"), "--widths", "1440")
+        self.assertEqual(status, 0, out)
+        self.assertNotIn("hover card not tested", out)
 
     def test_checker_detects_overflow_inside_contained_d_article(self) -> None:
         html_with_overflow = TEMPLATE.read_text(encoding="utf-8").replace(

@@ -25,6 +25,12 @@ From the skill directory, give it a new or empty output directory.
 sh scripts/statechart SPEC.tla --out OUTPUT
 ```
 
+With no checker installed, this command downloads one through mise without
+asking (everystate 0.4.2, or Java and TLC under `STATECHART_CHECKER=tlc`).
+Unless the user explicitly asked for a model check, get a go-ahead first.
+`mise where github:mattzcarey/everystate@0.4.2` exits 0 when it is already
+there, and a set `EVERYSTATE` skips mise.
+
 Choose the clearest way to show what held, failed, or went unchecked within
 those bounds. Trace any violation. For claims about real code, distinguish
 what the model permits from what you verified in the implementation.
