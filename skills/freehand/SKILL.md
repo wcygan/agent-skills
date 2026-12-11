@@ -13,9 +13,9 @@ it decide better once it sees the task?**
 
 ## Asking for something
 
-Describe what someone should be able to do with the result and how to
-recognize success. Preserve explicit choices, permissions, and real limits on
-time or cost. Leave room to change tools or strategy as evidence comes in.
+Describe who will use the result, what they should be able to do, and how
+to verify it. Preserve explicit choices, permissions, and real limits on
+time or cost. Separate requirements from guesses the agent can test.
 
 > Help a new teammate see how a request moves through this system. Make it
 > simple enough that they can point to where a retry could duplicate a write.
@@ -24,14 +24,19 @@ time or cost. Leave room to change tools or strategy as evidence comes in.
 The model can choose the diagram. If the destination only renders Mermaid,
 say so. That fact changes the answer.
 
+For unattended work, let the agent change tactics, finish independent parts,
+and explain what remains blocked and why. Ask it to check with the user
+before substituting a different result. If the interface shows progress,
+specify a useful cadence and which findings are worth interrupting for.
+
 ## Authoring a reusable skill
 
 Keep one skill to one job. If a file covers unrelated workflows, split it so
 each stays short and triggers cleanly.
 
 Treat `description` as routing metadata loaded on every turn. State what the
-skill does and when to reach for it in a few concrete words. When another skill
-shares its vocabulary, add a brief exclusion pointing to the right alternative.
+skill does and when to reach for it in a few concrete words. Add a brief
+exclusion when it prevents a likely mix-up with another skill.
 
 Keep the judgment, personal taste, and local knowledge that carry across
 requests, and drop generic advice the model already knows. The retry scenario
@@ -58,7 +63,8 @@ trimming a `SKILL.md`, read [skill mechanics](references/skill-mechanics.md).
 Ask what would go wrong if the model chose differently. If a step prevents a
 specific failure, explain why and when it matters. Otherwise try leaving it open.
 
-When unsure, compare results on the same real request with and without the
-rule. If you're testing diagram choice, leave the diagram unspecified. Judge
-what the reader understood, what needed correction, and what it cost. Revisit
-the rule as models and tools change.
+When revising a prompt, try removing one broad rule about formatting, code
+style, or design at a time. Keep conventions and output formats the work
+depends on. Compare the same real tasks at the model and reasoning settings
+used in practice. Judge what the reader understood, what needed correction,
+and what it cost.

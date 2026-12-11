@@ -22,9 +22,8 @@ Keep files inside `references/` one level deep and link to them directly from
 ## Descriptions and negative triggers
 
 Write `description` in concrete terms so the agent recognizes what the skill
-does and when to reach for it. When multiple skills share vocabulary, end
-`description` with a single exclusion sentence naming the right alternative in
-parentheses:
+does and when to reach for it. If similar requests belong to different
+skills, a short example of the boundary can help route them.
 
 ```yaml
 ---

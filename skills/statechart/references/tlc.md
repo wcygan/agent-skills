@@ -11,9 +11,11 @@
   also reachable by an included edge. If the shortest returned counterexample
   ends with an excluded state or edge, the chart includes it.
 - The initial verdict uses one worker and the config as written. If bounded
-  reruns leave rules unchecked, shrink the model or check the remaining rules
-  after removing the known failing rules. The cap can change variable order,
-  which can change a temporal property's returned counterexample.
+  reruns leave rules unchecked, try checking the remaining rules separately
+  with the original bounds. A smaller model can help diagnose a problem,
+  but a pass leaves the original bounds unresolved. The cap can change
+  variable order, which can change a temporal property's returned
+  counterexample.
 - A `breaks` mark means all model states behind a label violate a rule.
   `mayBreak` means only some do. In parallel regions a mark can depend on a
   combination of states. Use the report paths and legend to identify the

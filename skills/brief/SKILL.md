@@ -10,11 +10,12 @@ metadata:
 
 # Brief
 
-Give someone who missed the conversation the answer they need in a minute.
-What matters to them, why, and what might change their mind? Make the main
-point easy to find and the evidence easy to check. Be clear about uncertainty.
+What does this reader need to decide or do? Give someone who missed the
+conversation the answer in a minute. Draw on internal notes without passing
+along private details or deliberations. Make the evidence easy to check and
+flag uncertainty that could change the decision.
 
-Choose the format that suits the reader. A picture can save them from piecing
+When the format is open, a picture can spare the reader the work of piecing
 a relationship together. A self-contained HTML page can let them explore
 details without slowing the first read. Check the result where they'll read it.
 

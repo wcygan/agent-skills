@@ -9,11 +9,11 @@ metadata:
 
 # GitHub
 
-Who will decide on this without building it, and what would they need to see to trust it? Write for that reader:
-the result, the evidence, and what was not checked.
+What does the reviewer need to see to judge the change without building it? Give them the result,
+the evidence, and the limits of the checks. Keep private notes and unrelated discussion out of the post.
 
-Everything here publishes. Follow the user's rules on approval, look at each file before it is uploaded (an upload
-can outlive the comment that held it), and leave merging to them.
+Keep drafts local until authorized to publish. Follow the user's approval rules for commits, pushes,
+and posts. Inspect each file before uploading it because it can outlive the comment. Leave merging to the user.
 
 ## Ask `gh` what it can do
 
@@ -28,20 +28,16 @@ can outlive the comment that held it), and leave merging to them.
 
 ## A pull request a reviewer can trust
 
-The project's own conventions come first: its instructions, its template, and two or three merged pull requests
-(`gh pr list --state merged`, `gh pr view <n>`). Where it has none, these earn their place:
+Follow the requested format and project template. Recent merged pull requests can clarify local conventions
+(`gh pr list --state merged`, `gh pr view <n>`). Where the format is open, lead with the result.
 
-- **The title is the result**, as a changelog would say it, not the activity.
-- **The opening says what someone gets and how that was established**, before any heading.
-- **Evidence a reader can check by eye.** Numbers as a table of before beside after, with how they were measured.
-  A change to anything visible as a picture or a short clip, with alt text saying what to look at.
-- **What was checked, and what was not run and why.** The second list is what makes the first believable,
-  most of all where no CI runs.
-- A link to the issue it settles, so each points at the other.
+Choose evidence that makes the claim easy to check. Before and after measurements need comparable conditions.
+A screenshot or short clip can make a visible change obvious. Name the checks that ran, explain material
+omissions, and link the issue the change resolves when applicable.
 
-[`scripts/pr-body.sh`](scripts/pr-body.sh) checks a draft file or a published pull request for the slips that are
-easy to make in public: no list of what was not run, a local path or email address in the text, an image that is
-not an upload.
+[`scripts/pr-body.sh`](scripts/pr-body.sh) flags local paths, email addresses, and images that didn't upload.
+Its checks for testing language and a literal “Not run” assume a particular format. Use judgment when
+the project conveys that information differently.
 
 ## Media
 
@@ -75,6 +71,9 @@ says where it sits in the stack, and the checks are run on each branch, not only
 
 ## Afterwards
 
-Wait on events (`gh event listen --help`) and read the pull request again after each. Stop when it merges or
-closes, or when the next move is the user's: an approval, the merge, a question only they can answer. When
-review changes the code, run the checks again and bring the description back in line with what is now true.
+Verify the published result. When asked to monitor a pull request, use events (`gh event listen --help`)
+to recheck its state. Report meaningful changes or requests for input. Stop at the requested condition,
+merge, closure, or a decision only the user can make.
+
+Check review suggestions against the code and evidence. If the code changes, rerun affected checks
+and keep the description accurate within the user's authorization.

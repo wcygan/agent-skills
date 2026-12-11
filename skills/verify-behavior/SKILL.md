@@ -14,14 +14,17 @@ metadata:
 # Verify behavior
 
 What could look like success even if the change failed? Choose checks that
-can tell the difference on the build under review. A successful exit can hide a lost write. A retry can reveal a
-duplicate that a single run misses.
+can tell the difference on the build under review. A successful exit can
+hide a lost write. A retry can reveal a duplicate that a single run misses.
 
 Exercise the path the claim depends on. Protect shared resources and clean
 up disposable test data. If the build changes, revisit the affected evidence.
 
-Give enough evidence to reproduce the result. Make clear what worked, what
-failed, and what remains uncertain, including where a simulation limits the
-claim.
+If a check is blocked, try another way to observe the same behavior and
+finish independent checks. Ask before replacing a requested live check
+with a simulation. Explain which claims remain unverified and why.
+
+Identify the build and give enough evidence to reproduce each result,
+including failures and the limits of any simulation.
 
 [Pstack license and attribution](references/LICENSE.txt)

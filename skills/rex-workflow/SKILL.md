@@ -13,9 +13,12 @@ metadata:
 Make it easy to find the work, see what needs attention, and resume later.
 Choose a layout and degree of automation that suit how people will use it.
 
-Confirm the target before acting, especially on a remote host. A restored
-layout can contain fresh shells, so check the program or its output before
-reporting progress.
+Verify the target before acting, especially on a remote host. A restored
+layout can contain fresh shells. Check the program or its output to
+establish progress or failure. A wait timeout alone establishes neither.
+
+When monitoring, follow the requested update schedule. Otherwise, report
+meaningful changes and requests for input as they arise.
 
 The [Rex guide](references/workflows.md) has examples for layouts, agent
 status, Lua automation, remote control, and keeping a host available.

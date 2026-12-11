@@ -15,8 +15,9 @@ metadata:
 # Statechart
 
 Which behavior does the reader need to understand? Choose a model and bounds
-that expose it. Use names that let the reader follow a transition or explain
-a failure.
+that expose it. Ask before substituting a smaller check for one the user
+specified. Use names that let the reader follow a transition or explain a
+failure.
 
 The bundled checker writes a report and, when available, a Mermaid chart.
 From the skill directory, give it a new or empty output directory.

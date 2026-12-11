@@ -82,9 +82,10 @@ vanilla `<script>` reproduce Distill v2’s structure and hover interactions cle
   in the `gutter` column on `>=768px` and flows cleanly inline below the
   paragraph on mobile.
 - Use `<figure>` with left-aligned `<figcaption>` for static drawings and
-  `<d-figure>` for interactive widgets. The template’s `IntersectionObserver`
-  dispatches `figure:ready`, `figure:onscreen`, and `figure:offscreen` on each
-  `<d-figure>` so animations pause when scrolled out of view.
+  `<d-figure>` for interactive widgets. The template dispatches `figure:ready`
+  once when a figure first approaches the viewport. Listen on the figure
+  for `figure:offscreen` and `figure:onscreen` to pause and resume animations
+  in your own code. Preserve any pause the reader requested.
 - For full-bleed tinted bands, put `class="base-grid shaded-figure"` (or
   `shaded-figure-cool`) on `<d-figure>` or `<section>`, then assign `l-body`,
   `l-body-outset`, or `l-page` to its direct children.

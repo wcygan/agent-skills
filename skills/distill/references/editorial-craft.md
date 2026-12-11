@@ -8,27 +8,19 @@ explaining.
 
 ## Opening moves and narrative arc
 
-Skip academic throat-clearing ("In this article we present a novel framework…").
-Strong Distill articles open cleanly above the fold and climb in four stages:
+These moves can help readers build intuition. Choose the order and voice
+that fit the audience and what they already know.
 
-1. **Declarative title + concrete deck + immediate hook:** Name the mental shift
-   or practical question in the title, state the payoff in one plain sentence,
-   and put an illuminating visual or interactive teaser right at the top—inside
-   `<d-title>` or right below `<d-byline>`—so the reader experiences the
-   phenomenon within seconds. Anchor the opening paragraph in a tangible mystery,
-   an everyday example, or a flawed "cartoon" intuition.
-2. **Isolate one variable or building block at a time:** Walk up a conceptual
-   ladder (*Gaussian Processes*: 2D scatter → marginalize/condition → swap axes
-   → kernels → prior → posterior; *t-SNE*: one misconception per numbered
-   lesson). Keep paragraphs brisk (2–4 sentences), using direct first-person
-   plural ("we") like a colleague sketching at a whiteboard.
-3. **Earn formalism after intuition:** Introduce equations only when the reader
-   already wants the exact rule. Break intimidating expressions into annotated
-   parts rather than leaving raw notation to parse alone.
-4. **Close with nuance, failure modes, and limits:** Dedicate a real section to
-   where the method misleads, breaks down, or trades off against alternatives
-   (*How Trustworthy Are These Interfaces?* in *Building Blocks*; *Practitioner’s
-   Guide* in *CTC*; *Are GNNs "better" than CNNs?* in *Understanding GNNs*).
+1. **Show the phenomenon.** Let the title and deck pose a practical question.
+   An example inside `<d-title>` or just below `<d-byline>` can give readers
+   a chance to test their intuition immediately.
+2. **Isolate a variable.** *How to Use t-SNE Effectively* gives readers one
+   misconception to investigate per lesson.
+3. **Connect intuition to notation.** Annotate the parts of an equation so
+   readers can relate each term to a feature of the example.
+4. **Show the limits.** Explain when a method misleads or breaks down.
+   *Understanding GNNs* asks whether graph neural networks are “better”
+   and explores what that comparison depends on.
 
 ### Three-tier tangent offloading
 
@@ -107,8 +99,8 @@ interactivity is a tool for lowering cognitive load—not decoration:
 
 - **Static legibility first:** Every interactive widget opens in a curated,
   self-explanatory state. A reader who never clicks still sees the main lesson.
-- **1–3 high-leverage knobs + curated presets:** Reveal interesting regimes in
-  one click instead of expecting readers to hunt through parameter space.
+- **Presets.** Help readers reach an interesting combination of parameters
+  in one click.
 - **Zero "Apply" latency with persistent DOM:** Update classes, attributes, and
   text on already-mounted SVG and button nodes during drags, hovers, and focus
   rather than rebuilding `innerHTML`, which detaches hovered elements and drops
@@ -123,7 +115,7 @@ interactivity is a tool for lowering cognitive load—not decoration:
 
 | Anti-pattern | Why it fails | What to do instead |
 | :--- | :--- | :--- |
-| **Wall-of-controls dashboard** | Many sliders, dropdowns, and KPI cards overwhelm readers before they understand any single knob. | Expose 1–3 knobs + curated presets; introduce concepts one control at a time. |
+| **Wall of controls** | Readers have to guess which inputs reveal the effect. | Group related controls and offer presets that illustrate distinct outcomes. |
 | **Dark-mode neon SaaS cards** | Dark surfaces, gradients, pill badges, and heavy drop shadows read like a product landing page, not an editorial essay. | Stick to white paper, `#fcfcfc` / `hsl(200, 20%, 97%)` subtle tints, `1px` hairlines, and 1–2 restrained hues. |
 | **Unanchored prose & distant charts** | Referring to "Figure 3 below" forces eye ping-pong and wastes the web medium. | Place each figure directly beneath the sentence that frames it and match colors/symbols across both. |
 | **Detached legend boxes** | Corner legends force repeated visual lookup between key and lines. | Label curves and regions directly, or embed inline color chips inside the caption. |

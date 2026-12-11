@@ -27,8 +27,8 @@ and label the count at the threshold. Preserve uncertainty and mixed results.
 
 ## Start with a quiet, precise design
 
-Use the look developed for [Nemo](https://github.com/nu-sync/nemo/pull/63)
-as the default across subjects.
+Follow the requested look and the conventions of the medium. When the style
+is open, start with the look developed for [Nemo](https://github.com/nu-sync/nemo/pull/63).
 
 - Start with white space, near-black text, a clean sans serif such as Avenir
   Next or the system font, and light guides. Give the headline clear weight.
@@ -40,24 +40,24 @@ as the default across subjects.
 - In diagrams, use alignment to show what stays the same. For example, trace
   a retry through a service in blue while keeping the shared path visible.
 
-Adapt the style to the medium, subject, and requested look. A map may need
-several colors. A spatial explanation may work best as an illustration.
 The [gallery](examples/index.html) offers ideas for showing relationships.
-Borrow its forms rather than its colors, which predate this look. Feel free
-to invent a better way to show this one.
+Its colors predate this look.
 
 ## Check what comes through
 
-Render at the intended size. If neither the request nor the medium fixes a
-width, say in your reply which widths you checked. Type drawn at 15px on a
-720-unit canvas is 10px on a 480px phone, so a figure that must read there
-needs its own check.
+Render at the intended size. When the destination is uncertain, check likely
+viewing widths and flag any limits on legibility. Type drawn at 15px on a
+720-unit canvas is 10px on a 480px phone.
 
 Cover the headline. Can you see the relationship it describes? Hide the
 surrounding prose. Can a newcomer tell what the marks mean? Check the labels,
 scale, and emphasis against the evidence.
 
-When exploring alternatives, show rendered examples with the actual content
+For an animation, decide what changes and what stays fixed. Watch the
+transition for misleading intermediate states. For example, a step change
+in a counter should never appear to pass through fractional values.
+
+When asked for alternatives, show rendered examples with the actual content
 and explain which you recommend. If none land, reconsider the question or
 comparison. Once a direction works, preserve what the user liked and vary
 the part still in doubt.

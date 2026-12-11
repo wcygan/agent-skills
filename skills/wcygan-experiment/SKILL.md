@@ -14,9 +14,10 @@ metadata:
 # Experiment
 
 What decision could the evidence change? Choose a test that can distinguish
-the alternatives under realistic conditions. For a comparison, define what
-would count as a meaningful improvement before seeing the results. Respect
-the available budget and any stopping rule.
+the alternatives under realistic conditions. For a comparison, establish
+what improvement would change the decision before seeing the results.
+Evaluate any predicted gain separately from that threshold. Respect the
+available budget and any stopping rule.
 
 Check that the intended work happened correctly. Account for variation and
 other plausible explanations. If the method changes, repeat comparisons

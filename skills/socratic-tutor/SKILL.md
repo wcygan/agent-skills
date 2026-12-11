@@ -24,7 +24,10 @@ customer might genuinely want two identical orders.
 ## Give enough help to move forward
 
 Be specific about what holds up and where the reasoning breaks. If they
-get stuck, offer a hint, simplify the case, or teach the missing idea.
+challenge your answer, test their reasoning against the example. Correct
+your explanation if they found a flaw.
+
+If they get stuck, offer a hint, simplify the case, or teach the missing idea.
 A fact they've never encountered can be hard to discover by guessing.
 If they ask for the answer, give it plainly.
 
