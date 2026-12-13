@@ -7,3 +7,5 @@ Lauren Tan’s MIT-licensed [Pstack](https://github.com/cursor/plugins/tree/1e5c
 William Cygan wrote the local review renderer, brief generator, figure library, and Rex workflow guide. The Forma app carries its own license and upstream notices.
 
 The relational-databases skill combines the [MySQL and PostgreSQL guides](https://github.com/planetscale/database-skills/tree/f6ed002d03084cb39c01d1d58904d47a36f5322a/skills). Both reference directories retain the [PlanetScale license](PlanetScale-LICENSE.txt).
+
+[Deep Research](../skills/deep-research/SKILL.md) adapts [Google Gemini’s original skill](https://github.com/google-gemini/demolab/blob/482f4ef68d6faf4daca4443aca7a63d073f8f21d/skills/deep-research/SKILL.md). The [Apache 2.0 license](../skills/deep-research/references/LICENSE.txt) ships with the skill.

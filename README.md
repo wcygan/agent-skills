@@ -4,6 +4,7 @@
 | --- | --- |
 | [Visual Explainer](skills/visual-explainer/SKILL.md) | Make a complicated idea easy to see. Browse the [figure gallery](skills/visual-explainer/examples/index.html). |
 | [Distill](skills/distill/SKILL.md) | Explain a complex idea as a Distill-style interactive web article. See the [worked example](skills/distill/examples/exponential-moving-averages.html). |
+| [Deep Research](skills/deep-research/SKILL.md) | Investigate a complex question from multiple angles and write a cited report. |
 | [Brief](skills/brief/SKILL.md) | Bring a reader up to speed on a decision, document, or change. |
 | [Freehand](skills/freehand/SKILL.md) | Write prompts, skills, and project instructions that leave agents room to choose their approach. |
 | [Socratic Tutor](skills/socratic-tutor/SKILL.md) | Practice reasoning through a topic one question at a time, with hints and feedback. |
