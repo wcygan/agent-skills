@@ -4,7 +4,7 @@ The [original catalog record](https://github.com/wcygan/agent-skills/blob/d0ea9f
 
 Lauren Tan’s MIT-licensed [Pstack](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/poteto-mode) supplied the PR and worktree tools and material for [Verify Behavior](../skills/verify-behavior/references/LICENSE.txt) and [Experiment](../skills/wcygan-experiment/references/LICENSE.txt). The [statechart sources](https://github.com/cursor/plugins/tree/0b46ec399d55f2829e88822998f53b84944837d3/pstack/skills/statechart) use a separate revision. The [Statechart notice](../skills/statechart/references/LICENSE.txt) ships with the checker.
 
-William Cygan wrote the local review renderer, brief generator, figure library, and Rex workflow guide. The Forma app carries its own license and upstream notices.
+William Cygan wrote the local review renderer, brief generator, figure library, and Rex workflow guide.
 
 The relational-databases skill combines the [MySQL and PostgreSQL guides](https://github.com/planetscale/database-skills/tree/f6ed002d03084cb39c01d1d58904d47a36f5322a/skills). Both reference directories retain the [PlanetScale license](PlanetScale-LICENSE.txt).
 

@@ -7,7 +7,7 @@
     "archive/2026-10-14/skill-inventory.json": "96f052f58af66e49ab0343586bb0510637050a28ad7eaa0fd2cb728efb136214",
     "archive/2026-10-14/skill-inventory.md": "7dcc2667454f0be41346618812a0600492fe103276f3bb80d24b6537f7e3a320",
     "catalog-projection.json": "919bd6418de34f5e40619d6465890c310539662e6bc9026c0b189087b4d0dacc",
-    "justfile": "856f850ff24aca261456145e43be93c2010622f9c9ec2c996dcf590f55596bff",
+    "justfile": "9980edac1b23189cb30a25b033950fe5b033c4588de42b1797617b5f747a1874",
     "pyproject.toml": "ccfaff36a9f21dcbd43b4056e065714d929c53628414c9a603e195ce139dd3b4",
     "skill_catalog/__init__.py": "65f33b1e55e7bbac6fcb0722e89d581d29ab4ce26266ac6d24d92fc9958cb513",
     "skill_catalog/catalog.py": "faafdaec434cc7601d4766dddf82621579ce00e0f38e1c89996db729c0614b2d",
@@ -18,7 +18,7 @@
     "tools/sync_skills.py": "4726c4e7702a586522031e2684aea035d921ec90a1ba83d49a4daac01b564dab",
     "uv.lock": "b8088892e84e2a71c92df67f4b74ec1b7b9b3d7f6fffa4eebbec26fd22be8f9d",
     "vendor/ATTRIBUTIONS.md": "8164d12bec228efd517654f7cabc4fcb81f6c7db3ff46d0177a55dfaf54e1133",
-    "vendor/LOCAL-ATTRIBUTIONS.md": "d9da26469cee7f0a8bb6d42219798cdf257170fd68b21172859a6e6a78bc0d50",
+    "vendor/LOCAL-ATTRIBUTIONS.md": "157089d006f1efbc7e84221c4bf4f7cc2e6f01d96b88f25eda482134d8b9d76d",
     "vendor/PlanetScale-LICENSE.txt": "2f93d5a4079688bb14ba214a7ed45955755283073409c7192692eb83b35f6795",
     "vendor/skills-lock.json": "28696579e93277dc33a99acfa4cedd145699c8f2ef2863ad7606d157b6c5c3c0"
   },
@@ -26,7 +26,7 @@
   "skills": {
     "brief": "76af1a836359b6100f6487703dea3c39fa5e5d3b533ae08d5eecc8d7f0267b88",
     "deep-research": "0216e84a0645cda1c612fb3e1effa5e9757d04cfeb56f2821381ed053be03d7e",
-    "design-loop": "6bd1e8ffbb1185a13591e45095a4aaea5759f7d9f5f67ebc429fe8443b218291",
+    "design-loop": "1b291351d0301c55a9cd64c3530567590ab1b75e0e656ebbd7dcc68c5dfbebd6",
     "distill": "10c913114ec3cad1fb714c0e209f8e148ac9e5b8483837d64cde67946de89ee2",
     "freehand": "6e651980b0d9a253a194a70ac4aebb6f2d432b3ddd0a3fa27c1a9498db392b07",
     "github": "14866b1cc3f9d6da5fa5d6bc640d603d3757ab7cc5688377192165380717f1ba",

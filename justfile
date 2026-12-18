@@ -91,9 +91,3 @@ check:
 # Run the local gate and the GitHub skill publication check.
 check-full: check
     @set -- skills/*/SKILL.md; if [ -f "$1" ]; then gh skill publish --dry-run; else echo "No public skills to publish. Skipping GitHub publication check."; fi
-
-# Verify the connected design reference app (requires Bun and Playwright Chromium).
-design-reference-check:
-    cd skills/design-loop/examples && bun install --frozen-lockfile
-    cd skills/design-loop/examples && just check
-    cd skills/design-loop/examples && just test-browser
