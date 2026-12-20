@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "date": "2026-12-20",
+  "timezone": "America/Chicago",
+  "repository": "https://github.com/wcygan/agent-skills",
+  "commit": "43e60b9d78d176b4ebc7a1342e1426635bd15169",
+  "bundle": "catalog.tar.gz",
+  "bundle_sha256": "e9b0ced4467e4416fa1c740dbbf512bf54d73aefa88851274181a16fd5540c01",
+  "tracked_file_count": 180,
+  "skills": [
+    "brief",
+    "deep-research",
+    "design-loop",
+    "relational-databases",
+    "rex-workflow",
+    "verify-behavior",
+    "visual-explainer",
+    "wcygan-experiment"
+  ],
+  "retired_skills": [
+    "brief",
+    "deep-research",
+    "design-loop",
+    "relational-databases",
+    "rex-workflow",
+    "verify-behavior",
+    "visual-explainer",
+    "wcygan-experiment"
+  ]
+}

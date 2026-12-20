@@ -1,6 +1,6 @@
 ---
 name: distill
-description: Write a Distill-style interactive web article that teaches a complex idea through prose, margin notes, and inline visuals. Use for long-form technical explainers, tutorials, or research articles modeled on distill.pub. Don't use for standalone diagrams (use visual-explainer) or quick decision summaries (use brief).
+description: Write a Distill-style interactive web article that teaches a complex idea through prose, margin notes, and inline visuals. Use for long-form technical explainers, tutorials, or research articles modeled on distill.pub. Skip standalone diagrams and short decision summaries.
 license: MIT
 metadata:
   author: William Cygan

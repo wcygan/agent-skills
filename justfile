@@ -64,16 +64,6 @@ vendor-validate:
 validate-skills:
     for entry in skills/*/SKILL.md .agents/skills/*/SKILL.md; do [ -f "$entry" ] || continue; uv tool run --from skills-ref==0.1.1 agentskills validate "${entry%/SKILL.md}" || exit; done
 
-# Stamp example figures and rebuild the gallery.
-visuals:
-    uv run --script tools/visuals.py build
-    uv run --script tools/visuals.py check
-
-# Lint example figures in a local browser. No files means all of them.
-[positional-arguments]
-visuals-render *files:
-    @uv run --script tools/visuals.py render "$@"
-
 # Run maintenance tests, optionally filtering with unittest flags such as -p or -k.
 [positional-arguments]
 test *flags:
