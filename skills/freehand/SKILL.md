@@ -1,70 +1,58 @@
 ---
 name: freehand
-description: Write or simplify task prompts, SKILL.md files, and AGENTS.md guidance while leaving the agent free to choose an effective approach.
+description: Write or revise prompts, SKILL.md files, and AGENTS.md guidance so agents can choose how to achieve a verifiable outcome.
 license: MIT
 ---
 
-# Give the model room to decide
+# What does the agent need to know that it cannot discover?
 
-[FreeHand](https://microsoft.github.io/FreeHand/) lets the model choose how to
-work, what context to retain, and how to spend its budget. Apply that idea when
-writing instructions. **What do you know now that the model needs? What can
-it decide better once it sees the task?**
+Return instructions someone can use as written. For a rewrite, preserve
+the user's intent, voice, commitments, and explicit constraints. For a
+short request, use the context already available. Sometimes the request
+itself is the best prompt.
 
-## Asking for something
+[FreeHand](https://microsoft.github.io/FreeHand/) leaves the agent free to
+choose how to work, what context to retain, and how to spend its budget.
+Give it the information that makes those decisions better.
 
-Describe who will use the result, what they should be able to do, and how
-to verify it. Preserve explicit choices, permissions, and real limits on
-time or cost. Separate requirements from guesses the agent can test.
+## Make room for a surprising solution
 
-> Help a new teammate see how a request moves through this system. Make it
-> simple enough that they can point to where a retry could duplicate a write.
-> Check the explanation against the code.
+Name the change that matters to the person using the result. Give the
+agent a way to recognize success and a reason to aim beyond the obvious
+implementation. Separate facts from hypotheses it can challenge.
 
-The model can choose the diagram. If the destination only renders Mermaid,
-say so. That fact changes the answer.
+> A teammate is on call tomorrow. Help them predict when retrying a request
+> could duplicate an order. Check the explanation against the code. Our wiki
+> renders Mermaid but strips JavaScript.
 
-For unattended work, let the agent change tactics, finish independent parts,
-and explain what remains blocked and why. Ask it to check with the user
-before substituting a different result. If the interface shows progress,
-specify a useful cadence and which findings are worth interrupting for.
+The agent might draw two timelines or walk through one lost reply. Both
+can teach the decision. The rendering limit matters if it chooses a diagram.
 
-## Authoring a reusable skill
+Try a different approach in your head. Which instruction would forbid it?
+Keep the rule if it protects a real requirement. Preserve a specified method
+when the user wants to learn or evaluate that method. Drop scaffolding you
+introduced merely because it was how you imagined doing the work.
 
-Keep one skill to one job. If a file covers unrelated workflows, split it so
-each stays short and triggers cleanly.
+## Put each instruction where it changes a decision
 
-Treat `description` as routing metadata loaded on every turn. State what the
-skill does and when to reach for it in a few concrete words. Add a brief
-exclusion when it prevents a likely mix-up with another skill.
+Keep a particular task's facts and deadlines in its prompt. Use AGENTS.md
+for conventions that apply throughout its scope. Give a reusable skill a
+distinct job and a description that separates it from its nearest neighbor.
 
-Keep the judgment, personal taste, and local knowledge that carry across
-requests, and drop generic advice the model already knows. The retry scenario
-belongs in the prompt. The visual skill might say this.
+Keep permissions and essential judgment in the entrypoint. An agent may
+never open a reference before acting. Link details where they'll be useful.
+When the same check keeps getting reinvented, consider a runnable tool with
+`--help`. See [skill mechanics](references/skill-mechanics.md) for packaging,
+size limits, and routing examples.
 
-> Choose the simplest picture that answers the reader’s question. Label the
-> important relationship directly so the reader can see it at a glance.
+For unattended work, make clear which choices the agent owns, what warrants
+an interruption, and where its authority ends. Leave it free to change
+tactics. Preserve the user's right to decide before substituting a different
+outcome.
 
-Keep `SKILL.md` short enough to load in one read. Move bulky tables, schemas,
-examples, and sub-workflows one level down into `references/`, and say when to
-open each file. Keep approvals, boundaries, and anything that should apply by
-default in `SKILL.md` itself: a reference is opened to answer a question, and
-an agent about to act rarely has one. Put repeatable checks and recipes in
-`scripts/` with `--help` so the agent can run them as black boxes instead of
-reading their source. Only add branching guidance where the situation changes
-which constraints or tools apply. Reserve `AGENTS.md` for guidance that applies
-across the project.
+## Test the freedom you gave it
 
-For size ceilings, token budgets, and triggering examples when writing or
-trimming a `SKILL.md`, read [skill mechanics](references/skill-mechanics.md).
-
-## Does a rule help?
-
-Ask what would go wrong if the model chose differently. If a step prevents a
-specific failure, explain why and when it matters. Otherwise try leaving it open.
-
-When revising a prompt, try removing one broad rule about formatting, code
-style, or design at a time. Keep conventions and output formats the work
-depends on. Compare the same real tasks at the model and reasoning settings
-used in practice. Judge what the reader understood, what needed correction,
-and what it cost.
+Look for a result that could obey every word and still disappoint the user.
+Close that gap with the missing fact or acceptance test. When a revision
+will guide repeated work, try the old and new prompts on the same cases
+under comparable conditions. Judge the outcome, corrections, and cost.

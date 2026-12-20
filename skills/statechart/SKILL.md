@@ -2,7 +2,6 @@
 name: statechart
 description: Model-check TLA+ with everystate or TLC and explain the result with a Mermaid statechart. Use for lifecycle rules, deadlocks, and counterexamples.
 license: MIT
-compatibility: Requires Node 22.18–22.x or 23.6+, Bun 1.1.5+, or Deno 2+. Uses everystate 0.4.2 via EVERYSTATE or mise; TLC with Java on request.
 metadata:
   kind: component
   upstream-repository: https://github.com/cursor/plugins
@@ -12,32 +11,55 @@ metadata:
   maintenance: local
 ---
 
-# Statechart
+# Which sequence of events could break the promise?
 
-Which behavior does the reader need to understand? Choose a model and bounds
-that expose it. Ask before substituting a smaller check for one the user
-specified. Use names that let the reader follow a transition or explain a
-failure.
+Start with a concrete decision. Can a retry revive a cancelled job? Can
+two participants disagree about a commit? Translate the question into a
+rule you can check. When the user brings a system instead of a spec, model
+the smallest part that still admits the competing orders of events.
 
-The bundled checker writes a report and, when available, a Mermaid chart.
-From the skill directory, give it a new or empty output directory.
+## Challenge the model
+
+Look for a way the model could pass while the system fails. An atomic
+“save and reply” action hides a crash between the write and the reply.
+One worker can hide a race. Separate what must never happen from what
+must eventually happen, and name the assumptions that let work progress.
+
+When a surprising pass matters, try a deliberately broken variant in a
+scratch copy. If the checker accepts that too, investigate what the rule
+or model leaves out. Preserve requested properties, bounds, and checker.
+Ask before substituting a smaller check.
+
+## Run the check
+
+Use Node 22.18–22.x or 23.6+, Bun 1.1.5+, or Deno 2+. The default checker
+is everystate 0.4.2. TLC requires Java. From the skill directory, run the
+launcher with a new or empty output directory.
 
 ```sh
 sh scripts/statechart SPEC.tla --out OUTPUT
 ```
 
-With no checker installed, this command downloads one through mise without
-asking (everystate 0.4.2, or Java and TLC under `STATECHART_CHECKER=tlc`).
-Unless the user explicitly asked for a model check, get a go-ahead first.
-`mise where github:mattzcarey/everystate@0.4.2` exits 0 when it is already
-there, and a set `EVERYSTATE` skips mise.
+The launcher may install missing tools through mise. Unless the user
+explicitly requested a model check, get approval before triggering a
+download. Check for everystate with
+`mise where github:mattzcarey/everystate@0.4.2` or set `EVERYSTATE` to
+an existing binary. See [setup and coverage](references/checking.md)
+for TLC, Java, and other platforms.
 
-Choose the clearest way to show what held, failed, or went unchecked within
-those bounds. Trace any violation. For claims about real code, distinguish
-what the model permits from what you verified in the implementation.
+## Show the decisive path
 
-See [checker setup and coverage](references/checking.md),
-[labels and grouping](references/view.md), [TLC nuances](references/tlc.md),
+Read `report.md` for each rule. Name the checker actually used, even when
+the report says TLC. Explain the relevant path with the shortest useful
+trace or the generated Mermaid chart. Grouped states can hide steps.
+Report unchecked rules and the limits of the explored model.
+
+For a fix, rerun the same case and show a legitimate operation can still
+succeed. A system that never commits can satisfy an agreement rule.
+Where possible, turn the trace into a replay against the implementation.
+Distinguish what happened there from what the model permits.
+
+See [labels and grouping](references/view.md), [TLC reporting details](references/tlc.md),
 or [rendering annotated images](references/render.md) as needed.
 
 [Pstack license and attribution](references/LICENSE.txt)

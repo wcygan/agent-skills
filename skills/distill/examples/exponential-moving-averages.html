@@ -1419,15 +1419,13 @@ d-appendix pre.citation {
       <figure>
         <svg id="hero-svg" class="plot-surface" viewBox="0 0 760 318" role="img" aria-label="Interactive plot comparing raw observations, true signal, raw EMA, and bias-corrected EMA across 60 steps"></svg>
         <figcaption>
-          <strong>One parameter couples smoothing, lag, and startup bias.</strong>
-          With zero initialization, the <span class="c-history">raw EMA</span>
-          <span class="swatch" style="background: var(--c-history);"></span>
-          starts far below the true signal, while the
-          <span class="c-corrected">bias-corrected EMA</span>
-          <span class="swatch" style="background: var(--c-corrected);"></span>
-          tracks the opening mean immediately yet trails the later jump by the
-          exact same lag. Drag <span class="equation-mimic">&beta;</span>,
-          switch presets, or click anywhere on the plot to move the step.
+          <strong>Which curve gets halfway to the new level first?</strong>
+          In <em>Step change</em>, set &beta; to 0.98 and move the jump
+          to step 8. The initial zero still pulls the
+          <span class="c-history">raw EMA</span> down as the
+          <span class="c-corrected">bias-corrected EMA</span> responds to the
+          jump. Try &beta; = 0. What happens to the gap?
+          <output id="hero-crossings" for="hero-beta" style="display: block; margin-top: 6px;"></output>
         </figcaption>
       </figure>
     </d-figure>
@@ -1435,18 +1433,14 @@ d-appendix pre.citation {
     <h2 id="one-knob">One Knob, Five Regimes</h2>
 
     <p>
-      Sliders make continuous tradeoffs tactile, but a side-by-side strip lets
-      you see phase transitions at a glance. Holding the input trace fixed while
-      sweeping <span class="equation-mimic">&beta;</span> from
-      <code>0.00</code> to <code>0.98</code> exposes why choosing a decay
-      constant is never free: every step that suppresses jitter stretches the
-      time required to recognize a genuine regime shift.
+      Compare the same noisy measurements at five values of
+      <span class="equation-mimic">&beta;</span>. As the jitter fades,
+      the tracker takes longer to respond to the jump.
     </p>
     <aside>
-      Rule of thumb for <span class="equation-mimic">&beta;</span> near 1:
-      average lag behind a step is
-      <span class="equation-mimic">&beta; / (1 &minus; &beta;)</span> steps, and
-      the half-life is roughly
+      The lag shown here is the average age of the samples in a long-running
+      EMA, <span class="equation-mimic">&beta; / (1 &minus; &beta;)</span>
+      steps. For &beta; near 1, the half-life is roughly
       <span class="equation-mimic">0.69 / (1 &minus; &beta;)</span>.
     </aside>
 
@@ -1455,9 +1449,9 @@ d-appendix pre.citation {
       <figcaption>
         <strong>Small multiples sweeping <span class="equation-mimic">&beta;</span> on the same step change.</strong>
         At <span class="equation-mimic">&beta; = 0</span> the tracker simply echoes
-        noisy inputs; by <span class="equation-mimic">&beta; = 0.98</span>
-        noise nearly vanishes, but half the step’s weight takes 34 steps to
-        arrive. Click any panel to load its <span class="equation-mimic">&beta;</span>
+        noisy inputs. At <span class="equation-mimic">&beta; = 0.98</span>
+        it takes 35 new samples for their combined weight in the raw EMA to
+        reach 50%. Click any panel to load its <span class="equation-mimic">&beta;</span>
         into the interactive plot above.
       </figcaption>
     </figure>
@@ -1508,10 +1502,9 @@ d-appendix pre.citation {
         <div id="weight-eq-strip" class="weight-eq-strip" aria-label="Expanded weighted sum terms linked to bars"></div>
         <figcaption>
           <strong>Every past sample receives weight <span class="equation-mimic">(1 &minus; &beta;)&beta;<sup>k</sup></span>.</strong>
-          The dashed marker splits total weight in half: every sample to its
-          left accounts for 50% of <span class="equation-mimic">v<sub>t</sub></span>.
-          Hover any bar—or any term in the expanded sum—to inspect its exact
-          contribution and cumulative share.
+          The dashed marker shows the half-life. At &beta; = 0.80 the newest
+          three samples carry 48.8% of the weight. The fourth takes the total
+          past 50%. Hover a bar or an equation term to check the running total.
         </figcaption>
       </figure>
     </d-figure>
@@ -1545,8 +1538,8 @@ d-appendix pre.citation {
       estimates toward the origin<d-footnote>In Adam, the second-moment decay
       defaults to &beta;<sub>2</sub> = 0.999. Even after ten optimization steps,
       &beta;<sub>2</sub><sup>10</sup> &approx; 0.990, so an uncorrected tracker
-      still places 99% of its weight on zero and underestimates variance by
-      100&times;.</d-footnote>. Dividing by
+      still places about 99% of its weight on zero. Its estimate of the second
+      moment is about 1% of the corrected estimate.</d-footnote>. Dividing by
       <span class="c-corrected">1 &minus; &beta;<sup>t</sup></span> renormalizes
       the weights on real observations so they sum to 1 from the very first
       step—the bias correction introduced in Adam<d-cite key="kingma2015adam"></d-cite>.
@@ -1573,7 +1566,7 @@ d-appendix pre.citation {
               <output id="bias-beta-out" for="bias-beta">0.90</output>
             </div>
             <div class="d-control-group">
-              <label for="bias-noise">Noise &sigma;</label>
+              <label for="bias-noise">Noise level</label>
               <input id="bias-noise" class="d-slider" type="range" min="0.00" max="0.40" step="0.02" value="0.16">
               <output id="bias-noise-out" for="bias-noise">0.16</output>
             </div>
@@ -1583,12 +1576,12 @@ d-appendix pre.citation {
           <svg id="bias-svg" class="plot-surface" viewBox="0 0 760 278" role="img" aria-label="Two-panel chart showing ghost-zero weight share beside raw versus bias-corrected EMA over the first thirty steps"></svg>
           <figcaption>
             <strong>Bias correction removes drift toward zero without inventing extra samples.</strong>
-            Left: share of total weight on real data (<span class="c-corrected">1 &minus; &beta;<sup>t</sup></span>)
-            versus the ghost initial zero (<span class="equation-mimic">&beta;<sup>t</sup></span>).
-            Right: on a constant mean of <code>1.0</code>, the
-            <span class="c-corrected">corrected curve</span> lands near the
-            true level immediately, though its earliest steps remain noisier
-            because only a handful of observations exist.
+            On the left, real samples gain weight (<span class="c-corrected">1 &minus; &beta;<sup>t</sup></span>)
+            as the initial zero loses it (<span class="equation-mimic">&beta;<sup>t</sup></span>).
+            Set the noise to zero. On the right, the
+            <span class="c-corrected">corrected curve</span> stays at
+            <code>1.0</code> from the first sample. Raise the noise and see how
+            much that first reading can vary.
             <span id="bias-metrics" style="display: block; margin-top: 6px;"></span>
           </figcaption>
         </figure>
@@ -1627,27 +1620,25 @@ beta_dt <span class="token operator">=</span> math<span class="token punctuation
     <h2 id="limits">Where Exponential Smoothing Misleads</h2>
 
     <p>
-      Bias correction fixes initialization, not the structural assumptions built
-      into exponential decay. Three recurring situations break the simple EMA
-      mental model:
+      Even after bias correction, old observations still influence the
+      estimate. Consider what happens when the signal or sampling rate changes.
     </p>
 
     <ol>
       <li>
-        <strong>Sustained trends create permanent lag.</strong> Switch the
-        opening figure to <em>Linear ramp</em> and notice that the bias-corrected
-        curve never catches the dashed line. On a steady slope
-        <span class="equation-mimic">m</span>, an EMA trails forever by
+        <strong>Sustained trends create lag.</strong> Try <em>Linear ramp</em>
+        with &beta; = 0.90 in the opening figure. Noise can push the corrected
+        curve above the dashed line early on. For a noise-free ramp with slope
+        <span class="equation-mimic">m</span>, the gap approaches
         <span class="equation-mimic">m &middot; &beta; / (1 &minus; &beta;)</span>.
-        Tracking a drifting trend requires maintaining a second state for the
-        slope, as in Holt’s double exponential
-        smoothing<d-cite key="holt1957forecasting"></d-cite>.
+        Holt’s double exponential smoothing tracks the slope separately to
+        account for this trend<d-cite key="holt1957forecasting"></d-cite>.
       </li>
       <li>
-        <strong>Single outliers linger linearly.</strong> Because every input
-        enters additively, one corrupted 100&times; measurement pulls the
-        estimate off course for roughly
-        <span class="equation-mimic">ln(100) / (&minus;ln &beta;)</span> steps
+        <strong>A spike fades exponentially.</strong> Each new observation
+        multiplies the spike’s remaining effect on the raw EMA by &beta;.
+        For 0 &lt; &beta; &lt; 1, the effect drops to 1% of its initial size
+        after about <span class="equation-mimic">ln(100) / (&minus;ln &beta;)</span> steps
         (44 steps at <span class="equation-mimic">&beta; = 0.9</span>)<d-footnote>In
         statistical quality control, Hunter (1986) showed that EWMA charts catch
         small persistent shifts faster than Shewhart charts precisely because
@@ -1665,8 +1656,9 @@ beta_dt <span class="token operator">=</span> math<span class="token punctuation
     </ol>
     <aside>
       With <span class="equation-mimic">&beta;(&Delta;t) = exp(&minus;&Delta;t / &tau;)</span>,
-      the EMA becomes an exact discrete-time first-order RC low-pass filter with
-      time constant <span class="equation-mimic">&tau;</span>.
+      the EMA gives the exact response of an RC low-pass filter with time
+      constant <span class="equation-mimic">&tau;</span> when the input holds
+      its sampled value throughout each interval.
     </aside>
   </d-article>
 
@@ -2119,6 +2111,7 @@ beta_dt <span class="token operator">=</span> math<span class="token punctuation
   const heroSvg = document.getElementById("hero-svg");
   const heroBetaSlider = document.getElementById("hero-beta");
   const heroBetaOut = document.getElementById("hero-beta-out");
+  const heroCrossings = document.getElementById("hero-crossings");
   const presetBtns = [...document.querySelectorAll("[data-preset]")];
 
   const heroState = { preset: "step", beta: 0.88, jumpStep: 28, n: 60 };
@@ -2141,6 +2134,17 @@ beta_dt <span class="token operator">=</span> math<span class="token punctuation
     heroBetaOut.textContent = heroState.beta === 0
       ? "0.00 (no memory)"
       : `${heroState.beta.toFixed(2)} (t\u2081/\u2082 = ${hl.toFixed(1)})`;
+
+    if (heroState.preset === "step") {
+      const midpoint = (truth[0] + truth[truth.length - 1]) / 2;
+      const crossing = (values) => {
+        const i = values.findIndex(value => value >= midpoint);
+        return i === -1 ? `stays below it through step ${values.length}` : `reaches it at step ${i + 1}`;
+      };
+      heroCrossings.textContent = `Midpoint ${midpoint.toFixed(2)}. The corrected EMA ${crossing(corr)}. The raw EMA ${crossing(raw)}.`;
+    } else {
+      heroCrossings.textContent = "";
+    }
 
     heroSvg.innerHTML = "";
     heroSvg.appendChild(el("rect", { x: 0, y: 0, width: W, height: H, fill: "#fcfcfc" }));
@@ -2511,7 +2515,7 @@ beta_dt <span class="token operator">=</span> math<span class="token punctuation
       "font-size": 13, fill: "rgba(0,0,0,0.55)",
     }, "Sample age (steps behind current time t)"));
 
-    // Exact 50% cumulative-weight boundary: bars span [k, k+1], so 1 - beta^u = 0.5 at u = hl
+    // The continuous half-life usually falls between whole sample counts.
     if (hl < K - 0.5) {
       const hlX = pad.left + hl * slotW;
       weightsSvg.appendChild(el("line", {
@@ -2524,7 +2528,7 @@ beta_dt <span class="token operator">=</span> math<span class="token punctuation
         x: hlX + dx, y: pad.top + 16, "text-anchor": anchor,
         "font-size": 13, "font-weight": 600, fill: "rgba(0,0,0,0.7)",
         style: "paint-order: stroke; stroke: #fcfcfc; stroke-width: 4px;",
-      }, `50% of weight in newest ${hl.toFixed(1)} steps`));
+      }, `Half-life ${hl.toFixed(1)} steps`));
     }
 
     // Active hover readout at top-right (updated in place without DOM teardown)

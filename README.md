@@ -26,15 +26,17 @@ invocation outside orchestration. Existing permissions still apply.
 | [Shift Left](skills/shift-left/SKILL.md) | Turn a correction into a way to prevent or catch the same mistake earlier. |
 | [Cutover](skills/cutover/SKILL.md) | Rehearse switching implementations and recovering from failure. |
 
-## Other skills
+## Skills selected by context
 
-| Skill | When to use it |
+These five can also be invoked by name. A short request is enough.
+
+| Skill | Try asking |
 | --- | --- |
-| [Distill](skills/distill/SKILL.md) | Explain a complex idea as an interactive article. See the [worked example](skills/distill/examples/exponential-moving-averages.html). |
-| [Freehand](skills/freehand/SKILL.md) | Write prompts, skills, and project instructions that leave agents room to choose their approach. |
-| [GitHub](skills/github/SKILL.md) | Open pull requests a reviewer can trust without checking out the branch. |
-| [Socratic Tutor](skills/socratic-tutor/SKILL.md) | Practice reasoning through a topic one question at a time, with hints and feedback. |
-| [Statechart](skills/statechart/SKILL.md) | Check a TLA+ model and explain its behavior with a diagram. |
+| [Distill](skills/distill/SKILL.md) | “Write an interactive article that lets me predict when smoothing will lag.” [Try the example](skills/distill/examples/exponential-moving-averages.html). |
+| [Freehand](skills/freehand/SKILL.md) | “Rewrite this prompt so the agent can find a better approach.” |
+| [GitHub](skills/github/SKILL.md) | “Draft a PR that lets a reviewer judge whether the retry fix works.” |
+| [Socratic Tutor](skills/socratic-tutor/SKILL.md) | “Quiz me on when a retry is safe.” |
+| [Statechart](skills/statechart/SKILL.md) | “Model this workflow in TLA+ and check whether a retry can revive a cancelled job.” |
 
 ## Catalog maintenance
 

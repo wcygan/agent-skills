@@ -1,6 +1,6 @@
 ---
 name: distill
-description: Write a Distill-style interactive web article that teaches a complex idea through prose, margin notes, and inline visuals. Use for long-form technical explainers, tutorials, or research articles modeled on distill.pub. Skip standalone diagrams and short decision summaries.
+description: Teach a technical idea through a Distill-style interactive web article. Use for long-form explanations with inline experiments, figures, and margin notes.
 license: MIT
 metadata:
   author: William Cygan
@@ -8,71 +8,54 @@ metadata:
   maintenance: local
 ---
 
-# Distill
+# What will the reader be able to predict?
 
-What should the reader be able to see, predict, or explain by the end?
-Use prose, margin notes, math, and inline figures to build that understanding.
+Give the reader a small experiment that changes how they see the subject.
+Start with a phenomenon they can recognize and a question worth getting
+wrong. Find a case where two plausible explanations predict different
+outcomes. Let the reader see which one survives.
 
-For a new article, copy the [article template](resources/article-template.html).
-It supplies the grid, contents, and popovers. The checker relies on its
-landmark and trigger names. When editing an article, preserve the existing
-structure where it works.
+For example, a smoother can start at the right level and still trail a
+sudden change. Move the jump earlier or later. Which part of the tracking
+error is caused by the starting value? What remains after it fades?
 
-## Build intuition before formalism
+## Build the explanation around the discovery
 
-- **Open with the phenomenon.** Use the title, deck, and a concrete example
-  or visual to show what is at stake before introducing formal definitions.
-- **Step one idea at a time.** Introduce a single building block or variable
-  before combining parts. Earn equations after the intuition is in place, then
-  annotate or color-link their terms so no symbol sits unexplained.
-- **Keep the main column flowing.** Offload brief caveats and translations to
-  right-margin `<aside>` notes, technical digressions to hover `<d-footnote>`
-  entries, and long derivations to shaded optional boxes.
-- **State where the model breaks.** Put limitations where they affect what
-  the reader can infer.
+Make the central idea visible before the first click. A reader on paper
+should still learn from the initial figure. Use controls to let a curious
+reader change the evidence. Sometimes two traces side by side explain
+more than a slider.
 
-## Let the grid and palette stay quiet
+Let the prose, labels, and equations refer to the same things in the same
+colors. Give symbols meaning through the example. Put optional detail in
+the margin or a footnote. Keep assumptions that could reverse the conclusion
+beside the claim. Give readers a fresh case they can now reason through.
 
-The Distill template uses a white page, system sans-serif type, shades of
-black, hairline rules, and a responsive 14-track CSS Grid.
+For a new article, start with the [article template](resources/article-template.html).
+It supplies the responsive grid, contents, and popovers. Preserve the landmarks
+and trigger names the checker uses. When editing, keep working structure.
+Use the actual author or site identity. Favor self-contained HTML for offline
+reading.
 
-- Keep prose in the comfortable reading column (`l-body`), side notes in
-  `l-gutter`, and step diagrams out to `l-body-outset`, `l-page`, or a
-  full-bleed `l-screen shaded-figure` band only when the visual earns the room.
-- Keep figures mostly neutral ink and paper. Carry one or two purposeful accent
-  hues identically across prose, equations, and SVG labels so readers never hunt
-  for a detached legend.
-- Use the actual author or site identity in the header. Avoid implying that
-  *Distill* published the article.
+The [worked example](examples/exponential-moving-averages.html) shows the
+style in use. Consult the [design system](references/design-system.md) for
+the grid and palette, [components and layout](references/components-and-layout.md)
+for implementation, or [editorial craft](references/editorial-craft.md)
+for ways to sequence an explanation.
 
-## Earn every interaction
+## Try to make the article contradict itself
 
-Let the reader test a prediction. A draggable point can reveal sensitivity
-to a parameter. Linked highlighting can connect an equation to a curve.
-Static comparisons help readers see multiple states at once.
+Choose settings where a caption or intuitive rule might fail. Check a
+plotted value against an independent calculation or the underlying data.
+Watch intermediate states of animations. If the figure tells a different
+story, correct the explanation or computation and replay that case.
 
-- Render an illuminating default state before any click, so skimmers, mobile
-  readers, and printouts still get the lesson.
-- Give each control a purpose. Presets can help readers find revealing cases.
-- Choose whatever implementation fits the subject (inline SVG, Canvas, vanilla
-  JS, precomputed frames, or optional KaTeX). Favor a single self-contained HTML
-  file when the article should travel offline.
+Run the [article checker](scripts/check_article.py) with the finished file
+(see `--help`). Inspect desktop and mobile layouts, including the squeeze at
+1100px. Exercise controls, footnotes, and citations. Check that labels and
+equations remain legible without sideways scrolling. The checker cannot
+judge the lesson or verify the math.
 
-## Check the rendered article
-
-Inspect the finished page at desktop and mobile widths, test hover footnotes and
-citations, and exercise every interactive control. Verify that equations, margin
-notes, and wide figures stay legible without sideways scrolling. For animated
-figures, watch the motion between keyframes and compare intermediate states
-with the process or equation they depict.
-
-Run the [article checker](scripts/check_article.py) (see `--help`). Fix
-confirmed problems and explain any findings you dismiss. If the checker
-can't launch a browser, run `--static-only` and try another available
-renderer. Report any checks that remain incomplete and why.
-
-The [worked example](examples/exponential-moving-averages.html) shows how
-the pieces fit together. Consult the guides for details on the
-[design system](references/design-system.md),
-[components and layout](references/components-and-layout.md), or
-[editorial craft](references/editorial-craft.md).
+Fix confirmed problems and explain any findings you dismiss. If the browser
+cannot launch, run `--static-only` and try another available renderer.
+Report any checks that remain incomplete and why.

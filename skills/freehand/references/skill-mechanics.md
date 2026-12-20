@@ -1,9 +1,10 @@
 # Skill mechanics and budgets
 
-Skills load through progressive disclosure: on every turn the agent sees only
-each skill's name, path, and `description`; it reads `SKILL.md` when a skill
-matches the task (or is invoked directly), and opens linked files only when
-needed. Design the folder around that loading order.
+For automatic selection, write the name and description so an agent can
+recognize the task before opening the skill. Keep details in the body and
+load supporting files only where needed. An explicit skill may be absent from
+the default context. When an orchestrator can delegate to it, document that
+route and how to find the skill.
 
 ## Directory layout
 
@@ -36,9 +37,8 @@ description: >-
 ---
 ```
 
-Keep exclusions brief. Every skill's `description` counts against the shared
-customization budget on every turn, so verbose descriptions make a skill the
-first candidate for eviction.
+Keep exclusions brief. Descriptions compete for space in the initial context.
+Include the distinction most likely to change which skill gets selected.
 
 ## Size limits and token budgets
 

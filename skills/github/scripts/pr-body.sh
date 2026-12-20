@@ -1,21 +1,49 @@
 #!/bin/sh
-# Check a pull request description before (a file) or after (a PR number) it is published.
-# Usage: pr-body.sh <body.md | PR number>
 set -eu
-arg=${1:?usage: pr-body.sh <body.md | PR number>}
-if [ -f "$arg" ]; then body=$(cat "$arg"); else body=$(gh pr view "$arg" --json body -q .body); fi
+
+usage() {
+  echo 'Usage: pr-body.sh <body.md | PR number>'
+  echo 'Check a local draft for home paths and email addresses.'
+  echo 'A PR number reads the published body with gh and also checks image uploads.'
+}
+
+if [ "$#" -ne 1 ]; then
+  usage >&2
+  exit 2
+fi
+case "$1" in -h|--help) usage; exit 0 ;; esac
+
+published=false
+if [ -f "$1" ]; then
+  body=$(cat < "$1")
+else
+  case "$1" in
+    ''|*[!0-9]*) echo "Expected a local file or PR number, got $1" >&2; exit 2 ;;
+  esac
+  body=$(gh pr view "$1" --json body -q .body)
+  published=true
+fi
 
 fail=0
 say() { echo "  ✗ $1"; fail=1; }
-has() { printf '%s\n' "$body" | grep -Eiq -- "$1"; }
+description() { printf '%s\n' "$body"; }
 
-has '(^|[^a-z])not run' || say 'no "Not run" list: name what was skipped and why (write "Not run: nothing" if so)'
-has '^#+ *(check|test|verif)|(^|[^a-z])(checked|tested|verified)' || say 'nothing says what was checked: name the commands that were run'
-has '/Users/|/home/[a-z]|[A-Z]:\\Users' && say 'a local path is in the text'
-has '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.(com|io|net|org)' \
-  && ! has 'noreply@' && say 'an email address is in the text'
-printf '%s\n' "$body" | grep -Eo '!\[[^]]*\]\([^)]*\)|<img[^>]*src="[^"]*"' \
-  | grep -Ev 'https://(github\.com/user-attachments|[a-z-]*\.githubusercontent\.com)/' >/dev/null \
-  && [ ! -f "$arg" ] && say 'an image is not a GitHub upload (attach it with --attach)'
+description | grep -Eiq '(^|file://|[^[:alnum:]._/-])(/Users/|/home/|[A-Z]:[\\/]Users[\\/])' \
+  && say 'a local path is in the text'
+description | grep -Eio '[a-z0-9._%+-]+@([a-z0-9-]+\.)+[a-z]{2,}' \
+  | grep -Eiv '^no-?reply@|@users\.noreply\.github\.com$' >/dev/null \
+  && say 'an email address is in the text'
 
-[ "$fail" -eq 0 ] && echo "  ✓ description passes" || exit 1
+if "$published"; then
+  markdown='!\[[^]]*\]\([[:space:]]*<?'
+  html="<img[^>]*[[:space:]]src[[:space:]]*=[[:space:]]*[\"']?"
+  upload='https://(github\.com/user-attachments|[a-z0-9.-]+\.githubusercontent\.com)/'
+  description | grep -Eio "$markdown[^)]*\)|$html[^\"'[:space:]>]*" \
+    | grep -Eiv "^($markdown|$html)$upload" >/dev/null \
+    && say 'an image is not a GitHub upload (attach it with --attach)'
+fi
+
+if [ "$fail" -eq 0 ]; then
+  echo "  ✓ description passes"
+fi
+exit "$fail"

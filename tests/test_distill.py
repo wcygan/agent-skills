@@ -172,6 +172,50 @@ class DistillBrowserTests(unittest.TestCase):
                     self.assertEqual(result["proseWidth"], expected_prose)
                     self.assertTrue(result["popoverChecked"])
 
+    def test_ema_step_response_matches_geometric_weights(self) -> None:
+        probe_js = r"""
+        const svg = document.getElementById("hero-svg");
+        const slider = document.getElementById("hero-beta");
+        svg.dispatchEvent(new PointerEvent("pointerdown", {clientX: svg.getBoundingClientRect().left}));
+        window.dispatchEvent(new PointerEvent("pointerup"));
+        const crossings = document.getElementById("hero-crossings");
+        const results = [0.98, 0].map(beta => {
+          slider.value = beta;
+          slider.dispatchEvent(new Event("input"));
+          const paths = Array.from(svg.querySelectorAll("path"), path => path.getAttribute("d"));
+          return {paths, summary: crossings.textContent};
+        });
+        document.querySelector('[data-preset="ramp"]').click();
+        return {results, ramp: crossings.textContent};
+        """
+        data = self._run_browser_probe(EXAMPLE.read_text(encoding="utf-8"), probe_js)
+        self.assertEqual(data["errors"], [])
+
+        def values(path: str) -> list[float]:
+            # The plot maps 0 to y=264 and 2.4 to y=30, rounded to 0.1 SVG units.
+            points = [(264 - float(y)) * 2.4 / 234 for y in re.findall(r",([\d.]+)", path)]
+            self.assertEqual(len(points), 60)
+            return points
+
+        self.assertEqual(data["res"]["ramp"], "")
+        for beta, result in zip((0.98, 0), data["res"]["results"], strict=True):
+            samples, signal, raw, corrected = map(values, result["paths"])
+            self.assertEqual(next(t for t, x in enumerate(signal, 1) if x >= 1.2), 8)
+            for t in range(1, 61):
+                # Sum observed samples directly, independent of the article's recurrence.
+                weights = [(1 - beta) * beta**k for k in range(t)]
+                expected = sum(w * samples[t - 1 - k] for k, w in enumerate(weights))
+                # Both the input dots and output curves have been rounded.
+                self.assertAlmostEqual(raw[t - 1], expected, delta=0.0011)
+                self.assertAlmostEqual(corrected[t - 1], expected / sum(weights), delta=0.0011)
+            if beta == 0.98:
+                self.assertLess(max(raw), 1.2)
+                self.assertEqual(next(t for t, x in enumerate(corrected, 1) if x >= 1.2), 13)
+                self.assertIn("step 13", result["summary"])
+                self.assertIn("through step 60", result["summary"])
+            else:
+                self.assertEqual(result["summary"].count("step 8"), 2)
+
     def test_popover_real_click_pinning_on_template_and_example(self) -> None:
         probe_js = r"""
         const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
