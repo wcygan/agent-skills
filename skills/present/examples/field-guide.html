@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cover deadline · Meadow Flowers production schedule</title>
+<noscript><style>.controls,.timeline,.paper{display:none!important}</style></noscript>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#faf7ed;--ink:#193e35;--red:#af3821;--rule:#cccaba;--pale:#e7eadf}
+body{background:var(--paper);color:var(--ink);margin:0;font:1rem/1.45 "Helvetica Neue",Arial,sans-serif}
+main{width:min(90%,1020px);margin:0 auto;padding:2.5em 0 2em}
+header,.controls{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{border-bottom:1.6px solid;padding-bottom:13px}
+header b{font:italic 1.32em Georgia,serif}
+header span,legend,.caption{font-size:.75rem;letter-spacing:.135em;font-weight:600;text-transform:uppercase}
+.hero{position:relative;padding:clamp(28px,4vw,54px) 0 32px;border-bottom:1px solid}
+h1{margin:0 0 .24em;font:normal clamp(3rem,6.9vw,5.3rem)/1 Georgia,serif;letter-spacing:-.05em}
+em{color:var(--red)}
+p{margin:0}
+.hero p{width:55%;max-width:29em;font-size:1.1rem}
+.art{position:absolute;bottom:0;right:0;width:42%;max-height:100%}
+.controls{padding:22px 0;flex-wrap:wrap}
+fieldset{padding:0;border:0;margin:0;min-inline-size:0}
+legend{margin:0 0 8px;padding:0}
+.choices{display:flex}
+label{flex:1;text-align:center;position:relative}
+input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{display:block;border:1px solid #889388;padding:8px 0;min-width:3em;font-weight:500}
+label+label span{border-left:0}
+input:hover+span{background:#eee7d9}
+input:checked+span{background:var(--red);color:white;outline:1px solid var(--red);outline-offset:-1px;font-weight:bold}
+input:focus-visible+span{pointer-events:none;outline:3px solid var(--ink);outline-offset:3px;position:relative;z-index:1}
+.result{text-align:right}
+#release{display:block;font:2rem/1.2 Georgia,serif;letter-spacing:-.03em}
+#detail{font-size:.95rem}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:0;font-weight:500}
+tr>:first-child{width:16%;text-align:left}
+thead th{font-size:.88rem;height:2.3em;border-bottom:1px solid var(--rule)}
+tbody th{font-weight:600}
+td{height:2.7em;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);text-align:center;font-size:.95rem}
+tr>:last-child{border-right:1px solid var(--rule)}
+th:first-child{border-bottom:1px solid var(--rule)}
+tr>:nth-child(7){border-right:2px solid var(--red)}
+thead th:nth-child(7){color:var(--red);font-weight:bold}
+.on{background:#527362;color:white;border-left-color:#ffffff50}
+.cover .on{background:#bf4125}
+.print .on{background:var(--ink)}
+td.spare{background:repeating-linear-gradient(135deg,transparent 0 5px,#c2977b 5px 6px)}
+.footer{font:1.06em/1.5 Georgia,serif;margin-top:1em;max-width:54em}
+.paper,#selection{display:none}
+@media screen and (max-width:790px){
+main{padding-top:1.3em}
+.controls{gap:14px}
+fieldset{width:100%}
+label span{min-width:0}
+.result{text-align:left}
+.hero p{font-size:1rem}
+}
+@media screen and (max-width:620px){
+header{gap:.5em;align-items:baseline;flex-wrap:wrap}
+header b{font-size:1.1rem}
+header span{font-size:.65rem}
+.hero{padding:25px 0 18px}
+h1{font-size:min(8vw,3rem);margin-bottom:.55em}
+.art{width:30%;bottom:auto;top:.3em}
+.hero p{width:100%;max-width:none}
+tr>:first-child{width:4.4rem}
+.timeline{overflow-x:auto}
+#schedule{min-width:17.5rem}
+#schedule th:first-child{position:sticky;left:0;background:var(--paper)}
+th,td,thead th{font-size:.81rem}
+td{height:2.5em}
+#release{font-size:1.6rem}
+.footer{font-size:1rem}
+.controls{padding:16px 0}
+}
+@media print{
+@page{margin:16mm}
+:root{--paper:white;--ink:#172322}
+body{font-size:11pt}
+main{width:100%;padding:0}
+h1{font-size:36pt}
+.hero{padding:24px 0}
+.hero p{font-size:11pt}
+fieldset{display:none}
+#selection{display:block}
+.result{text-align:left}
+.on,.cover .on,.print .on{background:none;color:black;font-weight:bold;border-left-color:var(--rule)}
+.paper{display:block;border-top:1px solid;margin-top:2em;padding-top:1em}
+.paper table{margin-top:.8em}
+.paper tr>:first-child{width:27%}
+.paper td{height:2em}
+.paper tr>:nth-child(7){border-right:none}
+.paper tr>:nth-child(5){border-right:2px solid}
+}
+</style>
+<body>
+<main>
+<header><b>Meadow Flowers &nbsp;·&nbsp; A field guide</b><span>Production schedule</span></header>
+<section class="hero">
+<h1>Day six is the<br><em>cover deadline.</em></h1>
+<svg class="art" viewBox="0 0 420 305" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="petal">
+<path fill="currentColor" d="M0 6Q-61-22-64-63Q-65-74-52-78Q-47-91-32-90Q-27-99-13-94Q-5-102 5-95Q16-97 20-91Q35-96 44-88Q56-87 54-73Q62-48 37-26Z"/>
+<path d="M0 0Q-58-52-52-78M0 0Q-35-44-32-89M-1 0Q-28-53-14-92M3-3Q-5-69 6-95M1 0Q26-62 20-90M4-3Q40-62 44-87M-20-16Q-54-53-56-66M9-11L32-76M-6-11L-21-70" stroke="#87231b" opacity=".42" fill="none" stroke-width="1.25"/>
+<path d="M-19-29Q-9-28-3-21L6-31L12-24L22-30L8-1L-7 3Z" fill="#59251e"/>
+</g>
+<g id="poppy">
+<use href="#petal" color="#d33c22" transform="rotate(-65)"/>
+<use href="#petal" color="#f16a3d" transform="rotate(25) scale(1.05 .94)"/>
+<use href="#petal" color="#e54a26" transform="rotate(112) scale(1 .94)"/>
+<use href="#petal" color="#f45b2e" transform="rotate(202) scale(1.15 .76)"/>
+<circle r="20" fill="#2a3130"/>
+<circle r="22" fill="none" stroke="#2a3130" stroke-dasharray="3 4" stroke-width="7"/>
+<circle r="13" fill="none" stroke="#f7c364" stroke-dasharray="2 4" stroke-width="7"/>
+<circle r="8" fill="#a7a453"/>
+</g>
+<g id="leaf">
+<path fill="currentColor" d="M0 0Q-13-23-7-46L0-36L-5-69L2-58L6-93L13-76L19-91L15-58L26-67Q23-49 12-39L22-45Q19-26 8-19L15-22Z"/>
+<path d="M0 3L10-71" fill="none" stroke="#d4d599"/>
+</g>
+</defs>
+<g stroke="#455d33" stroke-width="3" fill="none">
+<path d="M202 312Q193 212 154 97M225 315Q230 247 300 166M227 310Q190 173 89 185M241 311Q304 217 351 249Q380 260 360 279"/>
+</g>
+<g color="#456746">
+<use href="#leaf" transform="translate(191 252) rotate(-66) scale(1.25 1.1)"/>
+<use href="#leaf" transform="translate(211 279) rotate(5)"/>
+<use href="#leaf" transform="translate(253 240) rotate(59) scale(.83 .79)"/>
+<use href="#leaf" transform="translate(186 234) rotate(-18) scale(-.75 .7)"/>
+<use href="#leaf" transform="translate(196 304) rotate(-72) scale(1.25 1.27)"/>
+<use href="#leaf" transform="translate(225 303) rotate(75) scale(.96 .86)"/>
+</g>
+<path fill="#728341" d="M90 184Q76 169 50 200Q85 215 90 184M361 276Q376 295 337 303Q332 278 361 276"/>
+<path stroke="#314d32" stroke-width="1.5" fill="none" d="M50 200Q74 200 89 185M337 303L361 276"/>
+<use href="#poppy" transform="translate(154 110) rotate(-16) scale(1 .96)"/>
+<use href="#poppy" transform="translate(303 166) rotate(23) scale(.78 .55)"/>
+</svg>
+<p>The designer usually needs five days. Allow one extra day and the field guide can still come out on day 9.</p>
+</section>
+<noscript><p class="footer">A cover that takes three to six days keeps the release on day 9. Each additional day moves the release back one day.</p></noscript>
+<div class="controls">
+<fieldset>
+<legend>Days to design the cover</legend>
+<div class="choices"></div>
+</fieldset>
+<div class="result" role="status" aria-atomic="true"><span class="caption" id="selection"></span><strong id="release"></strong><span id="detail"></span></div>
+</div>
+<div class="timeline" role="region" aria-label="Production timeline">
+<table id="schedule" aria-label="Work scheduled on each day">
+<thead><tr><th scope="col">Day</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+<p class="footer">Writing takes four days and editing takes two. Printing starts the day after both the text and cover are ready. The book comes out at the end of the third print day. Work continues through weekends.</p>
+<section class="paper">
+<div class="caption">Compare all seven schedules</div>
+<table aria-label="Schedule by cover duration"><tbody id="comparison"></tbody></table>
+</section>
+</main>
+<script>
+const choices = document.querySelector('.choices');
+const chart = document.querySelector('#schedule');
+const durations = [3, 4, 5, 6, 7, 8, 9];
+const textReady = 6;
+const firstPrintDay = cover => Math.max(cover, textReady) + 1;
+const releaseDay = cover => firstPrintDay(cover) + 2;
+const lastDay = releaseDay(Math.max(...durations));
+for (const days of durations) {
+  choices.insertAdjacentHTML('beforeend',
+    `<label><input type="radio" name="days" value="${days}" ${days===5?'checked':''}><span>${days}</span></label>`);
+}
+for (let day = 1; day <= lastDay; day++) {
+  chart.tHead.rows[0].insertAdjacentHTML('beforeend',`<th scope="col">${day}</th>`);
+}
+function draw(cover) {
+  const start = firstPrintDay(cover);
+  const end = releaseDay(cover);
+  const shift = Math.abs(cover - textReady);
+  const gap = shift + (shift === 1 ? ' day' : ' days');
+  const timing = shift === 0 ? 'No time to spare' : gap + (cover < textReady ? ' to spare' : ' late');
+  document.querySelector('#selection').textContent = cover + ' days for the cover';
+  document.querySelector('#release').textContent = 'Release on day ' + end;
+  document.querySelector('#detail').textContent = 'Printing starts on day ' + start + ' · ' + timing;
+  const rows = chart.tBodies[0];
+  rows.replaceChildren();
+  const tasks = [
+    ['Writing', 1, 4, ''],
+    ['Editing', 5, textReady, ''],
+    ['Cover', 1, cover, 'cover'],
+    ['Printing', start, end, 'print']
+  ];
+  for (const [task, from, to, style] of tasks) {
+    const row = rows.insertRow();
+    row.className = style;
+    row.insertAdjacentHTML('beforeend',`<th scope="row">${task}</th>`);
+    for (let day = 1; day <= lastDay; day++) {
+      const cell = row.insertCell();
+      if (day >= from && day <= to) {
+        cell.className = 'on';
+        cell.textContent = day;
+      } else if (style === 'cover' && day <= textReady) {
+        cell.className = 'spare';
+        cell.setAttribute('aria-label','Spare day');
+      }
+    }
+  }
+}
+choices.addEventListener('change', event => draw(Number(event.target.value)));
+draw(Number(choices.querySelector(':checked').value));
+const comparison = [
+  ['Cover duration (days)', durations],
+  ['Printing starts on day', durations.map(firstPrintDay)],
+  ['Release day', durations.map(releaseDay)]
+];
+for (const [title, values] of comparison) {
+  const row = document.querySelector('#comparison').insertRow();
+  row.insertAdjacentHTML('beforeend',`<th scope="row">${title}</th>`);
+  for (const value of values) row.insertCell().textContent = value;
+}
+</script>
+</body>
+</html>

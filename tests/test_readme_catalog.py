@@ -7,6 +7,24 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
+TOOLKITS = {
+    "accomplish": ("Execution", 11),
+    "investigate": ("Research", 10),
+    "decide": ("Decision", 11),
+    "create": ("Creative", 14),
+    "learn": ("Learning", 11),
+    "engineer": ("Engineering", 16),
+    "present": ("Presentation", 19),
+}
+CONTEXT_SKILLS = {"distill", "freehand", "github", "socratic-tutor", "statechart"}
+
+
+def section(markdown: str, heading: str) -> str:
+    return markdown.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
+
+
+def skill_links(markdown: str) -> list[str]:
+    return re.findall(r"\]\(skills/([^/]+)/SKILL\.md\)", markdown)
 
 
 def local_links(source: Path) -> Iterator[Path]:
@@ -46,7 +64,13 @@ def broken_links(entry: Path, boundary: Path, *, follow: bool = False) -> list[s
 
 class ReadmeCatalogTests(unittest.TestCase):
     def test_maintainer_links_resolve_in_this_checkout(self):
-        sources = [ROOT / "README.md", *ROOT.glob("AGENTS.md"), *(ROOT / ".agents/skills").rglob("*.md")]
+        sources = [
+            ROOT / "README.md",
+            ROOT / "experiments/toolkits.md",
+            ROOT / "experiments/venue/README.md",
+            *ROOT.glob("AGENTS.md"),
+            *(ROOT / ".agents/skills").rglob("*.md"),
+        ]
         for source in sources:
             with self.subTest(source=source.relative_to(ROOT)):
                 self.assertEqual(broken_links(source, ROOT), [])
@@ -84,5 +108,59 @@ class ReadmeCatalogTests(unittest.TestCase):
 
     def test_readme_entrypoints_match_discovery(self):
         guide = (ROOT / "README.md").read_text(encoding="utf-8")
-        linked = set(re.findall(r"\]\(skills/([^/]+)/SKILL\.md\)", guide))
+        linked = set(skill_links(guide))
         self.assertEqual(linked, {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")})
+        for label, target in re.findall(r"\[`\$([\w-]+)`\]\(skills/([^/]+)/SKILL\.md\)", guide):
+            self.assertEqual(label, target)
+
+    def test_toolkits_can_enlist_each_other(self):
+        guide = (ROOT / "README.md").read_text(encoding="utf-8")
+        intro = guide.split("\n## ", 1)[0]
+        self.assertCountEqual(skill_links(intro), TOOLKITS.keys())
+        for name, (group, _) in TOOLKITS.items():
+            with self.subTest(toolkit=name):
+                entry = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+                self.assertIn("enlisted by another toolkit", entry.split("\n---", 1)[0])
+                self.assertIn("../<name>/SKILL.md", entry)
+                partners = section(entry, "Work with other toolkits")
+                self.assertEqual(set(re.findall(r"`\$([a-z0-9-]+)`", partners)), TOOLKITS.keys() - {name})
+                self.assertIn(f"](#{group.lower()}-specialists)", intro)
+
+    def test_specialist_ownership_matches_the_catalog(self):
+        guide = (ROOT / "README.md").read_text(encoding="utf-8")
+        skills = ROOT / "skills"
+        owners = {}
+        for toolkit, (group, count) in TOOLKITS.items():
+            with self.subTest(toolkit=toolkit):
+                entry = (skills / toolkit / "SKILL.md").read_text(encoding="utf-8")
+                routes = re.findall(r"\|\s*`\$([a-z0-9-]+)`\s*\|", entry)
+                self.assertEqual(len(routes), count)
+                self.assertCountEqual(routes, skill_links(section(guide, f"{group} specialists")))
+                for skill in routes:
+                    self.assertNotIn(skill, owners, f"{skill} already belongs to {owners.get(skill)}")
+                    owners[skill] = toolkit
+
+        # These two skills also remain available to ordinary requests outside $learn.
+        self.assertEqual(owners.keys() & CONTEXT_SKILLS, {"distill", "socratic-tutor"})
+        for name in ("distill", "socratic-tutor"):
+            self.assertEqual(owners[name], "learn")
+        for path in skills.glob("*/SKILL.md"):
+            name = path.parent.name
+            if name in TOOLKITS or name in CONTEXT_SKILLS:
+                continue
+            with self.subTest(specialist=name):
+                self.assertIn(name, owners)
+                metadata = path.read_text(encoding="utf-8").split("\n---", 1)[0]
+                declared = re.findall(r"delegated by \$([a-z0-9-]+)", metadata)
+                self.assertEqual(declared, [owners[name]])
+
+    def test_explicit_invocation_and_context_skills(self):
+        guide = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertCountEqual(skill_links(section(guide, "Skills selected by context")), CONTEXT_SKILLS)
+        for entry in (ROOT / "skills").glob("*/SKILL.md"):
+            name = entry.parent.name
+            policy = entry.parent / "agents/openai.yaml"
+            with self.subTest(skill=name):
+                text = policy.read_text(encoding="utf-8") if policy.exists() else ""
+                explicit = re.search(r"(?m)^policy:\s*\n +allow_implicit_invocation: false\s*$", text)
+                self.assertEqual(bool(explicit), name not in CONTEXT_SKILLS)
