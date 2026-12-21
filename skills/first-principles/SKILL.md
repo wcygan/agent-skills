@@ -1,26 +1,23 @@
 ---
 name: first-principles
-description: Derive what a goal requires from basic facts and constraints, then test which limits can move. Use by name or through $decide.
+description: Derive what a product, workflow, or system actually requires from hard constraints and test which limits can move. Use by name or through $product.
 license: MIT
 ---
+# What actually sets the limit?
 
-# What sets the limit?
+Start from the user outcome and the smallest set of facts you can defend.
+Separate hard bounds—network latency, storage IOPS, human attention, unit
+economics, contractual SLAs—from architecture habits nobody has questioned.
+Show exactly where each limit enters the calculation.
 
-Start from the outcome and the smallest set of facts you can defend.
-Distinguish a physical limit, a promise someone must keep and a habit
-nobody has questioned. Show where each one enters the reasoning.
+Suppose 1,200 webhooks arrive in a 10-second billing burst and each handler
+makes three sequential 80 ms third-party API calls. That is 288 seconds of
+serial wait in a 10-second window, requiring at least 29 concurrent workers
+just to keep up at average load. If one retry storm doubles traffic, or the
+provider caps concurrency at 20, adding worker pods cannot save the queue.
+Batching or decoupling the third-party call moves the real limit.
 
-Suppose 180 people need individual equipment checks in the half hour
-before a race. Each check keeps one marshal busy for at least 90
-seconds. That adds up to at least 270 minutes of work. Even with
-perfect scheduling, fewer than nine marshals cannot finish on time.
-
-Nine is a lower bound. If 90 runners arrive together ten minutes
-before the race, each marshal can finish at most six whole checks in
-that window. Those runners alone need at least fifteen marshals.
-Could staggered arrivals help while preserving the full check?
-
-Make the reasoning easy to inspect. Keep units visible and trace the
-important inputs to evidence or explicit assumptions. Try a realistic
-case where the apparent solution hits another limit. State what you
-have proved, what looks achievable and which premise is worth testing.
+Keep units explicit and trace key numbers to measurements or clearly marked
+assumptions. Stress-test the apparent fix against a realistic burst or edge
+case where a second bottleneck takes over. State what you proved, what looks
+feasible, and which single assumption is most worth measuring next.

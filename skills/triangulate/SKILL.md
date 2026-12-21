@@ -1,26 +1,26 @@
 ---
 name: triangulate
-description: Test whether independent lines of evidence support the same conclusion and identify shared sources of error. Use by name or through $investigate.
+description: Test whether independent telemetry, code, or user evidence sources support the same conclusion and expose shared blind spots. Use by name or through $investigate.
 license: MIT
 ---
+# Could all of these signals be wrong for the same reason?
 
-# Could these accounts all be wrong for the same reason?
+State the exact claim needing corroboration, then trace where each signal
+gets its data. Three dashboards, a status page, and an alert summary often
+read from one shared metrics pipeline or client SDK. Seek evidence that
+would survive intact if that pipeline were misconfigured or broken.
 
-State the specific point that needs corroboration. Trace how each source
-learned it. Different publishers may rely on one witness, dataset or
-model. Look for evidence that would still exist if that source vanished.
+Suppose analytics, session replays, and support reports all suggest checkout
+errors dropped to zero after a release. Client analytics and session replay
+both load through the same broken JS bundle; when the bundle crashes on
+Safari, neither fires. Server-side edge logs, payment-gateway webhooks, and
+database order counts expose the drop immediately—provided you check whether
+retries, test accounts, or bots pollute them.
 
-Suppose three reports put 600 people at a concert. All quote the
-organizer's ticket count. Door scans can reveal how many ticket holders
-entered. A photograph of the crowd can check whether the estimate looks
-plausible, but it may miss people outside the frame. Ask which records
-include staff, reentry or people who left early.
+Align each independent line of evidence on the exact same version, time
+window, and user population. Hunt for shared blind spots even across
+seemingly separate tools, and resolve contradictions before merging numbers.
 
-Compare what each line of evidence predicts or bounds for the same
-place, period and population. Look for a shared blind spot, even when
-the measurements seem independent. Investigate discrepancies before
-combining estimates.
-
-Show which observations agree, which share a source and what each can
-establish on its own. Cite the records you checked. Explain how much
-confidence survives if the most influential source is mistaken.
+Show which sources genuinely corroborate each other, which share an upstream
+dependency, what each proves alone, and how much confidence survives if the
+strongest source is flawed.

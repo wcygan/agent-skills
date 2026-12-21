@@ -1,26 +1,28 @@
 ---
 name: contingency
-description: Prepare a fallback for a plausible disruption and identify the last useful moment to switch. Use by name or through $accomplish.
+description: Prepare a concrete fallback or rollback for a launch, deploy, or dependency outage and identify the last safe moment to switch. Use by name or through $operate.
 license: MIT
 ---
+# When does our fallback stop being safe or usable?
 
-# When would the backup stop being an option?
+Target the disruption most likely to put the release or service at risk.
+Choose an observable trigger—error rate, migration duration, queue lag, or
+upstream status—visible early enough to act. Work backward from when the
+fallback must be live, accounting for detection lag, decision ownership,
+rollback execution, and communicating with affected users or teams.
 
-Find the disruption most likely to put the outcome out of reach.
-Choose a signal someone can observe early enough to act. Work backward
-from the time the alternative needs to be ready, allowing for the
-decision itself and for everyone affected to hear about it.
+Suppose a billing cutover runs at 06:00 UTC with a rollback option via
+feature flag. Once the new code writes irreversible ledger rows at 06:15,
+flipping the flag at 06:30 leaves half the orders unreadable by the old code.
+A late health check gives false comfort after the real point of no return
+has already passed.
 
-An outdoor reading starts at four. Moving indoors takes half an hour,
-but guests start driving at two and the two sites are in opposite
-directions. A weather check at three leaves time to move the chairs
-and little chance of reaching those guests.
+Spell out who holds authority to trigger the fallback, what exact threshold
+justifies switching, and which downstream caches, flags, or customers the
+switch affects. Check any cost or expiry for keeping the backup warm, and
+get explicit approval before provisioning, flipping live traffic, or
+notifying users.
 
-Show who could make the call, what evidence would justify switching
-and which commitments the change would affect. Check any cost or
-deadline for keeping the option open. Obtain authorization before
-reserving, canceling or contacting anyone.
-
-Rehearse the switch under the very conditions that would cause it.
-A second room in the same building helps with overcrowding. Would
-it still help if the whole building lost power?
+Test the fallback under the actual failure condition it is meant to survive.
+A backup worker in the same database cluster helps with app crashes—does it
+still help if the primary database itself hits connection exhaustion?

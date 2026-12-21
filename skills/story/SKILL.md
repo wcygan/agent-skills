@@ -1,26 +1,26 @@
 ---
 name: story
-description: Craft or revise a narrative around a consequential change, choosing perspective, scenes and pacing for the reader. Use by name or through $create.
+description: Craft or revise a user journey, case study, launch narrative, or story around a consequential before-and-after change. Use by name or through $design.
 license: MIT
 ---
+# What concrete thing changed for the person at the center?
 
-# What changes by the end?
+Anchor the narrative in someone with a real job to do, the constraint
+blocking them, and the moment that changed how they worked. Choose a
+vantage point close to the uncertainty so the reader feels why the problem
+mattered before seeing the solution.
 
-Find someone with a reason to act. What do they want, what stands in
-their way and what might they discover too late? Choose a point of
-view that puts the reader close to the uncertainty.
+Consider a customer case study about adopting automated preview environments.
+Instead of listing six product features, follow one release afternoon when a
+broken CSS change was caught by a designer clicking a live PR link five
+minutes before merge. One concrete detail earns its place when it changes
+what the team actually did next.
 
-Imagine a locksmith called to open his childhood home. He knows which
-window never latched. Does he tell the new owner? The answer can reveal
-more about him than a page of memories. A remembered detail earns its
-place when it changes what he does at the door.
+Write in the requested format. Give the turning point space and compress
+routine setup where little changes. For factual case studies, postmortems,
+or launch stories, stay strictly faithful to verified records—never invent
+quotes, metrics, timelines, or user motives, and mark any gaps plainly.
 
-Write the story in the requested form. Give decisive moments space
-and compress stretches where little changes. Let the reader notice a
-detail before its meaning becomes clear. For a factual account, respect
-the record. Mark gaps and avoid inventing dialogue, motives or events.
-
-Try reading just the opening and the ending. What has shifted? Trace
-that change through the intervening scenes. If the ending depends on
-something the reader could never have known, give them a fair chance
-to see it coming.
+Read only the opening and the ending side by side. Is the real shift
+unmistakable? Trace how each middle beat earns that shift, and cut anything
+that reads like filler or unverified hype.

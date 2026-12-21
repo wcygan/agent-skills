@@ -1,26 +1,25 @@
 ---
 name: reframe
-description: Expose the assumption built into a question and show how a different framing would change the decision. Use by name or through $decide.
+description: Expose the assumption built into a product or technical question and show how a different framing changes what gets built. Use by name or through $product.
 license: MIT
 ---
+# Are we solving the root problem or the requested workaround?
 
-# Which question would change what we do?
+Look for a diagnosis baked into the ask. What did users or engineers observe
+directly? What would still hurt even if the requested feature shipped cleanly
+and hit every technical target?
 
-Look for a diagnosis hidden in the request. What has the user observed
-directly? What would still be a problem if the proposed remedy worked
-perfectly?
+“Should we add CSV export to the orders table?” assumes export is the goal.
+If support agents only export orders to bulk-refund failed renewals in a
+spreadsheet, another question matters: what stops them from filtering and
+refunding failed renewals right in the app?
 
-“Should our library buy more copies?” assumes scarcity explains the
-waiting list. If reserved books spend most of the week on the pickup
-shelf, another question matters. How can more readers collect a book
-when it becomes available?
+Find an observation that separates the two framings—session logs, support
+tickets, or timing where users spend effort. Removing CSV export entirely
+could still break finance audits, so check which workflows depend on the
+original ask before discarding it.
 
-Find an observation that separates the two explanations. Compare time
-on loan with time awaiting collection. Shortening the pickup window
-could move the queue faster while excluding readers who can visit only
-on Saturdays. Whose experience would reveal that mistake?
-
-Offer the most useful question in terms the user would recognize.
-Explain what it opens up, what the original question still captures
-and which evidence favors each. Preserve the user's stated constraints
-and answer the original request as far as the evidence allows.
+Offer the sharper question in plain terms the team recognizes. Explain what
+it opens up, what the original ask still protects, and which evidence favors
+each path. Preserve stated constraints and answer the original question as
+far as current facts allow.

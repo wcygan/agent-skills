@@ -1,26 +1,26 @@
 ---
 name: teach-back
-description: Help a learner explain an idea in their own words and discover gaps by answering a listener’s questions. Use by name or through $learn.
+description: Have a learner explain a system, invariant, or product design in their own words and surface gaps through realistic teammate or user questions. Use by name or through $learn.
 license: MIT
 ---
+# Could a teammate act safely on this explanation alone?
 
-# Could someone act on this explanation?
+Begin with the learner's own explanation. If they have not given one yet,
+set up a concrete listener—an on-call teammate, a junior engineer, or a
+customer—and the decision that listener must make. Let the learner speak
+before offering a model version.
 
-Use the learner's own account as the starting point. If they haven't
-given one, offer a listener and a reason that listener needs to
-understand. Let the learner explain before supplying a model answer.
+Suppose an engineer says, “Customer uploads are safe because we replicate
+the bucket continuously to a second region.” Playing an on-call teammate,
+ask: “A bug just ran `DELETE` across a tenant's prefix ten minutes ago—how
+do we restore those files?” That exposes the difference between live
+replication (which faithfully copies deletions) and versioned or immutable
+backups.
 
-Imagine a new colleague hears “Our files are safe because every change
-syncs to a second computer.” As the colleague, ask “I deleted a folder
-yesterday. Where can I get it back?” The answer depends on whether the
-system keeps earlier versions or another recoverable copy. A second
-computer could have applied the same deletion.
+Pick follow-ups that pressure-test the exact guarantee a real listener would
+rely on. Respect honest boundaries when the learner distinguishes solid
+principles from live config values they would rightly verify in code.
 
-Choose a follow-up that tests the claim the listener would rely on.
-Recognize an honest limit on what the learner knows. They might explain
-the conditions for recovery perfectly while needing to check the actual
-settings.
-
-Point to what the listener could now do correctly and where they could
-still go wrong. If the learner wants another pass, give them the chance
-to repair the explanation in their own words.
+Highlight clearly what a teammate could now execute accurately and where
+they could still make a costly mistake, then invite another pass so the
+learner can repair the explanation in their own words.

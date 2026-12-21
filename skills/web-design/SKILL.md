@@ -1,28 +1,27 @@
 ---
 name: web-design
-description: Design and build a responsive website or page around what visitors came to see, understand or do. Use by name or through $present.
+description: Design and build a responsive web application or product page around user tasks, real edge states, and browser verification. Use by name or through $design.
 license: MIT
 ---
+# What is the user trying to finish on this screen?
 
-# What brought the visitor here?
+Follow a realistic entry point—including a deep link from a notification or
+search result—all the way to completion. What should the user recognize
+immediately, what is the primary action, and what evidence helps them trust
+it? Reuse the application's existing layout tokens, copy conventions, and
+components before introducing new ones.
 
-Follow a likely arrival through to a useful outcome. Someone may land
-deep inside the site from a search result or a shared link. What should
-they recognize immediately? What evidence would help them take the next
-step? Use the site's existing language, assets and working components.
+Give the page a structure earned by its task rather than a generic template.
+On a billing settings screen, putting current plan limits, usage meter, and
+next invoice total in one scannable header removes three separate clicks.
+Keep that comparison coherent on a narrow mobile viewport without hiding
+critical numbers behind hover states or horizontal scroll traps.
 
-Give the page a composition particular to its subject. For a ceramics
-studio, a shelf of vessels photographed at the same scale could serve as
-the opening image and the catalog. Preserve the size comparison on a
-phone even if the shelf has to break into rows.
+Build with realistic messy content: long workspace names, zero-item empty
+states, slow network loading, validation errors, and failed saves. Preserve
+form state on retry and make destructive actions unmistakable.
 
-Build the requested page with representative content. Choose what stays
-together as space changes, what moves and what can wait for a deliberate
-action. Make important information available without hovering. Account
-for slow images, long labels and interruptions to the main task.
-
-Open the result in a browser. Check the narrow and wide layouts and the
-widths where they start to strain. Follow the main path by keyboard and
-with a pointer. Try going back. Does the visitor keep their place and
-their choices? Fix what breaks and identify any simulated actions or
-untested conditions.
+Open the finished page in a real browser across desktop, narrow mobile, and
+the awkward intermediate widths where layouts crack. Complete the primary
+flow with both pointer and keyboard, test Back navigation, fix what breaks,
+and report any simulated backend actions or untested environments.

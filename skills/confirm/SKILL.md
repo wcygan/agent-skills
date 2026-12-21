@@ -1,27 +1,27 @@
 ---
 name: confirm
-description: Verify whether an intended action took effect and resolve uncertain results without causing a duplicate. Use by name or through $accomplish.
+description: Verify whether a deploy, migration, webhook, API write, or external action actually took effect and resolve uncertain results without causing duplicates. Use by name or through $operate.
 license: MIT
 ---
+# What authoritative record settles whether the action actually took effect?
 
-# What evidence would settle whether it happened?
+Identify the exact desired state and the system that owns it. A `200 OK`,
+CLI exit message, or submission receipt often proves only that a request
+entered a queue. Match the authoritative record against the exact target
+environment, commit SHA, resource ID, amount, and status.
 
-Identify the exact outcome and the record that should reflect it. A
-receipt for a request may prove only that it entered a queue. Match
-the current status to the right person, terms and reference.
+Suppose a deploy script or billing API call times out right after sending a
+mutation. Inspect the live deployment target or ledger before retrying: the
+new container may already be rolling out, or a prior successful deploy from
+an earlier branch may sit in the logs and fool a careless grep. Check the
+exact commit SHA, timestamp, environment, and count of matching records.
 
-Suppose a venue stops responding just after a booking was submitted.
-Look up the reservation before anyone tries again. A hold for Friday
-might expire tonight. A confirmed booking for the previous Friday
-might belong to a different event. Check the date, room, total and
-number of matching reservations.
+Keep verification strictly separate from mutation. Permission to check
+whether a deploy, transfer, or booking landed grants no permission to retry,
+cancel, or edit it. When eventual consistency or queue lag leaves status
+uncertain, do not fire a second write—a delayed commit looks identical to a
+dropped one.
 
-Keep verification separate from taking action. A request to check a
-booking gives no permission to create, change or cancel one. If the
-outcome is uncertain, avoid repeating the action. A delayed record
-can look exactly like a failed attempt.
-
-Report what the evidence proves and what remains pending, failed or
-unknown. Include a reference the user can check without exposing
-sensitive details. If evidence conflicts, identify the next safe way
-to resolve it.
+Report clearly what the authoritative evidence proves, what stays pending,
+failed, or unknown, and include a checkable reference without leaking
+secrets. When records conflict, give the safest read-only step to resolve it.

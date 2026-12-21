@@ -1,26 +1,27 @@
 ---
 name: action-plan
-description: Turn a goal into a workable sequence of actions, dependencies and checks for completion. Use by name or through $accomplish.
+description: Turn a release, launch, migration, or operational goal into a workable sequence of actions, dependencies, and exit checks. Use by name or through $operate.
 license: MIT
 ---
+# What must already be true before the final ship step can succeed?
 
-# What has to happen before the last step can work?
+Start from the live end state—users hitting the feature or the migration
+running safely in production—and work backward through every prerequisite,
+review gate, external lead time, and rollback dependency. Inspect what is
+already built or merged; a simpler cut or feature flag may collapse several
+steps at once.
 
-Picture someone using the result. Work back to what must already be
-true, including decisions, approvals and delays outside the user's
-control. Check what is already in place. A simpler route may remove
-several steps at once.
+Suppose a team wants a mobile billing update live by Friday. App-store review
+takes up to 48 hours after submission, backend endpoints must deploy before
+reviewers test the binary, and legal must sign off on updated subscription
+copy before the build gets cut. A target date for merging code alone leaves
+all three critical-path gates invisible.
 
-A choir wants programs on seats for a Friday concert. The printer
-promises two days after proof approval. Who can approve the proof,
-when is the last pickup and how long will it take to set out the
-programs? A deadline for sending the file alone leaves all three
-questions open.
+Give each owner a concrete entry condition, show which streams run in
+parallel, and define an observable check proving each step is ready for the
+next. Keep proposed owners and dates clearly separate from confirmed
+commitments—a request for a plan authorizes no external actions.
 
-Give the people doing the work a starting point, what they can do in
-parallel and a way to tell when the next step can begin. Distinguish
-a suggested owner or date from a commitment someone has made. A request
-for a plan authorizes no outside commitments.
-
-Try the plan against the tightest deadline. If even a perfect run
-would miss it, show what would have to change.
+Stress-test the sequence against the tightest real deadline or deploy freeze.
+If even a zero-bug run misses the window, show explicitly which scope,
+sequence, or deadline must move.

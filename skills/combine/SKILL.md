@@ -1,25 +1,25 @@
 ---
 name: combine
-description: Create a new approach by borrowing a useful idea from another field and working out how it changes the result. Use by name or through $create.
+description: Create a stronger product or technical approach by borrowing a proven mechanism from another domain and working out how it changes the result. Use by name or through $product.
 license: MIT
 ---
+# What makes the borrowed mechanism actually work?
 
-# What makes the borrowed idea work?
+Look for two problems that share an underlying structure even when their
+categories look unrelated. Identify the specific mechanism that gives one
+domain its leverage—not just its surface aesthetics or vocabulary.
 
-Look for two situations that share a difficulty even if they have little
-else in common. What practice in one setting changes what people can
-do in the other?
+A B2B billing portal loses track of why an enterprise plan changed across
+support shifts. Version control solves this with atomic commits, diffs, and
+revertible history. Borrowing that mechanism turns ad-hoc setting toggles
+into previewable plan changes with a diff, an author, a reason, and a clean
+rollback path.
 
-A community garden loses track of seedlings when volunteers change
-shifts. A theater keeps a prompt book so another stage manager can
-take over. Borrow its cues. Beside each bed, pair an observable event
-with the next job. “When the first true leaves appear, thin this row.”
-A volunteer can pick up the work without finding yesterday's gardener.
+Work through the combination in concrete product behavior and mark exactly
+where the analogy breaks. Code branches merge freely; billing changes affect
+live invoices and tax filings, so a “revert” must issue a credit note rather
+than erasing history.
 
-Show the combination in use. Account for where the comparison breaks
-down. A play has a scheduled ending. Plants might never give the cue,
-so someone still needs to notice a stalled bed.
-
-Take the borrowed language away. Can someone point to a choice they
-would make differently? If only the vocabulary changed, look deeper
-or try another source.
+Strip away the borrowed terminology. Can a designer or engineer point to a
+concrete workflow decision they would now make differently? If only the
+nouns changed, dig deeper or choose a stronger source mechanism.

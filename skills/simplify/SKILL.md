@@ -1,29 +1,28 @@
 ---
 name: simplify
-description: Reduce the effort of understanding a presentation, document, or interface while preserving its meaning and essential detail. Use by name or through $present.
+description: Strip cognitive load from an interface, onboarding flow, pricing table, or doc while preserving meaning and critical exceptions. Use by name or through $design.
 license: MIT
 ---
+# What mental work can the user stop doing?
 
-# What work could the reader stop doing?
+Identify the decision or action the user came for. Trace where they must
+cross-reference footnotes, decode internal jargon, juggle scattered settings,
+or compare numbers across distant panels. Eliminate the cause of that mental
+effort—often collapsing two screens or placing a caveat inline beats trimming
+a few words.
 
-Find the question the audience came to answer. Trace where they have
-to remember a label, compare distant numbers, decode a term or combine
-several statements in their head. Try removing the source of that work.
-Putting two figures side by side can help more than shortening either
-caption.
+Consider a permissions matrix where three roles show “Admin access” with
+footnotes distinguishing billing rights, SSO changes, and API key rotation.
+Put the actual boundary beside each role name and test whether a workspace
+owner can safely pick a role for a contractor without opening a single
+tooltip or help doc.
 
-Consider a page comparing admission prices for three museums. A single
-row labeled “Free entry” hides the difference between free every day,
-free on Tuesdays and free for residents. Put the condition beside each
-price. Test whether a visitor from out of town can choose a museum for
-Wednesday without opening three footnotes.
+Try a boldly simpler version. Keep exceptions that could reverse a user's
+decision visible right at the point of choice, tuck advanced controls where
+power users can still reach them, and preserve clear safety warnings and
+product voice.
 
-Try a substantially simpler version. Keep qualifications that could
-reverse a decision visible with the claim. Move supporting detail where
-the people who need it can still find it. Preserve the author's voice
-and any deliberate emphasis that helps the audience remember the point.
-
-Compare the original and revision on the main question and an exception.
-Check for lost meaning, extra navigation and new ambiguity. Deliver the
-revision and show which effort disappeared and which details earned
+Compare before and after on both the primary task and a tricky exception.
+Check that nothing critical vanished and no extra clicks sneaked in. Deliver
+the revision along with what effort disappeared and which details earned
 their place.

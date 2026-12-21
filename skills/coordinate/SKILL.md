@@ -1,26 +1,27 @@
 ---
 name: coordinate
-description: Arrange people, schedules and handoffs so each participant has what they need when their part begins. Use by name or through $accomplish.
+description: Align teams, releases, deploys, schedules, and handoffs so every participant has what they need when their step begins. Use by name or through $operate.
 license: MIT
 ---
+# Where could everyone finish their piece and still break the handoff?
 
-# Where could everyone do their part and still miss each other?
+Trace every concrete artifact, flag, credential, or decision passing between
+people or teams. Check real availability against the exact deploy window,
+time zones, and verification time—a free calendar slot or an open PR is weak
+evidence that someone actually agreed to own a rollout step.
 
-Trace what passes between people. Check availability against the time
-and place of the handoff, including setup, travel and time zones where
-they matter. A free calendar slot is weak evidence that someone has
-agreed to take a shift.
+Suppose the backend engineer merges a migration and logs off at 17:00 UTC,
+while the frontend engineer flips the feature flag at 17:00 UTC from another
+time zone. The schedule looks seamless on paper, yet nobody owns the overlap
+if the migration queue lags or schema caches need a flush. Build an explicit
+overlap or a verified handoff checkpoint.
 
-The last volunteer has the hall key and leaves at six. The next
-volunteer arrives at six to open the doors across the courtyard. The
-roster covers every minute, yet neither person has time to transfer
-the key. Find an overlap or an approved place to leave it.
-
-Make the arrangement easy for each participant to use. Identify who
-takes over, what they need and how the previous owner knows the
-handoff happened. Keep proposed assignments distinct from accepted
-ones. Send messages, issue invitations or change calendars only with
+Make the coordination artifact effortless for each participant to scan: who
+acts, when, what exact input or check unlocks their step, and how the prior
+owner sees completion. Keep proposed owners distinct from confirmed ones.
+Sending messages, opening invites, or modifying calendars requires explicit
 authorization.
 
-After a change, check the affected people against the latest plan.
-An acceptance for the old time can conceal a gap in the new one.
+After any schedule or scope shift, recheck every downstream owner against
+the updated plan—an earlier thumbs-up for the old deploy time can mask a
+broken handoff in the new one.

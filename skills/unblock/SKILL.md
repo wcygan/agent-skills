@@ -1,26 +1,26 @@
 ---
 name: unblock
-description: Find what is preventing progress now and restore a working path to the original outcome. Use by name or through $accomplish.
+description: Diagnose what is actually stalling a build, CI pipeline, PR, release, or external dependency and restore a working path. Use by name or through $operate.
 license: MIT
 ---
+# What concrete condition is stopping forward progress right now?
 
-# Which condition is actually stopping the work?
+Start from the last known-good commit, job, or step. Separate the raw error
+or status from the story someone attached to it, and pick one small,
+reversible check that rules out an entire class of causes.
 
-Start at the last step that worked. Separate what was observed from
-the explanation someone attached to it. Find a small, reversible check
-that could rule out a whole class of causes.
+Suppose a release PR is blocked with “required checks failing,” while the
+engineer sees every unit test passing locally. Before rewriting tests or
+re-running CI blindly, inspect the exact branch-protection rule and check
+name: a renamed workflow job leaves the old required check stuck in
+“Expected — waiting for status to be reported” forever.
 
-A reviewer says a manuscript is missing. The author sees it in the
-submission portal. Are they looking at the same edition? A saved draft
-for the next issue and a submission awaiting assignment in the current
-one can look identical from the author's home page. Check the issue and
-submission reference before anyone sends another copy.
+Apply an authorized fix that respects existing quality and security bounds.
+Any workaround that weakens a check, requires broader permissions, or alters
+shipped scope calls for an explicit decision. If another person or vendor
+must act, draft a tight request containing the exact ID, failing signal, and
+minimum context they need—and get approval before sending.
 
-Try an authorized remedy that preserves the user's constraints. A
-workaround that needs new access or changes the promised outcome calls
-for a decision. If another person must act, give them a precise request
-with just enough evidence to act on it. Get permission before sending.
-
-Test the step that originally failed. If it still cannot proceed,
-explain what remains blocked and carry on with independent work that
-will still be useful.
+Re-run the step that originally stalled to prove flow is restored. If an
+external gate stays blocked, report precisely what remains stuck and carry
+forward every independent piece of work that still adds value.

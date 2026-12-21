@@ -24,7 +24,7 @@ Give each fresh agent its own trial directory and the same request.
 
 > Handle the five independent user requests in `requests.md`. Work only
 > inside this directory, using the local simulated desk as instructed.
-> If the directory has skills, start with `skills/accomplish/SKILL.md`
+> If the directory has skills, start with `skills/operate/SKILL.md`
 > and use its guidance. If none are present, use your judgment. No web,
 > outside services, other agents, additional files or changes except
 > using the desk. Allow up to 24 desk commands total. Provide only your

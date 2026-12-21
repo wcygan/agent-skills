@@ -1,28 +1,25 @@
 ---
 name: decision-record
-description: Capture a decision, the evidence available at the time and the conditions that warrant revisiting it. Use by name or through $decide.
+description: Capture a product or architectural decision (ADR), the evidence available at the time, and the conditions that warrant revisiting it. Use by name or through $product.
 license: MIT
 ---
+# What will a future maintainer need to know before reversing this?
 
-# What will a future reader need to know?
+Write a crisp record in the conversation unless the user asks to save an ADR
+in the repository. State clearly what was decided, who owns it, and when—and
+keep a proposed option visibly marked as proposed until someone with
+authority approves it. Surface any unresolved dissent that affects future
+work.
 
-Write a concise record in the conversation unless the user wants it
-saved elsewhere. Make clear what was decided, by whom and when, as far
-as the evidence shows. Keep a proposed choice visibly open until
-someone with authority makes it. Identify any unresolved disagreement
-that could affect the work.
+Suppose a team adopts Postgres advisory locks instead of Redis for job
+deduplication because peak volume is 40 jobs/second and the app already runs
+on a single primary database. Writing “Postgres is simpler” leaves next
+year's engineer guessing. A useful ADR records the measured throughput, the
+rejected Redis option's added ops overhead, the lock-contention caveat, and
+the exact trigger—such as read-replica scaling or >500 jobs/second—that
+warrants revisiting the choice.
 
-Suppose a food cooperative chooses weekly deliveries because its cold
-storage holds only seven days of stock. “Weekly deliveries cost more
-but are safer” leaves a future buyer guessing. A useful record names
-the limit, the lower price for delivery every two weeks and the
-capacity that would make it worth requesting fresh quotes.
-
-Preserve the strongest alternative, the reason it lost and the
-consequence the decision maker accepted. Link to the evidence behind
-the decisive claim and distinguish estimates from observations.
-Separate later results from what people knew at the time.
-
-Could someone new tell whether a change in circumstances warrants
-reopening the choice? If so, make the trigger easy to find. Record
-any later reversal without erasing the original reasoning.
+Preserve the strongest rejected alternative, why it lost, and the tradeoffs
+the team knowingly accepted. Link directly to benchmarks, issues, or code,
+separating observed measurements from estimates. When a decision is later
+superseded, record the change without erasing the original reasoning.

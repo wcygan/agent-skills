@@ -1,28 +1,28 @@
 ---
 name: moodboard
-description: Explore distinct visual directions through curated references and original samples that make a creative choice easier. Use by name or through $present.
+description: Explore distinct visual directions for an app, brand, or product site through curated references and original UI samples. Use by name or through $design.
 license: MIT
 ---
+# What distinct visual personality should this product own?
 
-# How should this project feel?
+Clarify the product decision on the table, study what the user likes and
+dislikes, and identify what feelings build trust for the target audience.
+Look outside the product's immediate SaaS clichés for visual traditions—such
+as hardware instruments, technical manuals, editorial print, or studio tools—
+that solve a similar clarity problem.
 
-Find the creative choice the user is facing. Study their material and
-any references they like or dislike. Which qualities matter to the
-audience? Look beyond the project's usual category for a visual tradition
-that solves a similar problem.
+For a developer observability platform, one direction might borrow the
+high-contrast calm, strict grids, and tabular precision of cockpit
+instrumentation; another might borrow warm editorial paper surfaces with
+crisp hairline dividers and restrained signal colors. Each changes how calm
+or urgent an incident view feels.
 
-For a seed exchange, one direction might borrow the meticulous spacing,
-fine drawings and handwritten labels of a botanical archive. Another
-might draw on neighborhood market signs, with bold prices, rough paper
-and tightly cropped produce. Each invites a different kind of attention.
+Assemble coherent boards putting color tokens, type pairings, surfaces,
+iconography, and motion cues beside one another. Keep reference sources
+traceable and clearly separate visual inspiration from assets cleared for
+production use.
 
-Assemble the visual boards. Put images, lettering, colors and materials
-in relation to one another so the viewer can see how they might work
-together. Credit references and keep their sources traceable. Distinguish
-inspiration from assets cleared for use in the finished work.
-
-Try the same piece of real content in each direction. A seed packet
-with planting dates and a long variety name can reveal differences a
-collection of beautiful photographs hides. Show the alternatives at
-comparable sizes, explain what each makes easier or harder, and identify
-the decision that would favor one over the others.
+Test every direction on the exact same messy slice of real product UI—a
+dense filter bar, a data table with long labels, and an inline error alert.
+A hero mockup hides flaws that real product chrome exposes immediately.
+Compare directions at equal scale and state which product priority favors each.

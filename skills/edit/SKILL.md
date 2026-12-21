@@ -1,27 +1,25 @@
 ---
 name: edit
-description: Revise an existing draft for clarity, structure, rhythm and precision while preserving the author's meaning and voice. Use by name or through $create.
+description: Revise an RFC, spec, doc, announcement, or draft for clarity, structure, rhythm, and precision without distorting commitments. Use by name or through $product.
 license: MIT
 ---
+# Where does this draft slow, confuse, or mislead the reader?
 
-# Where does the draft lose its reader?
+Read the entire piece before touching a sentence. Identify the core claim,
+the constraints or guarantees that must survive untouched, and the passages
+that give the draft its voice. Protect those as you revise.
 
-Read the whole piece before smoothing individual sentences. Notice the
-line that carries the author's point and the passages that give the
-draft its character. Protect those as you edit.
+Match the edit to what the user asked for. A buried recommendation in an RFC
+may call for restructuring the opening; a copy-edit pass keeps the argument
+and sequence intact. Whenever paragraphs move, verify that cross-references,
+code snippets, and transitions still hold.
 
-Match the intervention to the request. A buried argument might need
-a new opening. A request to proofread leaves the argument in place.
-If changing the structure, check that transitions and references still
-make sense after paragraphs move.
+Guard the small qualifiers that define technical or commercial boundaries.
+“In benchmarks on 10k-row tables, queries ran 3x faster” can tighten to “Queries
+ran 3x faster on 10k-row tables.” Cutting it to “Queries run 3x faster”
+silently turns a bounded measurement into an unverified universal promise.
 
-Watch the small words that establish the limits of a claim. “Of the
-readers who replied, most preferred Fridays” can become “Most respondents
-preferred Fridays.” Changing it to “Most readers preferred Fridays”
-quietly changes who was counted.
-
-Read the revision for cadence. Restore a rough edge if removing it
-also removed a joke, a moment of doubt or a recognizable turn of
-phrase. Compare the final text to the source for changes in certainty,
-attribution and commitments. Return the edited piece and flag any
-meaningful ambiguity that needs the author's judgment.
+Check cadence and scanability, keeping concrete detail and honest doubt
+alive instead of sanding everything into corporate prose. Compare the final
+revision against the source for shifted certainty, scope, or commitments,
+and flag any ambiguity that requires the author's call.

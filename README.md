@@ -1,215 +1,232 @@
 # Agent Skills
 
-Describe the result you want. A short request is enough. Name a toolkit
-if you want a particular one to lead.
+A Product, Design, and Engineering toolkit for agent-supported software teams
+building high-quality, easy-to-use, and easy-to-maintain applications—with
+general-purpose utility as a natural byproduct.
+
+Describe the outcome you want. A short request is enough. Name a toolkit if
+you want a particular one to lead.
 
 | Start with | Try asking | Browse |
 | --- | --- | --- |
-| [`$accomplish`](skills/accomplish/SKILL.md) | “Get our first repair workshop ready. I’ll approve the room before we book.” | [Execution specialists](#execution-specialists) |
-| [`$investigate`](skills/investigate/SKILL.md) | “Did longer hours actually bring in more people?” | [Research specialists](#research-specialists) |
-| [`$decide`](skills/decide/SKILL.md) | “Is a second workshop worth the cost?” | [Decision specialists](#decision-specialists) |
-| [`$create`](skills/create/SKILL.md) | “Write an invitation that makes first-time visitors feel welcome.” | [Creative specialists](#creative-specialists) |
-| [`$learn`](skills/learn/SKILL.md) | “Coach me until I can handle an unexpected question about our fees.” | [Learning specialists](#learning-specialists) |
-| [`$engineer`](skills/engineer/SKILL.md) | “Fix duplicate registrations when someone retries a signup.” | [Engineering specialists](#engineering-specialists) |
-| [`$present`](skills/present/SKILL.md) | “Turn these notes into directions visitors can follow from the train.” | [Presentation specialists](#presentation-specialists) |
+| [`$product`](skills/product/SKILL.md) | “Should we build custom sync or ship offline drafts first? Weigh tradeoffs and write an ADR.” | [Product specialists](#product-specialists) |
+| [`$design`](skills/design/SKILL.md) | “Redesign the billing settings screen so plan limits and next invoice are clear on mobile.” | [Design specialists](#design-specialists) |
+| [`$engineer`](skills/engineer/SKILL.md) | “Fix duplicate charges when concurrent webhook retries hit checkout.” | [Engineering specialists](#engineering-specialists) |
+| [`$investigate`](skills/investigate/SKILL.md) | “Why did signup conversion drop after Tuesday's release?” | [Investigation specialists](#investigation-specialists) |
+| [`$operate`](skills/operate/SKILL.md) | “Coordinate the v2.4 release and schema migration. I'll approve production promotion.” | [Operations specialists](#operations-specialists) |
+| [`$learn`](skills/learn/SKILL.md) | “Onboard me to this payment worker and quiz me on retry safety.” | [Learning specialists](#learning-specialists) |
 
-Each toolkit can work directly, use its own specialists or enlist any
-other toolkit. One lead stays responsible for the outcome.
-Give it the goal and any limits that matter. Leave the approach open.
+Each toolkit can work directly, route to its own specialists, or enlist any
+other toolkit. One lead stays responsible for the outcome. Give it the goal
+and any constraints that matter. Leave the approach open.
 
-> `$accomplish` Find a room for 24 people under $400 including fees.
-> Book Cedar if it fits and give me the confirmation number.
+> `$operate` Deploy v2.4 to staging, verify the migration and webhook health,
+> and confirm the exact SHA running there. Stop before production promotion.
 
-Here `$investigate` can check a listing against the venue’s current offer.
-`$decide` can compare options. Only one agent places the approved booking.
-If the reply disappears, `$accomplish` checks the actual reservation
-before retrying. Asking which venue to pick would stop at a recommendation.
+Here `$investigate` can check telemetry against raw logs, `$product` can
+weigh a scope or rollback tradeoff, and `$engineer` can fix a failing contract
+or migration guard. Only one agent runs the authorized deploy. If the CLI
+times out, `$operate` checks live deployment status before retrying so it
+never triggers a duplicate rollout. Asking whether the release is ready stops
+at a read-only recommendation.
 
-Work stays in the conversation by default. Existing permissions apply
-to every helper. A request to check again later can use a scheduling
-tool when available. The agent should verify the schedule or say if it
-couldn’t arrange the check.
+Work stays in the conversation by default. Existing approval boundaries apply
+to every helper. A request to check again later can use an authorized
+scheduling tool when available, and the agent verifies what got scheduled or
+says plainly if it could not arrange the check.
 
-Codex can select the seven toolkits and five [other skills](#skills-selected-by-context)
-from the request. Call any specialist by name or let its toolkit choose
-it. The other 90 skills stay out of automatic selection in Codex. Other
-clients can use the same skill files and apply their own discovery rules.
+Codex can select the six toolkits and five [context skills](#skills-selected-by-context)
+from the request (11 implicit skills total). Call any specialist by name or
+let its toolkit route to it. The other 94 specialists stay out of automatic
+selection in Codex. Other clients share the same skill files and apply their
+own discovery rules.
 
-Use `$action-plan` for a practical sequence of actions. The bundled
-`@Plan` skill runs a planning interview.
+Use `$action-plan` for a sequenced delivery plan. The bundled `@Plan` skill
+runs an interactive planning interview.
 
-## Execution specialists
+## Product specialists
 
-| Skill | Try asking |
-| --- | --- |
-| [`$action-plan`](skills/action-plan/SKILL.md) | “How can we open in six weeks if the permit takes four?” |
-| [`$prioritize`](skills/prioritize/SKILL.md) | “What should we finish before the volunteers arrive?” |
-| [`$coordinate`](skills/coordinate/SKILL.md) | “Fit the speakers, captioner and room change into one schedule.” |
-| [`$prepare`](skills/prepare/SKILL.md) | “Would this application pass the intake desk as it stands?” |
-| [`$source`](skills/source/SKILL.md) | “Find three venues that can seat 40 within our all-in budget.” |
-| [`$negotiate`](skills/negotiate/SKILL.md) | “Can we trade a weekday booking for a lower price? Draft an offer.” |
-| [`$unblock`](skills/unblock/SKILL.md) | “The only van fell through. How else can we get the tables there?” |
-| [`$follow-up`](skills/follow-up/SKILL.md) | “Has the printer replied? Draft a short note if we still need one.” |
-| [`$contingency`](skills/contingency/SKILL.md) | “When would we switch to the rain location, and who needs to know?” |
-| [`$confirm`](skills/confirm/SKILL.md) | “The payment page timed out. Find out whether the order went through.” |
-| [`$retrospective`](skills/retrospective/SKILL.md) | “What explains the long queue and what should we change next time?” |
-
-## Research specialists
+### Strategy and decisions
 
 | Skill | Try asking |
 | --- | --- |
-| [`$deep-research`](skills/deep-research/SKILL.md) | “What does the evidence say about keeping libraries open later?” |
-| [`$fact-check`](skills/fact-check/SKILL.md) | “Does this study support the headline about school attendance?” |
-| [`$trace-source`](skills/trace-source/SKILL.md) | “Find the first published count behind this widely quoted figure.” |
-| [`$triangulate`](skills/triangulate/SKILL.md) | “Which accounts of the outage are independent of one another?” |
-| [`$reconcile`](skills/reconcile/SKILL.md) | “Why do two official reports give different totals for the same month?” |
-| [`$hypothesize`](skills/hypothesize/SKILL.md) | “What else could explain why registrations rose but attendance fell?” |
-| [`$experiment`](skills/experiment/SKILL.md) | “How could we tell whether the reminder time affected turnout?” |
-| [`$survey`](skills/survey/SKILL.md) | “Map the main approaches to preserving old recordings.” |
-| [`$timeline`](skills/timeline/SKILL.md) | “Reconstruct when the notice was issued, received and acted on.” |
-| [`$unknowns`](skills/unknowns/SKILL.md) | “What do we still need to know before relying on this estimate?” |
+| [`$decide`](skills/decide/SKILL.md) | “Should we keep Postgres queues or move to a managed broker this quarter?” |
+| [`$reframe`](skills/reframe/SKILL.md) | “Do users actually need CSV export, or bulk refunds right in the orders view?” |
+| [`$first-principles`](skills/first-principles/SKILL.md) | “What hard latency and concurrency limits govern our webhook burst worker?” |
+| [`$alternatives`](skills/alternatives/SKILL.md) | “What options exist besides building custom search or paying for a hosted cluster?” |
+| [`$tradeoffs`](skills/tradeoffs/SKILL.md) | “Compare optimistic UI updates against server-confirmed writes for mobile edits.” |
+| [`$steelman`](skills/steelman/SKILL.md) | “Make the strongest case for keeping billing inside the monolith.” |
+| [`$premortem`](skills/premortem/SKILL.md) | “Imagine the v2 API rollout broke 30% of integrations. What warnings did we miss?” |
+| [`$forecast`](skills/forecast/SKILL.md) | “How likely are we to hit 30-day paid activation targets after onboarding ships?” |
+| [`$sensitivity`](skills/sensitivity/SKILL.md) | “At what request volume or burst concurrency does dedicated GPU beat hosted inference?” |
+| [`$second-order`](skills/second-order/SKILL.md) | “What happens during a database blip if we make client retries more aggressive?” |
+| [`$reversibility`](skills/reversibility/SKILL.md) | “Where does adding this webhook field become a one-way door?” |
+| [`$decision-record`](skills/decision-record/SKILL.md) | “Write an ADR for using Postgres advisory locks and when to revisit it.” |
 
-## Decision specialists
-
-| Skill | Try asking |
-| --- | --- |
-| [`$reframe`](skills/reframe/SKILL.md) | “Do we need a larger room or a different way to handle arrivals?” |
-| [`$first-principles`](skills/first-principles/SKILL.md) | “What actually limits how many repairs we can finish in a day?” |
-| [`$alternatives`](skills/alternatives/SKILL.md) | “What choices lie outside renewing the lease or closing the studio?” |
-| [`$tradeoffs`](skills/tradeoffs/SKILL.md) | “Compare the venues given our priorities for access, cost and travel.” |
-| [`$steelman`](skills/steelman/SKILL.md) | “Make the strongest case for staying with our current supplier.” |
-| [`$premortem`](skills/premortem/SKILL.md) | “Imagine the launch failed. Which warning signs did we overlook?” |
-| [`$forecast`](skills/forecast/SKILL.md) | “How likely are we to fill 50 seats by Friday?” |
-| [`$sensitivity`](skills/sensitivity/SKILL.md) | “How far would turnout have to fall before we would lose money?” |
-| [`$second-order`](skills/second-order/SKILL.md) | “How might people change their behavior if we introduce a deposit?” |
-| [`$reversibility`](skills/reversibility/SKILL.md) | “Can we try this idea before committing to a year?” |
-| [`$decision-record`](skills/decision-record/SKILL.md) | “Capture why we chose this site and what would make us reconsider.” |
-
-## Creative specialists
+### Concept, scoping, and positioning
 
 | Skill | Try asking |
 | --- | --- |
-| [`$brainstorm`](skills/brainstorm/SKILL.md) | “Find very different ways to celebrate the library’s anniversary.” |
-| [`$combine`](skills/combine/SKILL.md) | “What could a walking tour borrow from a radio play?” |
-| [`$creative-constraints`](skills/creative-constraints/SKILL.md) | “Tell this story using only the objects left on a kitchen table.” |
-| [`$concept`](skills/concept/SKILL.md) | “Turn the idea of a neighborhood sound archive into a series.” |
-| [`$name`](skills/name/SKILL.md) | “Find a name for a repair club that people can remember after hearing it once.” |
-| [`$write`](skills/write/SKILL.md) | “Write the opening essay for our first issue.” |
-| [`$edit`](skills/edit/SKILL.md) | “Tighten the middle of this essay while keeping its humor.” |
-| [`$voice`](skills/voice/SKILL.md) | “Use my letters to make this speech sound more like me.” |
-| [`$story`](skills/story/SKILL.md) | “Turn this account of a missed train into a short story.” |
-| [`$persuade`](skills/persuade/SKILL.md) | “Make the case for later hours to a board worried about staffing.” |
-| [`$correspond`](skills/correspond/SKILL.md) | “Draft a warm reply declining the invitation.” |
-| [`$pitch`](skills/pitch/SKILL.md) | “Give me a one-minute pitch for a local sponsor.” |
-| [`$rehearse`](skills/rehearse/SKILL.md) | “Play a skeptical sponsor so I can practice the conversation.” |
-| [`$creative-critique`](skills/creative-critique/SKILL.md) | “Where does this story lose its tension, and what could restore it?” |
+| [`$prioritize`](skills/prioritize/SKILL.md) | “We have one day before beta opens—what ships now and what waits?” |
+| [`$create`](skills/create/SKILL.md) | “Take this CLI migration tool from rough idea to a clear launch post.” |
+| [`$brainstorm`](skills/brainstorm/SKILL.md) | “Find genuinely different ways to let developers try our pipeline before adding API keys.” |
+| [`$combine`](skills/combine/SKILL.md) | “What could our B2B billing settings borrow from git diffs and commits?” |
+| [`$concept`](skills/concept/SKILL.md) | “Turn per-PR backend deploy previews into a crisp product concept with clear non-goals.” |
+| [`$name`](skills/name/SKILL.md) | “Name our pre-deploy migration checker so it reads cleanly in CLI flags and docs.” |
+| [`$pitch`](skills/pitch/SKILL.md) | “Give me a two-minute pitch to pilot webhook contract tests in CI.” |
 
-## Learning specialists
+### Writing and alignment
 
 | Skill | Try asking |
 | --- | --- |
-| [`$diagnose`](skills/diagnose/SKILL.md) | “What misunderstanding explains these three mistakes?” |
-| [`$curriculum`](skills/curriculum/SKILL.md) | “Help me learn enough Spanish to handle an apartment viewing.” |
-| [`$socratic-tutor`](skills/socratic-tutor/SKILL.md) | “Help me figure out when a retry is safe. Ask one question at a time and give me a hint if I get stuck.” |
-| [`$distill`](skills/distill/SKILL.md) | “Build an interactive article that lets me predict when smoothing will lag.” |
-| [`$analogy`](skills/analogy/SKILL.md) | “Explain a queue using something familiar and show where the comparison breaks.” |
-| [`$worked-example`](skills/worked-example/SKILL.md) | “Walk me through one complete example of estimating demand.” |
-| [`$practice`](skills/practice/SKILL.md) | “Give me short exercises on spotting hidden assumptions.” |
-| [`$quiz`](skills/quiz/SKILL.md) | “Check what I remember about confidence intervals.” |
-| [`$teach-back`](skills/teach-back/SKILL.md) | “Listen to my explanation of opportunity cost and find the gaps.” |
-| [`$transfer`](skills/transfer/SKILL.md) | “Can I recognize this problem when it appears in a new setting?” |
-| [`$retention`](skills/retention/SKILL.md) | “Help me revisit the material I keep forgetting.” |
+| [`$write`](skills/write/SKILL.md) | “Write the v1-to-v2 payments API deprecation guide for on-call engineers.” |
+| [`$edit`](skills/edit/SKILL.md) | “Tighten this architecture RFC without softening the benchmark caveats.” |
+| [`$persuade`](skills/persuade/SKILL.md) | “Make the case for incremental design-token migration to engineers worried about churn.” |
+| [`$correspond`](skills/correspond/SKILL.md) | “Draft a reply to this enterprise customer asking for a v1 API extension without promising an SLA.” |
+| [`$rehearse`](skills/rehearse/SKILL.md) | “Play a skeptical staff engineer reviewing my caching RFC.” |
+
+## Design specialists
+
+Try two illustrative PDE examples. Vary schema backfill duration in the
+[interactive rollout schedule](skills/design/examples/rollout-schedule.html)
+to see when v2.4 misses the deploy freeze. Use the
+[checkout failover map](skills/design/examples/service-map.svg) to decide
+whether failover is safe while the webhook worker is degraded.
+
+### Product UX and interface systems
+
+| Skill | Try asking |
+| --- | --- |
+| [`$web-design`](skills/web-design/SKILL.md) | “Build a responsive billing settings screen that handles empty, loading, and error states cleanly.” |
+| [`$design-system`](skills/design-system/SKILL.md) | “Turn these recurring table and status patterns into reusable tokens and components.” |
+| [`$typography`](skills/typography/SKILL.md) | “Align long feature names with tabular prices and latencies on our usage screen.” |
+| [`$interactive`](skills/interactive/SKILL.md) | “Let engineers vary token-bucket burst size to see exactly when 429 retries pile up.” |
+| [`$design-critique`](skills/design-critique/SKILL.md) | “What hurts usability most on this deploy modal? Show me a stronger version.” |
+| [`$simplify`](skills/simplify/SKILL.md) | “Make this role-permissions matrix scannable without hiding billing and SSO exceptions.” |
+
+### Visual thinking and technical explanation
+
+| Skill | Try asking |
+| --- | --- |
+| [`$present`](skills/present/SKILL.md) | “Turn these incident notes into the clearest visual summary for leadership.” |
+| [`$visualize`](skills/visualize/SKILL.md) | “Turn this token-refresh spec into a visual that makes clock-skew 401s obvious.” |
+| [`$diagram`](skills/diagram/SKILL.md) | “Draw our release pipeline showing parallel checks, migration locks, and rollback loops.” |
+| [`$data-visualization`](skills/data-visualization/SKILL.md) | “Chart checkout volume alongside conversion rate and p95 latency without hiding variance.” |
+| [`$slides`](skills/slides/SKILL.md) | “Build an editable ten-minute deck making the case for two sprints on CI speed.” |
+| [`$editorial-design`](skills/editorial-design/SKILL.md) | “Structure our API reference and handbook for both sequential reading and fast search.” |
+| [`$adapt`](skills/adapt/SKILL.md) | “Adapt this breaking webhook notice into a two-line CLI warning and a customer email.” |
+
+### Brand, visual, and narrative craft
+
+| Skill | Try asking |
+| --- | --- |
+| [`$moodboard`](skills/moodboard/SKILL.md) | “Compare three distinct visual directions tested on our real filter bar and data table.” |
+| [`$art-direction`](skills/art-direction/SKILL.md) | “Build one recognizable visual language across our app UI, docs, and release cards.” |
+| [`$illustrate`](skills/illustrate/SKILL.md) | “Illustrate how copy-on-write storage snapshots share unchanged blocks during a write.” |
+| [`$storyboard`](skills/storyboard/SKILL.md) | “Storyboard a four-frame demo proving zero-downtime migration under live traffic.” |
+| [`$infographic`](skills/infographic/SKILL.md) | “Summarize our quarterly activation counts and rates in one standalone graphic.” |
+| [`$voice`](skills/voice/SKILL.md) | “Use our best CLI errors and docs to establish a clear, blame-free product voice.” |
+| [`$story`](skills/story/SKILL.md) | “Turn how preview environments caught a checkout bug into a crisp customer story.” |
+| [`$creative-constraints`](skills/creative-constraints/SKILL.md) | “Redesign the analytics view with zero modals and answers readable in five seconds.” |
+
+### Comprehension and quality review
+
+| Skill | Try asking |
+| --- | --- |
+| [`$reader-test`](skills/reader-test/SKILL.md) | “Can a fresh developer using SDK v2 tell from this notice whether they must upgrade?” |
+| [`$visual-audit`](skills/visual-audit/SKILL.md) | “Audit the exported dashboard for mismatched axes, low contrast, and keyboard traps.” |
+| [`$creative-critique`](skills/creative-critique/SKILL.md) | “Where does our launch page slip into generic SaaS claims, and what revision fixes it?” |
 
 ## Engineering specialists
 
 | Skill | When to use it |
 | --- | --- |
-| [`$rediscover`](skills/rediscover/SKILL.md) | Revisit what people need and try a fundamentally different solution. |
-| [`$subtract`](skills/subtract/SKILL.md) | Test whether an entire layer can disappear while its guarantees hold. |
-| [`$clean-room`](skills/clean-room/SKILL.md) | Build a compatible replacement from observed behavior and approved specifications. |
-| [`$tournament`](skills/tournament/SKILL.md) | Compare independent implementations against the same requirements. |
-| [`$speed-limit`](skills/speed-limit/SKILL.md) | Find how fast a workload can run and test designs tailored to each platform. |
-| [`$oracle`](skills/oracle/SKILL.md) | Build an independent reference for correct results. |
-| [`$contract`](skills/contract/SKILL.md) | Check a consumer against real producer behavior across supported versions. |
-| [`$simulate`](skills/simulate/SKILL.md) | Vary the order of events, failures, and retries, then replay a failing sequence. |
-| [`$counterexample`](skills/counterexample/SKILL.md) | Find a reproducible input or sequence that disproves a claim. |
-| [`$isolate`](skills/isolate/SKILL.md) | Reduce a failure to the smallest experiment that explains its cause. |
-| [`$mutate`](skills/mutate/SKILL.md) | Introduce a plausible fault in isolation and prove the usual checks catch it. |
-| [`$constrain`](skills/constrain/SKILL.md) | Design away an invalid choice while preserving legitimate uses. |
-| [`$impact`](skills/impact/SKILL.md) | Find the fastest checks that reliably catch regressions in a change. |
-| [`$shift-left`](skills/shift-left/SKILL.md) | Turn a correction into a way to prevent or catch the same mistake earlier. |
-| [`$cutover`](skills/cutover/SKILL.md) | Rehearse switching implementations and recovering from failure. |
-| [`$eval`](skills/eval/SKILL.md) | Compare how fresh agents perform the same tasks with and without a change. |
+| [`$rediscover`](skills/rediscover/SKILL.md) | Revisit what users need and test a fundamentally different software solution. |
+| [`$subtract`](skills/subtract/SKILL.md) | Test whether an entire layer or dependency can disappear while its guarantees hold. |
+| [`$constrain`](skills/constrain/SKILL.md) | Redesign an interface or type so callers cannot express an invalid state. |
+| [`$clean-room`](skills/clean-room/SKILL.md) | Independently build a compatible replacement from observable behavior and specs. |
+| [`$tournament`](skills/tournament/SKILL.md) | Compare independent implementations against the same workload and guarantees. |
+| [`$speed-limit`](skills/speed-limit/SKILL.md) | Find how fast a workload can run on target hardware and pursue clean-sheet speedups. |
+| [`$oracle`](skills/oracle/SKILL.md) | Build an independent, executable reference that settles which results are correct. |
+| [`$contract`](skills/contract/SKILL.md) | Verify a consumer against real producer behavior across supported versions. |
+| [`$simulate`](skills/simulate/SKILL.md) | Vary concurrency, retries, and failure order in isolation, then replay violations. |
+| [`$counterexample`](skills/counterexample/SKILL.md) | Find a small, replayable input or sequence that disproves a correctness claim. |
+| [`$isolate`](skills/isolate/SKILL.md) | Reduce an observed failure or regression to the smallest controlled reproducer. |
+| [`$mutate`](skills/mutate/SKILL.md) | Inject a plausible fault in isolation and prove developers' normal checks catch it. |
+| [`$impact`](skills/impact/SKILL.md) | Find the fastest checks that reliably catch regressions in a specific change. |
+| [`$shift-left`](skills/shift-left/SKILL.md) | Turn a review or postmortem correction into an earlier automated catch. |
+| [`$cutover`](skills/cutover/SKILL.md) | Plan and rehearse migrating implementations, mid-flight recovery, and retirement. |
+| [`$eval`](skills/eval/SKILL.md) | Compare how fresh agents perform repeatable tasks with and without a change. |
 
-## Presentation specialists
-
-Try two examples with fictional source material. Change the time spent on
-the cover in the [interactive publishing schedule](skills/present/examples/field-guide.html)
-to see when the release slips. Use the [garden sign](skills/present/examples/gardens.svg)
-to decide if you can reach the orchard in twelve minutes today.
-
-### Visual thinking
+## Investigation specialists
 
 | Skill | Try asking |
 | --- | --- |
-| [`$visualize`](skills/visualize/SKILL.md) | “Turn this paragraph into a visual that helps a visitor choose a route.” |
-| [`$diagram`](skills/diagram/SKILL.md) | “Show which approvals can happen in parallel and where they must meet.” |
-| [`$illustrate`](skills/illustrate/SKILL.md) | “Draw a cutaway so I can see how the latch catches.” |
-| [`$data-visualization`](skills/data-visualization/SKILL.md) | “Show how attendance grew while the share of seats filled fell.” |
-| [`$interactive`](skills/interactive/SKILL.md) | “Let me vary how long the cover takes and see when the book ships late.” |
+| [`$deep-research`](skills/deep-research/SKILL.md) | “Does self-serve SSO actually lift enterprise conversion across our cohorts?” |
+| [`$fact-check`](skills/fact-check/SKILL.md) | “Check whether our README claim that every API request finishes under 200 ms still holds.” |
+| [`$trace-source`](skills/trace-source/SKILL.md) | “Trace where `MAX_BATCH = 50` came from in git history and whether the limit still applies.” |
+| [`$triangulate`](skills/triangulate/SKILL.md) | “Did Safari checkout errors really drop to zero, or did the client telemetry bundle break?” |
+| [`$reconcile`](skills/reconcile/SKILL.md) | “Why do Stripe and our internal billing table disagree on this month's MRR?” |
+| [`$hypothesize`](skills/hypothesize/SKILL.md) | “What competing causes could explain checkout p95 latency doubling at 14:00 UTC?” |
+| [`$experiment`](skills/experiment/SKILL.md) | “Design a fair comparison of inline form validation versus summary error banners.” |
+| [`$survey`](skills/survey/SKILL.md) | “Map local-first web sync approaches by conflict handling, auth, and migration tradeoffs.” |
+| [`$timeline`](skills/timeline/SKILL.md) | “Reconstruct the deploy, worker lag, and alert order for last night's incident.” |
+| [`$unknowns`](skills/unknowns/SKILL.md) | “What unverified limits could blow up our plan to move search onto an edge worker?” |
 
-### Design and aesthetics
-
-| Skill | Try asking |
-| --- | --- |
-| [`$moodboard`](skills/moodboard/SKILL.md) | “Show me three different visual directions for a neighborhood paper.” |
-| [`$art-direction`](skills/art-direction/SKILL.md) | “Give the paper a recognizable identity across the cover, website and posters.” |
-| [`$design-system`](skills/design-system/SKILL.md) | “Turn these screens into reusable components and show them on a new page.” |
-| [`$web-design`](skills/web-design/SKILL.md) | “Build a workshop page where people can compare classes and register on a phone.” |
-| [`$typography`](skills/typography/SKILL.md) | “Make long dish names and their prices easy to match on this menu.” |
-| [`$design-critique`](skills/design-critique/SKILL.md) | “What would you change first about this poster? Show me the difference.” |
-
-### Storytelling and publishing
+## Operations specialists
 
 | Skill | Try asking |
 | --- | --- |
-| [`$storyboard`](skills/storyboard/SKILL.md) | “Sketch the key frames of a short film about a missed train.” |
-| [`$slides`](skills/slides/SKILL.md) | “Build an editable deck for my ten-minute talk to the board.” |
-| [`$editorial-design`](skills/editorial-design/SKILL.md) | “Lay out this report so readers can find the evidence for each claim.” |
-| [`$infographic`](skills/infographic/SKILL.md) | “Tell the whole season's story in one graphic we can print and share.” |
-| [`$adapt`](skills/adapt/SKILL.md) | “Turn this closure notice into a station sign and an email to commuters.” |
+| [`$accomplish`](skills/accomplish/SKILL.md) | “Carry this authorized vendor onboarding request through to verified completion.” |
+| [`$action-plan`](skills/action-plan/SKILL.md) | “Sequence the mobile billing release so app-store review and backend migrations align by Friday.” |
+| [`$coordinate`](skills/coordinate/SKILL.md) | “Align backend migration, feature-flag flip, and docs across time zones with zero handoff gap.” |
+| [`$prepare`](skills/prepare/SKILL.md) | “Audit env vars, permissions, and security packet links before production launch.” |
+| [`$source`](skills/source/SKILL.md) | “Shortlist transactional email providers under $100/month with fast login-link delivery.” |
+| [`$negotiate`](skills/negotiate/SKILL.md) | “Prepare our renewal counteroffer to trade an annual commit for lower overage rates.” |
+| [`$unblock`](skills/unblock/SKILL.md) | “Why is the release PR stuck on required checks when every test passes?” |
+| [`$follow-up`](skills/follow-up/SKILL.md) | “Check whether the SSO vendor already posted metadata in the portal before we nudge them.” |
+| [`$contingency`](skills/contingency/SKILL.md) | “At what exact point during the billing cutover does our feature-flag rollback stop working?” |
+| [`$confirm`](skills/confirm/SKILL.md) | “The deploy CLI timed out—verify whether the new SHA is live without triggering a second rollout.” |
+| [`$retrospective`](skills/retrospective/SKILL.md) | “Run a blameless postmortem on the staging env-var drift and name checks to shift left.” |
 
-### Comprehension and review
+## Learning specialists
 
 | Skill | Try asking |
 | --- | --- |
-| [`$reader-test`](skills/reader-test/SKILL.md) | “Can someone who has never seen this sign find the right platform?” |
-| [`$visual-audit`](skills/visual-audit/SKILL.md) | “Check the exported guide for misleading scales, clipped labels and accessibility problems.” |
-| [`$simplify`](skills/simplify/SKILL.md) | “Make this price list easier to follow without losing the exceptions.” |
+| [`$diagnose`](skills/diagnose/SKILL.md) | “What mental-model gap explains why I keep expecting `Promise.all` to run sequentially?” |
+| [`$curriculum`](skills/curriculum/SKILL.md) | “Give me a two-week onboarding path to safely own backend API changes in this repo.” |
+| [`$socratic-tutor`](skills/socratic-tutor/SKILL.md) | “Help me figure out when a retry is safe. Ask one question at a time and hint only if I stall.” |
+| [`$distill`](skills/distill/SKILL.md) | “Build an interactive article that lets me predict when exponential smoothing lags.” |
+| [`$analogy`](skills/analogy/SKILL.md) | “Explain database MVCC snapshots using git branches and show exactly where the analogy breaks.” |
+| [`$worked-example`](skills/worked-example/SKILL.md) | “Walk me through calculating tail-latency fan-out across ten parallel service calls.” |
+| [`$practice`](skills/practice/SKILL.md) | “Drill me on turning vague customer complaints about speed into concrete follow-up questions.” |
+| [`$quiz`](skills/quiz/SKILL.md) | “Test what I know unaided about HTTP `Cache-Control` and CDN `Age` headers.” |
+| [`$teach-back`](skills/teach-back/SKILL.md) | “Listen to my explanation of bucket replication versus backups and challenge it as an on-call peer.” |
+| [`$transfer`](skills/transfer/SKILL.md) | “Test whether I can spot retry-storm patterns in a webhook consumer—and when jitter stops helping.” |
+| [`$retention`](skills/retention/SKILL.md) | “Help me retain Postgres migration lock hazards so I spot them live in PR diffs.” |
 
 ## Skills selected by context
 
-These five also work on their own. `$learn` can call on `$distill` and
-`$socratic-tutor` for specific teaching tasks.
+These five also work directly from ordinary requests. `$learn` can enlist
+`$distill` and `$socratic-tutor` for dedicated teaching tasks.
 
 | Skill | Try asking |
 | --- | --- |
 | [`$distill`](skills/distill/SKILL.md) | “Write an interactive article that lets me predict when smoothing will lag.” [Try the example](skills/distill/examples/exponential-moving-averages.html). |
-| [`$freehand`](skills/freehand/SKILL.md) | “Rewrite this prompt so the agent can find a better approach.” |
+| [`$freehand`](skills/freehand/SKILL.md) | “Rewrite this prompt or skill so the agent can find a stronger approach.” |
 | [`$github`](skills/github/SKILL.md) | “Draft a PR that lets a reviewer judge whether the retry fix works.” |
-| [`$socratic-tutor`](skills/socratic-tutor/SKILL.md) | “Guide me through this proof one question at a time.” |
+| [`$socratic-tutor`](skills/socratic-tutor/SKILL.md) | “Guide me through this proof or concurrency invariant one question at a time.” |
 | [`$statechart`](skills/statechart/SKILL.md) | “Model this workflow in TLA+ and check whether a retry can revive a cancelled job.” |
 
 ## Catalog maintenance
 
 Run `just skills` to list packages and `just check` to verify the checkout.
-The [toolkit trials](experiments/toolkits.md) check whether agents choose
-the right skill and whether the result improves. The [simulated workshop
-desk](experiments/venue/README.md) tests a lost booking reply, a price
-change and a requested follow-up without touching a real account.
+[Toolkit trials](experiments/toolkits.md) describe lightweight routing and
+response checks across the six toolkits. The [simulated workshop desk](experiments/venue/README.md)
+remains as a general-purpose authorization spillover test.
 
-The [December 2026 archive](archive/2026-12-20/README.md) has the eight
-retired skills, their tools, and recovery instructions.
+The [December 2026 archive](archive/2026-12-20/README.md) holds the eight
+retired packages, their tools, and recovery instructions.
 
 The [trial scores](experiments/public-skills.json) and [probes](experiments/public_probes/)
 cover the [original catalog](https://github.com/wcygan/agent-skills/tree/d0ea9ff05491b51692dcd9d4f4c6ebb5daaa8f6f/skills).

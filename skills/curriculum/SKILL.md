@@ -1,26 +1,28 @@
 ---
 name: curriculum
-description: Design a learning path around a real performance goal, the learner’s starting point and the time available. Use by name or through $learn.
+description: Design a milestone-based onboarding or skill-building path around real product, design, or engineering tasks and available time. Use by name or through $learn.
 license: MIT
 ---
+# What real work should the learner be able to ship independently at the end?
 
-# What should the learner be able to tackle on the last day?
+Start from a concrete target performance and its real environment—such as
+shipping a safe schema migration, debugging production traces, or auditing a
+new UI flow—and work backward from the decisions that make it hard. Use
+existing work to locate where the learner already stands so prerequisites
+they already know get skipped.
 
-Start with a concrete task and the conditions under which they'll do it.
-Work backward from the decisions that make it hard. Use prior work to
-find where they can begin and which prerequisites they can skip.
+Suppose a frontend engineer needs to own backend API changes in two weeks.
+An early milestone could be adding one validated endpoint with an integration
+test that fails on an invalid payload and passes on a valid one, before
+touching auth middleware or database migrations. Comparing what breaks when
+validation moves to the boundary teaches contract thinking faster than reading
+twenty pages of framework docs.
 
-Someone wants to edit a ten-minute interview. An early project could be
-a thirty-second cut that removes a digression without changing the
-speaker's meaning. Compare the two versions. Does the shorter one make
-the speaker sound certain about an idea they had doubts about? If so,
-practice choosing cuts before spending a week polishing the sound.
+Fit the sequence to the learner's real time, repo, and tools, giving them a
+concrete first exercise they can run today. For every milestone, specify the
+artifact they will build or critique, how to verify it independently, and
+how to adapt if it proves too easy or too steep.
 
-Make the path usable within the learner's time and tools. Give them
-something they can start today. For each milestone, show what they
-will produce or perform, how they'll judge it and what to change if
-it proves too easy or too hard.
-
-Reserve time for the whole task with unfamiliar material and only the
-help they'll have in practice. If the deadline leaves room for a smaller
-goal, explain what fits and which parts would still need work.
+Reserve the final stretch for an unfamiliar end-to-end task with only normal
+production references. If the timeline is tight, state clearly what fits and
+what stays out of scope.

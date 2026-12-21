@@ -1,25 +1,26 @@
 ---
 name: follow-up
-description: Check an outstanding commitment, prepare a useful next contact or arrange a requested later check. Use by name or through $accomplish.
+description: Check live state on an outstanding PR, ticket, review, or vendor commitment, prepare the next contact, or verify a requested later check. Use by name or through $operate.
 license: MIT
 ---
+# What are we actually waiting on, and has the underlying state already moved?
 
-# What are we waiting for, and when would it matter?
+Locate the last real update: who committed to what, by when, and in which
+system? Always inspect the live source of truth—PR comments, CI status,
+issue tracker, app-store console, or vendor portal—before nudging anyone.
+A quiet inbox or Slack channel often hides a request that already moved into
+your court.
 
-Find the last actual exchange. Who said they would do what, by when?
-Check for a reply or a change in the underlying record before nudging
-anyone. A quiet inbox can hide a completed request.
+Suppose an enterprise vendor promised SSO provisioning by Thursday. Their
+support portal now shows the metadata uploaded and waiting on your team to
+confirm the callback URL. Chasing the vendor again wastes a day and misses
+the action already waiting on your side.
 
-A repair shop promised an estimate by Thursday. The customer portal now
-shows a price and a request to approve the work. The estimate arrived.
-Chasing it again would miss the decision now waiting for the customer.
+When outreach is genuinely needed, make replying effortless: include the
+exact PR, ticket, or order reference, the single unresolved question, and
+any real deadline. Keep drafts local unless sending is explicitly authorized.
 
-When a message would help, make the next response easy. Include the
-reference, the one unresolved question and any real deadline. Keep a
-draft in the conversation unless sending is authorized.
-
-A pending reply alone gives no permission to schedule a reminder. If
-the user wants a later check, look for one already scheduled before
-creating another. Verify what will run, when and when to stop. If
-scheduling is unavailable or unconfirmed, say so. Leave the next useful
-check here without promising future work.
+A pending thread grants no permission to schedule background reminders. If
+the user asks for a later check, verify whether one already exists before
+adding another, confirm the exact schedule and stop condition, and say
+plainly if scheduling is unavailable without promising unverified future work.

@@ -1,26 +1,25 @@
 ---
 name: concept
-description: Develop a promising idea into a coherent creative concept that someone can recognize, try and build on. Use by name or through $create.
+description: Develop a promising product or feature idea into a coherent, testable concept that a team can recognize, scope, and build on. Use by name or through $product.
 license: MIT
 ---
+# What belongs inside this product—and what stays out?
 
-# What would belong in this project?
+Define the concrete change in the user's workflow that makes the idea worth
+switching to. Make the concept sharp enough that a designer and an engineer
+can independently use it to choose between two reasonable proposals.
 
-Find the experience someone should come away with. Make the idea
-specific enough that a collaborator could use it to choose between two
-good suggestions.
+Consider a “deploy preview” feature for backend services. In the core flow,
+every pull request spins up an isolated endpoint seeded with masked fixture
+data, posts the URL in the PR check, and tears it down on merge. That single
+promise clarifies URL lifetimes, auth defaults, and why persistent production
+state stays out of scope.
 
-Consider a podcast about vanished jobs. In each episode, a retired
-worker teaches a newcomer the last task of a shift. A projectionist
-walks a teenager through closing the booth. What does she check before
-switching off the light? The practical lesson gives the listener a
-reason to stay for the story.
+Walk through one representative end-to-end flow with realistic inputs and
+states, then stress-test the concept against an awkward edge case—such as a
+PR containing a destructive schema migration or a webhook pointing to a
+third-party callback URL.
 
-Show a representative piece of the proposed work. Include the details
-that decide its character, such as who gets to speak or what the
-audience discovers first. Give the idea a second test on less obvious
-material. Would the premise still work for a job done entirely by phone?
-
-Deliver the concept with enough of the work itself to judge its appeal.
-Name a tempting direction you would leave out and explain which part
-of the idea it would weaken.
+Deliver the concept with enough concrete surface (flow, boundaries, and
+success criteria) to evaluate. Name one tempting expansion you would leave
+out and explain which part of the core promise it would dilute.

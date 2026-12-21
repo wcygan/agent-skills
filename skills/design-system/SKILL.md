@@ -1,27 +1,26 @@
 ---
 name: design-system
-description: Build or extend a shared set of visual rules and reusable components, then prove they work on a fresh example. Use by name or through $present.
+description: Build or extend design tokens, reusable UI components, and interaction states, then prove they work on a fresh screen. Use by name or through $design.
 license: MIT
 ---
+# Which UI decisions should every engineer and designer get for free?
 
-# Which decisions should a designer get for free?
+Audit real screens solving the same UI job. Separate intentional semantic
+differences from accidental drift caused by different authors or copy-pasted
+styles. Inspect existing tokens, stylesheets, and components before adding
+another variant that overlaps an existing one.
 
-Compare real examples that solve the same problem. Look for differences
-that help people recognize a change in meaning and differences that merely
-reflect who made the page. Inspect the project's shared styles, components
-and examples before adding another way to make the same choice.
+Give recurring decisions semantic names rather than raw appearances. Define
+type roles, spacing scales, surfaces, and interactive states—default, hover,
+focus-visible, active, disabled, loading, and error. Share a token only when
+its uses should evolve together: a selected table row and a healthy status
+badge may both be blue today until a selected row enters an error state and
+needs to show both facts clearly at once.
 
-Give recurring decisions a home. Define the roles of type, color and
-spacing. Show how a component behaves as the content, available space or
-user's action changes. Share a rule when its uses should change together.
-Two things that happen to be blue today may have different futures.
+Stress-test components against awkward data: a missing timestamp, a 60-character
+user name, dark/light themes, keyboard focus rings, and narrow containers.
 
-For example, a selected train and an on-time train can share a color
-until the selected train runs late. Show both facts at once. Try the
-same design with a missing arrival time and a long station name.
-
-Deliver the reusable pieces in the project's working format. Demonstrate
-them together with realistic content and explain when to choose each.
-Try building a view you left out of the original examples. Notice where
-you had to guess at spacing, duplicate a component or override a shared
-rule. Resolve those gaps and check that existing uses still work.
+Deliver tokens and components in the project's real framework format with
+brief usage guidance on when to pick each variant. Prove the system by
+building a fresh view outside the original audit, fix any spacing guesses or
+overrides that surfaced, and verify existing consumers did not regress.

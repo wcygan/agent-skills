@@ -1,28 +1,27 @@
 ---
 name: adapt
-description: Rework existing material for a different audience or medium while preserving the facts and commitments that matter. Use by name or through $present.
+description: Rework a release note, incident notice, spec, or guide for another audience or channel while preserving critical facts and caveats. Use by name or through $design.
 license: MIT
 ---
+# What changes when this message hits a different surface and reader?
 
-# What changes when this reaches someone else?
+Identify what the new audience already knows, what action they need to take,
+and where they will see it—in-app banner, CLI warning, changelog, docs page,
+status page, or customer email. Lock down the facts, affected versions, dates,
+and commitments that cannot get dropped in translation. Reconcile conflicting
+drafts against primary code or records before adapting.
 
-Identify what the new audience already knows, what they need to do
-and where they'll encounter the material. Pin down the claims, limits
-and promises that must survive. Check the original sources when two
-versions disagree.
+Imagine adapting a breaking webhook-signature change into a CLI deprecation
+warning and an enterprise customer email. A developer running the CLI needs
+the exact flag and doc link on two lines; an engineering manager reading
+email needs the cutoff date, which workspaces are affected, and the
+migration effort. If v1 keys only break for EU accounts, both versions must
+preserve that scope.
 
-Imagine turning a festival schedule change into a gate sign and a
-message for ticket holders. Someone at the gate needs the new entrance
-and a direction they can follow from where they stand. Someone still
-at home needs the address and revised arrival time. If only evening
-performances moved, both versions need that distinction.
+Tailor ordering, vocabulary, and format to each target channel while keeping
+uncertainty, version bounds, and attribution honest. Flag any missing fact
+that would force a guess before anyone publishes.
 
-Create each requested version for its setting. Choose the order,
-language and visuals that help that audience act. Preserve uncertainty,
-attribution and the author's intent. If an essential fact is missing,
-make the gap visible before someone relies on the result.
-
-Review the finished versions independently, then compare them with the
-source. Read each from the perspective of someone affected by the change
-and someone covered by an exception. Would each reach the right conclusion
-even if a link, speaker or accompanying image were unavailable?
+Review each adapted piece standalone, then diff it against the source from
+the viewpoint of both an affected user and an unaffected user. Confirm each
+reaches the right conclusion even if a link or image fails to load.

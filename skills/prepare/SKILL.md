@@ -1,27 +1,28 @@
 ---
 name: prepare
-description: Gather and check the prerequisites for an appointment, submission or event before the user needs them. Use by name or through $accomplish.
+description: Gather and verify prerequisites for a deploy, launch, app-store or compliance submission, or operational event before the critical moment. Use by name or through $operate.
 license: MIT
 ---
+# What missing secret, permission, or artifact would block us at launch time?
 
-# What could turn someone away at the door?
+Read the target platform's or reviewer's current requirements—deploy target,
+app-store checklist, SOC 2 intake, DNS/TLS setup, or launch runbook—and
+check which rules apply to this exact release. Gather everything already
+accessible and prioritize items with slow turnaround, such as signing keys,
+quota increases, or IAM approvals.
 
-Read the current instructions from the person or organization receiving
-the work. Check which requirements apply to this case. Gather what the
-user can already access and give special attention to anything that
-takes time to replace.
+Suppose a team prepares a production deploy and an enterprise security
+packet. The build succeeds locally, yet production lacks a newly added
+environment variable and the architecture diagram linked in the security form
+lives in a private repo folder reviewers cannot open. Check real access and
+environment parity early; changing permissions, provisioning secrets, or
+submitting externally requires explicit authorization.
 
-A festival accepts a film through an upload form and asks for a still
-for the program. The still is in a shared folder that opens for the
-director. Can a festival editor actually retrieve it? Check existing
-access or prepare a copy in the required format. Changing permissions
-or submitting the entry requires authorization.
+Assemble a ready-to-use package in the exact format needed at execution
+time, keeping secrets and credentials out of shared copies and chats. Flag
+missing artifacts, expiring tokens or certificates, and unverified
+assumptions plainly.
 
-Assemble what the user will need in the form they can use at the
-critical moment. Keep sensitive details out of extra copies. Flag
-missing items, expired documents and assumptions that still need
-confirmation.
-
-Rehearse the last step without making a commitment. Can the recipient
-open the actual file, read the required details and match the material
-to the right person or event?
+Dry-run the final step without committing externally: can the target build,
+environment, or reviewer actually open the artifact, resolve every required
+variable, and verify it matches the intended release?

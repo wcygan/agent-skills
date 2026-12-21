@@ -1,29 +1,28 @@
 ---
 name: visual-audit
-description: Inspect a rendered visual for misleading representations, layout failures and barriers to access. Use by name or through $present.
+description: Inspect a rendered UI, chart, diagram, or export for misleading representations, layout failures, contrast defects, and accessibility barriers. Use by name or through $design.
 license: MIT
 ---
+# Where could the rendered artifact mislead, break, or exclude a user?
 
-# Where could the finished work give someone the wrong idea?
+Inspect what the user actually receives—not the source code or design file
+alone. Trace each decisive claim or action from underlying data or state to
+visible headings, labels, marks, interactive states, and DOM reading order.
+Reconstruct the takeaway from the rendered view alone and compare against
+the source; flag anything unverified.
 
-Open what the audience will actually receive. Follow a consequential
-claim from its source to the title, labels, marks and reading order.
-Reconstruct the answer from the visual alone and compare it with the
-source. If the source is missing, say which claims remain unverified.
+Two side-by-side latency charts might silently auto-scale to different Y-axis
+maxima, making a 2x regression look flat. When a filter or theme toggle
+changes the view, inspect legends, axis ticks, contrast ratios, empty
+states, and accessible labels after the update.
 
-Two neighborhood maps might use the same shade for different ranges.
-Check whether a reader comparing them could mistake a change of scale
-for a change in rents. If a filter changes the scale, inspect the legend,
-summary and accessible description after the change.
+Exercise the stress conditions that expose hidden failures: narrow mobile
+widths, 200% text zoom, long unbroken strings, dark/light themes, print or
+PDF export, color-blind / grayscale perception, and keyboard-only navigation
+including visible focus rings and screen-reader semantics. Keep checks you
+actually ran separate from broad compliance claims.
 
-Try the conditions most likely to hide information. Inspect a printed
-page break, a narrow screen with enlarged text or an export opened
-outside the authoring tool. Can someone still reach the same conclusion
-without color? Where relevant, use the keyboard and inspect what assistive
-technology receives. Distinguish the checks you ran from broader claims
-about accessibility.
-
-Lead with the defects that could change a decision. Give the exact
-location, viewing conditions, observed effect and a way to reproduce it.
-When fixing the work, repeat the failing check on the final output and
-verify a nearby case that already worked.
+Lead with defects that change user decisions or block tasks, giving exact
+location, viewport or conditions, observed effect, and repro steps. After
+fixing, re-run the failing check and confirm an adjacent healthy case stayed
+intact.

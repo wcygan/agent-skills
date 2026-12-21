@@ -1,26 +1,26 @@
 ---
 name: premortem
-description: Imagine a plan has failed, trace credible paths to that outcome and identify early warnings worth acting on. Use by name or through $decide.
+description: Imagine a launch, migration, or product bet failed, trace credible paths to that outcome, and identify early warnings worth acting on. Use by name or through $product.
 license: MIT
 ---
+# Six weeks after launch, why did this go badly?
 
-# What did we miss while we still had time?
+Pick a specific point when the work should have succeeded. Describe a
+concrete failure as if it already happened—keeping the framing clearly
+hypothetical—and trace backward through the technical, product, and
+operational decisions that produced it.
 
-Pick a point when the plan should have worked. Describe a specific
-disappointment as if it already happened. Keep this exercise clearly
-hypothetical. Work backward through the decisions and conditions
-that could explain it.
+Suppose a v2 API launch broke 30% of enterprise integrations on day one.
+The schema passed contract tests, yet customers cached webhook payloads and
+parsed an undocumented field order. The first warning showed up three weeks
+earlier when canary replay logs flagged unknown client headers that nobody
+investigated.
 
-Suppose a festival sold every stall and half the vendors missed
-opening time. Their permits let them enter the grounds, but each van
-needed an unloading slot. The first warning came weeks earlier when
-the van count passed the number of slots available before opening.
+Push past the first obvious cause. Look for failures where one dependency,
+stale mobile client, quota cap, or rollback bug defeats several safeguards
+at once. Include adoption and UX failures alongside infrastructure failures:
+a clean deploy still fails if users cannot complete setup.
 
-Seek different explanations before settling on one. A plan that looks
-sound to the organizer can depend on something a supplier cannot do.
-Look for a single failure that could defeat several safeguards at once.
-
-Prioritize credible losses the user can still influence. For each major
-concern, identify a sign visible before the damage, who could notice it
-and what action would help. Check that the warning leaves enough time
-to act. Explain which change, if any, the plan warrants now.
+Rank credible losses the team can still prevent. For each major risk, name
+an observable early warning, who will see it, and what change prevents or
+limits the damage while there is still time to act.

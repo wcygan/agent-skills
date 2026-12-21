@@ -1,25 +1,27 @@
 ---
 name: name
-description: Develop and test names for a product, project, publication or other creative work in the settings where people will use them. Use by name or through $create.
+description: Develop and test names for products, features, APIs, CLI commands, types, and packages in the contexts where people will use them. Use by name or through $product.
 license: MIT
 ---
+# How will someone read, type, and pass this name along?
 
-# How will someone pass the name along?
+Establish what the name must communicate and what nearby concept people
+could confuse it with. Inspect the surrounding namespace—sibling CLI
+subcommands, API fields, navigation items, or competing products. A brand
+name has to survive spoken word of mouth; a CLI flag or SDK method has to
+read clearly in code, error messages, and tab completion.
 
-Identify what the name should suggest and what people might mistake
-it for. Look at the neighboring names they'll encounter. A podcast
-title has to survive a spoken recommendation. A tool may need to stand
-out in a list of nearly identical commands.
+Explore candidates drawn from distinct angles of the capability. For a tool
+that checks migrations before release, `preflight` signals timing, `lockcheck`
+signals the exact risk, and `dry-run` borrows an existing habit—which could
+mislead users if it actually touches a staging database. Check which promise
+the name can keep without a footnote.
 
-Try names drawn from different features of the subject. For a series
-about night workers, “Still Open” suggests a place, “After the Last
-Bus” suggests a scene and “Who Has the Keys?” suggests a mystery.
-Which promise can the series keep every week?
+Test the finalists in real usage: inside an import statement, a terminal
+command, a navigation bar, a sentence in release notes, and an error message.
+Watch for ambiguous abbreviations, awkward plurals, casing friction, and
+unintended double meanings.
 
-Try the strongest candidates in context. Say the introduction,
-write the invitation or try the name beside similar entries. Look for
-awkward abbreviations, likely misspellings and unintended meanings.
-
-Give the user a shortlist with a reason to favor one. Distinguish
-creative judgment from verified availability. For any requested
-collision checks, state what you checked and what remains unknown.
+Return a tight shortlist with a clear recommendation. Separate naming
+judgment from verified trademark, domain, or registry availability, and state
+plainly what you checked versus what remains unverified.

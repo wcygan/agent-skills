@@ -1,26 +1,27 @@
 ---
 name: diagnose
-description: Find the gap in a learner’s understanding that best explains a mistake and choose what to work on next. Use by name or through $learn.
+description: Find the mental-model gap behind a recurring bug, design miss, or learner mistake and pick the single most useful thing to work on next. Use by name or through $learn.
 license: MIT
 ---
+# Which exact misunderstanding explains this mistake?
 
-# Which part of the task is giving them trouble?
+Inspect what the learner actually wrote, drew, or decided alongside what
+they want to do unaided. Find the first choice that does not follow from the
+rest of their work—a single wrong answer often fits several rival mental
+models.
 
-Look at what the learner has tried and what they want to do independently.
-Find the first choice you can't explain from the work. A single wrong
-answer can fit several stories.
+An engineer writes `await Promise.all(items.map(updateRow))` and believes
+the updates execute sequentially in array order. Did they misunderstand how
+`Promise.all` schedules async calls, or do they assume the database serializes
+writes per connection? Show two short traces where the second item finishes
+before the first on a pooled connection. Their prediction immediately tells
+you which model needs work.
 
-A pencil stretches from 3 cm to 11 cm on a ruler. A child says it's
-11 cm long. Did they overlook the starting point or do they always
-report the end mark? Show them two pencils of different lengths that
-both end at 11 cm. If both answers are 11 cm, explore the distance
-between marks. If they get both right, revisit the original reading
-before assuming they need a lesson on measurement.
+Use the smallest diagnostic probe that changes what you teach next; existing
+code, reviews, or PR diffs may already contain it. When reviewing submitted
+work, state what the artifact establishes and what one follow-up would clear
+up any remaining ambiguity.
 
-Use the smallest comparison that could change your advice. Existing work
-may already contain it. If the learner wants feedback on a submission,
-give what you can establish from it and flag what you'd need to see next.
-
-Identify what they can already do, the strongest explanation for the gap
-and one thing to practice. Describe what a fresh attempt would show if
-your explanation holds.
+Report what the learner already handles reliably, the strongest explanation
+for the gap, one focused next move to practice, and what a fresh attempt
+should look like if your diagnosis holds.

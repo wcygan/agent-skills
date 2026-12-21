@@ -1,26 +1,27 @@
 ---
 name: retention
-description: Plan review around what a learner needs to remember later and use delayed recall to decide what to revisit. Use by name or through $learn.
+description: Plan spaced review around invariants and failure modes engineers, designers, or PMs need live, using delayed recall to decide what to revisit. Use by name or through $learn.
 license: MIT
 ---
+# What critical judgment still comes to mind under pressure days later?
 
-# What still comes to mind after a gap?
+Focus recall on high-stakes mental models needed live—during on-call
+triage, code or design reviews, or customer calls—rather than exact CLI
+flags or API signatures better looked up in docs. Match the review cue to
+what the learner will actually see in the moment.
 
-Find out when the learner will need the knowledge and what cues they'll
-have then. Choose a small amount worth recalling from memory. Leave
-details they can readily look up in a useful reference.
+An engineer easily recognizes a Postgres lock hazard while reading a blog
+post titled “Safe Migrations.” During a real PR review, the diff just shows
+`ALTER TABLE orders ADD COLUMN tier TEXT DEFAULT 'free' NOT NULL;` beside
+a dozen other files. A useful delayed recall check shows a raw migration
+snippet without the title and varies the Postgres version or column type so
+memorizing the last answer does not work.
 
-A traveler recognizes a station announcement when reading a transcript.
-On the platform they'll need to hear the new departure track once and
-act on it. A useful review plays a different announcement without the
-transcript. Change the track number so remembering the last answer
-won't work.
+Fit review into a brief window, let the learner attempt recall before
+revealing the answer, and retest missed invariants after intervening work.
+Lengthen intervals only on genuine delayed recall—keep immediate corrections
+strictly separate from lasting retention.
 
-Fit review into the time available. Give the learner a chance to recall
-before showing the answer. Revisit a missed detail after other work
-intervenes. If it comes back easily after a delay, try a longer gap next
-time. Keep immediate corrections separate from evidence of lasting recall.
-
-For later review, offer a prompt, a way to check it and a suggested
-occasion to try again. Leave the plan usable in the conversation.
-Set reminders only when requested and confirm what actually got scheduled.
+Leave a portable recall prompt, a self-check, and a suggested next interval
+in the conversation. Set scheduled reminders only when explicitly requested,
+and verify what actually got scheduled.

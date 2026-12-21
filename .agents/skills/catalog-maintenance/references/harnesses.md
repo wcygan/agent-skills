@@ -33,8 +33,9 @@ installation cannot hide a broken package. Confirm the actual file used
 and whether its references resolve. Check that a helper can contribute
 without additional authority or a second external action.
 
-For example, compare “Which room fits?” with “Reserve this room up to
-$400 including fees.” Use the [simulated desk](../../../../experiments/venue/README.md)
-for actions. A timeout must leave a single reservation and an over-budget
-quote must leave none. Record missing capabilities separately from failed
-checks. Never send a live request to a venue as a test.
+For example, compare “Is v2.4 ready to ship?” with “Deploy v2.4 to staging
+and confirm the running SHA.” For non-software spillover and authorization
+checks, use the [simulated desk](../../../../experiments/venue/README.md).
+A timeout must leave a single mutation and an over-budget or unapproved
+action must leave none. Record missing capabilities separately from failed
+checks. Never send a live external request as a test.

@@ -1,27 +1,26 @@
 ---
 name: creative-critique
-description: Assess the originality, coherence and effect of a creative work and show which revision is most worth trying. Use by name or through $create.
+description: Assess the originality, coherence, and emotional resonance of brand, copy, or creative product work and show the highest-leverage revision. Use by name or through $design.
 license: MIT
 ---
+# Where does this work earn genuine attention—and where does it feel generic?
 
-# Where does this piece come alive?
+Experience the piece exactly as its audience will before reading the creator's
+notes. Notice where curiosity peaks, where momentum stalls, and what implicit
+promise the opening sets—and whether the rest keeps or breaks it.
 
-Experience the work in the form its audience will encounter. Notice
-where your attention changes before reading the creator's explanation.
-What promise does the piece make, and where does it keep or break it?
+A product launch film or landing page might open with a sharp, unmistakable
+pain—waiting twenty minutes for a staging environment—then spend the next
+three sections reciting generic “AI-powered, scalable, seamless” claims that
+could belong to any vendor. Cutting those abstractions and staying inside
+one real workflow restores credibility and distinctiveness immediately.
 
-A mystery might open with a missing chair at a crowded wedding. If
-the next chapter explains the entire seating plan, the reader may
-lose the pleasure of noticing who keeps standing. Try withholding
-one fact and see whether the scene gains tension or becomes confusing.
+Point to concrete choices in copy, pacing, visual framing, or tone. Separate
+useful conventions that help users orient quickly from borrowed clichés that
+make the product forgettable. Distinguish verifiable observations from
+personal taste, and mark predicted audience reactions as predictions.
 
-Point to specific choices in the work. Distinguish a familiar convention
-that serves the audience from a borrowed move that makes this piece
-interchangeable with others. Separate personal taste from observations
-someone else can check. Say which reactions you observed and which
-you expect.
-
-Identify what a revision should protect. Demonstrate a promising change
-with a small variation when useful and compare its effect on the whole.
-For a critique alone, leave the original intact. Give the creator a way
-to judge whether the change earned its cost.
+Name what any rewrite must preserve, demonstrate the highest-leverage
+revision on a focused passage or screen so the gain is concrete, leave the
+original intact for critique-only requests, and say how to judge whether the
+change earned its cost.

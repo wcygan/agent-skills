@@ -1,25 +1,26 @@
 ---
 name: brainstorm
-description: Generate a range of original ideas for an open creative question and show what makes each worth exploring. Use by name or through $create.
+description: Generate genuinely distinct product, feature, or workflow directions for an open problem and show what makes each worth testing. Use by name or through $product.
 license: MIT
 ---
+# How far apart are these product directions?
 
-# How far apart are the ideas?
+Clarify what user behavior or constraint the team wants to change, and
+separate real requirements from assumptions everyone copied from competitors.
+Look at the ideas already on the table: what do they all take for granted?
 
-Find out what the user hopes to change and which constraints are real.
-Look at the ideas already on the table. What do they all quietly assume?
+Suppose a team wants to reduce onboarding drop-off on a data pipeline tool.
+Every current proposal is a better setup wizard. What if users tried a live
+sandbox seeded with realistic sample events before connecting credentials?
+What if a CLI command inferred the schema straight from one sample payload?
+What if the product imported existing config files from the tool they are
+migrating away from?
 
-Imagine a radio station looking for ways to introduce neighbors. Every
-proposal so far is an interview. What if residents traded recordings
-of the sound that wakes them up? What if two strangers each described
-the same street from opposite ends? What if a listener had to find the
-owner of a lost photograph?
+Give each serious direction enough concrete detail to picture the user flow,
+the hard engineering or design constraint it relies on, and one familiar
+option as a baseline for comparison.
 
-Give the most promising ideas enough detail to picture the experience.
-Keep room for ideas that sound odd at first. A familiar approach can
-serve as a useful point of comparison.
-
-Strip away the names. If several ideas would lead someone to make
-essentially the same thing, keep the strongest and explore another
-direction. Leave the user with real choices and a sense of what they
-could try to discover which ideas have promise.
+Strip off the labels. If three candidates would lead the team to build
+essentially the same feature, keep the sharpest one and push into a new
+direction. Leave real choices and the smallest spike or test that reveals
+which ideas hold up.

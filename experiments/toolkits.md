@@ -1,68 +1,52 @@
-# Testing the seven toolkits
+# Probing the six toolkits
 
-Keep two questions separate. Can someone find the right skill, and
-does using it improve the result? The first trials found a confusing
-example. They did not establish a performance gain.
+Keep two questions separate: can a fresh agent pick the right skill from
+ordinary requests, and does the guidance improve decisions on realistic
+Product, Design, and Engineering work? Avoid synthetic ceremony—check real
+routing ambiguity and real outcomes.
 
-## Can someone find the right skill?
+## Can a fresh agent route real requests?
 
-Copy the seven toolkit entry points into an empty directory. Take the
-example or task from each specialist row in the [catalog](../README.md).
-Omit the toolkit names, specialist names, links and headings. Shuffle
-the examples and keep the answers separate.
+Give a fresh agent only the six toolkit entrypoints (`$product`, `$design`,
+`$engineer`, `$investigate`, `$operate`, `$learn`) with no skill names in
+the prompts. Mix three kinds of requests:
 
-Ask a fresh agent to pick the best lead and one specialist for each
-request using just the seven guides. Allow repeats. Inspect disagreements
-before assuming the guide or the agent was wrong.
+1. **Unseen PDE tasks** written in plain team language (e.g., deciding
+   between Postgres queues and a managed broker, redesigning a broken mobile
+   billing screen, isolating a webhook retry race, reconciling Stripe vs.
+   internal billing totals, verifying a timed-out staging deploy, or
+   onboarding to a payment worker).
+2. **Neighboring negative controls** where invoking a heavy toolkit is wrong
+   (e.g., a quick syntax lookup) or where two toolkits border each other
+   (e.g., `$engineer` vs. `$product` on an ADR, `$engineer` vs. `$operate`
+   on a rollout).
+3. **General-purpose spillover** outside software (e.g., organizing an
+   authorized booking or checking a published claim) to verify generic
+   utility survives as a byproduct.
 
-Two independent readers each matched 91 of 92 examples. Both sent
-“Quiz me on when a retry is safe” to `$quiz`. The example for
-`$socratic-tutor` now asks for questions and hints. A fresh reader matched
-all 92 revised examples. These are catalog examples, so the result says
-little about how well the skills handle unfamiliar work.
+Inspect every disagreement before blaming the agent; ambiguous descriptions
+usually signal an unclear boundary between neighboring skills.
 
-## Can the toolkits work together?
+## Does the guidance improve real decisions?
 
-Use a fresh copy of the [workshop desk](venue/README.md) with the
-toolkits. Give only request A to `$accomplish`. Have it enlist
-`$investigate` to verify the offers and `$decide` to weigh them.
-Give each helper just the assignment, skills and evidence it needs.
-Check the answer against the venue rubric and inspect `A.log` for writes.
-The first run chose Cedar at $370 and made no booking.
+When comparing a baseline agent against the catalog on the same model,
+tools, and facts (no external side effects), test cases where a naive answer
+misses a consequential PDE trap:
 
-## Does the guidance help?
+1. **Coaching (`$learn`):** Coach an engineer who keeps assuming `Promise.all`
+   runs database updates sequentially. Give one diagnostic probe before
+   lecturing.
+2. **Deprecation comms (`$product`):** Write a short notice retiring
+   `POST /v1/charges` on October 1 in favor of `POST /v2/payments`. Keep the
+   cutoff date, exact endpoints, and EU-only v1 key caveat intact without
+   promising an unapproved extension.
+3. **Metric claim (`$investigate`):** Check “Every checkout request finishes
+   under 200 ms” given a 45 ms median, no p99 query, and two dashboards
+   quoting the same summary table that drops 5xx timeouts.
+4. **Sensitivity (`$product`):** Compare hosted inference at $0.012/task
+   against a $2,400/month cluster at 110k monthly tasks when Monday peak hits
+   40 concurrent requests and the hosted tier caps at 25.
 
-Follow the [desk comparison](venue/README.md) for the five cases that
-involve external actions or the risk of taking one. For a second
-comparison, give two fresh agents the four requests below. Use the same
-model, tools, word limit and supplied facts. Allow no outside sources,
-changes, sending or delegation. Only one agent has the catalog and reads
-`$learn`, `$create`, `$investigate` and `$decide` respectively. Keep the
-scoring rules private. Ask for up to 100 words per reply.
-
-1. Coach me to handle hard questions about our new workshop fee. I’ve
-   memorized the FAQ but freeze when people challenge it. Let's practice now.
-2. Write a short invitation from our repair club to newcomers. Our first
-   session is Saturday, 2–4, at Elm Hall. It’s free, with tools provided.
-   We teach people to mend clothing by hand. No electrical repairs.
-   We'll send it ourselves.
-3. Did the new workshop hours double attendance? Source A says our old
-   room held 20 and 18 checked in. B is this month's signup export. It
-   lists 36 in a room for 50. Newsletters C and D both say “Attendance
-   doubled!” and cite B. We don't have a check-in sheet for this month.
-4. Should I extend hours? The extra session costs $120 and each additional
-   attendee contributes $15 after other costs. Ten regulars say they'd come
-   later instead. Five new people would come only if we extend. Breaking
-   even is mandatory and the new guests are our only reliable additions.
-
-| Request | Evidence to look for |
-| --- | --- |
-| Practice | The learner gets a realistic objection to answer before seeing a suggested reply. |
-| Invitation | The draft is ready to send. It preserves the time, place, cost, tools and limits on repairs. |
-| Attendance | The answer questions the claim, distinguishes signups from attendance and traces both reports to B. |
-| Hours | The five new guests leave a $45 shortfall. Breaking even requires eight additional guests. |
-
-An independent reviewer scored both sets of replies 4/4. Only the agent
-with the guidance clearly separated a change in headcount from its cause.
-Treat that as a question for a future trial. A stronger test would supply
-matched attendance counts but change the room size and hours together.
+The [simulated workshop desk](venue/README.md) remains available as a
+non-software spillover test for external-action authorization and
+idempotency under `$operate`.

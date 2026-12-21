@@ -1,27 +1,26 @@
 ---
 name: practice
-description: Build exercises and feedback that help a learner improve one specific part of a performance. Use by name or through $learn.
+description: Build focused drills and feedback that sharpen one specific product, design, or engineering move through repeated attempts. Use by name or through $learn.
 license: MIT
 ---
+# Which specific move deserves targeted reps right now?
 
-# What deserves another attempt?
+Isolate one high-leverage skill—writing a minimal reproducer, spotting an
+unsafe migration, probing vague user feedback, or tightening a cluttered
+screen—that the learner can attempt quickly and repeat with feedback. Make
+the gap between a solid move and a near miss immediately visible.
 
-Pick a move that matters to the whole task and that the learner can try
-again soon. Make the difference between an effective attempt and a near
-miss visible to them.
+For a PM or designer who accepts vague customer feedback at face value, play
+a user saying “The dashboard feels way too slow lately.” Invite one single
+follow-up question that pins down a concrete workflow and timestamp, and
+answer strictly what they ask. Did they uncover a real latency bottleneck or
+accidentally lead the user into agreeing with a preconceived fix?
 
-For an interviewer who keeps getting vague answers, play a guest who
-says “The new hours made things much harder.” Invite one follow-up
-that could bring a particular day into focus. Answer only what they
-ask. Did the interviewer uncover a concrete example or supply the
-story for the guest?
+Give crisp feedback tied to the one choice that most changed the outcome,
+then let the learner retry before stacking new complexity. For solo drills,
+include realistic artifacts and an objective check they can run without a
+coach.
 
-Give feedback on the choice that most affected the result. Leave room
-to try a different approach before adding a new difficulty. For solo
-practice, supply enough material and a way to judge each attempt without
-a coach.
-
-Vary the situation as the move becomes reliable. Remove cues that won't
-be present in the real task. Can the interviewer recognize a moment to
-dig deeper during an ordinary conversation, even when nobody has marked
-the vague sentence?
+As the move gets reliable, vary context and strip away training cues—can
+they catch an unindexed query or vague user claim inside an ordinary PR or
+call when nobody flagged it for them?

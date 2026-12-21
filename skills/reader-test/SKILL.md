@@ -1,28 +1,27 @@
 ---
 name: reader-test
-description: Test what fresh readers understand and can do unaided with a finished presentation, document, or interface. Use by name or through $present.
+description: Test what fresh users understand and can accomplish unaided with a finished interface, onboarding flow, document, or visual. Use by name or through $design.
 license: MIT
 ---
+# What will a first-time user actually do when you are not in the room?
 
-# What will someone take away without you there?
+Choose one consequential task or decision the user must complete. Before
+testing, record the right answer or end state, what the artifact leaves open,
+and which misunderstanding would cause the worst mistake. Sometimes the
+safest right answer is “I cannot tell from this screen.”
 
-Choose a decision the audience needs to make. Before testing, record what
-the evidence supports, what it leaves open and which misunderstanding
-would matter most. Sometimes the right answer is “I can't tell.”
+Give fresh readers or testers only the artifact and realistic starting
+context—never your design rationale, hints, or another tester's answers.
+Guard against leading prompts: to test an API deprecation notice, ask
+“Your app runs on SDK v2. What, if anything, do you need to do this month?”
+Asking “How do you upgrade from SDK v2?” already gives away that an upgrade
+is required.
 
-Give independent readers only the material and context the audience
-would have. Keep the answer, the author's reasoning and other readers'
-responses out of view. A question can give away the very clue you're
-testing. For a weekend station closure, try “It's Saturday morning.
-How would you get to the museum?” Asking where to catch the replacement
-bus tells the reader the train is out.
+Record each unaided first attempt before intervening, and ask what visual
+cue or wording drove their choice. Both a lucky guess and a confident wrong
+click deserve inspection. Separate unclear test prompts from real product
+flaws.
 
-Capture each first answer before offering help. Ask what led them to it.
-A correct guess and a confident misreading both merit a closer look.
-Check whether the confusion came from the material or from the task.
-
-Report who tried what, where interpretations diverged and what evidence
-readers used. Label agent trials separately from trials with people.
-If independent readers are unavailable, give a test someone can run and
-identify predictions as such. After a revision, try the same task with
-fresh readers so memory of the answer can't mask a problem.
+Report who tested what, where comprehension split, and which cues misled
+them. Clearly label simulated agent trials separately from real human tests.
+After fixing defects, retest on fresh readers so memory never hides a flaw.

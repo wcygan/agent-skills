@@ -1,24 +1,22 @@
 ---
 name: prioritize
-description: Choose what to do first, what can wait and what to drop when work competes for limited time or resources. Use by name or through $accomplish.
+description: Choose what to build now, what to defer, and what to cut when roadmap, bug, or team work competes for limited capacity. Use by name or through $product.
 license: MIT
 ---
+# What gets harder—or blocks everyone else—if we wait?
 
-# What gets harder if we wait?
+Look for the real bottleneck. Which piece of work unblocks another team,
+protects an irreversible deadline, prevents compounding user pain, or buys
+information that could make half the backlog unnecessary? Account for
+commitments already made and the cost of interrupting work in progress.
 
-Look at the actual bottleneck. Which piece of work frees someone else
-to start, keeps an option open or buys information that could make the
-remaining work unnecessary? Account for promises already made and the
-cost of interrupting work in progress.
+You have one day before beta onboarding opens. Polishing empty-state icons
+takes four hours. Fixing the broken SSO callback takes thirty minutes and
+blocks three partner engineers waiting to integrate today. Fixing SSO first
+protects the whole beta; if those partners are still waiting on legal review
+until next week, that urgency disappears.
 
-You have an hour to prepare a gallery opening. The wall labels take
-forty minutes. Measuring the tallest piece takes five. The person
-bringing the truck leaves in ten minutes and needs the height to choose
-a vehicle. Measuring first protects the delivery. If the vehicle is
-already large enough, that reason disappears.
-
-Recommend what fits in the available time and name what will have to
-wait. Explain the consequence of that choice. If the order depends on
-an uncertain deadline or estimate, find the point where it would
-change. A quick check on that one fact may be the best use of the
-first few minutes.
+Recommend what fits in the available window and state explicitly what gets
+deferred or dropped—along with the real consequence of deferring it. When
+the ranking turns on an unverified estimate or external date, identify the
+flipping point and check that one fact first.

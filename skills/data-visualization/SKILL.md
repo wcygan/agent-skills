@@ -1,29 +1,28 @@
 ---
 name: data-visualization
-description: Build charts that let readers compare quantities accurately and see the limits of the evidence. Use by name or through $present.
+description: Build honest product analytics, latency, and benchmark charts that let readers compare quantities and see limits of the evidence. Use by name or through $design.
 license: MIT
 ---
+# Which comparison could actually change the product or engineering decision?
 
-# Which comparison would change the conclusion?
+Verify what each metric counts, who or what enters the denominator, and over
+what exact window. Check for definition shifts, sampling changes, or missing
+buckets—an unlogged interval plotted as zero looks like an outage or a
+conversion crash.
 
-Establish what each observation counts, who or what could be counted,
-and over what period. Check whether the groups, units or definitions
-changed. A missing observation can look like a zero once plotted.
+Suppose a checkout flow handles 2,000 sessions in May with 400 completions
+(20%) and 4,000 sessions in June after a top-of-funnel campaign with 520
+completions (13%). Total purchases climbed while conversion rate fell.
+Growth teams and infra teams need different comparisons; if both matter,
+show counts and rates together with explicit sample sizes. For latency or
+benchmarks, show percentiles (p50/p95/p99) or variance rather than hiding
+tail pain behind an average.
 
-Suppose 10 people attend a workshop in a room with 20 seats in May.
-In June, 15 people attend in a room with 50 seats.
-Attendance rose while the share of seats filled fell from 50% to 30%.
-A host ordering lunch and a manager choosing a room need different
-comparisons. If both matter, show the counts and rates together and
-label the capacity each rate uses.
+Anchor the chart around the decisive comparison. Use common aligned scales,
+start bar axes at zero, label key series directly instead of forcing legend
+hunting, and keep error bars or confidence intervals visible whenever noise
+could flip the winner.
 
-Build the chart around the comparison. Align values on a common scale
-when the reader needs to judge differences. Start bars at zero so their
-lengths represent the amounts. Keep uncertainty visible when it could
-change which option looks better. Label the important marks directly
-and give readers a way to check the source.
-
-Recalculate a consequential value from the original records. Inspect
-the rendered chart at its intended size. Compare the first impression
-with what the numbers support. If the headline depends on a particular
-time window or an omitted group, make that dependence clear.
+Recompute one headline figure directly from the raw data, inspect the chart
+at delivery size, and verify that the visual impression matches the numbers
+and states any window or segment exclusions plainly.

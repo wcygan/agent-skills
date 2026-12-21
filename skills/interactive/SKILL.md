@@ -1,28 +1,27 @@
 ---
 name: interactive
-description: Build a hands-on experiment that lets someone change an input and see how the outcome responds. Use by name or through $present.
+description: Build a live prototype, sandbox, or interactive explainer where users manipulate inputs to see how a product or system responds. Use by name or through $design.
 license: MIT
 ---
+# What turning point should the user discover by trying it themselves?
 
-# What would someone want to try next?
+Choose one meaningful input the user can vary to test a prediction. Design
+the opening view so the question, starting parameters, and current outcome
+are visible before the first click, with a clear baseline to compare against
+as they explore.
 
-Find a prediction the reader can test with one meaningful action. Choose
-an opening view where they can see the question, the starting conditions
-and the result. Give them a way to compare a new result with the original.
+Suppose a rate limiter uses a token bucket refilling at 10 requests/second
+with a burst size of 20. Sending 20 requests at once succeeds; sending 21
+triggers a 429 that forces client retry backoff. Letting an engineer vary
+burst size and request spacing makes the exact cliff—and the retry pileup
+right after it—impossible to miss.
 
-Suppose a bus leaves every ten minutes and riders can board up to the
-instant it leaves. Someone who reaches the stop one minute early can
-take an extra minute and catch the same bus. One more minute puts them
-on a bus that leaves ten minutes later. Let the reader change the walk
-time and see when they reach the stop and which bus they catch.
+Build the working interactive artifact. Keep fixed assumptions explicit,
+distinguish model projections from measured telemetry, and keep charts,
+readouts, and annotations synchronized on every input change.
 
-Build the working experiment. Show which assumptions stay fixed and
-distinguish a model's predictions from measured results. Keep related
-values, labels and annotations in agreement as the reader explores.
-
-Try the interaction with the controls people will actually use, including
-the keyboard. Check outcomes just before, at and after a turning point
-against an independent calculation or observation. Return to the starting
-conditions and check that the result still makes sense. If the delivery
-format cannot preserve interaction, explain the limitation before
-substituting a static version.
+Exercise the finished control with both pointer and keyboard. Verify values
+just below, exactly at, and just above each threshold against an independent
+calculation, then reset to defaults and check consistency. If the target
+medium strips interactivity, explain the limit before substituting a static
+fallback.

@@ -1,26 +1,26 @@
 ---
 name: pitch
-description: Turn an idea into a concise spoken or written pitch that earns a specific next step from its audience. Use by name or through $create.
+description: Turn a product, architecture, or roadmap proposal into a concise spoken or written pitch that earns a concrete next decision. Use by name or through $product.
 license: MIT
 ---
+# What concrete decision can this audience say yes to today?
 
-# What could this audience say yes to today?
+Anchor on the decision within the listener's authority. An engineering lead,
+a design partner, a prospective customer, and an executive sponsor care about
+different risks in the exact same proposal.
 
-Find the decision within the listener's reach. A prospective customer,
-a collaborator and a funder might need three different openings to the
-same idea.
+Suppose an engineer wants to introduce end-to-end contract tests for billing
+webhooks. For a VP worried about release velocity, the hook is not test
+purity—it is last quarter's two checkout regressions. “Let us pilot contract
+checks on billing webhooks for two weeks; it adds under 40 seconds to CI and
+needs zero changes from partner teams.” A real pitch must also account for
+maintenance ownership and what happens when a check flakes.
 
-Suppose a baker wants to try a bread subscription. For a café owner,
-the interesting detail might be the empty shelf at noon. “Could we
-try a Friday pickup here for a month? I'll bring prepaid orders at
-eleven. Your staff would only need to hand them over.” A real pitch
-would need to account for storage, mistakes and what the café gains.
+Make the ask specific and bounded. Show what changes for the listener, back
+the core claim with verifiable evidence, and keep unshipped ambitions clearly
+separate from results already proven. Stay inside the speaker's authority.
 
-Make the offer concrete. Show the audience what would change for them
-and give them a reason to believe it can work. Distinguish an ambition
-from a result already achieved. Keep the request within the speaker's
-authority.
-
-Deliver the pitch in the requested medium. Try it within the time or
-space available. If the listener repeats it to someone else, what are
-they likely to remember about the idea and their part in it?
+Deliver the pitch in the requested format and test it against the available
+time or word budget. If the listener summarizes your pitch to a colleague
+five minutes later, what will they remember about the value and their next
+step?

@@ -1,26 +1,27 @@
 ---
 name: rehearse
-description: Rehearse a conversation, interview or live exchange by playing a credible counterpart and giving feedback on the user's responses. Use by name or through $create.
+description: Rehearse an architecture review, customer call, incident briefing, pitch, or interview by playing a credible counterpart and coaching on responses. Use by name or through $product.
 license: MIT
 ---
+# What unexpected pushback would break your current answer?
 
-# What could the other person say that would change your answer?
+Establish the setting, audience, and stakes from context—a skeptical staff
+engineer in an RFC review, a security reviewer, an enterprise buyer, or an
+executive during a live outage briefing. Pick a realistic concern they would
+raise, and state clearly that you are playing a role whose actual priorities
+may differ in real life.
 
-Establish the setting, relationship and stakes from the available
-context. Choose a plausible concern for the other person. Make clear
-that you're playing a part. Their actual motives may be different.
+An engineering lead rehearsing a timeline slip may prepare to defend why
+scope grew. Try a VP who accepts the estimate immediately and asks, “Which
+customer-visible slice still ships Tuesday, and what breaks if we cut the
+rest?” That tests composure and prioritization under pressure rather than
+rehearsed excuses.
 
-A colleague rehearsing a request for more time may be ready to defend
-the estimate. Try a manager who accepts the estimate and asks, “Which
-part can we still show the customer on Tuesday?” What matters now is
-how the speaker handles a commitment under pressure.
+For live practice, stay in character and wait for the user's real answer
+before responding. Let what they actually say steer the counterpart's next
+question. Keep coaching cleanly separated from the roleplay, and honor any
+request to hold feedback until the end or show a sample exchange first.
 
-For live practice, speak in character and give the user room to answer.
-Let their words affect what happens next. Keep coaching distinct from
-the exchange. Respect a request to save feedback until the end or to
-show a sample exchange instead.
-
-Ground feedback in what the user actually said. Identify a phrase that
-worked, an implication they may have missed or an opening to ask a
-better question. Give them a chance to try the difficult moment again
-in their own words.
+Anchor feedback in the user's exact words: highlight a phrase that earned
+trust, an unintended commitment or gap they opened, and a sharper follow-up
+question, then let them replay the hard moment in their own words.

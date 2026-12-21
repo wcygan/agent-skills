@@ -1,27 +1,27 @@
 ---
 name: voice
-description: Write or revise a passage in a distinctive voice using examples and the author's stated preferences. Use by name or through $create.
+description: Define and apply a distinctive product or brand voice across UI microcopy, docs, and communications using real examples and preferences. Use by name or through $design.
 license: MIT
 ---
+# What makes this product sound unmistakably like itself?
 
-# What makes this sound like the author?
+Study concrete samples from the product or author—error messages, release
+notes, landing pages, docs, or founder posts—weighting samples written for a
+similar context. Look past surface adjectives to recurring structural habits:
+how directly do they explain a failure, how much technical precision do they
+keep, how do they handle uncertainty, and where do they stay plain?
 
-Look for choices that recur across the available samples. Where does
-the writer get specific? How do they express doubt, deliver bad news
-or let a joke land? Give the most weight to examples written for a
-similar audience and occasion.
+A developer tool might write error messages that open with the exact failure,
+name the offending value, and end with one copy-pasteable fix. That voice
+comes from respect for the reader's time and zero blame—not from sprinkling
+quirky slang across headings.
 
-A gardener might open every column with a small failure, then offer
-advice in one plain sentence. The voice comes partly from admitting the
-mistake before giving the lesson. Repeating the gardener's favorite
-adjective would do little to capture it.
+Write or revise the new copy using only facts and product behaviors verified
+in the supplied material. Adapt register to stakes: an outage banner or
+destructive-delete dialog calls for calmer, plainer wording than a launch
+announcement.
 
-Use those observations to write the new piece. Draw facts, opinions
-and personal experiences from material the user has supplied or
-authorized. When the new subject calls for a different register, let
-the relationship and stakes guide the change.
-
-Compare a passage with the samples. If you removed familiar catchphrases,
-would the rhythm and point of view still feel right? Check that no
-private detail migrated from a sample into the draft. When evidence
-is thin, be candid about what you inferred.
+Compare the draft side by side with the reference samples. If you stripped
+any recurring catchphrases, would the rhythm and stance still feel authentic?
+Verify no private customer or internal details crept in from samples, and
+state clearly where voice choices were inferred from thin examples.

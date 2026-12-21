@@ -1,27 +1,27 @@
 ---
 name: trace-source
-description: Trace a quotation, image, figure or assertion back to its origin and show what changed in transmission. Use by name or through $investigate.
+description: Trace a constant, vendored snippet, metric definition, bug origin, quote, or assertion back to its primary source and show what drifted. Use by name or through $investigate.
 license: MIT
 ---
+# Where did this code, number, or claim originally come from?
 
-# Where did this version come from?
+Start with the exact artifact as encountered—preserving code comments, magic
+numbers, error strings, SQL definitions, units, or quoted claims. Follow git
+history (`git log -S`, `git blame`), PR links, upstream commits, RFCs, or
+citations backward, switching to earlier symbol names or distinctive
+fragments when renames or paraphrases break the trail.
 
-Start with the item as the reader encountered it. Preserve its wording,
-caption, units or other identifying details. Follow citations and
-credits backward. Try earlier names, alternate translations or a
-distinctive fragment when the trail breaks.
+Suppose a service carries a hardcoded `MAX_BATCH = 50` with a comment saying
+“API hard limit.” Tracing git history shows the constant was copied from a
+2023 prototype when an old proxy timed out at 60 items—while the upstream
+API actually allows 500. Knowing the true origin reveals whether raising the
+limit is safe or still constrained by something downstream.
 
-Suppose an exhibit labels a photograph “Opening day, 1924.” A book
-credits a newspaper issue from 1924, but the original caption reads
-“On this day ten years ago.” Check what the date belongs to. The
-newspaper may establish when the photo appeared while leaving the
-date of the exposure uncertain.
+Present a short, verifiable chain—commits, PRs, file lines, RFC sections, or
+primary URLs—showing each material hop where a caveat disappeared, a unit
+shifted, or a workaround outlived its cause. Keep verified provenance
+distinct from probable matches.
 
-Give a short chain a reader can retrace. Link to the item you inspected
-at each material step and include a page, timestamp or record number
-where useful. Show where a qualification disappeared or a value changed.
-Distinguish a verified link from a likely connection based on similarity.
-
-If the chain ends at a reference you cannot open, identify the earliest
-version you verified and the remaining gap. Credit an originator only
-when the evidence establishes one.
+If the trail stops at a deleted repo, closed ticket, or paywalled record,
+report the earliest verified source and the exact remaining gap without
+guessing who originated it.

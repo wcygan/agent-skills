@@ -8,13 +8,12 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLKITS = {
-    "accomplish": ("Execution", 11),
-    "investigate": ("Research", 10),
-    "decide": ("Decision", 11),
-    "create": ("Creative", 14),
-    "learn": ("Learning", 11),
+    "product": ("Product", 24),
+    "design": ("Design", 24),
     "engineer": ("Engineering", 16),
-    "present": ("Presentation", 19),
+    "investigate": ("Investigation", 10),
+    "operate": ("Operations", 11),
+    "learn": ("Learning", 11),
 }
 CONTEXT_SKILLS = {"distill", "freehand", "github", "socratic-tutor", "statechart"}
 

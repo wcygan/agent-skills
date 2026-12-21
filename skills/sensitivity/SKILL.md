@@ -1,28 +1,27 @@
 ---
 name: sensitivity
-description: Find the thresholds where a recommendation changes and decide which uncertain inputs are worth checking. Use by name or through $decide.
+description: Find the thresholds where a product, pricing, or architecture recommendation flips and identify which uncertain inputs are worth checking. Use by name or through $product.
 license: MIT
 ---
+# How far does an assumption have to move to flip the call?
 
-# How far away is a different answer?
+Reproduce the baseline comparison behind the recommendation before varying
+anything. Separate inputs backed by measurements from rough estimates, then
+find which inputs can actually reverse the preferred choice.
 
-Recover the comparison behind the recommendation. Reproduce it at the
-current estimates before changing anything. Which inputs rest on weak
-evidence, and which ones could actually change the choice?
+Suppose an AI feature runs on a hosted model at $0.012 per task versus a
+dedicated GPU cluster at $2,400/month. Costs cross at 200,000 tasks/month,
+so at 110,000 tasks the hosted API looks cheaper. Yet if peak traffic hits
+40 concurrent requests during Monday logins and the hosted tier throttles at
+25, the latency and rate-limit ceiling flips the choice long before unit cost
+does.
 
-Suppose a hall costs $600 flat and a smaller room costs $15 per guest.
-The prices meet at 40 guests. With 27 confirmed and three undecided,
-the smaller room looks like a clear winner. But if it holds only 28,
-two more acceptances rule it out. The price comparison at 40 assumes
-an option we can't use.
+Test values on both sides of each decisive boundary—cost, concurrency,
+conversion, churn, latency—and state what happens at equality. Move linked
+assumptions together when traffic, retries, and infra spend scale in tandem,
+and exclude impossible combinations.
 
-Find where cost, feasibility or the user's priorities change the
-preferred option. Check cases on both sides of each important boundary
-and say what happens at equality. Vary related assumptions together
-when they could move together in practice. Rule out impossible
-combinations.
-
-Report which conclusions hold across plausible conditions. If the
-choice is fragile, name the least costly observation that could settle
-it before the decision is due. A wide range alone is a poor reason to
-spend more time gathering data.
+Report which choices hold across the plausible range. Where a call is fragile,
+name the cheapest measurement or spike that resolves the sensitive variable
+before committing. Wide uncertainty in a variable that never flips the call
+is not worth researching further.

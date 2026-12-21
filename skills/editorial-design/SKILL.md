@@ -1,28 +1,27 @@
 ---
 name: editorial-design
-description: Design and typeset a report, article, paper or book for sustained reading and easy reference across pages. Use by name or through $present.
+description: Design and structure long-form documentation, technical reports, specs, or handbooks for sustained reading and fast lookup. Use by name or through $design.
 license: MIT
 ---
+# Can both a first-time reader and an on-call searcher find what they need?
 
-# Can readers find their place again?
+Design for two real readers: someone reading an architecture guide or white
+paper from top to bottom, and an engineer jumping in via search for one flag,
+limit, or error code. Give both unmistakable landmarks, scannable hierarchy,
+and direct paths from claims to supporting evidence.
 
-Consider someone reading from the beginning and someone returning for
-a single fact. Give both readers a way to recognize the section they're
-in, follow an argument and find its evidence.
+Start with the most demanding real content in the document—the longest CLI
+command, the widest schema table, a tricky comparison of two similar API
+modes, and a critical security warning. Lay those out first so the typography,
+callouts, code blocks, and spacing hold up under pressure rather than
+breaking after the introduction.
 
-Start with real material that strains the layout. In a field guide, try
-the longest species name, the smallest distinguishing mark and two birds
-that readers often confuse. A facing spread can make the comparison
-immediate. Check what remains visible when someone reads one page at a
-time.
+Build the publication in the requested format with consistent, reusable
+styles for headings, prose, code, tables, captions, and margin notes. Keep
+every figure, code sample, and version caveat close to the claim it supports.
+When the assignment is layout alone, preserve the author's wording and
+citations verbatim.
 
-Build the publication in the requested format. Use repeatable styles
-for text, headings, captions and notes. Set the line length and spacing
-for the reading distance. Keep the claim, figure and relevant caveat
-within easy reach of one another. Preserve the author's wording and
-source credits when the assignment is layout alone.
-
-Inspect the rendered publication as a whole for pacing, then at reading
-size for awkward breaks, missing characters and detached captions.
-Try finding a figure from a reference elsewhere in the text. After a
-layout change, check later pages for shifted references and overflow.
+Inspect the rendered publication end to end for rhythm, then at real reading
+size for clipped code blocks, broken cross-references, orphaned headings, and
+bad page breaks—and recheck downstream pagination after any layout edit.

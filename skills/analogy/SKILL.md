@@ -1,26 +1,25 @@
 ---
 name: analogy
-description: Explain an unfamiliar idea through a familiar relationship and show exactly where the comparison breaks down. Use by name or through $learn.
+description: Explain an unfamiliar technical, design, or product mechanism through a familiar system and mark exactly where the comparison breaks down. Use by name or through $learn.
 license: MIT
 ---
+# What familiar system already lets the learner predict how this behaves?
 
-# What can the learner already predict?
+Pick a mechanism the learner already understands well enough to reason with.
+Map the exact structural relationship that transfers—if explaining the analogy
+takes longer than explaining the concept, switch to a simpler anchor.
 
-Borrow a situation the learner understands well enough to reason about.
-Identify the relationship that carries over. If explaining the comparison
-takes longer than explaining the idea, try a more familiar example.
+Git branches and commits can explain database MVCC snapshots. Each reader
+sees a consistent snapshot of committed data at the point their transaction
+started, while concurrent writers append new versions without blocking
+readers. One crucial difference breaks the analogy: git lets two branches
+diverge indefinitely and merge manually later, whereas an OLTP database must
+detect write-write conflicts immediately and abort or retry one transaction.
 
-A clock can explain arithmetic modulo twelve. Starting at ten and moving
-forward five hours lands on three. Adding another twelve leaves the hand
-in the same place. One difference matters when writing the answer. The
-clock labels the top position twelve, while the remainder after division
-by twelve is zero there.
+Use the familiar system to make a concrete prediction, test it against the
+target concept, and spotlight the first tempting inference that fails.
 
-Use the familiar situation to make a prediction, then check it in the
-new setting. Look for the first tempting inference that fails. The hour
-hand can show where you ended up, but its position alone can't tell you
-how many hours passed.
-
-Return to the idea in its own terms. Give the learner a way to recognize
-the same relationship when the familiar object is gone, such as deciding
-which numbers leave the same remainder without drawing a clock.
+Drop the analogy before finishing and return to the mechanism in its own
+terms—giving the learner a direct test (such as predicting what two
+concurrent transactions read under Read Committed vs. Snapshot Isolation)
+without leaning on the crutch.

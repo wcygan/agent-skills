@@ -1,27 +1,27 @@
 ---
 name: transfer
-description: Test whether a learner can recognize and apply a principle in an unfamiliar setting and tell when it no longer fits. Use by name or through $learn.
+description: Test whether a learner can recognize and apply a technical, design, or product principle in a new setting—and spot when it stops fitting. Use by name or through $learn.
 license: MIT
 ---
+# Will they recognize the same principle when the stack and vocabulary change?
 
-# Will they know when to use it?
+Strip the original lesson down to the structural condition that made the
+solution work. Build a fresh case in a different layer or domain where that
+same invariant holds, paired with a deceptively similar case where one
+crucial precondition breaks. Keep the name of the principle out of the prompt.
 
-Identify what made the original solution work. Change the setting while
-keeping that relationship intact. Include a familiar-looking case where
-a crucial condition changes. Keep the distinguishing clue out of the
-exercise title.
+Suppose a learner knows why exponential backoff with jitter prevents client
+retry storms against a database. Give them a webhook consumer polling an
+upstream rate-limited API after an outage—can they spot the exact same
+synchronized thundering-herd trap without anyone mentioning retries? Now
+change one condition: the job is a single-threaded cron worker with one
+caller. Jitter no longer solves a herd; the real issue is queue buildup and
+idempotency.
 
-Two bells start together and ring every six and eight minutes. A learner
-can explain why they next coincide after twenty-four minutes. Can they
-find the smallest order of cups a shop could fill with either whole
-packs of four or whole packs of ten, without mixing sizes? Twenty cups
-works for both. Now start the second bell a minute late. One rings on
-even minutes and the other on odd minutes. They never coincide.
+Keep incidental syntax or unfamiliar framework jargon out of the way so you
+test transfer rather than trivia. Let the learner select an approach before
+hinting back to the earlier lesson.
 
-Keep incidental difficulty under control. Unfamiliar vocabulary can
-hide a perfectly good grasp of the principle. Let the learner choose
-an approach before giving a hint about the original lesson.
-
-Check how they chose the method as well as the answer. Can they explain
-what the cups have in common with the bells and why shifting the start
-by one minute changes the problem?
+Evaluate both the method choice and the answer: can they explain what the
+two systems share structurally and exactly why the changed precondition
+invalidated the original fix?

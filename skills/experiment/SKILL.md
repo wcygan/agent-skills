@@ -1,28 +1,29 @@
 ---
 name: experiment
-description: Design a fair test of competing explanations and run it when the user requests and authorizes it. Use by name or through $investigate.
+description: Design a fair product, UX, or engineering experiment or benchmark to test competing explanations, and run it when authorized. Use by name or through $investigate.
 license: MIT
 ---
+# What experimental result would actually change our decision?
 
-# What result would make us change our minds?
+Frame a comparison where competing hypotheses or designs predict visibly
+different outcomes. Before running anything, define the minimum effect size
+that justifies acting, what constitutes an inconclusive result, and confirm
+the instrumentation can actually detect that difference above noise.
 
-Choose a comparison where the explanations predict different outcomes.
-Before running it, decide what difference would matter and what would
-make the result inconclusive. Check that the measurement could reveal
-that difference.
+Suppose you want to know whether inline validation reduces signup errors
+more than summary banners, or whether a new JSON parser speeds up request
+handling. Testing variant A on Monday morning traffic and B on Monday night
+confounds traffic mix; benchmarking without warmup or alternating order
+credits CPU cache state to whichever ran second. Randomize or interleave
+runs, pair the primary metric with a guardrail (e.g., error rate or tail
+latency), and guard against optimizing a proxy that breaks real behavior.
 
-Suppose people struggle to assemble a box. Would numbering the folds
-help? Having someone try the plain sheet first and the numbered one
-second gives the numbers credit for practice. A fairer test could give
-each beginner one randomly chosen sheet. Count boxes that stay closed
-without help. Faster assembly alone could reward a missed fold.
+Stay strictly within scope, budget, and permissions. Prefer isolated copies
+or staging environments. A request for a design stops at a runnable plan; get
+explicit authorization before exposing live users, spending budget, or
+mutating production.
 
-Keep the test within the user's scope, resources and permissions.
-Use an isolated setting when practical. A request for a design ends
-with a runnable plan. Obtain authorization before involving people,
-spending money or changing a live system.
-
-For a run, preserve enough detail to repeat the comparison. Include
-failures and departures from the plan. Report the size of the effect,
-how much results varied and which alternative explanations remain.
-If a simulation stood in for real use, explain what still needs testing.
+For executed runs, record exact configuration, environment, sample sizes,
+failures, and deviations so anyone can reproduce it. Report effect size,
+variance, remaining confounders, and what a local simulation still leaves
+untested in production.

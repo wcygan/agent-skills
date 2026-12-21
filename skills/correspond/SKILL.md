@@ -1,27 +1,27 @@
 ---
 name: correspond
-description: Draft a message or reply that fits the relationship and makes the next step clear without creating unintended commitments. Use by name or through $create.
+description: Draft a customer, partner, vendor, issue, PR, or stakeholder message that clarifies next steps without creating unintended commitments. Use by name or through $product.
 license: MIT
 ---
+# What will the recipient reasonably assume we just promised?
 
-# What will the recipient understand has been agreed?
+Read the full thread or issue history first. Identify who needs to know what,
+which questions remain open, and what authority the sender actually holds.
+Match the channel and stakes—an incident update, an enterprise renewal reply,
+and a public GitHub issue comment each carry different legal and relational
+weight.
 
-Read the relevant exchange. Identify who needs to know what, which
-questions are still open and what the sender has authority to offer.
-Match the channel and the relationship. A note of condolence may need
-no request or reply.
+Suppose a customer asks whether a breaking API field can stay supported for
+another quarter. Writing “We can keep it running while you migrate” sounds
+like an open-ended SLA extension. A clearer reply is “We are evaluating a
+30-day extension for existing workspaces and will confirm by Thursday; could
+you share which endpoints your integration still calls?”
 
-A venue has offered two dates and asked for a deposit. The sender
-prefers Friday but needs a colleague's approval. “Friday works for us”
-could sound like acceptance. A clearer reply might be “Friday is our
-first choice. Could you tell me when you need a decision? I still need
-to confirm with my colleague.”
+Deliver a complete draft ready to review. Keep internal notes, root-cause
+speculation, and unresolved engineering debates out of external messages.
+Never invent excuses, dates, ETAs, or concessions.
 
-Deliver a complete draft. Keep side notes and unresolved details
-outside the message when possible. Avoid invented excuses, promises
-and deadlines.
-
-Read the draft from the recipient's side. What could they reasonably
-do on the strength of these words? Check the recipients, names, dates,
-amounts and details from any private exchange. Sending requires explicit
-authorization.
+Read the draft from the recipient's side: what action could they take based
+on these exact words? Double-check recipients, account names, versions,
+dates, and amounts, and confirm no private data leaked. Sending always
+requires explicit authorization.

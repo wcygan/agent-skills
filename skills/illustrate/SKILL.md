@@ -1,28 +1,27 @@
 ---
 name: illustrate
-description: Create an original illustration that reveals the form, position or movement a reader needs to understand. Use by name or through $present.
+description: Create a purposeful technical or product illustration that reveals structure, spatial state, or mechanics a reader needs to grasp. Use by name or through $design.
 license: MIT
 ---
+# From what vantage point does this mechanism immediately make sense?
 
-# Where would you stand to see how it works?
+Find the exact structural or physical detail that unlocks comprehension.
+Choose a viewpoint, scale, and level of abstraction that isolates that detail
+without clutter—a cutaway reveals nested encapsulation, while a zoomed view
+of two sliding windows clarifies a buffer boundary that disappears in a
+full-system drawing.
 
-Find the physical detail that makes the explanation click. Choose a
-viewpoint, scale and degree of realism that expose it. A cutaway can
-reveal a hidden joint. A close view of two fingertips can explain a
-grip that disappears in a drawing of the whole person.
+Suppose you need to explain how copy-on-write snapshots share unchanged
+storage blocks while diverting modified pages. Track one specific block
+across a write with a consistent marker so the reader sees which pointers
+move and which stay pinned. Check the geometry or state transitions on a
+small real case; a sleek visual can easily depict an impossible state.
 
-Imagine showing how to fold a letter so the address appears in the
-envelope window. Mark one corner and follow it through the folds.
-Show which side faces up and where each crease falls. Try the fold with
-a scrap of paper or a simple model. A beautiful final view can conceal
-an impossible turn halfway through.
+Create the illustration in the requested medium using accurate references
+for every technical or physical detail. Distinguish verified structure from
+conceptual abstraction so readers do not take a stylized metaphor literally.
 
-Make the illustration in the intended medium. Use references for details
-that need to be accurate. Distinguish what you can verify from what you
-have inferred, especially when showing an interior nobody can see in
-the source.
-
-Inspect the finished image at delivery size. Cover the labels and check
-that the decisive detail remains visible. Restore only the labels that
-help the reader identify it or act on it. Give the same cue in words
+Inspect the finished artwork at actual delivery size. Cover the captions and
+verify that the decisive detail remains clear; keep only labels that help
+the reader interpret or act on it, and provide an equivalent text description
 for readers who cannot see the image.

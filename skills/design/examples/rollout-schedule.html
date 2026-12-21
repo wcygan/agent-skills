@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The migration freeze · v2.4 release schedule</title>
+<noscript><style>.controls,.timeline{display:none!important}</style></noscript>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f8f7f4;--ink:#14242b;--accent:#b83a24;--teal:#2d6a62;--slate:#435a6b;--rule:#d2cfc7;--muted:#5a656b}
+body{background:var(--bg);color:var(--ink);margin:0;font:1rem/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{width:min(92%,1020px);margin:0 auto;padding:2.2rem 0 2.5rem}
+header,.controls{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header{border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+header b{font:600 1.08rem/1.2 Georgia,serif;letter-spacing:-.01em}
+header span,legend,.eyebrow{font-size:.74rem;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:var(--muted)}
+.hero{padding:clamp(24px,3.6vw,44px) 0 26px;border-bottom:1px solid var(--rule)}
+h1{margin:0 0 .32em;font:normal clamp(2.2rem,5.4vw,4rem)/1.04 Georgia,serif;letter-spacing:-.035em}
+em{color:var(--accent);font-style:italic}
+p{margin:0}
+.hero p{max-width:42em;font-size:1.05rem;color:#27373f}
+.controls{padding:22px 0;flex-wrap:wrap;align-items:flex-end}
+fieldset{padding:0;border:0;margin:0;min-inline-size:0}
+legend{margin:0 0 8px;padding:0;color:var(--ink)}
+.choices{display:flex}
+label{flex:1;text-align:center;position:relative}
+input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+label span{display:block;border:1px solid #8a959b;padding:8px 12px;min-width:3.2em;font-weight:600;font-variant-numeric:tabular-nums;background:#fff}
+label+label span{border-left:0}
+input:hover+span{background:#efeae0}
+input:checked+span{background:var(--accent);color:#fff;border-color:var(--accent);position:relative;z-index:1}
+input:focus-visible+span{outline:3px solid var(--ink);outline-offset:2px;position:relative;z-index:2}
+.result{text-align:right;min-width:14rem}
+#shipday{display:block;font:normal 1.9rem/1.15 Georgia,serif;letter-spacing:-.025em}
+#shipday.slip{color:var(--accent)}
+#detail{font-size:.94rem;color:var(--muted);margin-top:2px}
+.timeline{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:38rem;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{padding:0;font-weight:500}
+tr>:first-child{width:22%;text-align:left;padding-right:10px}
+thead th{font-size:.82rem;height:2.4em;border-bottom:1.5px solid var(--rule);color:var(--muted)}
+tbody th{font-weight:600;font-size:.92rem}
+td{height:2.75em;border-bottom:1px solid var(--rule);border-left:1px solid var(--rule);text-align:center;font-size:.86rem}
+tr>:last-child{border-right:1px solid var(--rule)}
+th:first-child{border-bottom:1px solid var(--rule)}
+tr>:nth-child(7){border-right:2.5px solid var(--accent)}
+thead th:nth-child(7){color:var(--accent);font-weight:700}
+.bar-api{background:var(--teal);color:#fff;font-weight:600}
+.bar-mig{background:var(--accent);color:#fff;font-weight:600}
+.bar-qa{background:var(--slate);color:#fff;font-weight:600}
+.bar-ship{background:var(--ink);color:#fff;font-weight:700}
+td.slack{background:repeating-linear-gradient(135deg,transparent 0 5px,#d6c4b2 5px 6px)}
+.legend-row{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:.86rem;color:var(--muted)}
+.swatch{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:6px;border-radius:2px}
+.footer{font:1rem/1.55 Georgia,serif;margin-top:1.2rem;max-width:54em;color:#27373f}
+@media (max-width:740px){
+  .result{text-align:left}
+  .controls{align-items:flex-start}
+  #schedule{min-width:36rem}
+  #schedule th:first-child{position:sticky;left:0;background:var(--bg);z-index:1}
+  tr>:first-child{width:7.2rem}
+  thead th{font-size:.76rem}
+}
+@media print{
+  body{background:#fff}
+  .controls fieldset{display:none}
+  .bar-api,.bar-mig,.bar-qa,.bar-ship{background:none;color:#000;border:1.5px solid #000}
+}
+</style>
+<body>
+<main>
+<header><b>Checkout v2.4 &nbsp;·&nbsp; Release dependencies</b><span>Interactive rollout schedule</span></header>
+<section class="hero">
+<h1>Day six is the<br><em>migration deadline.</em></h1>
+<p>API endpoints, SDK updates, and schema migration run in parallel. Staging canary and production deploy cannot start until both the API and the database backfill finish. Vary the migration backfill duration to see when the release misses the Day 8 deploy freeze.</p>
+</section>
+
+<section class="controls" aria-label="Schedule controls">
+<fieldset>
+<legend>Schema backfill duration (days)</legend>
+<div class="choices" role="radiogroup" aria-label="Schema backfill duration in days">
+<label><input type="radio" name="mig" value="3"><span>3d</span></label>
+<label><input type="radio" name="mig" value="4" checked><span>4d</span></label>
+<label><input type="radio" name="mig" value="5"><span>5d</span></label>
+<label><input type="radio" name="mig" value="6"><span>6d</span></label>
+<label><input type="radio" name="mig" value="7"><span>7d</span></label>
+<label><input type="radio" name="mig" value="8"><span>8d</span></label>
+</div>
+</fieldset>
+<div class="result" aria-live="polite">
+<span id="shipday">Ships Day 8</span>
+<span id="detail">On time · 2 days of migration slack remain</span>
+</div>
+</section>
+
+<div class="timeline">
+<table id="schedule">
+<thead>
+<tr>
+<th scope="col">Workstream</th>
+<th scope="col">D1</th><th scope="col">D2</th><th scope="col">D3</th>
+<th scope="col">D4</th><th scope="col">D5</th><th scope="col">D6 Cutoff</th>
+<th scope="col">D7</th><th scope="col">D8 Freeze</th><th scope="col">D9</th><th scope="col">D10</th>
+</tr>
+</thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+
+<div class="legend-row">
+<span><i class="swatch" style="background:var(--teal)"></i>API + SDK (fixed 6d)</span>
+<span><i class="swatch" style="background:var(--accent)"></i>DB backfill (variable)</span>
+<span><i class="swatch" style="background:repeating-linear-gradient(135deg,#fff 0 3px,#c8b09b 3px 4px);border:1px solid #b59a82"></i>Slack before API finishes</span>
+<span><i class="swatch" style="background:var(--slate)"></i>Staging canary (1d)</span>
+<span><i class="swatch" style="background:var(--ink)"></i>Prod deploy (1d)</span>
+</div>
+
+<p class="footer">Illustrative schedule. Because API and SDK work already runs through Day 6, shaving backfill time from 6 days to 3 days does not move the ship date. Any backfill past Day 6 pushes canary and deploy straight across the Day 8 freeze.</p>
+<noscript><p class="footer">Enable JavaScript to adjust backfill duration. With a 6-day API path, 1-day canary, and 1-day deploy, any migration exceeding 6 days slips past the Day 8 freeze.</p></noscript>
+</main>
+
+<script>
+const DAYS = 10;
+const API_DAYS = 6;
+const FREEZE_DAY = 8;
+
+function render(migDays) {
+  const readyDay = Math.max(API_DAYS, migDays);
+  const canaryDay = readyDay + 1;
+  const deployDay = readyDay + 2;
+  const slack = Math.max(0, API_DAYS - migDays);
+  const slip = deployDay - FREEZE_DAY;
+
+  const shipEl = document.getElementById("shipday");
+  const detailEl = document.getElementById("detail");
+  shipEl.textContent = `Ships Day ${deployDay}`;
+  shipEl.classList.toggle("slip", slip > 0);
+  if (slip > 0) {
+    detailEl.textContent = `Misses Day ${FREEZE_DAY} freeze by ${slip} day${slip === 1 ? "" : "s"}`;
+  } else if (slack > 0) {
+    detailEl.textContent = `On time · ${slack} day${slack === 1 ? "" : "s"} of migration slack remain`;
+  } else {
+    detailEl.textContent = `On time · Zero slack — any delay slips the freeze`;
+  }
+
+  const tracks = [
+    { name: "API + SDK", cls: "bar-api", start: 1, end: API_DAYS, tag: "API" },
+    { name: "DB backfill", cls: "bar-mig", start: 1, end: migDays, slackEnd: API_DAYS, tag: "DB" },
+    { name: "Staging canary", cls: "bar-qa", start: canaryDay, end: canaryDay, tag: "QA" },
+    { name: "Prod deploy", cls: "bar-ship", start: deployDay, end: deployDay, tag: "Ship" }
+  ];
+
+  const tbody = document.getElementById("rows");
+  tbody.innerHTML = "";
+  for (const t of tracks) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = t.name;
+    tr.appendChild(th);
+    for (let d = 1; d <= DAYS; d++) {
+      const td = document.createElement("td");
+      if (d >= t.start && d <= t.end) {
+        td.className = t.cls;
+        if (d === t.start) td.textContent = t.tag;
+      } else if (t.slackEnd && d > t.end && d <= t.slackEnd) {
+        td.className = "slack";
+        td.title = "Slack before critical path";
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+document.querySelectorAll('input[name="mig"]').forEach(el => {
+  el.addEventListener("change", () => render(Number(el.value)));
+});
+render(4);
+</script>
+</body>
+</html>

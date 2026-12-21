@@ -1,27 +1,26 @@
 ---
 name: reconcile
-description: Explain why credible accounts disagree and identify any conflict that survives a fair comparison. Use by name or through $investigate.
+description: Explain why credible systems, dashboards, specs, or reports disagree and isolate any conflict that survives fair comparison. Use by name or through $investigate.
 license: MIT
 ---
+# At what exact step do the two systems first diverge?
 
-# Where do the accounts first diverge?
+Place the disagreeing figures, logs, or specs side by side in their native
+units and schemas. Verify they cover the same time zone, release version,
+tenant filter, and event lifecycle. Shared business labels like “active user”
+or “successful charge” routinely mask conflicting SQL joins or state rules.
 
-Put the competing claims side by side in their original terms. Check
-whether they concern the same event, population, dates and version.
-Read the methods and footnotes. A familiar word can hide different
-counting rules.
+Suppose Stripe reports $108k in monthly recurring revenue while the internal
+billing table reports $96k. Inspecting the raw queries shows Stripe includes
+annual prepayments amortized monthly and pending trials converting today,
+while the internal table sums only settled monthly invoices excluding tax
+credits. Check the raw records before accepting that explanation.
 
-Suppose a theater reports 90% occupancy while its sponsor reports 75%.
-The hall has 120 seats, 20 were blocked for filming and 90 people came.
-Both numbers follow from the same head count. The theater divided by
-available seats and the sponsor by installed seats. Verify the seating
-plan before accepting that explanation.
+Recompute both numbers from primary data wherever possible, flipping one
+filter, timezone, deduplication rule, or rounding step at a time to show how
+much of the gap each explains. For conflicting runtime accounts, find the
+earliest state transition where both cannot simultaneously hold.
 
-Reconstruct each result from the cited evidence where possible. Change
-one definition or assumption at a time to show how much of the gap it
-explains. For conflicting accounts of an event, locate the earliest
-point at which both cannot be true.
-
-Say which account answers the user's question and why. Cite the
-decisive records. If the gap remains, keep it visible and identify
-the observation that could resolve it.
+Identify which source actually answers the user's decision and why, cite the
+exact queries or records checked, and leave any unexplained residual clearly
+visible with the smallest check that can close it.

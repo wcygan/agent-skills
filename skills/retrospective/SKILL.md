@@ -1,26 +1,28 @@
 ---
 name: retrospective
-description: Review completed work, explain why the outcome differed from expectations and choose what to change or repeat. Use by name or through $accomplish.
+description: Run a blameless postmortem or launch retrospective that explains why outcomes diverged from expectations and selects durable changes to keep or fix. Use by name or through $operate.
 license: MIT
 ---
+# Knowing only what the team knew then, what explains how this unfolded?
 
-# What would we do differently with the same information?
+Recover the original goals, constraints, alerts, and runbooks before judging
+the outcome. At each turning point, reconstruct what engineers, designers,
+or operators could actually see—separating sound judgment from good or bad
+luck after the fact.
 
-Recover the original goal, expectations and constraints before judging
-the result. At the decision that mattered most, what could people
-reasonably have known? Separate the quality of the choice from the luck
-that followed it.
+Suppose a major launch finished with zero user-facing downtime, yet commit
+logs and chat show an engineer manually patched a production config mid-rollout
+after a staging env-var drifted. Calling the launch a clean win hides a
+fragile release path; calling it a failure misses the fast detection worth
+keeping.
 
-A community supper served everyone on time. The kitchen log shows two
-volunteers bought ingredients on their way in because a supplier missed
-the order. Calling the evening a success could hide the extra expense.
-Calling it a failure could lose the improvisation worth keeping.
+Cross-check logs, metrics, and timelines against perspectives from everyone
+involved (engineering, design, product, support). Test competing systemic
+explanations—missing checks, unclear ownership, noisy alerts, misleading UI—
+before blaming human error. Name what worked well and should be preserved
+alongside what broke.
 
-Compare the record with accounts from people who experienced different
-parts of the work. Test a plausible rival explanation before assigning
-a cause. Identify what to preserve as well as what to change.
-
-Propose a change someone could try next time. How early would it have
-helped in this case? Choose an observable sign that it works and one
-cost worth watching. Distinguish suggestions from commitments people
-have actually made.
+Propose concrete, durable changes rather than “be more careful next time.”
+Show how early each change would have caught this case—especially automated
+guards or `$shift-left` checks—define an observable sign it works and one
+cost to watch, and keep proposals distinct from accepted owner commitments.

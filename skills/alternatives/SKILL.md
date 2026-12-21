@@ -1,27 +1,25 @@
 ---
 name: alternatives
-description: Expand a narrow choice into distinct, feasible ways to reach the same goal. Use by name or through $decide.
+description: Expand a narrow build-or-buy, feature, or architecture choice into genuinely distinct, feasible options. Use by name or through $product.
 license: MIT
 ---
+# What viable path is missing from the table?
 
-# What choice is missing?
+Find the assumption shared by every option currently being debated. Does the
+team assume it must build the full engine in-house, support every legacy plan
+on day one, or solve synchronous and batch cases with one pipeline? Hold the
+real user and reliability requirements fixed while varying the mechanism.
 
-Find the assumption all the current options share. Does the user need
-to own something, do it all at once, or solve the same problem for
-everyone? Keep genuine requirements fixed while varying how the work
-gets done.
+A team debating whether to build a custom search index or pay for a hosted
+cluster assumes search needs sub-50 ms fuzzy matching across every tenant.
+Postgres trigram search might handle 95% of accounts cleanly, while a
+client-side index handles single-workspace filtering with zero backend load.
+Each option trades away a different constraint.
 
-A choir is comparing two expensive rehearsal halls. Both quotes assume
-the whole choir meets every week. Small groups could practice locally
-and rent a hall only for joint rehearsals. Sharing a regular booking
-with another choir could keep weekly rehearsals intact. Each idea
-depends on a different concession.
+Keep the current setup in the set whenever it remains viable. Give unfamiliar
+options the same scrutiny as familiar ones: who must maintain it, what
+migration or vendor limits apply, and what condition rules it out.
 
-Include what happens if the user keeps the current arrangement when
-that's feasible. Give unfamiliar options the same scrutiny as familiar
-ones. Identify who would need to agree, what resource each option
-requires and which constraint could rule it out.
-
-Drop cosmetic variations. Leave a set of choices that someone could
-act on, with the quickest way to tell whether the most promising new
-one belongs on the shortlist.
+Cut cosmetic variations. Leave a shortlist of genuinely distinct options and
+the fastest check or spike that tells whether the strongest newcomer belongs
+on the shortlist.

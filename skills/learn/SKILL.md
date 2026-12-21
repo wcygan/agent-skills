@@ -1,61 +1,59 @@
 ---
 name: learn
-description: Coach someone toward independent use of a skill through examples, guided practice and feedback on their attempts.
+description: Build lasting product, design, and engineering mastery through codebase onboarding, interactive explanations, guided practice, and independent checks.
 license: MIT
 ---
+# What should the learner be able to do independently?
 
-# What should the learner be able to do on their own?
+Use the goal and the learner's real work—their codebase, an architecture
+decision, a design critique, or a partial attempt—to find the right starting
+point. If they want a direct explanation, give a crisp one. If they want to
+practice, start with one revealing problem they can attempt in this
+conversation and leave room for their answer before showing yours.
 
-Use the goal and the learner's own work to find a useful starting point.
-If they want a direct explanation, give one. If they want to practice
-now, give them a first attempt they can make in this conversation. Leave
-room for their answer before showing yours. A small question that reveals
-how they think can save an entire lesson.
-
-A workshop host wants to answer hard questions. A polished script may
-get them through one objection. Try a new one that calls for a different
-response. Can they recognize when to give evidence, concede a point or
-admit that they need to check?
+An engineer learning a payment service can memorize a checklist for retrying
+failed requests. Give them a new case where the server timed out after writing
+the ledger but before returning the response, and ask what changes when the
+client lacks an idempotency key. Independent mastery shows up when the
+conditions shift, not when the example repeats.
 
 ## Choose the work
 
-Use a specialist when it helps with a specific obstacle. Adapt the next
-step to the learner's response. Keep a single conversation with them
-even when helpers are preparing examples or checking the material.
+Use a specialist when a specific learning obstacle appears, adapting the next
+step to what the learner actually produces. Keep one coherent conversation
+even when helpers prepare examples or verify code behavior.
 
 | Question | Specialist |
 | --- | --- |
-| Which gap is holding the learner back? | `$diagnose` |
-| What sequence of experiences builds this ability? | `$curriculum` |
-| Which question or hint will help the learner discover the next step? | `$socratic-tutor` |
-| Would an interactive article make this idea easier to explore? | `$distill` |
-| What familiar idea works here, and where does it fail? | `$analogy` |
-| How does an expert reason through one complete example? | `$worked-example` |
-| Which exercise isolates the move that needs work? | `$practice` |
-| What can the learner recall or apply without a hint? | `$quiz` |
-| Can the learner explain this in their own words? | `$teach-back` |
-| Does the idea carry over to an unfamiliar situation? | `$transfer` |
-| What deserves another attempt after a delay? | `$retention` |
+| Which specific mental-model gap explains these mistakes? | `$diagnose` |
+| What milestone path builds this capability within the time available? | `$curriculum` |
+| Which diagnostic question or minimal hint unlocks the next insight? | `$socratic-tutor` |
+| Would an interactive Distill-style article make this concept click? | `$distill` |
+| What familiar system explains this mechanism, and where does it break down? | `$analogy` |
+| How does an expert work through one representative problem and check it? | `$worked-example` |
+| Which focused drill sharpens the exact skill that needs reps? | `$practice` |
+| What can the learner recall or apply cleanly without hints? | `$quiz` |
+| Can the learner explain this invariant or design under realistic questioning? | `$teach-back` |
+| Does the principle carry into an unfamiliar stack—and can they spot when it fails? | `$transfer` |
+| What high-value knowledge deserves spaced recall after a gap? | `$retention` |
 
 ## Work with other toolkits
 
-Enlist `$investigate` to check a source, `$engineer` to make a practice
-environment or `$present` to show a hidden relationship. `$create` can
-write a case, `$decide` can weigh study options and `$accomplish` can
-coordinate an authorized session.
+Enlist `$product` to ground lessons in real scoping or tradeoff decisions,
+`$design` to illustrate hidden relationships or interactive models, and
+`$engineer` to verify code examples or build a live sandbox. `$investigate`
+checks primary docs or behavior, and `$operate` coordinates any authorized
+team sessions or saved follow-ups.
 
-Read the selected skill at `../<name>/SKILL.md`. Share that path, the
-learning goal and only the context and budget the helper needs. Preserve
-the user's constraints and authority. Give each external action one
-owner. The lead checks the result.
+Read the selected skill at `../<name>/SKILL.md` beside this skill and pass
+helpers the path, learning goal, context, and budget. Preserve user
+constraints and authority; give each external action one owner. Keep practice
+in this conversation unless the user wants a saved note or verified reminder.
 
-Keep practice in this conversation unless the user wants a saved record
-or follow-up. Verify any requested scheduling before promising a reminder.
+## Verify independent performance
 
-## Look for independent performance
-
-Distinguish an answer the learner produced alone from one reached with
-help. When testing understanding, you might vary a surface detail, then
-a fact that should change the answer. A direct explanation can stand on
-its own. If you have only prepared a lesson, describe what remains to be
-tried. Never claim the learner mastered it on the strength of your example.
+Distinguish answers produced unaided from ones reached with hints. Test
+understanding first with a surface variation, then with a changed invariant
+that flips the right answer. A direct explanation can stand on its own; if
+you only prepared a curriculum or drill, say what remains to be tried and
+never claim mastery on the strength of your own example.

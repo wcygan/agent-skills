@@ -1,28 +1,26 @@
 ---
 name: storyboard
-description: Plan a visual explanation as a sequence of scenes, showing what changes and when the audience discovers it. Use by name or through $present.
+description: Plan a product demo, onboarding flow, animation, or visual explanation as a sequence of states showing what changes and when it clicks. Use by name or through $design.
 license: MIT
 ---
+# What exact transition should the user notice next?
 
-# What should the audience notice next?
+Pin down the single turning point that makes the feature or explanation click.
+Work backward to what the user must have seen one beat earlier, and open on a
+state they immediately recognize so they can anticipate what happens next.
 
-Find the moment that changes how someone understands the subject. What
-must they have seen just before it? Work back to a starting point they
-recognize. Look for a chance to let them predict what happens.
+Imagine demoing zero-downtime schema migration. Frame 1 shows live checkout
+traffic ticking at 200 req/s beside the old schema. Frame 2 triggers the
+dual-write migration without pausing traffic. Frame 3 pauses on the traffic
+counter still at 200 req/s with zero 5xx errors before Frame 4 retires the
+old column. Holding the counter fixed across frames proves the promise far
+better than a voiceover claiming “zero downtime.”
 
-Imagine explaining a timetable change. The 8:00 train took 50 minutes
-and met the 9:00 connection. Its replacement takes just 40 minutes but
-leaves at 8:25. Draw both trips on the same clock. Pause at 9:00 before
-revealing the next connection at 10:00. Can viewers tell why the faster
-train gets them home later?
+Produce a board an engineer, designer, or video editor can build from: key
+states in order, what stays anchored across transitions, what moves, where
+the eye lands, and brief copy or timing cues. Keep simulated demo data
+clearly distinct from live production captures.
 
-Build a board someone else can produce from. Sketch the decisive frames
-in order. Show what stays in place across a cut, what moves and where
-the eye should land. Add narration or timing cues where they change
-the interpretation. Keep illustrative details distinct from documented
-events.
-
-Read the sequence without the narration. Where would a viewer have to
-guess what happened between frames? Try removing a scene or holding two
-views side by side. Keep the sequence that makes the crucial change
-easiest to follow in the intended medium.
+Read the frames silently without narration. Wherever a viewer must guess
+what happened between two screens, tighten the transition or place before
+and after side by side.

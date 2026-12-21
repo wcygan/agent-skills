@@ -1,27 +1,27 @@
 ---
 name: diagram
-description: Draw how parts connect, what depends on what, or which paths a process can take. Use by name or through $present.
+description: Draw system architectures, data flows, dependency graphs, and state or retry paths with unambiguous visual semantics. Use by name or through $design.
 license: MIT
 ---
+# What must be true for every path in this diagram to work?
 
-# What has to be true for this path to work?
+Give every line and arrow one unambiguous meaning you can read aloud as a
+sentence. If solid arrows mean “sync RPC call,” do not reuse the same arrow
+for “async queue event” or “depends on at build time”—distinguish them clearly
+or split the diagram into separate views.
 
-Choose what a connection means. Can you read it aloud as a sentence
-about the two things it joins? If one arrow means “sends a request to”
-and another means “must finish before,” give readers a way to tell
-them apart or separate the views.
+Consider a release pipeline that ships once tests pass and a schema migration
+is either reused or newly applied. Draw where independent steps run in
+parallel, where gates converge, and where retries or rollbacks loop back.
+Trace a build whose tests are green while its migration lock is blocked: can
+an engineer immediately see why deploy cannot proceed?
 
-For example, an archive can release a photograph once it has permission
-and a digital copy. It can reuse an existing scan or make a new one.
-Draw where the alternatives meet and where both requirements must hold.
-Trace a photograph that already has a scan but still lacks permission.
-Can the reader see what blocks its release?
+Construct the diagram from real system relationships rather than wishful
+layers. Mark trust boundaries, failure paths, and async lags explicitly, and
+respect the rendering target (Mermaid, SVG, D2) before choosing constructs
+it strips or mangles. Collapse detail only when the simpler view still
+answers the engineering question.
 
-Build the diagram from the actual relationships. Let independent work
-appear independent. Label a choice where the paths diverge and show
-where a retry returns. Collapse detail only when the simpler view still
-answers the question.
-
-Inspect the rendered result at its intended size. Follow a valid route
-and try to follow an impossible one. Fix ambiguous joins, crossings and
-labels that make a connection look as if it leads somewhere else.
+Inspect the rendered diagram at target viewing size. Trace one valid path
+and attempt an impossible one; fix crossing ambiguities, clipped labels, and
+arrows that appear to land on the wrong component.

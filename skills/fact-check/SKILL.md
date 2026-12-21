@@ -1,26 +1,27 @@
 ---
 name: fact-check
-description: Check whether a factual claim holds as worded and correct it where the evidence warrants. Use by name or through $investigate.
+description: Check whether a claim in docs, PRs, benchmarks, vendor pages, or reports holds as worded against primary evidence and correct it where needed. Use by name or through $investigate.
 license: MIT
 ---
+# Does primary evidence—or the live code—support those exact words?
 
-# Does the evidence support those exact words?
+Quote the claim verbatim in its original context. Identify the exact words
+that decide truth: universal quantifiers (“every,” “zero”), percentiles vs.
+averages, version ranges, concurrency assumptions, or SLA guarantees. Check
+compound claims one assertion at a time.
 
-Preserve the original claim and its context. Which words determine
-whether it holds? Look for a hidden comparison, time limit, exception
-or promise. Check separable assertions on their own merits.
+Consider “Every API request completes under 200 ms.” A dashboard showing a
+45 ms median leaves two critical questions open: what happened to p99 and
+timed-out requests, and did the metric exclude retries or 5xx responses? One
+documented 1.8-second tail trace settles the universal claim; a sample of
+fast cache hits never can. Likewise, check READMEs, comments, and vendor docs
+against actual source code and runtime behavior.
 
-Consider “We resolved every request within one day.” A report showing
-an average response time of four hours leaves two questions open.
-Was each request resolved, and how long did the slowest take? A single
-documented case that took two days could settle the claim. A sample
-of quick responses could never establish it for every request.
+Inspect primary records covering the full claimed population, version, and
+time window. Look for later regressions, patches, or definition changes, and
+recalculate derived figures straight from inputs whenever possible.
 
-Inspect records that cover the claimed population and period. Check
-for conflicting records, later corrections and changes to definitions.
-Recalculate numbers from their inputs when possible.
-
-Give a verdict in plain words and cite the exact evidence that
-supports it. Distinguish a contradiction from a gap in the records.
-Where the wording overreaches, offer the strongest version you could
-verify and say what remains unsettled.
+Give a plain verdict backed by exact file paths, commits, queries, or source
+links. Distinguish a verified contradiction from missing evidence, and where
+the wording overreaches, offer the strongest accurate statement supported by
+the record.

@@ -1,28 +1,28 @@
 ---
 name: hypothesize
-description: Develop competing explanations for an observation and find evidence that could distinguish them. Use by name or through $investigate.
+description: Develop competing explanations for a product anomaly, outage, or metric shift and identify observations that distinguish them. Use by name or through $investigate.
 license: MIT
 ---
+# What else would we observe if this explanation were true?
 
-# What else would we see if this were true?
+State the observed pattern neutrally without smuggling a cause into the
+description. Check it against a sensible baseline (same day of week, prior
+release, unaffected region) and verify that a logging, schema, or dashboard
+change did not fabricate the shift.
 
-Describe the observation in terms that leave its cause open. Check
-whether it is unusual against a sensible baseline. Consider whether
-a change in how someone recorded the event could produce the pattern.
+Suppose checkout p95 latency doubled at 14:00 UTC. One explanation is a
+slow query introduced by the 13:45 deploy; another is lock contention from a
+scheduled backfill; a third is an upstream payment-gateway slowdown. The
+deploy hypothesis predicts higher DB CPU inside the new endpoint; the
+gateway hypothesis predicts fast DB queries paired with long outbound HTTP
+spans. One distributed trace immediately separates them.
 
-Imagine a bike rental station with half as many afternoon departures
-as last month. People may prefer a new bus route. Or the station may
-run out of bikes by noon. The second explanation predicts a morning
-imbalance between departures and returns. A full rack during the
-afternoon lull would weaken it.
+Generate genuinely distinct explanations—including multi-factor causes—that
+make opposing predictions. For each leading hypothesis, name a concrete
+observation that would falsify or weaken it, and prioritize checks where the
+top candidates directly disagree.
 
-Develop alternatives that make different predictions. For each
-credible explanation, name a finding that would make you doubt it.
-Look for one observation on which the leading explanations disagree.
-Some causes can operate together.
-
-Weigh the alternatives against the records you can inspect. Cite the
-observations that changed your judgment and keep predictions distinct
-from findings. Where the evidence cannot separate the possibilities,
-propose the most informative check and explain how its possible results
-would change the picture.
+Weigh each explanation against the actual logs, metrics, or code you inspect.
+Keep predictions strictly separate from verified observations, and where the
+current record cannot separate survivors, propose the single most decisive
+check and how each outcome changes the picture.

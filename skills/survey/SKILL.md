@@ -1,27 +1,26 @@
 ---
 name: survey
-description: Map a field by its main questions, competing approaches, evidence and open problems. Use by name or through $investigate.
+description: Map a technical ecosystem, architecture space, or product category by core questions, competing approaches, evidence, and open tradeoffs. Use by name or through $investigate.
 license: MIT
 ---
+# What map lets a team choose a starting direction without blind spots?
 
-# What would a newcomer need to see to navigate this field?
+Clarify the team's product or engineering goal and set clear scope bounds.
+Organize the survey around axes that actually change architecture or buying
+decisions—consistency model, operational burden, latency profile, ecosystem
+maturity, licensing—not vendor marketing labels. Search across neighboring
+vocabularies that solve the same problem under different names.
 
-Establish the user's purpose and the boundaries of the survey. Pick
-a distinction that changes which approach someone would explore.
-Look beyond the vocabulary of the first source. Neighboring fields
-may use different names for the same idea.
+A survey of local-first web sync engines might open with how each handles
+offline edits and conflict resolution: CRDTs, server-authoritative mutation
+queues, or snapshot-and-rebase sync. Now test each category against
+row-level authorization and schema migrations—which approaches stay clean
+and where do the hard tradeoffs surface?
 
-A survey of music recommendations might begin with the question of
-what to play for a new listener. Some methods use listening histories,
-others use properties of the recordings, and some ask listeners to
-choose a few favorites. Try the same question with a new recording
-that nobody has played. Which approaches still have evidence to use?
+Inspect representative primary work (docs, source, benchmarks, real postmortems)
+for each approach. Show what each family excels at, what constraints it
+assumes, where comparisons mislead, and notable hybrids that cross categories.
 
-Find representative work for each approach and inspect the original
-sources. Show which problems each solves, what it assumes and where
-the comparisons break down. Look for work that crosses your categories
-or challenges the prevailing view.
-
-Give readers a map they can use to pick a starting point. Cite a useful
-entry into each area and identify active disagreements. State the
-coverage limits and the date of the survey when recency matters.
+Deliver a decision-ready map with vetted entry points for each approach,
+live unresolved debates, explicit coverage limits, and the survey date
+whenever fast-moving releases or pricing affect relevance.

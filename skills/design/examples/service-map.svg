@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="760" viewBox="0 0 1080 760" role="img" aria-labelledby="title" aria-describedby="desc" xml:lang="en">
+<title id="title">Checkout Failover Map — Safe Path During Webhook Worker Degradation</title>
+<desc id="desc">Checkout API receives payment requests. The direct sync path to Billing Ledger takes 45 ms p95 and is healthy, so checkout stays available. The async Webhook Worker path is degraded because of a 14-minute backlog; do not trigger manual failover to the Secondary Region because it lacks idempotency ledger sync during worker degradation and would risk duplicate charges. Queue retries safely drain once the worker recovers.</desc>
+<defs>
+<style>
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;fill:#14242b}
+  .kicker{font-size:16px;font-weight:700;letter-spacing:2.4px;fill:#a7d0c7}
+  .h1{font-family:Georgia,serif;font-size:46px;fill:#f8f7f4;letter-spacing:-1px}
+  .sub{font-size:21px;fill:#f4d58d;font-weight:600}
+  .box-title{font-size:22px;font-weight:700}
+  .box-meta{font-size:16px;fill:#4d5e66}
+  .badge-ok{font-size:13px;font-weight:700;fill:#0f6850;letter-spacing:.6px}
+  .badge-warn{font-size:13px;font-weight:700;fill:#9c5700;letter-spacing:.6px}
+  .badge-stop{font-size:13px;font-weight:700;fill:#a62b17;letter-spacing:.6px}
+  .edge-ok{font-size:17px;font-weight:700;fill:#0f6850}
+  .edge-warn{font-size:16px;font-weight:700;fill:#9c5700}
+  .edge-stop{font-size:17px;font-weight:700;fill:#a62b17}
+  .foot{font-size:17px;fill:#2a3b44}
+</style>
+<marker id="arr-ok" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M1 1.5L10 6L1 10.5Z" fill="#0f6850"/>
+</marker>
+<marker id="arr-warn" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="6.5" markerHeight="6.5" orient="auto">
+  <path d="M1 1.5L10 6L1 10.5Z" fill="#b86b00"/>
+</marker>
+</defs>
+
+<rect width="1080" height="760" fill="#f8f7f4"/>
+<rect width="1080" height="176" fill="#14242b"/>
+<text x="52" y="48" class="kicker">ON-CALL RUNBOOK  ·  CHECKOUT TOPOLOGY</text>
+<text x="52" y="106" class="h1">Keep Primary Active — Do Not Fail Over</text>
+<text x="52" y="146" class="sub">Webhook Worker is degraded, but sync billing is healthy. Failover breaks idempotency.</text>
+
+<!-- Edges -->
+<!-- API -> Primary Ledger (Healthy) -->
+<path d="M402 316 H638" fill="none" stroke="#0f6850" stroke-width="4.5" marker-end="url(#arr-ok)"/>
+<text x="520" y="294" text-anchor="middle" class="edge-ok">Sync write · 45 ms p95</text>
+<text x="520" y="346" text-anchor="middle" class="box-meta">Idempotency keys enforced</text>
+
+<!-- Primary Ledger -> Webhook Worker (Degraded async) -->
+<path d="M838 384 V474" fill="none" stroke="#b86b00" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#arr-warn)"/>
+<text x="860" y="428" class="edge-warn">Async queue</text>
+<text x="860" y="450" class="box-meta">14m lag · durable</text>
+
+<!-- API -> Secondary Region (Blocked failover) -->
+<path d="M227 384 V484" fill="none" stroke="#a62b17" stroke-width="3.5" stroke-dasharray="9 8"/>
+<g transform="translate(227 434)">
+  <circle r="20" fill="#a62b17" stroke="#f8f7f4" stroke-width="4"/>
+  <path d="M-7-7L7 7M-7 7L7-7" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<text x="260" y="428" class="edge-stop">Failover blocked</text>
+<text x="260" y="450" class="box-meta">Dedup keys lag by 14m</text>
+
+<!-- Nodes (symmetric: left 52..402 [w=350], right 648..1028 [w=380]) -->
+<!-- Checkout API -->
+<rect x="52" y="248" width="350" height="136" rx="10" fill="#fff" stroke="#14242b" stroke-width="2.5"/>
+<rect x="72" y="266" width="96" height="26" rx="13" fill="#dff3ec"/>
+<text x="120" y="284" text-anchor="middle" class="badge-ok">HEALTHY</text>
+<text x="72" y="324" class="box-title">Checkout API</text>
+<text x="72" y="352" class="box-meta">Primary region · us-east-1</text>
+
+<!-- Primary Billing Ledger -->
+<rect x="648" y="248" width="380" height="136" rx="10" fill="#fff" stroke="#0f6850" stroke-width="3"/>
+<rect x="668" y="266" width="132" height="26" rx="13" fill="#dff3ec"/>
+<text x="734" y="284" text-anchor="middle" class="badge-ok">SAFE TO SERVE</text>
+<text x="668" y="324" class="box-title">Billing Ledger (Primary)</text>
+<text x="668" y="352" class="box-meta">Authoritative write + dedup store</text>
+
+<!-- Secondary Region (Unsafe Failover) -->
+<rect x="52" y="486" width="380" height="148" rx="10" fill="#fff5f3" stroke="#a62b17" stroke-width="2.5"/>
+<rect x="72" y="504" width="186" height="26" rx="13" fill="#fadcd7"/>
+<text x="165" y="522" text-anchor="middle" class="badge-stop">DO NOT FAIL OVER</text>
+<text x="72" y="562" class="box-title">Secondary Region (us-west-2)</text>
+<text x="72" y="590" class="box-meta">Missing last 14 min of dedup keys.</text>
+<text x="72" y="614" class="box-meta">Switching now risks duplicate charges.</text>
+
+<!-- Webhook Worker -->
+<rect x="648" y="486" width="380" height="148" rx="10" fill="#fffaf0" stroke="#b86b00" stroke-width="2.5"/>
+<rect x="668" y="504" width="126" height="26" rx="13" fill="#fde9c2"/>
+<text x="731" y="522" text-anchor="middle" class="badge-warn">DEGRADED</text>
+<text x="668" y="562" class="box-title">Webhook Worker</text>
+<text x="668" y="590" class="box-meta">Receipts delayed; events durable.</text>
+<text x="668" y="614" class="box-meta">Drain backlog before any failover.</text>
+
+<!-- Footer callout -->
+<rect x="0" y="676" width="1080" height="84" fill="#ebe7de"/>
+<text x="52" y="712" class="foot" style="font-weight:700">Decision rule: Keep traffic in us-east-1 while sync ledger latency stays under 200 ms.</text>
+<text x="52" y="738" class="foot">Wait until Webhook Worker lag drops to 0 before testing or triggering regional failover. Illustrative topology.</text>
+</svg>
