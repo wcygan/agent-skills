@@ -75,11 +75,22 @@ class ReadmeCatalogTests(unittest.TestCase):
             with self.subTest(source=source.relative_to(ROOT)):
                 self.assertEqual(broken_links(source, ROOT), [])
 
-    def test_local_skill_aliases_resolve(self):
-        for alias in (ROOT / ".claude/skills").glob("*"):
-            if alias.is_symlink():
-                with self.subTest(alias=alias.name):
-                    self.assertTrue((alias / "SKILL.md").is_file())
+    def test_local_skills_are_distinct_from_distributed_skills(self):
+        local = ROOT / ".agents/skills"
+        public = ROOT / "skills"
+        for entry in local.glob("*/SKILL.md"):
+            with self.subTest(skill=entry.parent.name):
+                self.assertFalse((public / entry.parent.name).exists())
+                self.assertIn(entry.relative_to(ROOT).as_posix(), (ROOT / "AGENTS.md").read_text())
+
+    def test_claude_shares_the_local_skill_directory(self):
+        alias = ROOT / ".claude/skills"
+        if alias.is_symlink():
+            self.assertFalse(alias.readlink().is_absolute())
+            self.assertTrue(alias.samefile(ROOT / ".agents/skills"))
+        else:
+            # Git can check out a symlink as plain text on Windows.
+            self.assertEqual(alias.read_text(encoding="utf-8"), "../.agents/skills")
 
     def test_references_are_reachable_when_each_skill_is_installed_alone(self):
         for entry in (ROOT / "skills").glob("*/SKILL.md"):

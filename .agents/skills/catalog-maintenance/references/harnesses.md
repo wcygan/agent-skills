@@ -1,0 +1,40 @@
+# One catalog across harnesses
+
+A file on disk, an entry in a command picker, a description in the model's
+prompt and a successful task are four different observations. Report which
+ones you checked, with the harness version and any relevant overrides.
+
+## Discovery
+
+Use the same `SKILL.md` and relative resources throughout. The shared
+installation is `~/.agents/skills/`. Prefer the native search path. When
+another path is necessary, verify that it resolves to the same files.
+Keep personal preferences, credentials and host paths out of skill bodies.
+
+| Harness | What to check |
+| --- | --- |
+| [Codex](https://developers.openai.com/codex/skills/) | Compare the installed inventory with the skill list in `codex debug prompt-input`. Check the shared root as well as the name. The `agents/openai.yaml` policy controls implicit selection in Codex. |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Inspect `/skills` and `/memory`. The provider links personal skills under `~/.claude/skills/`. Check that each resolves to its shared source. Local project skills may need a direct file read. |
+| [Antigravity](https://antigravity.google/docs/customization-discovery/?tab=cli) | Check Customizations or `/skills` for shared and workspace entries. Look for higher-priority personal names and descriptions omitted under context limits. |
+| [Pi](https://docs.pi.dev/latest/skills) | Inspect `/skill:<name>` completion or RPC `get_commands`. Check personal instructions in [Pi’s agent directory](https://docs.pi.dev/latest/configuration) separately. Extra discovery roots can expose the same skill through several paths. |
+
+Treat the Codex policy as client-specific. Verify each harness before
+claiming equal visibility. Check the installed version's documentation
+when behavior differs. A client-specific field in shared frontmatter can
+break another validator. Prefer a supported setting or adapter at the
+point of difference. Avoid maintaining separate copies of the catalog.
+
+## Probe the boundary
+
+Try an ordinary request without a skill name in a fresh session. Compare
+with a direct invocation and a simple question that needs no toolkit.
+Test from outside this checkout too, so project instructions or an existing
+installation cannot hide a broken package. Confirm the actual file used
+and whether its references resolve. Check that a helper can contribute
+without additional authority or a second external action.
+
+For example, compare “Which room fits?” with “Reserve this room up to
+$400 including fees.” Use the [simulated desk](../../../../experiments/venue/README.md)
+for actions. A timeout must leave a single reservation and an over-budget
+quote must leave none. Record missing capabilities separately from failed
+checks. Never send a live request to a venue as a test.
