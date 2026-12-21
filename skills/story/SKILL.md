@@ -1,6 +1,6 @@
 ---
 name: story
-description: Craft or revise a narrative around a consequential change, choosing perspective, scenes and pacing for the reader. Use when invoked directly or delegated by $create.
+description: Craft or revise a narrative around a consequential change, choosing perspective, scenes and pacing for the reader. Use by name or through $create.
 license: MIT
 ---
 

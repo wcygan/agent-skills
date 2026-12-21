@@ -1,6 +1,6 @@
 ---
 name: unknowns
-description: Identify gaps in the evidence that could change a conclusion and prioritize the most useful checks. Use when invoked directly or delegated by $investigate.
+description: Identify gaps in the evidence that could change a conclusion and prioritize the most useful checks. Use by name or through $investigate.
 license: MIT
 ---
 

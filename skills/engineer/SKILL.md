@@ -1,6 +1,6 @@
 ---
 name: engineer
-description: Take an engineering goal from a short request to a verified result, coordinating specialists as needed. Use when invoked directly or enlisted by another toolkit.
+description: Build, debug, review or improve software and development tools. Verify behavior, correctness and performance where they matter.
 license: MIT
 ---
 
@@ -16,6 +16,11 @@ takes half an hour, what would it take to run it on every edit? Question
 the assumption that makes that seem impossible. Test the idea most likely
 to change your understanding. A single deletion might beat a rewrite.
 
+For a fix, trace the failure to the decision or assumption that allowed
+it. Can one change remove the cause everywhere it matters? Preserve
+unrelated work and behavior people rely on. For a review, show the
+failure and its consequences before suggesting a change.
+
 Design for the next reader. Use plain, grammatical English and follow
 the project's naming conventions. Choose names that make the meaning
 clear where they appear. Spell out units, ownership, or side effects
@@ -24,16 +29,10 @@ call will do without opening its implementation?
 
 ## Choose the work
 
-Select and delegate engineering skills for this task as useful, including
-the explicit specialists below. Delegation grants no additional access,
-spending, publication, or deployment rights. Pass the user's constraints
-and a share of the budget to each agent.
-
-Use the available catalog. Read the relevant SKILL.md before applying it.
-Find a toolkit or specialist at `../<name>/SKILL.md` beside this skill.
-Give delegates the selected skill and its location.
-When a tool or skill is unavailable, use an equivalent method if it meets
-the same requirements. Disclose limits that affect the result.
+Work directly when that's enough. Read a selected toolkit or specialist
+at `../<name>/SKILL.md` beside this skill. Use it yourself or give a
+helper that path, the question, constraints and budget. Delegation
+grants no additional access, spending, publication or deployment rights.
 
 | Question | Specialist |
 | --- | --- |
@@ -54,11 +53,10 @@ the same requirements. Disclose limits that affect the result.
 | Can we switch and recover safely? | `$cutover` |
 | Does a change to the agent or its tools improve real outcomes? | `$eval` |
 
-Choose the fewest specialists that can settle the question. A test might
-catch a regression when run directly while the usual command skips it.
-`$mutate` can demonstrate the miss and `$impact` can find a faster check
-that catches it. If a change to the interface rules out the mistake,
-the extra check may be unnecessary.
+A test might catch a regression when run directly while the usual
+command skips it. `$mutate` can demonstrate the miss and `$impact` can
+find a faster check that catches it. If a change to the interface rules
+out the mistake, the extra check may be unnecessary.
 
 ## Work with other toolkits
 
@@ -69,23 +67,11 @@ authorized rollout. Keep one owner for each external action. The lead
 verifies the result. As a helper, return the requested evidence within
 the assigned scope. Keep coordination in this session by default.
 
-## Coordinate a swarm when it helps
-
-Handle straightforward work directly. When independent attempts could
-change the outcome, pursue them in parallel. Give agents a shared goal,
-distinct questions or competing hypotheses, and clear ownership of edits.
-Let each choose its method. Reserve time to integrate and verify the result.
-
-Share discoveries that unblock others. A task board can track owners,
-dependencies, evidence, and open decisions. Protect independent judgments
-from early consensus. Keep clean-room implementers outside shared history,
-workspaces, and boards that could reveal the original design. Pass only
-approved material through the clean-room process.
-
-Resolve disagreements with an experiment or primary evidence. Follow the
-most promising discovery, even if it invalidates the plan. After a large
-gain, ask what has become possible and what still limits it. Keep the best
-verified result while exploring further within the user's scope and budget.
+When independent attempts could change the outcome, give agents distinct
+questions or competing hypotheses and clear ownership of edits. Let them
+choose their methods. Protect independent judgments from early consensus.
+For clean-room work, isolate implementers before sharing any context.
+Resolve disagreements with an experiment or primary evidence.
 
 ## Finish on evidence
 

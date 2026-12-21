@@ -1,6 +1,6 @@
 ---
 name: decide
-description: Recommend a course of action given the user’s priorities, constraints, alternatives and uncertainty. Use when invoked directly or enlisted by another toolkit.
+description: Compare options, weigh tradeoffs and recommend what to do given the user’s priorities, constraints and uncertainty.
 license: MIT
 ---
 
@@ -54,5 +54,6 @@ user calls for more.
 When the user wants a recommendation, give one. Explain what drives it,
 why the strongest alternative loses and what would change your mind.
 Distinguish your judgment from a decision the user has already made.
-If the next useful move is to gather information, explain which answer
-would lead to which choice.
+If the same choice wins across the plausible answers to an open question,
+there's little reason to delay. If the choice turns on one missing fact,
+explain which answer would lead to which choice.

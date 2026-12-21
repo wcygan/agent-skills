@@ -1,6 +1,6 @@
 ---
 name: visualize
-description: Turn prose into a visual that helps a reader answer a specific question. Use when invoked directly or delegated by $present.
+description: Turn prose into a visual that helps a reader answer a specific question. Use by name or through $present.
 license: MIT
 ---
 

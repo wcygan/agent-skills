@@ -1,6 +1,6 @@
 ---
 name: second-order
-description: Trace how people or systems might respond to a change and how those responses could alter its eventual effect. Use when invoked directly or delegated by $decide.
+description: Trace how people or systems might respond to a change and how those responses could alter its eventual effect. Use by name or through $decide.
 license: MIT
 ---
 

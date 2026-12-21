@@ -1,6 +1,6 @@
 ---
 name: action-plan
-description: Turn a goal into a workable sequence of actions, dependencies and checks for completion. Use when invoked directly or delegated by $accomplish.
+description: Turn a goal into a workable sequence of actions, dependencies and checks for completion. Use by name or through $accomplish.
 license: MIT
 ---
 

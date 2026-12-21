@@ -1,6 +1,6 @@
 ---
 name: source
-description: Find products, services or providers that meet the user's requirements and compare what each can actually supply. Use when invoked directly or delegated by $accomplish.
+description: Find products, services or providers that meet the user's requirements and compare what each can actually supply. Use by name or through $accomplish.
 license: MIT
 ---
 

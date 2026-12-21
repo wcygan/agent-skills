@@ -1,6 +1,6 @@
 ---
 name: accomplish
-description: Carry a real-world goal from a short request through authorized action to a verified outcome. Use when invoked directly or enlisted by another toolkit.
+description: Organize an event, arrange a booking, follow up or carry another real-world task through authorized action to a verified result.
 license: MIT
 ---
 
@@ -19,10 +19,14 @@ consequences. Keep moving on independent work.
 ## What did the user authorize?
 
 “Which room fits?” calls for advice. “Hold this room” may allow a
-temporary hold but leave a deposit out of scope. Check the actual terms
-before acting. Access to a calendar, mailbox or payment method grants
-no permission to use it beyond the request. Respect existing approval
-requirements for outreach, spending, sharing and irreversible changes.
+temporary hold but leave a deposit out of scope. “Order 50 copies for
+up to $80 delivered” covers the order if shipping and tax fit the cap.
+Check the current terms against that approval. If they fit, proceed. If
+they don't, bring the user the actual total and a choice they can make.
+
+Access to a calendar, mailbox or payment method grants no authority
+beyond the request. Respect existing approval requirements for outreach,
+spending, sharing and irreversible changes.
 
 ## Choose the work
 

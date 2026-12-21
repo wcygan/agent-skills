@@ -1,6 +1,6 @@
 ---
 name: contingency
-description: Prepare a fallback for a plausible disruption and identify the last useful moment to switch. Use when invoked directly or delegated by $accomplish.
+description: Prepare a fallback for a plausible disruption and identify the last useful moment to switch. Use by name or through $accomplish.
 license: MIT
 ---
 

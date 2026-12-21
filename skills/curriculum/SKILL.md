@@ -1,6 +1,6 @@
 ---
 name: curriculum
-description: Design a learning path around a real performance goal, the learner’s starting point and the time available. Use when invoked directly or delegated by $learn.
+description: Design a learning path around a real performance goal, the learner’s starting point and the time available. Use by name or through $learn.
 license: MIT
 ---
 

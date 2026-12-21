@@ -1,6 +1,6 @@
 ---
 name: simplify
-description: Reduce the effort of understanding a presentation, document, or interface while preserving its meaning and essential detail. Use when invoked directly or delegated by $present.
+description: Reduce the effort of understanding a presentation, document, or interface while preserving its meaning and essential detail. Use by name or through $present.
 license: MIT
 ---
 

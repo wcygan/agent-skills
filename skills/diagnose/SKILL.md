@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: Find the gap in a learner’s understanding that best explains a mistake and choose what to work on next. Use when invoked directly or delegated by $learn.
+description: Find the gap in a learner’s understanding that best explains a mistake and choose what to work on next. Use by name or through $learn.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: correspond
-description: Draft a message or reply that fits the relationship and makes the next step clear without creating unintended commitments. Use when invoked directly or delegated by $create.
+description: Draft a message or reply that fits the relationship and makes the next step clear without creating unintended commitments. Use by name or through $create.
 license: MIT
 ---
 

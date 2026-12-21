@@ -1,6 +1,6 @@
 ---
 name: pitch
-description: Turn an idea into a concise spoken or written pitch that earns a specific next step from its audience. Use when invoked directly or delegated by $create.
+description: Turn an idea into a concise spoken or written pitch that earns a specific next step from its audience. Use by name or through $create.
 license: MIT
 ---
 

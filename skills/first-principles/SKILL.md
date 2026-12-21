@@ -1,6 +1,6 @@
 ---
 name: first-principles
-description: Derive what a goal requires from basic facts and constraints, then test which limits can move. Use when invoked directly or delegated by $decide.
+description: Derive what a goal requires from basic facts and constraints, then test which limits can move. Use by name or through $decide.
 license: MIT
 ---
 

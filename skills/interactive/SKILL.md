@@ -1,6 +1,6 @@
 ---
 name: interactive
-description: Build a hands-on experiment that lets someone change an input and see how the outcome responds. Use when invoked directly or delegated by $present.
+description: Build a hands-on experiment that lets someone change an input and see how the outcome responds. Use by name or through $present.
 license: MIT
 ---
 

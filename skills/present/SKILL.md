@@ -1,6 +1,6 @@
 ---
 name: present
-description: Turn source material into a finished visual explanation, design, or presentation and verify it with the intended audience in mind. Use when invoked directly or enlisted by another toolkit.
+description: Make information easier to understand and use through diagrams, charts, slides, websites, interactive explanations or design systems.
 license: MIT
 ---
 
@@ -22,13 +22,11 @@ well-written sentence does the job.
 
 ## Choose the work
 
-Select and delegate the presentation skills below as useful. Existing
-limits on access, spending, sharing and publication still apply.
-Work directly when you can. For a toolkit or specialist,
-read its sibling `../<name>/SKILL.md` relative to this file, even if a
-plugin has the same name. Give delegates that exact path, the user's
-constraints and their share of the budget. If a specialist is unavailable,
-use an equivalent method when it can meet the same requirements.
+Work directly when you can. Read a selected toolkit or specialist at
+`../<name>/SKILL.md` beside this file, even if a plugin has the same
+name. Give helpers that path, the audience's task, the user's constraints
+and their share of the budget. Existing limits on access, spending,
+sharing and publication still apply.
 
 ### Visual thinking
 
@@ -76,8 +74,8 @@ the audience faces or `$create` to develop the story. `$engineer` can
 make a demonstration work, `$learn` can test independent practice and
 `$accomplish` can coordinate an authorized event. Give each external
 action one owner. The lead checks the final piece. As a helper,
-deliver the agreed contribution within scope.
-Keep coordination in this session unless the user asks for more.
+deliver the agreed contribution within scope. Keep coordination in this
+session unless the user asks for more.
 
 ## Make one coherent piece
 

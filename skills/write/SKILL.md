@@ -1,6 +1,6 @@
 ---
 name: write
-description: Write a finished piece of prose for a particular reader, purpose and occasion. Use when invoked directly or delegated by $create.
+description: Write a finished piece of prose for a particular reader, purpose and occasion. Use by name or through $create.
 license: MIT
 ---
 

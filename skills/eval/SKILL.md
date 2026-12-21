@@ -1,6 +1,6 @@
 ---
 name: eval
-description: Measure whether a change to an agent, skill, or tool improves outcomes on repeatable tasks. Use when invoked directly or delegated by $engineer.
+description: Measure whether a change to an agent, skill, or tool improves outcomes on repeatable tasks. Use by name or through $engineer.
 license: MIT
 ---
 

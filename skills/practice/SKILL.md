@@ -1,6 +1,6 @@
 ---
 name: practice
-description: Build exercises and feedback that help a learner improve one specific part of a performance. Use when invoked directly or delegated by $learn.
+description: Build exercises and feedback that help a learner improve one specific part of a performance. Use by name or through $learn.
 license: MIT
 ---
 

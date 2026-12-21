@@ -1,6 +1,6 @@
 ---
 name: tournament
-description: Commission independent solutions to the same problem and compare them under common conditions. Use when invoked directly or delegated by $engineer.
+description: Commission independent solutions to the same problem and compare them under common conditions. Use by name or through $engineer.
 license: MIT
 ---
 

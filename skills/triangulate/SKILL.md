@@ -1,6 +1,6 @@
 ---
 name: triangulate
-description: Test whether independent lines of evidence support the same conclusion and identify shared sources of error. Use when invoked directly or delegated by $investigate.
+description: Test whether independent lines of evidence support the same conclusion and identify shared sources of error. Use by name or through $investigate.
 license: MIT
 ---
 

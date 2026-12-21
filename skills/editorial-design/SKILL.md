@@ -1,6 +1,6 @@
 ---
 name: editorial-design
-description: Design and typeset a report, article, paper or book for sustained reading and easy reference across pages. Use when invoked directly or delegated by $present.
+description: Design and typeset a report, article, paper or book for sustained reading and easy reference across pages. Use by name or through $present.
 license: MIT
 ---
 

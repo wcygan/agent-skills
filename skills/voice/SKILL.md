@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Write or revise a passage in a distinctive voice using examples and the author's stated preferences. Use when invoked directly or delegated by $create.
+description: Write or revise a passage in a distinctive voice using examples and the author's stated preferences. Use by name or through $create.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: rehearse
-description: Rehearse a conversation, interview or live exchange by playing a credible counterpart and giving feedback on the user's responses. Use when invoked directly or delegated by $create.
+description: Rehearse a conversation, interview or live exchange by playing a credible counterpart and giving feedback on the user's responses. Use by name or through $create.
 license: MIT
 ---
 

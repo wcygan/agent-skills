@@ -1,6 +1,6 @@
 ---
 name: illustrate
-description: Create an original illustration that reveals the form, position or movement a reader needs to understand. Use when invoked directly or delegated by $present.
+description: Create an original illustration that reveals the form, position or movement a reader needs to understand. Use by name or through $present.
 license: MIT
 ---
 

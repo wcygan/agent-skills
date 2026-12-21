@@ -1,6 +1,6 @@
 ---
 name: investigate
-description: Establish what the available evidence supports, where accounts conflict and what remains unknown. Use when invoked directly or enlisted by another toolkit.
+description: Research a question, check a claim or explain conflicting accounts. Trace the evidence and make uncertainty clear.
 license: MIT
 ---
 
@@ -16,6 +16,10 @@ A table from the organizer and three articles quoting it all share a
 source. Trace the figures back to the records. Did the old totals include
 staff? Were walk-ins registered the same way? Give competing explanations
 a fair chance against the same facts.
+
+Even comparable counts can leave the cause open. If hours and room size
+changed together, what would distinguish their effects? Say how much
+attendance changed even if you can't yet explain why.
 
 ## Choose the work
 

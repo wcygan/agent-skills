@@ -1,6 +1,6 @@
 ---
 name: quiz
-description: Assess what a learner can recall or apply without hints, with fair questions and feedback tied to their answers. Use when invoked directly or delegated by $learn.
+description: Assess what a learner can recall or apply without hints, with fair questions and feedback tied to their answers. Use by name or through $learn.
 license: MIT
 ---
 

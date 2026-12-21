@@ -1,6 +1,6 @@
 ---
 name: visual-audit
-description: Inspect a rendered visual for misleading representations, layout failures and barriers to access. Use when invoked directly or delegated by $present.
+description: Inspect a rendered visual for misleading representations, layout failures and barriers to access. Use by name or through $present.
 license: MIT
 ---
 

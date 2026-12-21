@@ -1,6 +1,6 @@
 ---
 name: clean-room
-description: Independently implement compatible software from observable behavior and approved specifications. Use when invoked directly or delegated by $engineer.
+description: Independently implement compatible software from observable behavior and approved specifications. Use by name or through $engineer.
 license: MIT
 ---
 

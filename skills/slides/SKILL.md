@@ -1,6 +1,6 @@
 ---
 name: slides
-description: Create or revise a slide deck for a speaker, audience and occasion. Use when invoked directly or delegated by $present.
+description: Create or revise a slide deck for a speaker, audience and occasion. Use by name or through $present.
 license: MIT
 ---
 

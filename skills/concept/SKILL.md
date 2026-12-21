@@ -1,6 +1,6 @@
 ---
 name: concept
-description: Develop a promising idea into a coherent creative concept that someone can recognize, try and build on. Use when invoked directly or delegated by $create.
+description: Develop a promising idea into a coherent creative concept that someone can recognize, try and build on. Use by name or through $create.
 license: MIT
 ---
 

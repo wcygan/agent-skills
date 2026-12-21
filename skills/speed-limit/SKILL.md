@@ -1,6 +1,6 @@
 ---
 name: speed-limit
-description: Find how fast a workload can run on target hardware from first principles. Use when invoked directly or delegated by $engineer.
+description: Find how fast a workload can run on target hardware from first principles. Use by name or through $engineer.
 license: MIT
 ---
 

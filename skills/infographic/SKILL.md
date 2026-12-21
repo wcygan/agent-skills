@@ -1,6 +1,6 @@
 ---
 name: infographic
-description: Compose a self-contained graphic that tells a complete story through images, evidence and concise text. Use when invoked directly or delegated by $present.
+description: Compose a self-contained graphic that tells a complete story through images, evidence and concise text. Use by name or through $present.
 license: MIT
 ---
 

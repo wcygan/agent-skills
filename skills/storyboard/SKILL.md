@@ -1,6 +1,6 @@
 ---
 name: storyboard
-description: Plan a visual explanation as a sequence of scenes, showing what changes and when the audience discovers it. Use when invoked directly or delegated by $present.
+description: Plan a visual explanation as a sequence of scenes, showing what changes and when the audience discovers it. Use by name or through $present.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: trace-source
-description: Trace a quotation, image, figure or assertion back to its origin and show what changed in transmission. Use when invoked directly or delegated by $investigate.
+description: Trace a quotation, image, figure or assertion back to its origin and show what changed in transmission. Use by name or through $investigate.
 license: MIT
 ---
 

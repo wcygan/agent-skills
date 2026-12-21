@@ -1,6 +1,6 @@
 ---
 name: reversibility
-description: Find where a choice becomes costly to undo and design a smaller commitment that preserves useful options. Use when invoked directly or delegated by $decide.
+description: Find where a choice becomes costly to undo and design a smaller commitment that preserves useful options. Use by name or through $decide.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: prioritize
-description: Choose what to do first, what can wait and what to drop when work competes for limited time or resources. Use when invoked directly or delegated by $accomplish.
+description: Choose what to do first, what can wait and what to drop when work competes for limited time or resources. Use by name or through $accomplish.
 license: MIT
 ---
 

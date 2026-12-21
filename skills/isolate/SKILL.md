@@ -1,6 +1,6 @@
 ---
 name: isolate
-description: Reduce an observed failure or regression to a small reproducer and test what causes it. Use when invoked directly or delegated by $engineer.
+description: Reduce an observed failure or regression to a small reproducer and test what causes it. Use by name or through $engineer.
 license: MIT
 ---
 

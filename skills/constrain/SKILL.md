@@ -1,6 +1,6 @@
 ---
 name: constrain
-description: Redesign an interface or representation so callers cannot express a particular mistake. Use when invoked directly or delegated by $engineer.
+description: Redesign an interface or representation so callers cannot express a particular mistake. Use by name or through $engineer.
 license: MIT
 ---
 

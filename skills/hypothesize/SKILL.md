@@ -1,6 +1,6 @@
 ---
 name: hypothesize
-description: Develop competing explanations for an observation and find evidence that could distinguish them. Use when invoked directly or delegated by $investigate.
+description: Develop competing explanations for an observation and find evidence that could distinguish them. Use by name or through $investigate.
 license: MIT
 ---
 

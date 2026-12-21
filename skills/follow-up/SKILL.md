@@ -1,6 +1,6 @@
 ---
 name: follow-up
-description: Check an outstanding commitment, prepare a useful next contact or arrange a requested later check. Use when invoked directly or delegated by $accomplish.
+description: Check an outstanding commitment, prepare a useful next contact or arrange a requested later check. Use by name or through $accomplish.
 license: MIT
 ---
 

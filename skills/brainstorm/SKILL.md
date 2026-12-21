@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Generate a range of original ideas for an open creative question and show what makes each worth exploring. Use when invoked directly or delegated by $create.
+description: Generate a range of original ideas for an open creative question and show what makes each worth exploring. Use by name or through $create.
 license: MIT
 ---
 

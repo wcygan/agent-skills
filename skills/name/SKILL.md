@@ -1,6 +1,6 @@
 ---
 name: name
-description: Develop and test names for a product, project, publication or other creative work in the settings where people will use them. Use when invoked directly or delegated by $create.
+description: Develop and test names for a product, project, publication or other creative work in the settings where people will use them. Use by name or through $create.
 license: MIT
 ---
 

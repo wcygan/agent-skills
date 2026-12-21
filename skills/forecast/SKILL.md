@@ -1,6 +1,6 @@
 ---
 name: forecast
-description: Estimate the likelihood, size or timing of a future outcome and state how the prediction can be checked. Use when invoked directly or delegated by $decide.
+description: Estimate the likelihood, size or timing of a future outcome and state how the prediction can be checked. Use by name or through $decide.
 license: MIT
 ---
 

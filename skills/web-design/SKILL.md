@@ -1,6 +1,6 @@
 ---
 name: web-design
-description: Design and build a responsive website or page around what visitors came to see, understand or do. Use when invoked directly or delegated by $present.
+description: Design and build a responsive website or page around what visitors came to see, understand or do. Use by name or through $present.
 license: MIT
 ---
 

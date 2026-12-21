@@ -1,6 +1,6 @@
 ---
 name: experiment
-description: Design a fair test of competing explanations and run it when the user requests and authorizes it. Use when invoked directly or delegated by $investigate.
+description: Design a fair test of competing explanations and run it when the user requests and authorizes it. Use by name or through $investigate.
 license: MIT
 ---
 

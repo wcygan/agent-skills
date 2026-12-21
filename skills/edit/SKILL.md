@@ -1,6 +1,6 @@
 ---
 name: edit
-description: Revise an existing draft for clarity, structure, rhythm and precision while preserving the author's meaning and voice. Use when invoked directly or delegated by $create.
+description: Revise an existing draft for clarity, structure, rhythm and precision while preserving the author's meaning and voice. Use by name or through $create.
 license: MIT
 ---
 

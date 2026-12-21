@@ -1,6 +1,6 @@
 ---
 name: decision-record
-description: Capture a decision, the evidence available at the time and the conditions that warrant revisiting it. Use when invoked directly or delegated by $decide.
+description: Capture a decision, the evidence available at the time and the conditions that warrant revisiting it. Use by name or through $decide.
 license: MIT
 ---
 

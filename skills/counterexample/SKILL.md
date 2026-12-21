@@ -1,6 +1,6 @@
 ---
 name: counterexample
-description: Challenge a software correctness claim and find a small, replayable case that disproves it. Use when invoked directly or delegated by $engineer.
+description: Challenge a software correctness claim and find a small, replayable case that disproves it. Use by name or through $engineer.
 license: MIT
 ---
 

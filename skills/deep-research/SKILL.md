@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Investigate a complex question across sources and build a defensible answer from the evidence. Use when invoked directly or delegated by $investigate.
+description: Investigate a complex question across sources and build a defensible answer from the evidence. Use by name or through $investigate.
 license: MIT
 ---
 

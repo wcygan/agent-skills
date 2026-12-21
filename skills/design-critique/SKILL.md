@@ -1,6 +1,6 @@
 ---
 name: design-critique
-description: Evaluate how well a design serves its audience, demonstrate stronger alternatives and prioritize changes by their effect. Use when invoked directly or delegated by $present.
+description: Evaluate how well a design serves its audience, demonstrate stronger alternatives and prioritize changes by their effect. Use by name or through $present.
 license: MIT
 ---
 

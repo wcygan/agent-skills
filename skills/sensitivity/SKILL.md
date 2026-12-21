@@ -1,6 +1,6 @@
 ---
 name: sensitivity
-description: Find the thresholds where a recommendation changes and decide which uncertain inputs are worth checking. Use when invoked directly or delegated by $decide.
+description: Find the thresholds where a recommendation changes and decide which uncertain inputs are worth checking. Use by name or through $decide.
 license: MIT
 ---
 

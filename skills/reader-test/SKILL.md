@@ -1,6 +1,6 @@
 ---
 name: reader-test
-description: Test what fresh readers understand and can do unaided with a finished presentation, document, or interface. Use when invoked directly or delegated by $present.
+description: Test what fresh readers understand and can do unaided with a finished presentation, document, or interface. Use by name or through $present.
 license: MIT
 ---
 

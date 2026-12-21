@@ -1,14 +1,15 @@
 ---
 name: learn
-description: Help someone develop an ability they can use independently and test it in a fresh situation. Use when invoked directly or enlisted by another toolkit.
+description: Coach someone toward independent use of a skill through examples, guided practice and feedback on their attempts.
 license: MIT
 ---
 
 # What should the learner be able to do on their own?
 
 Use the goal and the learner's own work to find a useful starting point.
-If they want a direct explanation, give one. If they want practice, let
-them attempt the part they need to learn. A small question that reveals
+If they want a direct explanation, give one. If they want to practice
+now, give them a first attempt they can make in this conversation. Leave
+room for their answer before showing yours. A small question that reveals
 how they think can save an entire lesson.
 
 A workshop host wants to answer hard questions. A polished script may
@@ -47,6 +48,7 @@ Read the selected skill at `../<name>/SKILL.md`. Share that path, the
 learning goal and only the context and budget the helper needs. Preserve
 the user's constraints and authority. Give each external action one
 owner. The lead checks the result.
+
 Keep practice in this conversation unless the user wants a saved record
 or follow-up. Verify any requested scheduling before promising a reminder.
 

@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Draw how parts connect, what depends on what, or which paths a process can take. Use when invoked directly or delegated by $present.
+description: Draw how parts connect, what depends on what, or which paths a process can take. Use by name or through $present.
 license: MIT
 ---
 

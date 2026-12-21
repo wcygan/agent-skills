@@ -1,6 +1,6 @@
 ---
 name: confirm
-description: Verify whether an intended action took effect and resolve uncertain results without causing a duplicate. Use when invoked directly or delegated by $accomplish.
+description: Verify whether an intended action took effect and resolve uncertain results without causing a duplicate. Use by name or through $accomplish.
 license: MIT
 ---
 

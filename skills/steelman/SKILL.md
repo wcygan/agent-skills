@@ -1,6 +1,6 @@
 ---
 name: steelman
-description: Build the strongest defensible case for a position and identify where a fair disagreement turns. Use when invoked directly or delegated by $decide.
+description: Build the strongest defensible case for a position and identify where a fair disagreement turns. Use by name or through $decide.
 license: MIT
 ---
 

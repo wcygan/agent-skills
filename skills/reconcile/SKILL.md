@@ -1,6 +1,6 @@
 ---
 name: reconcile
-description: Explain why credible accounts disagree and identify any conflict that survives a fair comparison. Use when invoked directly or delegated by $investigate.
+description: Explain why credible accounts disagree and identify any conflict that survives a fair comparison. Use by name or through $investigate.
 license: MIT
 ---
 

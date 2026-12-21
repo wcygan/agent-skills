@@ -1,6 +1,6 @@
 ---
 name: mutate
-description: Introduce plausible faults in isolation to find and close gaps in the checks developers rely on. Use when invoked directly or delegated by $engineer.
+description: Introduce plausible faults in isolation to find and close gaps in the checks developers rely on. Use by name or through $engineer.
 license: MIT
 ---
 

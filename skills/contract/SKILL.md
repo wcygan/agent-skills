@@ -1,6 +1,6 @@
 ---
 name: contract
-description: Check whether a consumer works with real producer output across supported versions. Use when invoked directly or delegated by $engineer.
+description: Check whether a consumer works with real producer output across supported versions. Use by name or through $engineer.
 license: MIT
 ---
 

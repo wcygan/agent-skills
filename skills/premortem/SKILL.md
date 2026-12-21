@@ -1,6 +1,6 @@
 ---
 name: premortem
-description: Imagine a plan has failed, trace credible paths to that outcome and identify early warnings worth acting on. Use when invoked directly or delegated by $decide.
+description: Imagine a plan has failed, trace credible paths to that outcome and identify early warnings worth acting on. Use by name or through $decide.
 license: MIT
 ---
 

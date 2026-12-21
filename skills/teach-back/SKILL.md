@@ -1,6 +1,6 @@
 ---
 name: teach-back
-description: Help a learner explain an idea in their own words and discover gaps by answering a listener’s questions. Use when invoked directly or delegated by $learn.
+description: Help a learner explain an idea in their own words and discover gaps by answering a listener’s questions. Use by name or through $learn.
 license: MIT
 ---
 

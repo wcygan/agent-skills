@@ -1,6 +1,6 @@
 ---
 name: subtract
-description: Test how much of a system can be removed while preserving required behavior. Use when invoked directly or delegated by $engineer.
+description: Test how much of a system can be removed while preserving required behavior. Use by name or through $engineer.
 license: MIT
 ---
 

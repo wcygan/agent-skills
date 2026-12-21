@@ -1,6 +1,6 @@
 ---
 name: creative-constraints
-description: Use a deliberate limit to discover a creative direction and demonstrate it in the work. Use when invoked directly or delegated by $create.
+description: Use a deliberate limit to discover a creative direction and demonstrate it in the work. Use by name or through $create.
 license: MIT
 ---
 

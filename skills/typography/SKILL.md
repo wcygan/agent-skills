@@ -1,6 +1,6 @@
 ---
 name: typography
-description: Shape type, spacing and line breaks so readers can follow the text, scan its structure and distinguish critical details. Use when invoked directly or delegated by $present.
+description: Shape type, spacing and line breaks so readers can follow the text, scan its structure and distinguish critical details. Use by name or through $present.
 license: MIT
 ---
 

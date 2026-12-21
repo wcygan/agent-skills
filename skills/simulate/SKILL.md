@@ -1,6 +1,6 @@
 ---
 name: simulate
-description: Explore sequences of failures, retries, and concurrent actions under controlled conditions and replay any failures. Use when invoked directly or delegated by $engineer.
+description: Explore sequences of failures, retries, and concurrent actions under controlled conditions and replay any failures. Use by name or through $engineer.
 license: MIT
 ---
 

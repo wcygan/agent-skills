@@ -1,6 +1,6 @@
 ---
 name: retention
-description: Plan review around what a learner needs to remember later and use delayed recall to decide what to revisit. Use when invoked directly or delegated by $learn.
+description: Plan review around what a learner needs to remember later and use delayed recall to decide what to revisit. Use by name or through $learn.
 license: MIT
 ---
 

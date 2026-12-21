@@ -1,6 +1,6 @@
 ---
 name: unblock
-description: Find what is preventing progress now and restore a working path to the original outcome. Use when invoked directly or delegated by $accomplish.
+description: Find what is preventing progress now and restore a working path to the original outcome. Use by name or through $accomplish.
 license: MIT
 ---
 

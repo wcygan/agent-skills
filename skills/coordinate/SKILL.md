@@ -1,6 +1,6 @@
 ---
 name: coordinate
-description: Arrange people, schedules and handoffs so each participant has what they need when their part begins. Use when invoked directly or delegated by $accomplish.
+description: Arrange people, schedules and handoffs so each participant has what they need when their part begins. Use by name or through $accomplish.
 license: MIT
 ---
 

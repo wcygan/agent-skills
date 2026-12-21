@@ -1,6 +1,6 @@
 ---
 name: alternatives
-description: Expand a narrow choice into distinct, feasible ways to reach the same goal. Use when invoked directly or delegated by $decide.
+description: Expand a narrow choice into distinct, feasible ways to reach the same goal. Use by name or through $decide.
 license: MIT
 ---
 

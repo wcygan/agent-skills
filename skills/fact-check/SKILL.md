@@ -1,6 +1,6 @@
 ---
 name: fact-check
-description: Check whether a factual claim holds as worded and correct it where the evidence warrants. Use when invoked directly or delegated by $investigate.
+description: Check whether a factual claim holds as worded and correct it where the evidence warrants. Use by name or through $investigate.
 license: MIT
 ---
 

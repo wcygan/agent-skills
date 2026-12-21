@@ -1,6 +1,6 @@
 ---
 name: data-visualization
-description: Build charts that let readers compare quantities accurately and see the limits of the evidence. Use when invoked directly or delegated by $present.
+description: Build charts that let readers compare quantities accurately and see the limits of the evidence. Use by name or through $present.
 license: MIT
 ---
 

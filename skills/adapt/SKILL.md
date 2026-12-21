@@ -1,6 +1,6 @@
 ---
 name: adapt
-description: Rework existing material for a different audience or medium while preserving the facts and commitments that matter. Use when invoked directly or delegated by $present.
+description: Rework existing material for a different audience or medium while preserving the facts and commitments that matter. Use by name or through $present.
 license: MIT
 ---
 

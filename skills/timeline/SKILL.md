@@ -1,6 +1,6 @@
 ---
 name: timeline
-description: Reconstruct what happened when, with sources for the order of events and explicit gaps in the chronology. Use when invoked directly or delegated by $investigate.
+description: Reconstruct what happened when, with sources for the order of events and explicit gaps in the chronology. Use by name or through $investigate.
 license: MIT
 ---
 

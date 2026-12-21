@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: Expose the assumption built into a question and show how a different framing would change the decision. Use when invoked directly or delegated by $decide.
+description: Expose the assumption built into a question and show how a different framing would change the decision. Use by name or through $decide.
 license: MIT
 ---
 

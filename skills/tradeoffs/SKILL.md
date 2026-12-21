@@ -1,6 +1,6 @@
 ---
 name: tradeoffs
-description: Compare feasible options against the user's priorities and show what each gain costs and who bears it. Use when invoked directly or delegated by $decide.
+description: Compare feasible options against the user's priorities and show what each gain costs and who bears it. Use by name or through $decide.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: Review completed work, explain why the outcome differed from expectations and choose what to change or repeat. Use when invoked directly or delegated by $accomplish.
+description: Review completed work, explain why the outcome differed from expectations and choose what to change or repeat. Use by name or through $accomplish.
 license: MIT
 ---
 

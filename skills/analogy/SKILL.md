@@ -1,6 +1,6 @@
 ---
 name: analogy
-description: Explain an unfamiliar idea through a familiar relationship and show exactly where the comparison breaks down. Use when invoked directly or delegated by $learn.
+description: Explain an unfamiliar idea through a familiar relationship and show exactly where the comparison breaks down. Use by name or through $learn.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: transfer
-description: Test whether a learner can recognize and apply a principle in an unfamiliar setting and tell when it no longer fits. Use when invoked directly or delegated by $learn.
+description: Test whether a learner can recognize and apply a principle in an unfamiliar setting and tell when it no longer fits. Use by name or through $learn.
 license: MIT
 ---
 

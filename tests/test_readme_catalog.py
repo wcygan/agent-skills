@@ -120,10 +120,9 @@ class ReadmeCatalogTests(unittest.TestCase):
         for name, (group, _) in TOOLKITS.items():
             with self.subTest(toolkit=name):
                 entry = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-                self.assertIn("enlisted by another toolkit", entry.split("\n---", 1)[0])
                 self.assertIn("../<name>/SKILL.md", entry)
                 partners = section(entry, "Work with other toolkits")
-                self.assertEqual(set(re.findall(r"`\$([a-z0-9-]+)`", partners)), TOOLKITS.keys() - {name})
+                self.assertCountEqual(re.findall(r"`\$([a-z0-9-]+)`", partners), TOOLKITS.keys() - {name})
                 self.assertIn(f"](#{group.lower()}-specialists)", intro)
 
     def test_specialist_ownership_matches_the_catalog(self):
@@ -151,16 +150,20 @@ class ReadmeCatalogTests(unittest.TestCase):
             with self.subTest(specialist=name):
                 self.assertIn(name, owners)
                 metadata = path.read_text(encoding="utf-8").split("\n---", 1)[0]
-                declared = re.findall(r"delegated by \$([a-z0-9-]+)", metadata)
+                declared = re.findall(r"\$([a-z][a-z0-9-]*)", metadata)
                 self.assertEqual(declared, [owners[name]])
 
-    def test_explicit_invocation_and_context_skills(self):
+    def test_only_toolkits_and_context_skills_are_implicit(self):
         guide = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertCountEqual(skill_links(section(guide, "Skills selected by context")), CONTEXT_SKILLS)
+        implicit = set()
         for entry in (ROOT / "skills").glob("*/SKILL.md"):
             name = entry.parent.name
             policy = entry.parent / "agents/openai.yaml"
+            if not policy.exists():
+                implicit.add(name)
+                continue
             with self.subTest(skill=name):
-                text = policy.read_text(encoding="utf-8") if policy.exists() else ""
-                explicit = re.search(r"(?m)^policy:\s*\n +allow_implicit_invocation: false\s*$", text)
-                self.assertEqual(bool(explicit), name not in CONTEXT_SKILLS)
+                self.assertRegex(policy.read_text(encoding="utf-8"),
+                                 r"(?m)^policy:\s*\n +allow_implicit_invocation: false\s*$")
+        self.assertEqual(implicit, TOOLKITS.keys() | CONTEXT_SKILLS)

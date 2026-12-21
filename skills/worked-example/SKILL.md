@@ -1,6 +1,6 @@
 ---
 name: worked-example
-description: Demonstrate how to solve a representative problem, including the pivotal choice and an independent check. Use when invoked directly or delegated by $learn.
+description: Demonstrate how to solve a representative problem, including the pivotal choice and an independent check. Use by name or through $learn.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: creative-critique
-description: Assess the originality, coherence and effect of a creative work and show which revision is most worth trying. Use when invoked directly or delegated by $create.
+description: Assess the originality, coherence and effect of a creative work and show which revision is most worth trying. Use by name or through $create.
 license: MIT
 ---
 

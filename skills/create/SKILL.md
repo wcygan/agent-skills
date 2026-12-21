@@ -1,6 +1,6 @@
 ---
 name: create
-description: Develop an original idea, piece of writing or conversation and refine it for its intended audience. Use when invoked directly or enlisted by another toolkit.
+description: Develop original ideas, write or revise a piece, or prepare for a conversation. Shape the work for its audience and purpose.
 license: MIT
 ---
 
@@ -58,6 +58,7 @@ someone's behalf.
 
 Read it as the intended recipient. What might they take literally?
 Protect the author's meaning and distinguish invention from documented
-events. Check the final work in its intended setting, including reading
-aloud when delivery matters. Give the user the requested work in the
-conversation unless another destination is part of the request.
+events. If a fact is missing, can the piece work without it? Flag any
+detail the author still needs to supply. Check the final work in its
+intended setting. Read it aloud when delivery matters. Give the user
+the work in the conversation unless they chose another destination.

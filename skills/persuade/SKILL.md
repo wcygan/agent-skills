@@ -1,6 +1,6 @@
 ---
 name: persuade
-description: Build a fair, evidence-based argument for an audience with a real reason to disagree. Use when invoked directly or delegated by $create.
+description: Build a fair, evidence-based argument for an audience with a real reason to disagree. Use by name or through $create.
 license: MIT
 ---
 

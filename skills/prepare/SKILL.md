@@ -1,6 +1,6 @@
 ---
 name: prepare
-description: Gather and check the prerequisites for an appointment, submission or event before the user needs them. Use when invoked directly or delegated by $accomplish.
+description: Gather and check the prerequisites for an appointment, submission or event before the user needs them. Use by name or through $accomplish.
 license: MIT
 ---
 

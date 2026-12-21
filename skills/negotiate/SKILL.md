@@ -1,6 +1,6 @@
 ---
 name: negotiate
-description: Prepare or conduct an authorized exchange to improve terms while protecting the user's limits and alternatives. Use when invoked directly or delegated by $accomplish.
+description: Prepare or conduct an authorized exchange to improve terms while protecting the user's limits and alternatives. Use by name or through $accomplish.
 license: MIT
 ---
 

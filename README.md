@@ -1,6 +1,7 @@
 # Agent Skills
 
-Choose the result you want. A short request is enough.
+Describe the result you want. A short request is enough. Name a toolkit
+if you want a particular one to lead.
 
 | Start with | Try asking | Browse |
 | --- | --- | --- |
@@ -13,7 +14,7 @@ Choose the result you want. A short request is enough.
 | [`$present`](skills/present/SKILL.md) | “Turn these notes into directions visitors can follow from the train.” | [Presentation specialists](#presentation-specialists) |
 
 Each toolkit can work directly, use its own specialists or enlist any
-other toolkit. The one you invoke stays responsible for the outcome.
+other toolkit. One lead stays responsible for the outcome.
 Give it the goal and any limits that matter. Leave the approach open.
 
 > `$accomplish` Find a room for 24 people under $400 including fees.
@@ -29,11 +30,13 @@ to every helper. A request to check again later can use a scheduling
 tool when available. The agent should verify the schedule or say if it
 couldn’t arrange the check.
 
-You can call any specialist by name. The seven toolkits and their
-specialists require explicit invocation or delegation, apart from the
-[skills selected by context](#skills-selected-by-context). Use
-`$action-plan` for a practical sequence of actions. The bundled `@Plan`
-skill runs a planning interview.
+Codex can select the seven toolkits and five [other skills](#skills-selected-by-context)
+from the request. Call any specialist by name or let its toolkit choose
+it. The other 90 skills stay out of automatic selection in Codex. Other
+clients can use the same skill files and apply their own discovery rules.
+
+Use `$action-plan` for a practical sequence of actions. The bundled
+`@Plan` skill runs a planning interview.
 
 ## Execution specialists
 
@@ -186,7 +189,8 @@ to decide if you can reach the orchard in twelve minutes today.
 
 ## Skills selected by context
 
-These five can also be invoked by name. A short request is enough.
+These five also work on their own. `$learn` can call on `$distill` and
+`$socratic-tutor` for specific teaching tasks.
 
 | Skill | Try asking |
 | --- | --- |

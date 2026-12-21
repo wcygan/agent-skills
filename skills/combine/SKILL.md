@@ -1,6 +1,6 @@
 ---
 name: combine
-description: Create a new approach by borrowing a useful idea from another field and working out how it changes the result. Use when invoked directly or delegated by $create.
+description: Create a new approach by borrowing a useful idea from another field and working out how it changes the result. Use by name or through $create.
 license: MIT
 ---
 

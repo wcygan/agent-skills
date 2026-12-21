@@ -1,6 +1,6 @@
 ---
 name: shift-left
-description: Turn a correction into an earlier way to prevent or catch the same mistake. Use when invoked directly or delegated by $engineer.
+description: Turn a correction into an earlier way to prevent or catch the same mistake. Use by name or through $engineer.
 license: MIT
 ---
 

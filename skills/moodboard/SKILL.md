@@ -1,6 +1,6 @@
 ---
 name: moodboard
-description: Explore distinct visual directions through curated references and original samples that make a creative choice easier. Use when invoked directly or delegated by $present.
+description: Explore distinct visual directions through curated references and original samples that make a creative choice easier. Use by name or through $present.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: survey
-description: Map a field by its main questions, competing approaches, evidence and open problems. Use when invoked directly or delegated by $investigate.
+description: Map a field by its main questions, competing approaches, evidence and open problems. Use by name or through $investigate.
 license: MIT
 ---
 

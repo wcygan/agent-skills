@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Build or extend a shared set of visual rules and reusable components, then prove they work on a fresh example. Use when invoked directly or delegated by $present.
+description: Build or extend a shared set of visual rules and reusable components, then prove they work on a fresh example. Use by name or through $present.
 license: MIT
 ---
 

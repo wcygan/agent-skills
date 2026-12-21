@@ -1,6 +1,6 @@
 ---
 name: art-direction
-description: Choose a distinctive visual identity and carry it through the work so the audience recognizes the project across formats. Use when invoked directly or delegated by $present.
+description: Choose a distinctive visual identity and carry it through the work so the audience recognizes the project across formats. Use by name or through $present.
 license: MIT
 ---
 
