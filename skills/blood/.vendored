@@ -1,0 +1,3 @@
+source=https://github.com/anomalyco/blood
+upstream_skill=blood
+revision=b7f7e95a19a4562a02e0cfd96ad0e074a06116d2

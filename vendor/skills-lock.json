@@ -1,3 +1,17 @@
 {
-  "sources": []
+  "sources": [
+    {
+      "repository": "https://github.com/anomalyco/blood",
+      "branch": "dev",
+      "ref": "b7f7e95a19a4562a02e0cfd96ad0e074a06116d2",
+      "license": "MIT",
+      "skills_root": "skills",
+      "skills": {
+        "blood": "blood"
+      },
+      "license_files": {
+        "LICENSE": "LICENSE.txt"
+      }
+    }
+  ]
 }
