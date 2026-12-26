@@ -213,7 +213,7 @@ for (const svg of document.querySelectorAll("svg")) {
   }
 }
 const height = Math.ceil(page.scrollHeight);
-return { findings: [...new Set(out)], height, proseWidth, svgCount, footnotes: footnotes.length, cites: cites.length, popoverChecked };
+return { findings: [...new Set(out)], viewport: innerWidth, height, proseWidth, svgCount, footnotes: footnotes.length, cites: cites.length, popoverChecked };
 """
 
 
@@ -386,6 +386,23 @@ def browser() -> str | None:
     return None
 
 
+def write_frame(frame_file: str, page: str, width: int, height: int) -> str:
+    """Write a page that shows another page at an exact viewport size, and return its URL.
+
+    Full Chrome enforces a minimum window width, so --window-size alone cannot
+    reach phone widths there. An iframe's viewport is exactly the size requested.
+    """
+    Path(frame_file).write_text(
+        "<!doctype html><style>body{margin:0}iframe{display:block;border:0}</style>"
+        '<pre id="__d_probe" style="display:none"></pre>'
+        '<script>addEventListener("message",e=>{if(String(e.data).startsWith("@@"))'
+        'document.getElementById("__d_probe").textContent=e.data;});</script>'
+        f'<iframe width="{width}" height="{height}" src="{html.escape(Path(page).as_uri())}"></iframe>',
+        encoding="utf-8",
+    )
+    return Path(frame_file).as_uri()
+
+
 def inspect_browser(
     path: str | Path,
     *,
@@ -399,9 +416,8 @@ def inspect_browser(
     error_hook = '<script>window.__dErrors=[];addEventListener("error",e=>window.__dErrors.push(e.message));</script>'
     probed = text.replace("<head>", "<head>" + error_hook, 1) if "<head>" in text else error_hook + text
     tail = (
-        '<pre id="__d_probe" style="display:none"></pre>'
         '<script>addEventListener("load",()=>{const r=(()=>{' + PROBE + '})();'
-        'document.getElementById("__d_probe").textContent="@@"+JSON.stringify(r)+"@@";});</script>'
+        'parent.postMessage("@@"+JSON.stringify(r)+"@@","*");});</script>'
     )
     probed = probed.replace("</body>", tail + "</body>") if "</body>" in probed else probed + tail
 
@@ -413,6 +429,8 @@ def inspect_browser(
     try:
         probe_file = os.path.join(work, "probe.html")
         Path(probe_file).write_text(probed, encoding="utf-8")
+        frame_file = os.path.join(work, "frame.html")
+        probe_url = write_frame(frame_file, probe_file, width, 900)
         base = [
             executable,
             "--headless=new",
@@ -424,7 +442,7 @@ def inspect_browser(
         found = None
         for _ in range(2):
             dom = subprocess.run(
-                base + [f"--window-size={width},900", "--virtual-time-budget=3000", "--dump-dom", "file://" + probe_file],
+                base + [f"--window-size={width},900", "--virtual-time-budget=3000", "--dump-dom", probe_url],
                 capture_output=True,
                 text=True,
                 timeout=90,
@@ -436,13 +454,15 @@ def inspect_browser(
         if not found:
             return {"findings": [f"article failed to render at {width}px"], "height": 0}
         result = json.loads(html.unescape(found.group(1)))
+        if result["viewport"] != width:
+            result["findings"].append(f"browser rendered at {result['viewport']}px instead of {width}px, so this width was not checked")
 
         if shot:
             shot_path = Path(shot).resolve()
             shot_path.parent.mkdir(parents=True, exist_ok=True)
             cap_h = max(900, min(int(result.get("height", 900)), 6000))
             subprocess.run(
-                base + [f"--window-size={width},{cap_h}", "--virtual-time-budget=2000", "--screenshot=" + str(shot_path), "file://" + source],
+                base + [f"--window-size={width},{cap_h}", "--virtual-time-budget=2000", "--screenshot=" + str(shot_path), write_frame(frame_file, source, width, cap_h)],
                 capture_output=True,
                 timeout=90,
                 check=True,
@@ -456,7 +476,7 @@ def inspect_browser(
             hover_file = os.path.join(work, "hover.html")
             Path(hover_file).write_text(hover_html, encoding="utf-8")
             subprocess.run(
-                base + [f"--window-size={width},900", "--virtual-time-budget=2000", "--screenshot=" + str(hover_path), "file://" + hover_file],
+                base + [f"--window-size={width},900", "--virtual-time-budget=2000", "--screenshot=" + str(hover_path), write_frame(frame_file, hover_file, width, 900)],
                 capture_output=True,
                 timeout=90,
                 check=True,
