@@ -1,6 +1,6 @@
 ---
 name: voice
-description: Define and apply a distinctive product or brand voice across UI microcopy, docs, and communications using real examples and preferences. Use by name or through $design.
+description: Define or apply a consistent product or brand voice. Use for interface copy, docs, and messages that should sound alike.
 license: MIT
 ---
 # What makes this product sound unmistakably like itself?

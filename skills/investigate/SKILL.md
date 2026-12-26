@@ -1,6 +1,6 @@
 ---
 name: investigate
-description: Investigate user behavior, codebases, telemetry, experiments, and external claims. Trace primary evidence and make uncertainty clear.
+description: Find out what the evidence supports. Use for open questions about code, data, user behavior, or outside claims.
 license: MIT
 ---
 # What primary evidence could change our understanding?

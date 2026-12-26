@@ -1,6 +1,6 @@
 ---
 name: product
-description: Define what to build, weigh product and architectural tradeoffs, record decisions, scope bets, and write specs, positioning, and external communication.
+description: Decide what to build and why. Use for specs, scope, positioning, or product questions that need several kinds of analysis.
 license: MIT
 ---
 # What is worth building, and why now?

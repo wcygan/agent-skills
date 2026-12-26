@@ -1,6 +1,6 @@
 ---
 name: constrain
-description: Redesign an interface or representation so callers cannot express a particular mistake. Use by name or through $engineer.
+description: Redesign a type, API, or schema so a mistake cannot be expressed. Use when callers misuse something or a class of bug recurs.
 license: MIT
 ---
 

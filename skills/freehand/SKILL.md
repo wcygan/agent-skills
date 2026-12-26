@@ -1,6 +1,6 @@
 ---
 name: freehand
-description: Write or revise prompts, SKILL.md files, and AGENTS.md guidance so agents can choose how to achieve a verifiable outcome.
+description: Write or revise prompts, SKILL.md files, and AGENTS.md guidance. Use when instructing agents or fixing how they behave.
 license: MIT
 ---
 

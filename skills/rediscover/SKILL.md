@@ -1,6 +1,6 @@
 ---
 name: rediscover
-description: Rethink a system from the underlying user need and test a fundamentally different solution. Use by name or through $engineer.
+description: Rethink a system from the need it serves. Use when incremental fixes have stalled or the current design may be the problem.
 license: MIT
 ---
 

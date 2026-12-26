@@ -1,6 +1,6 @@
 ---
 name: contract
-description: Check whether a consumer works with real producer output across supported versions. Use by name or through $engineer.
+description: Check that a consumer works with real producer output across versions. Use when APIs, events, or file formats change.
 license: MIT
 ---
 

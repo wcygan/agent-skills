@@ -1,6 +1,6 @@
 ---
 name: write
-description: Write a finished RFC, product spec, guide, release post, or prose piece for a particular reader, purpose, and decision. Use by name or through $product.
+description: Write a finished document for a specific reader. Use for specs, guides, RFCs, release posts, and articles.
 license: MIT
 ---
 # What makes the next paragraph worth reading?

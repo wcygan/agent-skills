@@ -1,6 +1,6 @@
 ---
 name: present
-description: Choose the clearest format and turn raw product, system, or data material into a cohesive, audience-tested visual or structured deliverable. Use by name or through $design.
+description: Choose the best format for raw material and build it. Use when findings need sharing but the format is undecided.
 license: MIT
 ---
 # What should the audience see right away that prose currently hides?

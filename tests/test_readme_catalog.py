@@ -15,7 +15,11 @@ TOOLKITS = {
     "operate": ("Operations", 11),
     "learn": ("Learning", 11),
 }
-CONTEXT_SKILLS = {"blood", "bloodshot", "distill", "freehand", "github", "socratic-tutor", "statechart"}
+STANDALONE_SKILLS = {"blood", "bloodshot", "distill", "freehand", "github", "socratic-tutor", "statechart"}
+# A skill with one of these names replaces the client's own command.
+CLIENT_COMMANDS = {"code-review", "init", "loop", "review", "run", "security-review", "simplify"}
+# These list file types and tools an agent can match directly.
+LONG_DESCRIPTIONS = {"blood", "bloodshot"}
 
 
 def section(markdown: str, heading: str) -> str:
@@ -149,31 +153,31 @@ class ReadmeCatalogTests(unittest.TestCase):
                     self.assertNotIn(skill, owners, f"{skill} already belongs to {owners.get(skill)}")
                     owners[skill] = toolkit
 
-        # These two skills also remain available to ordinary requests outside $learn.
-        self.assertEqual(owners.keys() & CONTEXT_SKILLS, {"distill", "socratic-tutor"})
+        # These two standalone skills also appear in $learn's routes.
+        self.assertEqual(owners.keys() & STANDALONE_SKILLS, {"distill", "socratic-tutor"})
         for name in ("distill", "socratic-tutor"):
             self.assertEqual(owners[name], "learn")
         for path in skills.glob("*/SKILL.md"):
             name = path.parent.name
-            if name in TOOLKITS or name in CONTEXT_SKILLS:
+            if name in TOOLKITS or name in STANDALONE_SKILLS:
                 continue
             with self.subTest(specialist=name):
                 self.assertIn(name, owners)
-                metadata = path.read_text(encoding="utf-8").split("\n---", 1)[0]
-                declared = re.findall(r"\$([a-z][a-z0-9-]*)", metadata)
-                self.assertEqual(declared, [owners[name]])
 
-    def test_only_toolkits_and_context_skills_are_implicit(self):
+    def test_agents_can_choose_every_skill(self):
         guide = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertCountEqual(skill_links(section(guide, "Skills selected by context")), CONTEXT_SKILLS)
-        implicit = set()
+        self.assertCountEqual(skill_links(section(guide, "Standalone skills")), STANDALONE_SKILLS)
         for entry in (ROOT / "skills").glob("*/SKILL.md"):
             name = entry.parent.name
-            policy = entry.parent / "agents/openai.yaml"
-            if not policy.exists():
-                implicit.add(name)
-                continue
             with self.subTest(skill=name):
-                self.assertRegex(policy.read_text(encoding="utf-8"),
-                                 r"(?m)^policy:\s*\n +allow_implicit_invocation: false\s*$")
-        self.assertEqual(implicit, TOOLKITS.keys() | CONTEXT_SKILLS)
+                self.assertNotIn(name, CLIENT_COMMANDS)
+                policy = entry.parent / "agents/openai.yaml"
+                if policy.exists():
+                    self.assertNotRegex(policy.read_text(encoding="utf-8"), r"allow_implicit_invocation:\s*false")
+                metadata = entry.read_text(encoding="utf-8").split("\n---", 1)[0]
+                self.assertNotRegex(metadata, r"disable-model-invocation:\s*true")
+                description = re.search(r"(?m)^description: (.+)$", metadata)[1]
+                self.assertNotRegex(description, r"(?i)\bby name\b|through \$")
+                self.assertRegex(description, r"\bUse\b")
+                if name not in LONG_DESCRIPTIONS:
+                    self.assertLessEqual(len(description), 140)

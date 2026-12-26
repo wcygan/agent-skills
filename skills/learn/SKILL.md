@@ -1,6 +1,6 @@
 ---
 name: learn
-description: Build lasting product, design, and engineering mastery through codebase onboarding, interactive explanations, guided practice, and independent checks.
+description: Help someone master a subject through explanation and practice. Use for codebase onboarding and lasting understanding.
 license: MIT
 ---
 # What should the learner be able to do independently?

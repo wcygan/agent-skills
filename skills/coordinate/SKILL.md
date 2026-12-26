@@ -1,6 +1,6 @@
 ---
 name: coordinate
-description: Align teams, releases, deploys, schedules, and handoffs so every participant has what they need when their step begins. Use by name or through $operate.
+description: Line up people, releases, and handoffs. Use when several teams or steps depend on each other's timing.
 license: MIT
 ---
 # Where could everyone finish their piece and still break the handoff?

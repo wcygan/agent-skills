@@ -1,6 +1,6 @@
 ---
 name: adapt
-description: Rework a release note, incident notice, spec, or guide for another audience or channel while preserving critical facts and caveats. Use by name or through $design.
+description: Rework finished writing for a different audience or channel. Use when the facts stay fixed but the reader or format changes.
 license: MIT
 ---
 # What changes when this message hits a different surface and reader?

@@ -1,6 +1,6 @@
 ---
 name: sensitivity
-description: Find the thresholds where a product, pricing, or architecture recommendation flips and identify which uncertain inputs are worth checking. Use by name or through $product.
+description: Find what would flip a recommendation. Use when a decision rests on uncertain numbers, thresholds, or break-even points.
 license: MIT
 ---
 # How far does an assumption have to move to flip the call?

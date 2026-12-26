@@ -1,6 +1,6 @@
 ---
 name: worked-example
-description: Walk through one complete, realistic product, design, or engineering problem showing the pivotal choice and an independent check. Use by name or through $learn.
+description: Walk through one realistic problem from start to finish. Use when an explanation needs a concrete case.
 license: MIT
 ---
 # Which pivotal decision in this problem would be hardest to invent alone?

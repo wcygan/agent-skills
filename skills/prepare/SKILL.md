@@ -1,6 +1,6 @@
 ---
 name: prepare
-description: Gather and verify prerequisites for a deploy, launch, app-store or compliance submission, or operational event before the critical moment. Use by name or through $operate.
+description: Gather and verify prerequisites. Use before a deploy, submission, event, or deadline where a missing item would block you.
 license: MIT
 ---
 # What missing secret, permission, or artifact would block us at launch time?

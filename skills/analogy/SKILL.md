@@ -1,6 +1,6 @@
 ---
 name: analogy
-description: Explain an unfamiliar technical, design, or product mechanism through a familiar system and mark exactly where the comparison breaks down. Use by name or through $learn.
+description: Explain an unfamiliar mechanism through a familiar one and show where it breaks. Use when an idea is not landing.
 license: MIT
 ---
 # What familiar system already lets the learner predict how this behaves?

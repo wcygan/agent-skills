@@ -1,6 +1,6 @@
 ---
 name: simulate
-description: Explore sequences of failures, retries, and concurrent actions under controlled conditions and replay any failures. Use by name or through $engineer.
+description: Explore orderings of failures, retries, and concurrent actions. Use when a bug depends on timing or distributed behavior.
 license: MIT
 ---
 

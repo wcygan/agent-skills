@@ -1,6 +1,6 @@
 ---
 name: transfer
-description: Test whether a learner can recognize and apply a technical, design, or product principle in a new setting—and spot when it stops fitting. Use by name or through $learn.
+description: Test whether a learner can apply an idea somewhere new. Use when they succeed only on familiar examples.
 license: MIT
 ---
 # Will they recognize the same principle when the stack and vocabulary change?

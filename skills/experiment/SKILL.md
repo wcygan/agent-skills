@@ -1,6 +1,6 @@
 ---
 name: experiment
-description: Design a fair product, UX, or engineering experiment or benchmark to test competing explanations, and run it when authorized. Use by name or through $investigate.
+description: Design a fair test between competing explanations or options. Use for A/B tests, benchmarks, and trials.
 license: MIT
 ---
 # What experimental result would actually change our decision?

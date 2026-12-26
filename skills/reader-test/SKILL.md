@@ -1,6 +1,6 @@
 ---
 name: reader-test
-description: Test what fresh users understand and can accomplish unaided with a finished interface, onboarding flow, document, or visual. Use by name or through $design.
+description: Test whether fresh readers or users understand a finished piece. Use before shipping docs, onboarding, interfaces, or visuals.
 license: MIT
 ---
 # What will a first-time user actually do when you are not in the room?

@@ -1,6 +1,6 @@
 ---
 name: diagram
-description: Draw system architectures, data flows, dependency graphs, and state or retry paths with unambiguous visual semantics. Use by name or through $design.
+description: Draw an architecture, data flow, dependency graph, or state path. Use when relationships are hard to follow in prose.
 license: MIT
 ---
 # What must be true for every path in this diagram to work?

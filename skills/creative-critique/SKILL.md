@@ -1,6 +1,6 @@
 ---
 name: creative-critique
-description: Assess the originality, coherence, and emotional resonance of brand, copy, or creative product work and show the highest-leverage revision. Use by name or through $design.
+description: Judge originality, coherence, and emotional effect, then show a better version. Use for feedback on brand, copy, or creative work.
 license: MIT
 ---
 # Where does this work earn genuine attention—and where does it feel generic?

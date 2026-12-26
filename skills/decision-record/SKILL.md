@@ -1,6 +1,6 @@
 ---
 name: decision-record
-description: Capture a product or architectural decision (ADR), the evidence available at the time, and the conditions that warrant revisiting it. Use by name or through $product.
+description: Record a decision, its evidence, and when to revisit it. Use for ADRs and settled choices that may be questioned later.
 license: MIT
 ---
 # What will a future maintainer need to know before reversing this?

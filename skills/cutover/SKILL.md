@@ -1,6 +1,6 @@
 ---
 name: cutover
-description: Plan and rehearse a transition between implementations, including recovery and retirement. Use by name or through $engineer.
+description: Plan and rehearse moving from an old implementation to a new one. Use for migrations, replacements, and retiring old systems.
 license: MIT
 ---
 

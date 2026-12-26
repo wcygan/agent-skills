@@ -1,6 +1,6 @@
 ---
 name: accomplish
-description: Carry an open-ended, multi-step authorized request across external systems or real-world tasks through to a verified result. Use by name or through $operate.
+description: Carry a multi-step real-world request through to a verified result. Use when the task spans several sites, systems, or people.
 license: MIT
 ---
 # What has to change outside this chat for the request to be truly done?

@@ -1,6 +1,6 @@
 ---
 name: survey
-description: Map a technical ecosystem, architecture space, or product category by core questions, competing approaches, evidence, and open tradeoffs. Use by name or through $investigate.
+description: Map a field's approaches, evidence, and open questions. Use when entering an unfamiliar technical area or market.
 license: MIT
 ---
 # What map lets a team choose a starting direction without blind spots?

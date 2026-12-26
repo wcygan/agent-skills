@@ -1,6 +1,6 @@
 ---
 name: second-order
-description: Trace how users, teams, or systems adapt after a product or technical change and how those responses alter the outcome. Use by name or through $product.
+description: Trace how people and systems will adapt to a change. Use for pricing, incentives, limits, retries, and policy changes.
 license: MIT
 ---
 # What happens once users and systems adapt?

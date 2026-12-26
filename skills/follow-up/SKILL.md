@@ -1,6 +1,6 @@
 ---
 name: follow-up
-description: Check live state on an outstanding PR, ticket, review, or vendor commitment, prepare the next contact, or verify a requested later check. Use by name or through $operate.
+description: Check on something outstanding and prepare the next step. Use for open PRs, tickets, unanswered messages, and promised checks.
 license: MIT
 ---
 # What are we actually waiting on, and has the underlying state already moved?

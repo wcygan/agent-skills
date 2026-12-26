@@ -1,6 +1,6 @@
 ---
 name: moodboard
-description: Explore distinct visual directions for an app, brand, or product site through curated references and original UI samples. Use by name or through $design.
+description: Explore several distinct visual directions. Use before a brand, app, or site has settled on a look.
 license: MIT
 ---
 # What distinct visual personality should this product own?

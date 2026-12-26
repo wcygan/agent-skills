@@ -1,6 +1,6 @@
 ---
 name: infographic
-description: Compose a self-contained graphic that explains a product architecture, benchmark, or release story accurately when shared standalone. Use by name or through $design.
+description: Compose one graphic that explains a story by itself. Use when an image will be shared without surrounding text.
 license: MIT
 ---
 # What still holds true when this graphic is pasted into Slack without context?

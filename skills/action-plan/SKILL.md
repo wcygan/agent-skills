@@ -1,6 +1,6 @@
 ---
 name: action-plan
-description: Turn a release, launch, migration, or operational goal into a workable sequence of actions, dependencies, and exit checks. Use by name or through $operate.
+description: Turn a goal into ordered steps, dependencies, and exit checks. Use before a release, launch, or migration with several moving parts.
 license: MIT
 ---
 # What must already be true before the final ship step can succeed?

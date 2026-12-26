@@ -1,6 +1,6 @@
 ---
 name: pitch
-description: Turn a product, architecture, or roadmap proposal into a concise spoken or written pitch that earns a concrete next decision. Use by name or through $product.
+description: Turn a proposal into a short case for a specific decision. Use when asking for funding, approval, or a next meeting.
 license: MIT
 ---
 # What concrete decision can this audience say yes to today?

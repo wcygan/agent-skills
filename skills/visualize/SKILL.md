@@ -1,6 +1,6 @@
 ---
 name: visualize
-description: Turn dense product specs, system rules, or prose into the visual layout that best answers a user's question. Use by name or through $design.
+description: Turn dense information into the clearest visual form. Use when prose is hard to follow and the form is undecided.
 license: MIT
 ---
 # What should a reader be able to answer at a single glance?

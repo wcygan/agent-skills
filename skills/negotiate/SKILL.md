@@ -1,6 +1,6 @@
 ---
 name: negotiate
-description: Prepare or conduct an authorized negotiation over vendor contracts, SLAs, enterprise deals, scope, or deprecation terms while protecting limits. Use by name or through $operate.
+description: Prepare or conduct an authorized negotiation. Use for vendor contracts, pricing, SLAs, scope, or deprecation terms.
 license: MIT
 ---
 # What can each side trade at low cost to itself for high value to the other?

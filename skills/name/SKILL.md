@@ -1,6 +1,6 @@
 ---
 name: name
-description: Develop and test names for products, features, APIs, CLI commands, types, and packages in the contexts where people will use them. Use by name or through $product.
+description: Develop and test names in the places people will use them. Use for products, features, APIs, commands, types, and packages.
 license: MIT
 ---
 # How will someone read, type, and pass this name along?

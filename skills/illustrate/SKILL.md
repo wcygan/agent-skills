@@ -1,6 +1,6 @@
 ---
 name: illustrate
-description: Create a purposeful technical or product illustration that reveals structure, spatial state, or mechanics a reader needs to grasp. Use by name or through $design.
+description: Draw something that reveals structure, space, or mechanics. Use when readers need to see how a thing is built or moves.
 license: MIT
 ---
 # From what vantage point does this mechanism immediately make sense?

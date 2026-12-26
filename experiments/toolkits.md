@@ -1,4 +1,4 @@
-# Probing the six toolkits
+# Probing skill selection
 
 Keep two questions separate: can a fresh agent pick the right skill from
 ordinary requests, and does the guidance improve decisions on realistic
@@ -7,9 +7,9 @@ routing ambiguity and real outcomes.
 
 ## Can a fresh agent route real requests?
 
-Give a fresh agent only the six toolkit entrypoints (`$product`, `$design`,
-`$engineer`, `$investigate`, `$operate`, `$learn`) with no skill names in
-the prompts. Mix three kinds of requests:
+Give a fresh agent the whole catalog and name no skill in the prompts. Accept
+any skill that fits the job, including a toolkit. Write the requests before
+changing descriptions, and don't copy their wording. Mix three kinds:
 
 1. **Unseen PDE tasks** written in plain team language (e.g., deciding
    between Postgres queues and a managed broker, redesigning a broken mobile

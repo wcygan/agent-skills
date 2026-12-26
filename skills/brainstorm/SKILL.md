@@ -1,6 +1,6 @@
 ---
 name: brainstorm
-description: Generate genuinely distinct product, feature, or workflow directions for an open problem and show what makes each worth testing. Use by name or through $product.
+description: Generate genuinely different ideas worth testing. Use when a problem is open and no direction has been chosen.
 license: MIT
 ---
 # How far apart are these product directions?

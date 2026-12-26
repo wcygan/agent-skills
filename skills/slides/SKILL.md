@@ -1,6 +1,6 @@
 ---
 name: slides
-description: Create or revise an editable slide deck for a product review, architecture talk, launch briefing, or board meeting. Use by name or through $design.
+description: Create or revise an editable slide deck. Use for reviews, talks, briefings, and board meetings.
 license: MIT
 ---
 # What should be on screen while the speaker makes the case?

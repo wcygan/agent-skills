@@ -1,6 +1,6 @@
 ---
 name: tournament
-description: Commission independent solutions to the same problem and compare them under common conditions. Use by name or through $engineer.
+description: Compare independent solutions to one problem. Use when several designs are plausible and a trial would settle it.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: practice
-description: Build focused drills and feedback that sharpen one specific product, design, or engineering move through repeated attempts. Use by name or through $learn.
+description: Build drills with feedback for one skill. Use when someone understands an idea but cannot yet do it reliably.
 license: MIT
 ---
 # Which specific move deserves targeted reps right now?

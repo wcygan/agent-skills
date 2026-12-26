@@ -1,6 +1,6 @@
 ---
 name: subtract
-description: Test how much of a system can be removed while preserving required behavior. Use by name or through $engineer.
+description: Find what can be removed while required behavior survives. Use when code, services, or process have grown too heavy.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: combine
-description: Create a stronger product or technical approach by borrowing a proven mechanism from another domain and working out how it changes the result. Use by name or through $product.
+description: Borrow a proven mechanism from another field. Use when familiar approaches have stalled and another domain solved something similar.
 license: MIT
 ---
 # What makes the borrowed mechanism actually work?

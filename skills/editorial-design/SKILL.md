@@ -1,6 +1,6 @@
 ---
 name: editorial-design
-description: Design and structure long-form documentation, technical reports, specs, or handbooks for sustained reading and fast lookup. Use by name or through $design.
+description: Lay out long documents for sustained reading and fast lookup. Use for reports, handbooks, and long documentation.
 license: MIT
 ---
 # Can both a first-time reader and an on-call searcher find what they need?

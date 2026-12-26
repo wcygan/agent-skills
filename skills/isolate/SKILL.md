@@ -1,6 +1,6 @@
 ---
 name: isolate
-description: Reduce an observed failure or regression to a small reproducer and test what causes it. Use by name or through $engineer.
+description: Shrink a failure to a small reproducer and test its cause. Use for flaky tests, regressions, and bugs nobody can explain.
 license: MIT
 ---
 

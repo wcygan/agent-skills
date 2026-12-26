@@ -1,6 +1,6 @@
 ---
 name: design
-description: Design intuitive interfaces, design systems, visual identities, diagrams, data visualizations, product voice, and user-tested experiences.
+description: Design interfaces, visuals, or documentation. Use for substantial design work, or when it needs several design skills.
 license: MIT
 ---
 # Will someone understand this immediately and use it without friction?
@@ -34,7 +34,7 @@ Existing limits on access, spending, sharing, and publication still apply.
 | How can type hierarchy, numerals, and spacing make this effortless to scan? | `$typography` |
 | What could users grasp faster by manipulating inputs themselves? | `$interactive` |
 | Which design flaw hurts the experience most, and what beats it? | `$design-critique` |
-| What cognitive load can disappear without losing critical exceptions? | `$simplify` |
+| What cognitive load can disappear without losing critical exceptions? | `$simplify-interface` |
 
 ### Visual thinking and technical explanation
 

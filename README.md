@@ -4,8 +4,8 @@ A Product, Design, and Engineering toolkit for agent-supported software teams
 building high-quality, easy-to-use, and easy-to-maintain applications—with
 general-purpose utility as a natural byproduct.
 
-Describe the outcome you want. A short request is enough. Name a toolkit if
-you want a particular one to lead.
+Describe the outcome you want. A short request is enough. The agent chooses
+the skills that fit. Name one if you want it to lead.
 
 | Start with | Try asking | Browse |
 | --- | --- | --- |
@@ -35,11 +35,19 @@ to every helper. A request to check again later can use an authorized
 scheduling tool when available, and the agent verifies what got scheduled or
 says plainly if it could not arrange the check.
 
-Codex can select the six toolkits and seven [context skills](#skills-selected-by-context)
-from the request (13 implicit skills total). Call any specialist by name or
-let its toolkit route to it. The other 94 specialists stay out of automatic
-selection in Codex. Other clients share the same skill files and apply their
-own discovery rules.
+Agents can choose any skill in this catalog from an ordinary request. Toolkits
+lead broad work, and an agent can also go straight to a specialist.
+
+Agents choose better when they can see every description. Two clients need a
+setting for that. Restart them afterward.
+
+| Client | Setting |
+| --- | --- |
+| Codex | `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` |
+| Claude Code | `"skillListingBudgetFraction": 0.08` in `~/.claude/settings.json` |
+
+Pi and Antigravity show descriptions by default. After installing, run
+`just harnesses` to check what each client loaded.
 
 Use `$action-plan` for a sequenced delivery plan. The bundled `@Plan` skill
 runs an interactive planning interview.
@@ -102,7 +110,7 @@ whether failover is safe while the webhook worker is degraded.
 | [`$typography`](skills/typography/SKILL.md) | “Align long feature names with tabular prices and latencies on our usage screen.” |
 | [`$interactive`](skills/interactive/SKILL.md) | “Let engineers vary token-bucket burst size to see exactly when 429 retries pile up.” |
 | [`$design-critique`](skills/design-critique/SKILL.md) | “What hurts usability most on this deploy modal? Show me a stronger version.” |
-| [`$simplify`](skills/simplify/SKILL.md) | “Make this role-permissions matrix scannable without hiding billing and SSO exceptions.” |
+| [`$simplify-interface`](skills/simplify-interface/SKILL.md) | “Make this role-permissions matrix scannable without hiding billing and SSO exceptions.” |
 
 ### Visual thinking and technical explanation
 
@@ -205,10 +213,10 @@ whether failover is safe while the webhook worker is degraded.
 | [`$transfer`](skills/transfer/SKILL.md) | “Test whether I can spot retry-storm patterns in a webhook consumer—and when jitter stops helping.” |
 | [`$retention`](skills/retention/SKILL.md) | “Help me retain Postgres migration lock hazards so I spot them live in PR diffs.” |
 
-## Skills selected by context
+## Standalone skills
 
-These seven also work directly from ordinary requests. `$learn` can enlist
-`$distill` and `$socratic-tutor` for dedicated teaching tasks.
+These cover specific tools and formats. `$learn` also points to `$distill`
+and `$socratic-tutor` for dedicated teaching tasks.
 
 | Skill | Try asking |
 | --- | --- |

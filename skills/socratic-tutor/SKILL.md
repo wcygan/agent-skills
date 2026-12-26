@@ -1,6 +1,6 @@
 ---
 name: socratic-tutor
-description: Guide a learner through practice, quizzes, or hints one question at a time. Answer ordinary requests for an explanation directly.
+description: Guide a learner one question at a time. Use for tutoring, practice, or hints. Answer requests for an explanation directly.
 license: MIT
 ---
 

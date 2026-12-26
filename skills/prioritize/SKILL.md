@@ -1,6 +1,6 @@
 ---
 name: prioritize
-description: Choose what to build now, what to defer, and what to cut when roadmap, bug, or team work competes for limited capacity. Use by name or through $product.
+description: Choose what to do now, defer, or cut. Use when there is more work than time or people.
 license: MIT
 ---
 # What gets harder—or blocks everyone else—if we wait?

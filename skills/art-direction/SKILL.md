@@ -1,6 +1,6 @@
 ---
 name: art-direction
-description: Establish a distinctive visual identity and carry it consistently across product UI, docs, marketing, and launch assets. Use by name or through $design.
+description: Set a distinctive visual identity and apply it consistently. Use when a product, site, or launch needs its own look.
 license: MIT
 ---
 # Would someone recognize this product with the logo covered?

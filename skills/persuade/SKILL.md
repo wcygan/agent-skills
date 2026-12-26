@@ -1,6 +1,6 @@
 ---
 name: persuade
-description: Build a fair, evidence-based argument for a skeptical engineering, design, product, or business audience with real reasons to disagree. Use by name or through $product.
+description: Make an evidence-based case to people who disagree. Use when a skeptical audience needs convincing.
 license: MIT
 ---
 # What evidence would make a reasonable skeptic reconsider?

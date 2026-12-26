@@ -1,6 +1,6 @@
 ---
 name: reframe
-description: Expose the assumption built into a product or technical question and show how a different framing changes what gets built. Use by name or through $product.
+description: Question the assumption inside a question. Use when a request names a solution before the underlying problem is clear.
 license: MIT
 ---
 # Are we solving the root problem or the requested workaround?

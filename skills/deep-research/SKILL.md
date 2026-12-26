@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: Investigate a complex product, architectural, user, or market question across primary sources and build a defensible answer. Use by name or through $investigate.
+description: Answer a complex question from many primary sources. Use when a few searches will not settle it.
 license: MIT
 ---
 # Which finding would actually change our call?

@@ -1,6 +1,6 @@
 ---
 name: create
-description: Take an open product, technical-writing, or communication brief from direction to a finished deliverable shaped for its audience. Use by name or through $product.
+description: Take an open creative or writing brief to a finished piece. Use when the format and direction are still undecided.
 license: MIT
 ---
 # What should this piece make the reader understand, trust, or do?

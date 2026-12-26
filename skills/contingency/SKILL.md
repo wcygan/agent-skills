@@ -1,6 +1,6 @@
 ---
 name: contingency
-description: Prepare a concrete fallback or rollback for a launch, deploy, or dependency outage and identify the last safe moment to switch. Use by name or through $operate.
+description: Prepare a fallback or rollback and the last safe moment to use it. Use before a risky launch, deploy, or dependency change.
 license: MIT
 ---
 # When does our fallback stop being safe or usable?

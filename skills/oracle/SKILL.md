@@ -1,6 +1,6 @@
 ---
 name: oracle
-description: Build an independent, executable reference for deciding which results are correct. Use by name or through $engineer.
+description: Build an independent reference that decides which answer is right. Use when tests may share the code's assumptions.
 license: MIT
 ---
 

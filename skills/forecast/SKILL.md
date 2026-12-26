@@ -1,6 +1,6 @@
 ---
 name: forecast
-description: Estimate the likelihood, size, or timing of product, delivery, or capacity outcomes and state how each prediction can be checked. Use by name or through $product.
+description: Estimate likelihood, size, or timing in a checkable way. Use for delivery dates, adoption, capacity, and cost predictions.
 license: MIT
 ---
 # What will we be able to check when the date arrives?

@@ -1,6 +1,6 @@
 ---
 name: correspond
-description: Draft a customer, partner, vendor, issue, PR, or stakeholder message that clarifies next steps without creating unintended commitments. Use by name or through $product.
+description: Draft a message to a customer, vendor, or colleague. Use when wording could create a commitment or needs a clear next step.
 license: MIT
 ---
 # What will the recipient reasonably assume we just promised?

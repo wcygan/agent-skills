@@ -1,6 +1,6 @@
 ---
 name: github
-description: Prepare or publish GitHub issues and pull requests, including review evidence, attachments, stacked changes, and follow-up.
+description: Prepare or publish GitHub issues and pull requests. Use for PR descriptions, review evidence, attachments, stacks, and follow-up.
 license: MIT
 metadata:
   kind: procedure

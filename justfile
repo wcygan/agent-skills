@@ -64,6 +64,10 @@ vendor-validate:
 validate-skills:
     for entry in skills/*/SKILL.md .agents/skills/*/SKILL.md; do [ -f "$entry" ] || continue; uv tool run --from skills-ref==0.1.1 agentskills validate "${entry%/SKILL.md}" || exit; done
 
+# Check that each installed agent client shows the model every skill and description.
+harnesses:
+    uv run --locked tools/harnesses.py
+
 # Run maintenance tests, optionally filtering with unittest flags such as -p or -k.
 [positional-arguments]
 test *flags:

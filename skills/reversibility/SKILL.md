@@ -1,6 +1,6 @@
 ---
 name: reversibility
-description: Locate where a product, API, or architecture choice becomes costly to undo and design a smaller commitment that preserves options. Use by name or through $product.
+description: Find where a choice becomes costly to undo and shrink the commitment. Use before a one-way decision.
 license: MIT
 ---
 # At what exact moment does this become a one-way door?

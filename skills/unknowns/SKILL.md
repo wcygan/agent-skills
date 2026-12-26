@@ -1,6 +1,6 @@
 ---
 name: unknowns
-description: Identify unverified technical, user, or business assumptions that could overturn a decision and prioritize the highest-value checks. Use by name or through $investigate.
+description: Find the untested assumptions that could overturn a plan. Use before committing when key facts are missing.
 license: MIT
 ---
 # Which single missing fact could flip our plan?

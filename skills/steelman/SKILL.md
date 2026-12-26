@@ -1,6 +1,6 @@
 ---
 name: steelman
-description: Build the strongest defensible case for a competing product, design, or technical position and locate where fair disagreement turns. Use by name or through $product.
+description: Build the strongest fair case for an opposing position. Use before rejecting an idea or when a debate is one-sided.
 license: MIT
 ---
 # Would a thoughtful advocate recognize this argument as their best case?

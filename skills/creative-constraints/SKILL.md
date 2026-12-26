@@ -1,6 +1,6 @@
 ---
 name: creative-constraints
-description: Use a deliberate design or product limit to break past generic templates and demonstrate a stronger direction in the work. Use by name or through $design.
+description: Impose a deliberate limit to escape generic work. Use when designs or drafts look like templates.
 license: MIT
 ---
 # What better design appears if the default crutch is off-limits?

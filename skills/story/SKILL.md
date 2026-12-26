@@ -1,6 +1,6 @@
 ---
 name: story
-description: Craft or revise a user journey, case study, launch narrative, or story around a consequential before-and-after change. Use by name or through $design.
+description: Shape a narrative around a meaningful change. Use for case studies, user journeys, and launch stories.
 license: MIT
 ---
 # What concrete thing changed for the person at the center?

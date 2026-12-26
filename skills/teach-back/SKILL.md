@@ -1,6 +1,6 @@
 ---
 name: teach-back
-description: Have a learner explain a system, invariant, or product design in their own words and surface gaps through realistic teammate or user questions. Use by name or through $learn.
+description: Have the learner explain it and probe for gaps. Use when someone thinks they understand and wants to check.
 license: MIT
 ---
 # Could a teammate act safely on this explanation alone?

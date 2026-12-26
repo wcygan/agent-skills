@@ -1,6 +1,6 @@
 ---
 name: retention
-description: Plan spaced review around invariants and failure modes engineers, designers, or PMs need live, using delayed recall to decide what to revisit. Use by name or through $learn.
+description: Plan spaced review of what must stay memorable. Use when knowledge has to last for weeks or months.
 license: MIT
 ---
 # What critical judgment still comes to mind under pressure days later?

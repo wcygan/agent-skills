@@ -1,6 +1,6 @@
 ---
 name: speed-limit
-description: Find how fast a workload can run on target hardware from first principles. Use by name or through $engineer.
+description: Find a workload's performance limit and work toward it. Use when something feels slow or tuning has stalled.
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: trace-source
-description: Trace a constant, vendored snippet, metric definition, bug origin, quote, or assertion back to its primary source and show what drifted. Use by name or through $investigate.
+description: Trace a number, quote, snippet, or bug to its origin. Use when you need to know where something came from.
 license: MIT
 ---
 # Where did this code, number, or claim originally come from?

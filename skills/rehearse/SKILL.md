@@ -1,6 +1,6 @@
 ---
 name: rehearse
-description: Rehearse an architecture review, customer call, incident briefing, pitch, or interview by playing a credible counterpart and coaching on responses. Use by name or through $product.
+description: Play the other side and coach the responses. Use before a review, interview, customer call, briefing, or pitch.
 license: MIT
 ---
 # What unexpected pushback would break your current answer?

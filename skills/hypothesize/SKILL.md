@@ -1,6 +1,6 @@
 ---
 name: hypothesize
-description: Develop competing explanations for a product anomaly, outage, or metric shift and identify observations that distinguish them. Use by name or through $investigate.
+description: Develop competing explanations and what would tell them apart. Use when a metric moved or an outage has no clear cause.
 license: MIT
 ---
 # What else would we observe if this explanation were true?

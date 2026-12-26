@@ -1,6 +1,6 @@
 ---
 name: quiz
-description: Assess what a learner can recall or apply unaided on code, architecture, design, or product concepts with unambiguous questions and tailored feedback. Use by name or through $learn.
+description: Test what a learner can recall or apply without help. Use when asked for questions, a test, or a knowledge check.
 license: MIT
 ---
 # What would a correct answer to this question actually prove?

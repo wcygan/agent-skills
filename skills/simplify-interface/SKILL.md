@@ -1,6 +1,6 @@
 ---
-name: simplify
-description: Strip cognitive load from an interface, onboarding flow, pricing table, or doc while preserving meaning and critical exceptions. Use by name or through $design.
+name: simplify-interface
+description: Reduce the mental effort a screen or document demands. Use when an interface, flow, form, or pricing table feels confusing.
 license: MIT
 ---
 # What mental work can the user stop doing?

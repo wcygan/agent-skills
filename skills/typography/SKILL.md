@@ -1,6 +1,6 @@
 ---
 name: typography
-description: Shape type hierarchy, spacing, tabular numerals, and line breaks so users can scan interfaces, tables, and docs effortlessly. Use by name or through $design.
+description: Set type hierarchy, spacing, numerals, and line breaks. Use when text or tables are hard to scan or look uneven.
 license: MIT
 ---
 # Where should the eye land, and which values belong together?

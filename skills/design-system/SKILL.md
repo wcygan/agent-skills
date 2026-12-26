@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Build or extend design tokens, reusable UI components, and interaction states, then prove they work on a fresh screen. Use by name or through $design.
+description: Build or extend tokens, components, and states. Use when UI patterns repeat, drift apart, or need a shared foundation.
 license: MIT
 ---
 # Which UI decisions should every engineer and designer get for free?

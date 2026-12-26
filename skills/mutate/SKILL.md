@@ -1,6 +1,6 @@
 ---
 name: mutate
-description: Introduce plausible faults in isolation to find and close gaps in the checks developers rely on. Use by name or through $engineer.
+description: Plant realistic faults to see whether tests catch them. Use when a passing suite may be giving false confidence.
 license: MIT
 ---
 

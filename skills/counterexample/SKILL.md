@@ -1,6 +1,6 @@
 ---
 name: counterexample
-description: Challenge a software correctness claim and find a small, replayable case that disproves it. Use by name or through $engineer.
+description: Try to break a correctness claim with a small, replayable case. Use when code is said to be safe, correct, or equivalent.
 license: MIT
 ---
 

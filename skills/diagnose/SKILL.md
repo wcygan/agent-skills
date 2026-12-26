@@ -1,6 +1,6 @@
 ---
 name: diagnose
-description: Find the mental-model gap behind a recurring bug, design miss, or learner mistake and pick the single most useful thing to work on next. Use by name or through $learn.
+description: Find the misunderstanding behind a learner's repeated mistakes. Use when practice or explanation is not fixing the error.
 license: MIT
 ---
 # Which exact misunderstanding explains this mistake?

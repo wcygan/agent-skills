@@ -1,6 +1,6 @@
 ---
 name: eval
-description: Measure whether a change to an agent, skill, or tool improves outcomes on repeatable tasks. Use by name or through $engineer.
+description: Measure whether a change to an agent, prompt, skill, or tool helps. Use when comparing versions on repeatable tasks.
 license: MIT
 ---
 

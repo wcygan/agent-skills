@@ -1,6 +1,6 @@
 ---
 name: source
-description: Find and compare libraries, SaaS tools, cloud services, models, or vendors against real technical, security, licensing, and cost requirements. Use by name or through $operate.
+description: Find and compare things to adopt or buy. Use when choosing a library, tool, model, cloud service, or vendor.
 license: MIT
 ---
 # Which candidates can actually deliver under our real constraints?

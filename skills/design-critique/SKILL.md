@@ -1,6 +1,6 @@
 ---
 name: design-critique
-description: Evaluate how well an interface or visual design serves real user tasks, demonstrate stronger alternatives, and prioritize fixes by impact. Use by name or through $design.
+description: Review an existing interface or visual and prioritize fixes. Use when asked whether a design works or how to improve it.
 license: MIT
 ---
 # Where does the user's attention go first—and where should it go?

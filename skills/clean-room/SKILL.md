@@ -1,6 +1,6 @@
 ---
 name: clean-room
-description: Independently implement compatible software from observable behavior and approved specifications. Use by name or through $engineer.
+description: Reimplement software from observed behavior and approved specs. Use when the original source must not influence the new code.
 license: MIT
 ---
 

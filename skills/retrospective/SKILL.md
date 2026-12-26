@@ -1,6 +1,6 @@
 ---
 name: retrospective
-description: Run a blameless postmortem or launch retrospective that explains why outcomes diverged from expectations and selects durable changes to keep or fix. Use by name or through $operate.
+description: Explain why an outcome differed from expectations and what to change. Use after an incident, launch, or project.
 license: MIT
 ---
 # Knowing only what the team knew then, what explains how this unfolded?

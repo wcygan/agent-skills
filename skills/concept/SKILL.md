@@ -1,6 +1,6 @@
 ---
 name: concept
-description: Develop a promising product or feature idea into a coherent, testable concept that a team can recognize, scope, and build on. Use by name or through $product.
+description: Develop a rough idea into one a team can scope and test. Use when an idea is promising but still vague.
 license: MIT
 ---
 # What belongs inside this product—and what stays out?

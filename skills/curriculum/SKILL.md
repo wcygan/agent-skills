@@ -1,6 +1,6 @@
 ---
 name: curriculum
-description: Design a milestone-based onboarding or skill-building path around real product, design, or engineering tasks and available time. Use by name or through $learn.
+description: Plan a learning path with milestones and real tasks. Use for onboarding or building a skill over days or weeks.
 license: MIT
 ---
 # What real work should the learner be able to ship independently at the end?

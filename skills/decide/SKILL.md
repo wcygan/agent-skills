@@ -1,6 +1,6 @@
 ---
 name: decide
-description: Compare options, weigh tradeoffs, and make a concrete product or technical recommendation given priorities, constraints, and uncertainty. Use by name or through $product.
+description: Compare options and recommend one. Use when a choice has to be made under competing priorities or uncertainty.
 license: MIT
 ---
 # What makes one option clearly better for this team right now?

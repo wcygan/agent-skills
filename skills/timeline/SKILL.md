@@ -1,6 +1,6 @@
 ---
 name: timeline
-description: Reconstruct the order of deploys, incidents, user actions, or product changes with primary sources and explicit chronology gaps. Use by name or through $investigate.
+description: Reconstruct what happened in order from primary sources. Use for incidents, disputed histories, and gaps in a sequence.
 license: MIT
 ---
 # Which events can we provably place in causal order?

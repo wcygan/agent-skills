@@ -1,6 +1,6 @@
 ---
 name: engineer
-description: Build, debug, review, optimize, and maintain software systems and developer tools. Verify correctness, performance, and reliability on the real artifact.
+description: Build, debug, review, optimize, or maintain software. Use for substantial engineering work that must hold up in the real system.
 license: MIT
 ---
 # What would make this system reliable and effortless to maintain?

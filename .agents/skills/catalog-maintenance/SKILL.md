@@ -19,9 +19,8 @@ Keep a toolkit useful by itself. Identify optional peers by name and
 relative sibling path so a matching plugin cannot silently take their place.
 
 For a new route, update the owning toolkit, the README example and the
-[discovery tests](../../../tests/test_readme_catalog.py) together. Distinguish
-skills that should appear automatically from specialists selected by name
-or through a toolkit. Check the [harness guide](references/harnesses.md)
+[discovery tests](../../../tests/test_readme_catalog.py) together. Keep every
+skill available for automatic use. Check the [harness guide](references/harnesses.md)
 when changing discovery, instructions, links, packaging or installation.
 
 If content comes from an upstream source, check its ownership in
@@ -48,5 +47,5 @@ and the complete provider diff, including untracked files. If approval
 doesn't cover everything the installer will stage, resolve that first.
 `just check-full` includes a publication dry run. For an approved release
 use `just install --wait` to wait for both pushes. Verify both remote heads,
-the consumer pin and the installed result. Follow the consumer's
+the consumer pin and the installed result with `just harnesses`. Follow the consumer's
 `agent-skills-integration` guide for its read-only audit and recovery.

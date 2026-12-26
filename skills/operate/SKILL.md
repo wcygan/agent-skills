@@ -1,6 +1,6 @@
 ---
 name: operate
-description: Ship releases, coordinate launches, vet or negotiate with vendors, run postmortems, unblock teams, and carry authorized operational or real-world actions through to verified results.
+description: Carry a release, launch, or other authorized operation to a verified result. Use when live systems or vendors are involved.
 license: MIT
 ---
 # What has to become true in the real world for this to be done?

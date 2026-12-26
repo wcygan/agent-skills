@@ -1,6 +1,6 @@
 ---
 name: unblock
-description: Diagnose what is actually stalling a build, CI pipeline, PR, release, or external dependency and restore a working path. Use by name or through $operate.
+description: Find what is really stalling work and restore progress. Use for stuck builds, CI, releases, reviews, and dependencies.
 license: MIT
 ---
 # What concrete condition is stopping forward progress right now?

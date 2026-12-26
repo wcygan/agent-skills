@@ -1,6 +1,6 @@
 ---
 name: fact-check
-description: Check whether a claim in docs, PRs, benchmarks, vendor pages, or reports holds as worded against primary evidence and correct it where needed. Use by name or through $investigate.
+description: Check whether a specific claim holds as worded. Use before repeating a number, benchmark, quote, or vendor promise.
 license: MIT
 ---
 # Does primary evidence—or the live code—support those exact words?

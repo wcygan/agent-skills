@@ -1,6 +1,6 @@
 ---
 name: reconcile
-description: Explain why credible systems, dashboards, specs, or reports disagree and isolate any conflict that survives fair comparison. Use by name or through $investigate.
+description: Explain why two credible sources disagree. Use when dashboards, systems, specs, or reports give different answers.
 license: MIT
 ---
 # At what exact step do the two systems first diverge?

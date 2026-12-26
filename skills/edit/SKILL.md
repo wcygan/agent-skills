@@ -1,6 +1,6 @@
 ---
 name: edit
-description: Revise an RFC, spec, doc, announcement, or draft for clarity, structure, rhythm, and precision without distorting commitments. Use by name or through $product.
+description: Improve a draft's clarity and structure without changing its commitments. Use to tighten, polish, or reorganize existing writing.
 license: MIT
 ---
 # Where does this draft slow, confuse, or mislead the reader?

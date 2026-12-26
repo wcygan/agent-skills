@@ -1,6 +1,6 @@
 ---
 name: storyboard
-description: Plan a product demo, onboarding flow, animation, or visual explanation as a sequence of states showing what changes and when it clicks. Use by name or through $design.
+description: Plan what a viewer sees in sequence. Use before building a demo, animation, video, or onboarding flow.
 license: MIT
 ---
 # What exact transition should the user notice next?

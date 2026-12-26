@@ -1,6 +1,6 @@
 ---
 name: triangulate
-description: Test whether independent telemetry, code, or user evidence sources support the same conclusion and expose shared blind spots. Use by name or through $investigate.
+description: Check whether sources are truly independent. Use when several pieces of evidence agree but may share a blind spot.
 license: MIT
 ---
 # Could all of these signals be wrong for the same reason?

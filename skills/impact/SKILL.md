@@ -1,6 +1,6 @@
 ---
 name: impact
-description: Find the fastest checks for a change and verify which regressions they catch. Use by name or through $engineer.
+description: Find the fastest checks that catch a change's regressions. Use when deciding what to test or when the full suite is slow.
 license: MIT
 ---
 

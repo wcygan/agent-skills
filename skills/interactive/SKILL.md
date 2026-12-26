@@ -1,6 +1,6 @@
 ---
 name: interactive
-description: Build a live prototype, sandbox, or interactive explainer where users manipulate inputs to see how a product or system responds. Use by name or through $design.
+description: Build a prototype or explainer people can manipulate. Use when changing inputs teaches more than a static picture.
 license: MIT
 ---
 # What turning point should the user discover by trying it themselves?

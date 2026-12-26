@@ -1,6 +1,6 @@
 ---
 name: web-design
-description: Design and build a responsive web application or product page around user tasks, real edge states, and browser verification. Use by name or through $design.
+description: Design and build a responsive web page or app. Use when the result must work in a real browser.
 license: MIT
 ---
 # What is the user trying to finish on this screen?

@@ -1,6 +1,6 @@
 ---
 name: alternatives
-description: Expand a narrow build-or-buy, feature, or architecture choice into genuinely distinct, feasible options. Use by name or through $product.
+description: Find options beyond the ones on the table. Use when a choice is framed as A or B, or only one plan has been considered.
 license: MIT
 ---
 # What viable path is missing from the table?

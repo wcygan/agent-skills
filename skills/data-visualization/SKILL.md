@@ -1,6 +1,6 @@
 ---
 name: data-visualization
-description: Build honest product analytics, latency, and benchmark charts that let readers compare quantities and see limits of the evidence. Use by name or through $design.
+description: Build an accurate chart from data. Use when readers need to compare quantities, trends, or distributions.
 license: MIT
 ---
 # Which comparison could actually change the product or engineering decision?

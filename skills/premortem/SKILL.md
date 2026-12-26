@@ -1,6 +1,6 @@
 ---
 name: premortem
-description: Imagine a launch, migration, or product bet failed, trace credible paths to that outcome, and identify early warnings worth acting on. Use by name or through $product.
+description: Imagine the plan failed and trace why. Use before a launch, migration, or large commitment to find risks worth preventing.
 license: MIT
 ---
 # Six weeks after launch, why did this go badly?

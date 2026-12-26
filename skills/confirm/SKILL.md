@@ -1,6 +1,6 @@
 ---
 name: confirm
-description: Verify whether a deploy, migration, webhook, API write, or external action actually took effect and resolve uncertain results without causing duplicates. Use by name or through $operate.
+description: Find out whether an action really took effect. Use after a timeout, lost reply, or unclear status, and before any retry.
 license: MIT
 ---
 # What authoritative record settles whether the action actually took effect?

@@ -1,6 +1,6 @@
 ---
 name: first-principles
-description: Derive what a product, workflow, or system actually requires from hard constraints and test which limits can move. Use by name or through $product.
+description: Work out what a system truly requires from its hard limits. Use when inherited assumptions may be shaping the plan.
 license: MIT
 ---
 # What actually sets the limit?

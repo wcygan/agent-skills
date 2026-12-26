@@ -1,6 +1,6 @@
 ---
 name: statechart
-description: Model-check TLA+ with everystate or TLC and explain the result with a Mermaid statechart. Use for lifecycle rules, deadlocks, and counterexamples.
+description: Model-check a workflow or lifecycle with TLA+ and draw it. Use for races, deadlocks, retries, and states that should be impossible.
 license: MIT
 metadata:
   kind: component

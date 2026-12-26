@@ -1,6 +1,6 @@
 ---
 name: tradeoffs
-description: Compare feasible product, design, or architecture options against stated priorities and show what each gain costs and who bears it. Use by name or through $product.
+description: Show what each option gains, costs, and who pays. Use to understand a choice before anyone recommends one.
 license: MIT
 ---
 # What does each option give up, and who pays for it?

@@ -1,6 +1,6 @@
 ---
 name: visual-audit
-description: Inspect a rendered UI, chart, diagram, or export for misleading representations, layout failures, contrast defects, and accessibility barriers. Use by name or through $design.
+description: Inspect a rendered visual for defects. Use to check layout, contrast, accessibility, or misleading charts before shipping.
 license: MIT
 ---
 # Where could the rendered artifact mislead, break, or exclude a user?

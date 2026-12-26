@@ -1,6 +1,6 @@
 ---
 name: distill
-description: Teach a technical idea through a Distill-style interactive web article. Use for long-form explanations with inline experiments, figures, and margin notes.
+description: Teach a technical idea as an interactive web article. Use for long explanations with inline experiments, figures, and margin notes.
 license: MIT
 metadata:
   author: William Cygan

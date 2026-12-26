@@ -40,6 +40,11 @@ description: >-
 Keep exclusions brief. Descriptions compete for space in the initial context.
 Include the distinction most likely to change which skill gets selected.
 
+Put the deciding words first. Claude Code drops description text when a large
+catalog exceeds its listing budget. Codex CLI 0.176 and later show only names
+unless `omit_skill_descriptions = false` is set under `[features]`. A name
+that describes the job still works there.
+
 ## Size limits and token budgets
 
 | Limit | Threshold | Why it matters |
