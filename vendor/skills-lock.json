@@ -12,6 +12,19 @@
       "license_files": {
         "LICENSE": "LICENSE.txt"
       }
+    },
+    {
+      "repository": "https://github.com/anomalyco/bloodshot",
+      "branch": "dev",
+      "ref": "d3585dc2473cb2bb86b89c405bec1aa82001fc01",
+      "license": "MIT",
+      "skills_root": "skills",
+      "skills": {
+        "bloodshot": "bloodshot"
+      },
+      "license_files": {
+        "LICENSE": "LICENSE.txt"
+      }
     }
   ]
 }

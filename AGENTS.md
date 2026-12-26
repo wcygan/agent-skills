@@ -17,7 +17,7 @@ Prefer improving an existing skill over adding another name for the same job.
 
 Six single-hop toolkits own the top-level routing surface—`$product`,
 `$design`, `$engineer`, `$investigate`, `$operate`, and `$learn`—alongside
-the context-selected standalone skills (`$blood`, `$distill`, `$freehand`, `$github`,
+the context-selected standalone skills (`$blood`, `$bloodshot`, `$distill`, `$freehand`, `$github`,
 `$socratic-tutor`, `$statechart`). Keep specialist skills concise, routed
 from a single owning toolkit, and grounded in real product, design,
 engineering, or operational failure modes without artificially blocking

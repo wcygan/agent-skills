@@ -35,8 +35,8 @@ to every helper. A request to check again later can use an authorized
 scheduling tool when available, and the agent verifies what got scheduled or
 says plainly if it could not arrange the check.
 
-Codex can select the six toolkits and six [context skills](#skills-selected-by-context)
-from the request (12 implicit skills total). Call any specialist by name or
+Codex can select the six toolkits and seven [context skills](#skills-selected-by-context)
+from the request (13 implicit skills total). Call any specialist by name or
 let its toolkit route to it. The other 94 specialists stay out of automatic
 selection in Codex. Other clients share the same skill files and apply their
 own discovery rules.
@@ -207,12 +207,13 @@ whether failover is safe while the webhook worker is degraded.
 
 ## Skills selected by context
 
-These six also work directly from ordinary requests. `$learn` can enlist
+These seven also work directly from ordinary requests. `$learn` can enlist
 `$distill` and `$socratic-tutor` for dedicated teaching tasks.
 
 | Skill | Try asking |
 | --- | --- |
 | [`$blood`](skills/blood/SKILL.md) | “Write and test a Blood package using typed effects and `blood test`.” |
+| [`$bloodshot`](skills/bloodshot/SKILL.md) | “Direct, render, and QA a 3D path-traced film with synced audio in Bloodshot.” |
 | [`$distill`](skills/distill/SKILL.md) | “Write an interactive article that lets me predict when smoothing will lag.” [Try the example](skills/distill/examples/exponential-moving-averages.html). |
 | [`$freehand`](skills/freehand/SKILL.md) | “Rewrite this prompt or skill so the agent can find a stronger approach.” |
 | [`$github`](skills/github/SKILL.md) | “Draft a PR that lets a reviewer judge whether the retry fix works.” |

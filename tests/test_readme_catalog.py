@@ -15,7 +15,7 @@ TOOLKITS = {
     "operate": ("Operations", 11),
     "learn": ("Learning", 11),
 }
-CONTEXT_SKILLS = {"blood", "distill", "freehand", "github", "socratic-tutor", "statechart"}
+CONTEXT_SKILLS = {"blood", "bloodshot", "distill", "freehand", "github", "socratic-tutor", "statechart"}
 
 
 def section(markdown: str, heading: str) -> str:

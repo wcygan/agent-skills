@@ -1,0 +1,3 @@
+source=https://github.com/anomalyco/bloodshot
+upstream_skill=bloodshot
+revision=d3585dc2473cb2bb86b89c405bec1aa82001fc01

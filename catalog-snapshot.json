@@ -21,10 +21,10 @@
     "tools/catalog.py": "96d000ca4a86ef78e87e53a632137e0a547251acf8b3ea4d5366d15cbc11d165",
     "tools/sync_skills.py": "4726c4e7702a586522031e2684aea035d921ec90a1ba83d49a4daac01b564dab",
     "uv.lock": "b8088892e84e2a71c92df67f4b74ec1b7b9b3d7f6fffa4eebbec26fd22be8f9d",
-    "vendor/ATTRIBUTIONS.md": "508532bea461c34271f1f909c758ca6bcbd8acd3dc12a93c8eb62d5d3e2c722d",
+    "vendor/ATTRIBUTIONS.md": "6cdd4660e13d5c2cd4871d9bed81c12536ddf50285e6c3a283fc2f28daebb51f",
     "vendor/LOCAL-ATTRIBUTIONS.md": "0bdd3d4cdf779b9a2638064d6ce20d9ad581e4150b477bb351980e158ecf0c1d",
     "vendor/PlanetScale-LICENSE.txt": "2f93d5a4079688bb14ba214a7ed45955755283073409c7192692eb83b35f6795",
-    "vendor/skills-lock.json": "75e45a618269886ef9beb74efd43c1ddc61b5f49fa2fcb5450b0dba0d6a36fc1"
+    "vendor/skills-lock.json": "76feacc2b3346d41a4b86e83e470bdf9409477304e6eef47203be8617137f1bb"
   },
   "schema": 1,
   "skills": {
@@ -35,6 +35,7 @@
     "analogy": "041374e28f3e3fe4136f39400b2ece61b05f4070f64bb8671adfc0f1b086b169",
     "art-direction": "a21bb0dbefbc805219221d3459b5105f76096a6e799db406742d1c32b4183148",
     "blood": "6089279d7d2a16eb337eee148e2445cd0f8e1224cb6e079f200598358f93c1bf",
+    "bloodshot": "22a9f513d4e614d502900aac2ce56295d8b2537865febbcf594e8bb8dc284f4a",
     "brainstorm": "9405d137653802fbbad5e6837c94d97ea56148fe7cbae1a0760deddbc206d70e",
     "clean-room": "68033ee2b05c400bcb882b585d0012f4da5371d0b5b115861f471576c9904474",
     "combine": "d9cb1bfe2a5f92d9c0841301c6c8c94b952bda9556596e679b578356661eec07",
