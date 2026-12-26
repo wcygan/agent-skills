@@ -38,12 +38,13 @@ says plainly if it could not arrange the check.
 Agents can choose any skill in this catalog from an ordinary request. Toolkits
 lead broad work, and an agent can also go straight to a specialist.
 
-Agents choose better when they can see every description. Two clients need a
-setting for that. Restart them afterward.
+Agents choose better when they can see every description. Two clients need
+settings for that. Restart them afterward.
 
 | Client | Setting |
 | --- | --- |
 | Codex | `omit_skill_descriptions = false` under `[features]` in `~/.codex/config.toml` |
+| Codex | `max_context_tokens = 10000` under `[skills]` in the same file |
 | Claude Code | `"skillListingBudgetFraction": 0.08` in `~/.claude/settings.json` |
 
 Pi and Antigravity show descriptions by default. After installing, run
