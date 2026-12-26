@@ -172,6 +172,24 @@ class DistillBrowserTests(unittest.TestCase):
                     self.assertEqual(result["proseWidth"], expected_prose)
                     self.assertTrue(result["popoverChecked"])
 
+    def test_narrow_widths_survive_a_browser_with_a_minimum_window_width(self) -> None:
+        # Full Chrome, unlike chrome-headless-shell, does not open a window this narrow.
+        with tempfile.TemporaryDirectory() as tmp:
+            clamped = Path(tmp) / "clamped-browser"
+            clamped.write_text(
+                f"#!{sys.executable}\n"
+                "import os, re, sys\n"
+                "widen = lambda m: f'--window-size={max(500, int(m[1]))},'\n"
+                "args = [re.sub(r'^--window-size=(\\d+),', widen, a) for a in sys.argv[1:]]\n"
+                f"os.execv({checker.browser()!r}, [{checker.browser()!r}, *args])\n",
+                encoding="utf-8",
+            )
+            clamped.chmod(0o755)
+            with patch.object(checker, "browser", return_value=str(clamped)):
+                result = checker.inspect_browser(TEMPLATE, width=390)
+        self.assertEqual(result["findings"], [], result)
+        self.assertEqual(result["proseWidth"], 358)
+
     def test_ema_step_response_matches_geometric_weights(self) -> None:
         probe_js = r"""
         const svg = document.getElementById("hero-svg");
