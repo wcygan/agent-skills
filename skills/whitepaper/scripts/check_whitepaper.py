@@ -21,7 +21,8 @@ compiler error or warning (such as unknown font families), query the document
 for uncaptioned or unreferenced labeled figures, render page PNGs (and an
 optional single contact-sheet PNG via Typst itself), and—when `pdftotext` is
 installed—check for sparse trailing orphan pages, large empty areas at the foot
-of earlier pages, leftover placeholder text, and optional --max-pages budgets. Skipped checks are printed explicitly.
+of earlier pages, leftover placeholder text, figures that hold paragraphs instead of a picture, and optional --max-pages
+budgets. --figures-dir writes a close-up PNG of each figure for inspection. Skipped checks are printed explicitly.
 
 Exit status: 0 clean, 1 findings, 2 missing file or missing `typst` binary.
 """
@@ -33,6 +34,7 @@ import math
 from pathlib import Path
 import re
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -143,6 +145,71 @@ def find_page_gaps(bbox_html: str) -> list[tuple[int, int]]:
         if fill < MIN_PAGE_FILL:
             gaps.append((number, round((FOOTER_TOP - fill) * 100)))
     return gaps
+
+
+# Where Typst put each figure and its caption. A floated figure reports its place
+# in the text flow, not where it landed, so only its caption position is reliable.
+FIGURE_BOXES_EXPR = (
+    "query(figure.where(kind: image)).filter(f => f.caption != none).map(f => ("
+    "top: f.location().position(), "
+    "caption: query(selector(figure.caption).within(f.location())).first().location().position()))"
+)
+MAX_FIGURE_WORDS = 60
+
+
+def figure_boxes(typst_bin: str, target: Path, root: Path) -> list[dict] | None:
+    """Return page, top, and caption position in points for each captioned figure."""
+    proc = subprocess.run(
+        [typst_bin, "eval", FIGURE_BOXES_EXPR, "--in", str(target), "--root", str(root)],
+        capture_output=True, text=True, timeout=60,
+    )
+    if proc.returncode != 0:
+        return None
+    boxes = []
+    for item in json.loads(proc.stdout):
+        top, caption = ({k: float(str(v).removesuffix("pt")) for k, v in item[side].items()} for side in ("top", "caption"))
+        in_flow = top["page"] == caption["page"] and top["y"] < caption["y"]
+        boxes.append({"page": int(caption["page"]), "top": top["y"] if in_flow else None, "caption": caption["y"]})
+    return boxes
+
+
+def count_figure_words(bbox_html: str, box: dict) -> int:
+    """Count words, not numbers, drawn between a figure's top edge and its caption."""
+    pages = re.findall(r"<page [^>]*>(.*?)</page>", bbox_html, re.S)
+    if box["top"] is None or box["page"] > len(pages):
+        return 0
+    words = re.findall(r'yMin="([\d.]+)" xMax="[\d.]+" yMax="([\d.]+)">([^<]*)</word>', pages[box["page"] - 1])
+    return sum(
+        1 for y0, y1, word in words
+        if box["top"] <= (float(y0) + float(y1)) / 2 < box["caption"] and re.search(r"[^\W\d_]{2}", word)
+    )
+
+
+def crop_figures(typst_bin: str, page_pngs: list[Path], boxes: list[dict], out_dir: Path, stem: str, ppi: int) -> list[Path]:
+    """Write one close-up PNG per figure, tables excluded; a floated figure keeps the page above its caption."""
+    out_dir.mkdir(parents=True, exist_ok=True)
+    for existing in out_dir.glob(f"{stem}-figure-*.png"):
+        existing.unlink()
+    with tempfile.TemporaryDirectory(prefix="wp-figures-") as tmp:
+        work = Path(tmp)
+        parts = []
+        for box in boxes:
+            page = page_pngs[box["page"] - 1]
+            shutil.copy2(page, work / f"page-{box['page']}.png")
+            width, height = (n * 72 / ppi for n in struct.unpack(">II", page.read_bytes()[16:24]))
+            top = max(0.0, (box["top"] or 8.0) - 8)
+            bottom = min(height, box["caption"] + 44)
+            parts.append(
+                f"#page(width: {width}pt, height: {bottom - top}pt, margin: 0pt, "
+                f'place(top + left, dy: -{top}pt, image("page-{box["page"]}.png", width: {width}pt, height: {height}pt)))'
+            )
+        (work / "crops.typ").write_text("\n".join(parts), encoding="utf-8")
+        subprocess.run(
+            [typst_bin, "compile", "--root", str(work), "-f", "png", "--ppi", str(ppi),
+             str(work / "crops.typ"), str(out_dir.resolve() / f"{stem}-figure-{{p}}.png")],
+            capture_output=True, text=True, timeout=60, check=True,
+        )
+    return [out_dir / f"{stem}-figure-{n}.png" for n in range(1, len(boxes) + 1)]
 
 
 def check_static(source: str, *, allow_fragment: bool = False, allow_compact: bool = False) -> list[str]:
@@ -290,6 +357,8 @@ def check_compiled(
     allow_uncaptioned: bool = False,
     allow_sparse_tail: bool = False,
     allow_page_gaps: bool = False,
+    allow_wordy_figures: bool = False,
+    figures_dir: Path | None = None,
 ) -> dict:
     """Compile the Typst document, inspect warnings/structure/text, and render PNG previews."""
     findings: list[str] = []
@@ -372,6 +441,14 @@ def check_compiled(
             if sheet_out and page_pngs:
                 build_contact_sheet(typst_bin, page_pngs, sheet_out, ppi=min(ppi, 144))
 
+        boxes = figure_boxes(typst_bin, target, root) if figures else []
+        if boxes is None:
+            skipped.append("figure text and close-ups skipped (`typst eval` needs Typst 0.15+)")
+            boxes = []
+        crops: list[Path] = []
+        if figures_dir and boxes and page_pngs:
+            crops = crop_figures(typst_bin, page_pngs, boxes, figures_dir, target.stem, ppi)
+
         # Extract PDF text with pdftotext when installed.
         pdftotext_bin = shutil.which("pdftotext")
         if not pdftotext_bin:
@@ -403,20 +480,26 @@ def check_compiled(
                         f"sparse trailing page {len(word_counts)} has only {word_counts[-1]} words; "
                         "cut a few lines, float a figure to fill an earlier gap, or pass --allow-sparse-tail if intentional"
                     )
-            if not allow_page_gaps:
                 bbox_proc = subprocess.run(
                     [pdftotext_bin, "-bbox", str(pdf_path), "-"], capture_output=True, text=True, timeout=60
                 )
                 if bbox_proc.returncode != 0:
-                    skipped.append("page gap check skipped (`pdftotext -bbox` returned non-zero)")
+                    skipped.append("page gap and figure text checks skipped (`pdftotext -bbox` returned non-zero)")
                 else:
-                    for number, empty in find_page_gaps(bbox_proc.stdout):
+                    for number, empty in [] if allow_page_gaps else find_page_gaps(bbox_proc.stdout):
                         findings.append(
                             f"page {number} leaves about {empty}% of its height empty at the foot; "
                             "float the next figure (`placement: auto`), reorder, or pass --allow-page-gaps if intentional"
                         )
+                    for number, box in enumerate([] if allow_wordy_figures else boxes, start=1):
+                        count = count_figure_words(bbox_proc.stdout, box)
+                        if count > MAX_FIGURE_WORDS:
+                            findings.append(
+                                f"figure {number} on page {box['page']} holds {count} words, so it reads as prose; draw the "
+                                "comparison, use a table or list, or pass --allow-wordy-figures if intentional"
+                            )
 
-        return {"findings": findings, "skipped": skipped, "stats": stats}
+        return {"findings": findings, "skipped": skipped, "stats": stats, "crops": crops}
     finally:
         shutil.rmtree(work, ignore_errors=True)
 
@@ -435,6 +518,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--allow-warnings", action="store_true", help="Do not fail on Typst compiler warnings")
     parser.add_argument("--allow-uncaptioned", action="store_true", help="Allow figures without captions")
     parser.add_argument("--allow-sparse-tail", action="store_true", help="Allow a trailing page with <60 words")
+    parser.add_argument("--figures-dir", help="Optional directory to write a close-up PNG of each captioned figure (tables excluded)")
+    parser.add_argument("--allow-wordy-figures", action="store_true", help=f"Allow figures holding more than {MAX_FIGURE_WORDS} words")
     parser.add_argument("--allow-page-gaps", action="store_true", help="Allow large empty areas before the last page")
     parser.add_argument("--allow-compact", action="store_true", help="Allow document-wide type or leading below the readable floor")
     args = parser.parse_args(argv)
@@ -447,6 +532,7 @@ def main(argv: list[str]) -> int:
     source = target.read_text(encoding="utf-8")
     all_findings = [f"[static] {msg}" for msg in check_static(source, allow_fragment=args.allow_fragment, allow_compact=args.allow_compact)]
     skipped: list[str] = []
+    crops: list[Path] = []
     summary = "static checks only; compiled and visual checks did not run"
 
     if not args.static_only:
@@ -472,10 +558,13 @@ def main(argv: list[str]) -> int:
             allow_uncaptioned=args.allow_uncaptioned,
             allow_sparse_tail=args.allow_sparse_tail,
             allow_page_gaps=args.allow_page_gaps,
+            allow_wordy_figures=args.allow_wordy_figures,
+            figures_dir=Path(args.figures_dir) if args.figures_dir else None,
         )
         for msg in res["findings"]:
             all_findings.append(f"[compiled] {msg}")
         skipped.extend(res["skipped"])
+        crops = res.get("crops", [])
         st = res["stats"]
         summary = (
             f"{st['pages']} pages, {st['headings']} headings, "
@@ -490,6 +579,8 @@ def main(argv: list[str]) -> int:
     print(f"{len(all_findings)} findings ({summary})")
     if args.sheet and not args.static_only and Path(args.sheet).is_file():
         print(f"CONTACT SHEET: {Path(args.sheet).resolve()}")
+    for crop in crops:
+        print(f"FIGURE: {crop.resolve()}")
     return 1 if all_findings else 0
 
 

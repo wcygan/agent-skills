@@ -136,6 +136,50 @@ class WhitepaperCompiledTests(unittest.TestCase):
                 self.assertEqual(res["findings"], [], res)
                 self.assertEqual(res["stats"]["pages"], 1)
 
+    def test_figure_parts_compile_and_reject_bad_input(self):
+        typst_bin = shutil.which("typst")
+        day = "#let d(m, y: 2027) = datetime(year: y, month: m, day: 1)\n"
+        bars = "bar-chart((([Before], 189.4), ([After], 49.2)), highlight: 1, unit: \"ms\", reference: (100, [Target]))"
+        spans = "((label: [Today], spans: ((from: d({}), to: d(6), label: [{}], tone: \"warn\"),)),)"
+        good = f"timeline(d(1), d(12), {spans.format(2, 'Unclear')}, markers: ((date: d(4), label: [Due]),))"
+        cases = [
+            (bars, None),
+            (good, None),
+            ("bar-chart((([Loss], -3),))", "zero or more"),
+            ("bar-chart((([Big], 30),), max: 10)", "above every value"),
+            (f"timeline(d(3), d(12), {spans.format(2, 'Early')})", "outside start and end"),
+            (f"timeline(d(1), d(12), {spans.format(5, 'A label far too long for one month')})", "does not fit"),
+        ]
+        for call, error in cases:
+            with self.subTest(call=call), TemporaryDirectory() as tmp:
+                shutil.copytree(SKILL_DIR / "resources", Path(tmp) / "resources")
+                doc = Path(tmp) / "parts.typ"
+                doc.write_text(
+                    '#import "resources/figures.typ": bar-chart, timeline\n#set document(title: "Parts")\n'
+                    f"{day}#v(400pt)\n#figure({call}, caption: [Parts.])\n", encoding="utf-8")
+                crops = Path(tmp) / "crops"
+                res = CHECKER.check_compiled(doc, root=Path(tmp), typst_bin=typst_bin, figures_dir=crops)
+                if error is None:
+                    self.assertEqual(res["findings"], [], res)
+                    # A blank close-up compresses to almost nothing.
+                    self.assertGreater(res["crops"][0].stat().st_size, 8000)
+                else:
+                    self.assertIn(error, "\n".join(res["findings"]))
+
+    @unittest.skipUnless(shutil.which("pdftotext"), "No `pdftotext` binary available")
+    def test_flags_prose_drawn_as_a_figure(self):
+        typst_bin = shutil.which("typst")
+        with TemporaryDirectory() as tmp:
+            doc = Path(tmp) / "wordy.typ"
+            card = "rect[" + "Several plain words describe this option at length. " * 5 + "]"
+            doc.write_text(
+                f'#set document(title: "Cards")\n#figure(grid(columns: 2, {card}, {card}), caption: [Options.])\n',
+                encoding="utf-8")
+            res = CHECKER.check_compiled(doc, root=Path(tmp), typst_bin=typst_bin)
+            self.assertIn("figure 1 on page 1 holds 80 words", "\n".join(res["findings"]))
+            allowed = CHECKER.check_compiled(doc, root=Path(tmp), typst_bin=typst_bin, allow_wordy_figures=True)
+            self.assertEqual(allowed["findings"], [])
+
     def test_catches_font_warning_uncaptioned_and_unreferenced_figures_and_sparse_tail(self):
         typst_bin = shutil.which("typst")
         assert typst_bin

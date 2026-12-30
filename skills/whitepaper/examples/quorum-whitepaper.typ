@@ -1,11 +1,11 @@
-#import "../resources/whitepaper-template.typ": whitepaper, colors, fonts, strokes, series-colors, booktabs, micro-bar, callout, theorem, proof, metric-strip, algorithm
+#import "../resources/whitepaper-template.typ": whitepaper, booktabs, callout, theorem, proof, metric-strip, algorithm
+#import "../resources/plots.typ": flow, line-chart, link, step
 
 #let data = json("sample-data.json")
 #let rows = data.benchmarks
 #let peak = rows.last()
 #let p99-cut-pct = calc.round((1 - peak.paced_p99_ms / peak.baseline_p99_ms) * 100)
 #let p50-cut-pct = calc.round((1 - peak.paced_p50_ms / peak.baseline_p50_ms) * 100)
-#let max-p99 = calc.max(..rows.map(r => r.baseline_p99_ms))
 
 #show: whitepaper.with(
   register: "whitepaper",
@@ -50,69 +50,17 @@ straggler into a cluster-wide tail-latency cliff @dean2013tail. As illustrated
 in @fig-arch, quorum pacing isolates the quorum-critical path from slower peers.
 
 #figure(
-  block(
-    width: 100%,
-    inset: (y: 4pt),
-    {
-      let box-node(title, sub, fill: colors.surface, border: colors.ink, title-color: colors.ink) = rect(
-        width: 100%,
-        radius: 2.5pt,
-        fill: fill,
-        stroke: strokes.diagram + border,
-        inset: (x: 8pt, y: 9pt),
-        align(center, {
-          set par(justify: false)
-          text(size: 8.5pt, weight: "semibold", fill: title-color, hyphenate: false, title)
-          if sub != none {
-            v(5pt, weak: true)
-            text(size: 7.6pt, fill: colors.muted, hyphenate: false, sub)
-          }
-        }),
-      )
-      let arrow(label, dashed: false, color: colors.ink) = stack(
-        spacing: 2pt,
-        align(center, text(size: 7.2pt, fill: colors.muted, hyphenate: false, label)),
-        align(center, box(width: 100%, height: 6pt, {
-          place(horizon + left, line(
-            length: 92%,
-            stroke: (paint: color, thickness: strokes.diagram, dash: if dashed { "dashed" } else { none }),
-          ))
-          place(horizon + right, polygon(
-            fill: color,
-            (0pt, -2.5pt),
-            (5pt, 0pt),
-            (0pt, 2.5pt),
-          ))
-        })),
-      )
-
-      grid(
-        columns: (1.05fr, 0.7fr, 1.35fr, 0.8fr, 1.25fr),
-        align: horizon,
-        column-gutter: 6pt,
-        box-node("Client", "1 KiB write"),
-        arrow("RPC"),
-        box-node(
-          "Leader + Pacer",
-          "Per-peer credit budget",
-          fill: colors.accent-soft,
-          border: colors.accent,
-          title-color: colors.accent,
-        ),
-        stack(
-          spacing: 26pt,
-          arrow("sync (quorum)", color: colors.accent),
-          arrow("async catch-up", dashed: true, color: colors.muted),
-        ),
-        stack(
-          spacing: 14pt,
-          box-node("Fast Follower", "us-central · 4.1 ms RTT", fill: colors.paper, border: colors.accent),
-          box-node("Jittered Follower", "eu-west · paced queue", fill: colors.surface, border: colors.muted),
-        ),
-      )
-    },
+  flow(
+    step((0, 0), [Client], note: [1 KiB write]),
+    step((1, 0), [Leader + pacer], note: [per-peer credit], focus: true),
+    step((2, -0.5), [Fast follower], note: [4.1 ms RTT]),
+    step((2, 0.5), [Jittered follower], note: [paced queue]),
+    link((0, 0), (1, 0), [write]),
+    link((1, 0), (2, -0.5), [sync], focus: true),
+    link((1, 0), (2, 0.5), [catch-up], background: true, label-side: right),
   ),
-  caption: [Quorum pacing isolates the quorum-critical path (solid accent arrow) from background catch-up to a jittered follower (dashed arrow).],
+  alt: "A client writes to the leader. The leader syncs to a fast follower and catches up a jittered follower in the background.",
+  caption: [Quorum pacing isolates the quorum-critical path (solid) from background catch-up to a jittered follower (dashed).],
 ) <fig-arch>
 
 = Design and Safety Guarantee
@@ -165,106 +113,32 @@ in @fig-latency is generated directly from the same benchmark JSON file.
 #figure(
   placement: auto,
   booktabs(
-    columns: (auto, 1fr, 1fr, 1fr, 1fr, auto),
-    align: (right, right, right, right, right, left),
-    header: ([Load (k ops/s)], [Base $p_(50)$], [Paced $p_(50)$], [Base $p_(99)$], [Paced $p_(99)$], [$p_(99)$ Profile (ms)]),
+    columns: (1fr,) * 5,
+    align: right,
+    header: ([Load (k ops/s)], [Base $p_(50)$ (ms)], [Paced $p_(50)$ (ms)], [Base $p_(99)$ (ms)], [Paced $p_(99)$ (ms)]),
     rows: rows.map(r => (
       [#r.load_kops],
-      [#r.baseline_p50_ms ms],
-      [#r.paced_p50_ms ms],
-      [#r.baseline_p99_ms ms],
-      [*#r.paced_p99_ms ms*],
-      stack(
-        spacing: 2pt,
-        micro-bar(r.baseline_p99_ms, max-p99, width: 58pt, height: 3.6pt, fill: series-colors.at(1)),
-        micro-bar(r.paced_p99_ms, max-p99, width: 58pt, height: 3.6pt, fill: series-colors.at(0)),
-      ),
+      [#r.baseline_p50_ms],
+      [#r.paced_p50_ms],
+      [#r.baseline_p99_ms],
+      [*#r.paced_p99_ms*],
     )),
   ),
-  caption: [Commit latency across offered load (#data.experiment.cluster, $n = 10^6$ ops per point, 1 KiB payload). Inline bars compare baseline (terracotta) against quorum-paced $p_(99)$ (blue) on a shared 0–#max-p99 ms scale.],
+  caption: [Commit latency across offered load (#data.experiment.cluster, $n = 10^6$ ops per point, 1 KiB payload).],
 ) <tab-bench>
-
-#let render-latency-chart(rows) = {
-  let plot-w = 318pt
-  let plot-h = 150pt
-  let pad-l = 34pt
-  let pad-r = 86pt
-  let pad-t = 18pt
-  let pad-b = 24pt
-  let total-w = pad-l + plot-w + pad-r
-  let total-h = pad-t + plot-h + pad-b
-  let x-min = 10.0
-  let x-max = 50.0
-  let y-max = 200.0
-  let map-x(x) = pad-l + ((float(x) - x-min) / (x-max - x-min)) * plot-w
-  let map-y(y) = pad-t + plot-h - (float(y) / y-max) * plot-h
-
-  let polyline(pts, stroke-style) = {
-    let segs = (curve.move(pts.first()),)
-    for p in pts.slice(1) {
-      segs.push(curve.line(p))
-    }
-    curve(stroke: stroke-style, ..segs)
-  }
-
-  let base-pts = rows.map(r => (map-x(r.load_kops), map-y(r.baseline_p99_ms)))
-  let paced-pts = rows.map(r => (map-x(r.load_kops), map-y(r.paced_p99_ms)))
-  let p95-pts = rows.map(r => (map-x(r.load_kops), map-y(r.paced_p95_ms)))
-
-  box(width: total-w, height: total-h, {
-    set text(size: 7.4pt, fill: colors.muted, number-width: "tabular")
-    // Horizontal gridlines and Y ticks
-    for tick in (0, 50, 100, 150, 200) {
-      let y = map-y(tick)
-      place(top + left, dx: pad-l, dy: y, line(
-        length: plot-w,
-        stroke: if tick == 0 { strokes.axis + colors.muted } else { strokes.grid + colors.rule },
-      ))
-      place(top + left, dx: 0pt, dy: y - 4pt, box(width: pad-l - 5pt, align(right, [#tick])))
-    }
-    // Y-axis unit label
-    place(top + left, dx: 4pt, dy: 2pt, text(size: 7.4pt, fill: colors.ink, weight: "semibold")[Latency (ms)])
-
-    // X-axis ticks and label
-    for r in rows {
-      let x = map-x(r.load_kops)
-      place(top + left, dx: x, dy: pad-t + plot-h, line(angle: 90deg, length: 3pt, stroke: strokes.axis + colors.muted))
-      place(top + left, dx: x - 12pt, dy: pad-t + plot-h + 5pt, box(width: 24pt, align(center, [#r.load_kops])))
-    }
-    place(top + left, dx: pad-l, dy: pad-t + plot-h + 15pt, box(
-      width: plot-w,
-      align(center, text(size: 7.6pt, fill: colors.ink)[Offered load (k ops/s)]),
-    ))
-
-    // Curves (distinct stroke styles for grayscale resilience)
-    place(top + left, polyline(base-pts, (paint: series-colors.at(1), thickness: strokes.series, dash: "dashed")))
-    place(top + left, polyline(paced-pts, (paint: series-colors.at(0), thickness: strokes.series)))
-    place(top + left, polyline(p95-pts, (paint: series-colors.at(2), thickness: 1.0pt, dash: "dotted")))
-
-    // Data point markers
-    for p in base-pts {
-      place(top + left, dx: p.at(0) - 2pt, dy: p.at(1) - 2pt, rect(width: 4pt, height: 4pt, fill: series-colors.at(1)))
-    }
-    for p in paced-pts {
-      place(top + left, dx: p.at(0) - 2.2pt, dy: p.at(1) - 2.2pt, circle(radius: 2.2pt, fill: series-colors.at(0)))
-    }
-
-    // Direct end-of-line series labels (no legend hunting)
-    let b-end = base-pts.last()
-    let p-end = paced-pts.last()
-    let q-end = p95-pts.last()
-    place(top + left, dx: b-end.at(0) + 6pt, dy: b-end.at(1) - 5pt,
-      text(size: 7.5pt, weight: "semibold", fill: series-colors.at(1))[Baseline $p_(99)$ (#peak.baseline_p99_ms)])
-    place(top + left, dx: p-end.at(0) + 6pt, dy: p-end.at(1) - 5pt,
-      text(size: 7.5pt, weight: "semibold", fill: series-colors.at(0))[Paced $p_(99)$ (#peak.paced_p99_ms)])
-    place(top + left, dx: q-end.at(0) + 6pt, dy: q-end.at(1) - 3pt,
-      text(size: 7.3pt, fill: series-colors.at(2))[Paced $p_(95)$ (#peak.paced_p95_ms)])
-  })
-}
 
 #figure(
   placement: auto,
-  render-latency-chart(rows),
+  line-chart(
+    rows.map(r => r.load_kops),
+    (
+      (label: [Paced $p_(99)$], y: rows.map(r => r.paced_p99_ms)),
+      (label: [Baseline $p_(99)$], y: rows.map(r => r.baseline_p99_ms)),
+    ),
+    x-label: [Offered load (k ops/s)],
+    y-label: [Commit latency (ms)],
+  ),
+  alt: "Baseline p99 latency climbs steeply above 30k ops/s; paced p99 stays under 50 ms.",
   caption: [Quorum pacing prevents the tail-latency knee above 30k ops/s, holding $p_(99)$ under 50 ms even when the third region suffers 42 ms jitter ($n = 10^6$ ops/point).],
 ) <fig-latency>
 

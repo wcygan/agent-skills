@@ -1,133 +1,93 @@
-# Visualizations for Typeset Whitepapers
+# Visualizations for typeset whitepapers
 
-The most common visual defect in technical PDFs is a chart rendered in another
-universe—wrong font, oversized 12-inch canvas shrunk to 50% width, harsh
-primary colors, and tiny unreadable tick labels. Every figure in this skill
-reads [tokens.json](../resources/tokens.json) and renders at **1:1 target print
-width** (`6.1in` single-column, `3.35in` two-column, `7.0in` full-span).
+## Decide what the picture shows
 
-## Choose the simplest tier that fits
+Write the caption first, as the one thing a reader should see. Then pick the
+form that makes it visible:
 
-| Tier | Tool | Best for | Offline? |
-| --- | --- | --- | --- |
-| **1. Native plots** | `@preview/lilaq` (or pure Typst `curve`/bars) | Line, scatter, bar, error bars, boxplots, heatmaps (<5k pts) from JSON/CSV | Pure Typst: yes; Lilaq: once cached |
-| **2. Native diagrams** | `@preview/fletcher`, `@preview/cetz`, or pure Typst `grid`/`curve` | State machines, request flows, DAGs, memory/layer schematics with Typst math | Pure Typst: yes; packages: once cached |
-| **3. External vector** | Python (`matplotlib` + [figure_style.py](../resources/figure_style.py)), D2, Graphviz → SVG/PDF | 10k+ point stats, KDE/violin/facet plots, or auto-laid-out large graphs | Yes (local scripts) |
-| **4. Micro-visuals** | `#micro-bar`, `#metric-strip`, booktabs tables in [tokens.typ](../resources/tokens.typ) | 3–10 numbers, side-by-side comparisons, KPI rows | Yes (zero deps) |
+| The reader needs to | Draw | With |
+| --- | --- | --- |
+| Compare a few amounts | Horizontal bars | `bar-chart` |
+| Follow a trend or find a crossover | Lines | `line-chart` |
+| See when things happen or overlap | Spans on a true date scale | `timeline` |
+| Trace what talks to what | Nodes and arrows, 5–8 nodes | `flow` |
+| See spread, error, or thousands of points | Box, error-bar, or scatter plot | Lilaq or Python |
+| Look up exact values, or compare options on several traits | A table | `booktabs` |
 
----
+If the figure would hold sentences, it's prose. Cards of text joined by arrows
+are the usual case: options with descriptions belong in a table or list, and the
+figure should show only what differs. Labels are a few words. Explanation goes in
+the caption or body.
 
-## Tier 1: Native Typst data plots (`@preview/lilaq`)
+Show each fact once. Don't chart numbers that a table beside it already shows,
+unless the chart reveals a shape and the table adds values the chart lacks.
+Never invent data, dates, or proportions to make a picture. If positions are
+illustrative, say so in the caption.
 
-Pin exact package versions (`@preview/lilaq:0.7.0`) and feed the same JSON/CSV
-used in your tables so charts inherit document fonts, math (`$p_{99}$`), and
-token colors automatically:
+## Use the ready-made parts
+
+They size themselves to the column, keep labels apart, and share the page's type
+and color. Hand-placed `place()` and `line()` coordinates drift away from the
+data and break when the width changes, so write them only for a form these don't
+cover.
+
+[figures.typ](../resources/figures.typ) needs no packages.
+[plots.typ](../resources/plots.typ) uses Lilaq and Fletcher, which Typst
+downloads on the first compile and caches. If that download fails, use
+`figures.typ` or matplotlib and say so.
 
 ```typst
-#import "@preview/lilaq:0.7.0" as lq
-#import "resources/tokens.typ": colors, series-colors
-
-#let rows = json("sample-data.json").benchmarks
-#let xs = rows.map(r => r.load_kops)
-#let p99-base = rows.map(r => r.baseline_p99_ms)
-#let p99-new = rows.map(r => r.paced_p99_ms)
+#import "resources/figures.typ": bar-chart, timeline
+#import "resources/plots.typ": line-chart, flow, step, link
 
 #figure(
-  lq.diagram(
-    width: 11.5cm,
-    height: 5.2cm,
-    xlabel: [Offered load (k ops/s)],
-    ylabel: [Commit latency (ms)],
-    lq.plot(xs, p99-base, label: [Baseline $p_(99)$], color: series-colors.at(1), stroke: (dash: "dashed")),
-    lq.plot(xs, p99-new, label: [Paced $p_(99)$], color: series-colors.at(0)),
+  bar-chart(
+    (([Baseline], 189.4), ([Quorum pacing], 49.2)),
+    highlight: 1, unit: "ms", reference: (100, [100 ms target]),
   ),
-  caption: [Paced replication cuts $p_(99)$ latency by 58% at 40k ops/s ($n = 10^6$ ops per point).],
-) <fig-latency>
+  alt: "Quorum pacing cuts p99 latency from 189.4 ms to 49.2 ms, below the 100 ms target.",
+  caption: [Quorum pacing meets the 100 ms target ($p_(99)$ at 50k ops/s, $n = 10^6$).],
+) <fig-target>
+
+#let day(m, d, y: 2027) = datetime(year: y, month: m, day: d)
+#timeline(day(10, 31, y: 2026), day(8, 1), (
+  (label: [Today], spans: ((from: day(12, 1, y: 2026), to: day(6, 1), label: [Renewal unclear], tone: "warn"),)),
+  (label: [With grace], spans: ((from: day(12, 1, y: 2026), to: day(5, 30), label: [180-day grace], tone: "accent"),)),
+), markers: ((date: day(4, 1), label: [Renewal due]),))
 ```
 
-When working strictly offline without cached `@preview` packages, build crisp
-vector bar/line plots directly with Typst's native `place`, `line`, `rect`, and
-`curve` primitives—see [quorum-whitepaper.typ](../examples/quorum-whitepaper.typ)
-for a complete working example.
+`line-chart` also takes names for `x` (months, versions), `y-format` for units or
+clock times, and `reference` for a deadline or target line. For `line-chart` and `flow`, copy the figures in
+[quorum-whitepaper.typ](../examples/quorum-whitepaper.typ). Read data from JSON or
+CSV so charts, tables, and prose agree. For any other Lilaq plot, apply
+`#show: plot-theme` first. For a two-column paper, a wide figure needs
+`placement: top, scope: "parent"`.
 
----
+## Use Python for heavy statistics
 
-## Tier 2: Native Typst diagrams (`@preview/fletcher` and `@preview/cetz`)
-
-Use **Fletcher** for node-and-edge architecture flows, protocols, and state
-machines (avoids manual edge coordinate math), and **CeTZ** for geometric
-schematics or custom layouts:
-
-```typst
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
-#import "resources/tokens.typ": colors, strokes
-
-#diagram(
-  node-stroke: strokes.diagram + colors.ink,
-  edge-stroke: strokes.diagram + colors.ink,
-  spacing: (22mm, 12mm),
-  node((0, 0), [Client], fill: colors.surface, corner-radius: 3pt),
-  node((1, 0), [*Leader*\ Pacer], fill: colors.accent-soft, stroke: strokes.diagram + colors.accent, corner-radius: 3pt),
-  node((2, -0.5), [Replica A\ (Fast)], corner-radius: 3pt),
-  node((2, 0.5), [Replica B\ (Jittered)], corner-radius: 3pt),
-  edge((0, 0), (1, 0), [write], "->"),
-  edge((1, 0), (2, -0.5), [sync], "->"),
-  edge((1, 0), (2, 0.5), [async], "-->"),
-)
-```
-
-Keep one visual grammar across every diagram in a paper:
-- **Solid arrow (`->`)** = synchronous / blocking call.
-- **Dashed arrow (`-->`)** = asynchronous / queued event or background path.
-- **Accent fill** = the system component under study; **neutral surface** = external actors.
-- Cap each diagram at 5–8 nodes; split larger architectures into overview + detail.
-
----
-
-## Tier 3: External vector figures (Python / D2 / Graphviz)
-
-For heavy statistical plots or large auto-laid-out graphs, generate **SVG or
-PDF** at exact column width using [figure_style.py](../resources/figure_style.py):
+For large samples or statistical plots, export SVG at the exact column width with
+[figure_style.py](../resources/figure_style.py). Never shrink a larger canvas to
+fit. Use `fig.savefig(path)` without `bbox_inches="tight"`, which changes the
+width, and prefer `layout="constrained"`. Keep the generator script beside the
+`.typ` source.
 
 ```python
-import json
-import matplotlib.pyplot as plt
-from figure_style import apply_style, figure_size, load_tokens
-
 tokens = load_tokens("resources/tokens.json")
 apply_style(tokens)
-data = json.loads(open("sample-data.json").read())["benchmarks"]
-
-fig, ax = plt.subplots(figsize=figure_size(tokens, span="single", height_in=2.3))
-xs = [r["load_kops"] for r in data]
-ax.plot(xs, [r["baseline_p99_ms"] for r in data], ls="--", color=tokens["series"][1], label="Baseline p99")
-ax.plot(xs, [r["paced_p99_ms"] for r in data], color=tokens["series"][0], label="Paced p99")
-ax.set_xlabel("Offered load (k ops/s)")
-ax.set_ylabel("Commit latency (ms)")
-fig.savefig("figures/latency.svg", bbox_inches="tight")
+fig, ax = plt.subplots(figsize=figure_size(tokens, span="single", height_in=2.8), layout="constrained")
 ```
 
-Include in Typst at 1:1 width (`#image("figures/latency.svg", width: 100%)`).
-Keep the generator script (`figures/build.py`) next to the `.typ` source so
-every figure is reproducible rather than an orphaned screenshot.
+## Look at each figure on its own
 
-For **D2** or **Graphviz** (`dot -Tsvg`), pass the same hex colors from
-`tokens.json`, set `fontname` to match the document, and inspect the resulting
-SVG inside the compiled page PNG to confirm labels are legible at print size.
+A page overview hides figure defects. Run the checker with `--figures-dir` and
+open every close-up. Fix anything that fails these:
 
----
-
-## Four-point visualization quality gate
-
-Check every figure on the rendered page PNG before finishing:
-
-1. **Direct labels over legends** whenever there are ≤5 series—place series
-   names beside the right end of lines or directly on bars.
-2. **Honest scales & variance:** start bar axes at zero; align Y-axes across
-   side-by-side panels; show percentiles (`p50`/`p95`/`p99`) or error bars
-   rather than hiding tail latency behind averages.
-3. **Self-contained captions:** state the takeaway, units, window/sample size
-   (`n = ...`), and source so a scanning reader understands the figure without
-   hunting through prose.
-4. **Grayscale resilience:** differentiate series by dash pattern, marker shape,
-   or luminance—not hue alone—so printed or colorblind views stay unambiguous.
+- The caption's claim is the first thing you notice. If not, change the emphasis
+  or the form. One accent marks the subject; the rest stay quiet.
+- No label touches a line, a mark, or another label. Every arrow starts and ends
+  on something.
+- Bars start at zero, time is to scale, and panels being compared share an axis.
+- Units, sample size, and period are in the figure or caption, with variance
+  where it could change the conclusion.
+- It still works in grayscale. Dash, weight, position, or a label backs up color.
+- `alt` states what the figure shows, for readers who can't see it.

@@ -9,9 +9,9 @@ Example:
 
     tokens = load_tokens("path/to/tokens.json")
     apply_style(tokens)
-    fig, ax = plt.subplots(figsize=figure_size(tokens, span="single", height_in=2.3))
+    fig, ax = plt.subplots(figsize=figure_size(tokens, span="single"), layout="constrained")
     ...
-    fig.savefig("figures/latency.svg", bbox_inches="tight")
+    fig.savefig("figures/latency.svg")  # bbox_inches="tight" would change the width
 """
 from __future__ import annotations
 

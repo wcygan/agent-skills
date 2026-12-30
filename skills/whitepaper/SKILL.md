@@ -68,27 +68,29 @@ the length, and spend the extra space on separation.
 - Avoid long runs of full-width prose, stacked boxes, and paragraph-length table
   cells. They look dense at any spacing. Split them or cut them.
 
-## Build visualizations that match the page
+## Make every figure earn its space
 
-Read [visualizations](references/visualizations.md) before adding charts or
-diagrams. Every figure must share [tokens.json](resources/tokens.json), render
-at **1:1 target column width** (never shrink a 12-inch plot to fit a 6-inch
-page), label key series directly when there are ≤5 series, and state its
-takeaway, units, and sample size in the caption.
+Write the caption first, as the one thing the reader should see, then choose the
+form that shows it. If a figure would hold sentences, use a table, a list, or
+prose. Boxes of text joined by arrows aren't a figure. Don't plot numbers a
+nearby table already shows unless the shape is the point.
 
-- **Tier 1 (data plots):** `@preview/lilaq` or native Typst vector charts reading
-  the same JSON/CSV data file.
-- **Tier 2 (diagrams):** `@preview/fletcher` for node-and-edge flows/state
-  machines; `@preview/cetz` or native `curve` for custom schematics.
-- **Tier 3 (heavy stats / large graphs):** Python (using
-  [figure_style.py](resources/figure_style.py)) or D2/Graphviz exporting vector
-  SVG/PDF at exact column width.
-- **Tier 4 (micro-visuals):** inline `#micro-bar` strips and `#metric-strip`
-  blocks inside booktabs tables.
+Draw with the ready-made parts instead of hand-placed coordinates. They keep
+geometry tied to the data and share the page's type and color:
+
+- [figures.typ](resources/figures.typ), no packages: `bar-chart` for amounts and
+  `timeline` for dated spans.
+- [plots.typ](resources/plots.typ), downloads Lilaq and Fletcher once:
+  `line-chart` for trends and `flow` for systems and processes.
+- [figure_style.py](resources/figure_style.py), for heavy statistics exported as
+  vector files at the exact column width.
+
+Read [visualizations](references/visualizations.md) before drawing. It has the
+chooser, examples, and the checks for each figure.
 
 See [quorum-whitepaper.typ](examples/quorum-whitepaper.typ) for a complete
-offline reference with data-driven tables, vector charts, diagrams, equations,
-and citations.
+reference with a data-driven table and chart, a flow diagram, equations, and
+citations. Its first compile downloads the two chart packages.
 
 ## Verify the rendered PDF before finishing
 
@@ -98,12 +100,13 @@ Run [check_whitepaper.py](scripts/check_whitepaper.py) as a black-box CLI
 (pass `--help` if needed; do not read its source into context):
 
 ```sh
-uv run --script scripts/check_whitepaper.py FILE.typ --sheet /tmp/whitepaper-sheet.png
+uv run --script scripts/check_whitepaper.py FILE.typ --sheet /tmp/whitepaper-sheet.png --figures-dir /tmp/whitepaper-figures
 ```
 
-Inspect the rendered page contact sheet PNG (and individual pages for dense
-tables or figures) for crowding, uneven gaps, alignment, clipping, awkward page breaks, and grayscale
-readability. Fix confirmed findings and re-run until it exits `0`. If `typst`
+Open every figure close-up at full size, because the contact sheet hides figure
+defects. Then inspect the contact sheet (and individual pages for dense tables) for crowding, uneven gaps, alignment, clipping, awkward page breaks, and grayscale
+readability. Refer to every labeled figure and table in
+the text. Fix confirmed findings and re-run until it exits `0`. If `typst`
 is unavailable, run `--static-only` and state clearly which compiled and visual
 checks did not run.
 
