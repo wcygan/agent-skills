@@ -59,3 +59,6 @@ judge the lesson or verify the math.
 Fix confirmed problems and explain any findings you dismiss. If the browser
 cannot launch, run `--static-only` and try another available renderer.
 Report any checks that remain incomplete and why.
+
+Nearby skills, each at `../<name>/SKILL.md`: `$html-brief` for concise
+standalone HTML briefs, reports, and comparisons.

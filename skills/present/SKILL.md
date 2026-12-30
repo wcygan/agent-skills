@@ -39,8 +39,9 @@ real case, since a polished picture can show something impossible.
 - [slides](references/slides.md): an editable deck for a talk or a decision
 - [storyboard](references/storyboard.md): a demo, animation, or onboarding sequence
 
-Nearby skills, each at `../<name>/SKILL.md`: `$data-visualization` for charts,
-`$interactive` for things people can manipulate, and `$web-design` for pages.
+Nearby skills, each at `../<name>/SKILL.md`: `$html-brief` for standalone HTML
+briefs and reports, `$data-visualization` for charts, `$interactive` for things
+people can manipulate, and `$web-design` for pages.
 
 Inspect the finished artifact where it will be seen. Turn it back into plain
 prose and look for anything it implied, dropped, or overstated. Could a fresh

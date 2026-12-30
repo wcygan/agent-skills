@@ -9,7 +9,7 @@ the skills that fit. Name one if you want it to lead. To use several, write a
 sentence such as “Use `$investigate`, then finish with `$write`.” Some clients
 load only one skill from a bare list of names.
 
-There are 30 skills, each with a different job. Many hold optional guides that
+There are 31 skills, each with a different job. Many hold optional guides that
 the agent opens when a task calls for more depth.
 
 Work stays in the conversation by default. Existing approval boundaries apply
@@ -53,6 +53,7 @@ whether failover is safe while the webhook worker is degraded.
 | [`$design-critique`](skills/design-critique/SKILL.md) | “What hurts usability most on this deploy modal? Show me a stronger version.” |
 | [`$visual-audit`](skills/visual-audit/SKILL.md) | “Audit the exported dashboard for mismatched axes, low contrast, and keyboard traps.” |
 | [`$present`](skills/present/SKILL.md) | “Draw our release pipeline with parallel checks, migration locks, and rollback.” |
+| [`$html-brief`](skills/html-brief/SKILL.md) | “Turn this comparison into a clean, printable standalone HTML brief.” [Try the example](skills/html-brief/examples/comparison-brief.html). |
 | [`$data-visualization`](skills/data-visualization/SKILL.md) | “Chart checkout volume beside conversion rate and p95 latency without hiding variance.” |
 | [`$interactive`](skills/interactive/SKILL.md) | “Let engineers vary token-bucket burst size and see when 429 retries pile up.” |
 
