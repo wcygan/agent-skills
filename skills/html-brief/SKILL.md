@@ -70,6 +70,7 @@ alignment, contrast, and clipping. Fix every confirmed finding and re-run until
 it exits `0`. If a headless browser cannot launch, run `--static-only` and
 state clearly which rendered checks did not run.
 
-Nearby skills, each at `../<name>/SKILL.md`: `$distill` for long interactive
-teaching articles, `$present` for standalone diagrams, decks, or storyboards,
-and `$web-design` for interactive web applications.
+Nearby skills, each at `../<name>/SKILL.md`: `$whitepaper` for typeset Typst
+PDFs, `$distill` for long interactive teaching articles, `$present` for
+standalone diagrams, decks, or storyboards, and `$web-design` for interactive
+web applications.
