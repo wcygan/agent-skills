@@ -35,16 +35,20 @@
   diagram: raw-tokens.strokes_pt.diagram * 1pt,
 )
 
+// Vertical rhythm, relative to the surrounding text size. Gaps grow with the
+// break in thought: within an item < between paragraphs < around a block < section.
+#let space = raw-tokens.spacing_em.pairs().fold((:), (acc, kv) => acc + ((kv.at(0)): kv.at(1) * 1em))
+
 // Booktabs-style table: no vertical rules, strong top/bottom rules, crisp midrule.
 #let booktabs(
   columns: auto,
   align: auto,
   header: (),
   rows: (),
-  inset: (x: 6pt, y: 4.5pt),
+  inset: (x: 7pt, y: 6.5pt),
 ) = {
-  set text(size: 8.8pt, number-width: "tabular")
-  set par(justify: false)
+  set text(size: 9.4pt, number-width: "tabular")
+  set par(justify: false, leading: 0.62em)
   table(
     columns: columns,
     align: align,
@@ -105,16 +109,19 @@
   block(
     width: 100%,
     breakable: breakable,
+    above: space.block,
+    below: space.block,
     fill: bg,
     stroke: (left: 2pt + border),
-    inset: (left: 10pt, right: 10pt, top: 7.5pt, bottom: 7.5pt),
+    inset: (x: 14pt, y: 12pt),
     radius: (right: 1.5pt),
     {
+      set par(first-line-indent: 0pt)
       if title != none {
-        text(weight: "semibold", fill: border, size: 9.2pt, hyphenate: false, title)
-        v(3pt, weak: true)
+        text(weight: "semibold", fill: border, size: 10pt, hyphenate: false, title)
+        v(11pt, weak: true)
       }
-      set text(size: 9.3pt)
+      set text(size: 10pt)
       body
     },
   )
@@ -126,9 +133,9 @@
   block(
     width: 100%,
     breakable: false,
-    above: 9pt,
-    below: 9pt,
-    inset: (left: 9pt, top: 2pt, bottom: 2pt),
+    above: space.block,
+    below: space.block,
+    inset: (left: 12pt, y: 4pt),
     stroke: (left: 1.2pt + colors.rule),
     {
       text(weight: "semibold", hyphenate: false, label-text)
@@ -141,8 +148,8 @@
 #let proof(body) = {
   block(
     width: 100%,
-    above: 4pt,
-    below: 9pt,
+    above: space.paragraph,
+    below: space.block,
     {
       emph("Proof.")
       h(0.45em)
@@ -156,21 +163,24 @@
 
 // Compact KPI strip for executive summaries (3-4 metrics max).
 #let metric-strip(items) = {
+  set par(justify: false, first-line-indent: 0pt, leading: 0.5em)
   set text(number-width: "tabular")
   block(
     width: 100%,
     breakable: false,
+    above: space.block,
+    below: space.block,
     stroke: (top: strokes.rule + colors.rule-strong, bottom: strokes.hairline + colors.rule),
-    inset: (y: 7pt),
+    inset: (y: 12pt),
     grid(
       columns: (1fr,) * items.len(),
-      column-gutter: 12pt,
+      column-gutter: 16pt,
       ..items.map(item => stack(
-        spacing: 2.5pt,
-        text(size: 7.4pt, fill: colors.muted, weight: "semibold", hyphenate: false, upper(item.label)),
-        text(size: 13.5pt, weight: "bold", fill: colors.ink, item.value),
+        spacing: 7pt,
+        text(size: 7.6pt, fill: colors.muted, weight: "semibold", hyphenate: false, upper(item.label)),
+        text(size: 16pt, weight: "bold", fill: colors.ink, item.value),
         if "note" in item {
-          text(size: 7.8pt, fill: colors.muted, item.note)
+          text(size: 8.4pt, fill: colors.muted, hyphenate: false, item.note)
         },
       )),
     ),
@@ -182,30 +192,31 @@
   block(
     width: 100%,
     breakable: false,
-    above: 8pt,
-    below: 8pt,
+    above: space.block,
+    below: space.block,
     {
       block(
         width: 100%,
+        below: 0pt,
         stroke: (top: strokes.rule + colors.rule-strong, bottom: strokes.hairline + colors.rule-strong),
-        inset: (y: 4pt),
-        text(size: 9pt, hyphenate: false)[*Algorithm #number:* #title],
+        inset: (y: 7pt),
+        text(size: 9.6pt, hyphenate: false)[*Algorithm #number:* #title],
       )
       block(
         width: 100%,
         stroke: (bottom: strokes.rule + colors.rule-strong),
-        inset: (x: 4pt, top: 5pt, bottom: 5pt),
+        inset: (x: 6pt, y: 10pt),
         {
           show raw.where(block: true): it => block(
             width: 100%,
             {
-              set text(font: fonts.mono, size: 8.1pt, hyphenate: false)
-              set par(justify: false, leading: 0.55em)
+              set text(font: fonts.mono, size: 8.8pt, hyphenate: false)
+              set par(justify: false, leading: 0.72em)
               it.text
             },
           )
-          set text(size: 8.5pt)
-          set par(justify: false, leading: 0.52em)
+          set text(size: 9.2pt)
+          set par(justify: false, leading: 0.68em)
           body
         },
       )

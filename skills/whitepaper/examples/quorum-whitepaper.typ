@@ -32,10 +32,10 @@
 )
 
 #metric-strip((
-  (label: "Peak p99 Reduction", value: [-#p99-cut-pct%], note: [At 50k ops/s (3-region WAN)]),
+  (label: "Peak p99 Reduction", value: [-#p99-cut-pct%], note: [At 50k ops/s]),
   (label: "Paced p99 Latency", value: [#peak.paced_p99_ms ms], note: [vs. #peak.baseline_p99_ms ms baseline]),
   (label: "Median p50 Impact", value: [-#p50-cut-pct%], note: [#peak.paced_p50_ms ms vs. #peak.baseline_p50_ms ms]),
-  (label: "Sample Size", value: [1.0M ops], note: [Per load point, 1 KiB payload]),
+  (label: "Sample Size", value: [1.0M ops], note: [Per load point]),
 ))
 
 = Problem: Head-of-Line Coupling in Replicated Logs
@@ -59,13 +59,13 @@ in @fig-arch, quorum pacing isolates the quorum-critical path from slower peers.
         radius: 2.5pt,
         fill: fill,
         stroke: strokes.diagram + border,
-        inset: (x: 8pt, y: 6pt),
+        inset: (x: 8pt, y: 9pt),
         align(center, {
           set par(justify: false)
           text(size: 8.5pt, weight: "semibold", fill: title-color, hyphenate: false, title)
           if sub != none {
-            v(2pt, weak: true)
-            text(size: 7.4pt, fill: colors.muted, hyphenate: false, sub)
+            v(5pt, weak: true)
+            text(size: 7.6pt, fill: colors.muted, hyphenate: false, sub)
           }
         }),
       )
@@ -89,7 +89,7 @@ in @fig-arch, quorum pacing isolates the quorum-critical path from slower peers.
       grid(
         columns: (1.05fr, 0.7fr, 1.35fr, 0.8fr, 1.25fr),
         align: horizon,
-        column-gutter: 4pt,
+        column-gutter: 6pt,
         box-node("Client", "1 KiB write"),
         arrow("RPC"),
         box-node(
@@ -100,12 +100,12 @@ in @fig-arch, quorum pacing isolates the quorum-critical path from slower peers.
           title-color: colors.accent,
         ),
         stack(
-          spacing: 16pt,
+          spacing: 26pt,
           arrow("sync (quorum)", color: colors.accent),
           arrow("async catch-up", dashed: true, color: colors.muted),
         ),
         stack(
-          spacing: 7pt,
+          spacing: 14pt,
           box-node("Fast Follower", "us-central · 4.1 ms RTT", fill: colors.paper, border: colors.accent),
           box-node("Jittered Follower", "eu-west · paced queue", fill: colors.surface, border: colors.muted),
         ),
@@ -161,7 +161,9 @@ We evaluated quorum pacing against an unpaced Raft baseline on a
 asymmetric jitter on the third region. Every row in @tab-bench and every curve
 in @fig-latency is generated directly from the same benchmark JSON file.
 
+// Floating lets prose fill the page when a tall table or chart does not fit.
 #figure(
+  placement: auto,
   booktabs(
     columns: (auto, 1fr, 1fr, 1fr, 1fr, auto),
     align: (right, right, right, right, right, left),
@@ -183,10 +185,10 @@ in @fig-latency is generated directly from the same benchmark JSON file.
 ) <tab-bench>
 
 #let render-latency-chart(rows) = {
-  let plot-w = 330pt
-  let plot-h = 104pt
+  let plot-w = 318pt
+  let plot-h = 150pt
   let pad-l = 34pt
-  let pad-r = 78pt
+  let pad-r = 86pt
   let pad-t = 18pt
   let pad-b = 24pt
   let total-w = pad-l + plot-w + pad-r
@@ -261,6 +263,7 @@ in @fig-latency is generated directly from the same benchmark JSON file.
 }
 
 #figure(
+  placement: auto,
   render-latency-chart(rows),
   caption: [Quorum pacing prevents the tail-latency knee above 30k ops/s, holding $p_(99)$ under 50 ms even when the third region suffers 42 ms jitter ($n = 10^6$ ops/point).],
 ) <fig-latency>

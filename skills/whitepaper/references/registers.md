@@ -10,9 +10,9 @@ layout boilerplate.
 Best for research-lab technical whitepapers, architecture proposals, RFCs, and
 monographs read both sequentially and by jumping straight to tables or figures.
 
-- **Typography:** `Libertinus Serif` (fallback `New Computer Modern`), `10.2pt`,
-  unindented paragraphs with `0.8em` spacing and `0.64em` leading.
-- **Geometry:** US Letter, `1.1in` side margins (~6.3in / 65–72ch measure),
+- **Typography:** `Libertinus Serif` (fallback `New Computer Modern`), `11pt`,
+  unindented paragraphs with `1.2em` spacing and `0.78em` leading.
+- **Geometry:** US Letter, `1.2in` side margins (6.1in text block),
   running header from page 2, bottom-rule footer with `Page X of Y`.
 - **Masthead:** Accent bottom rule, optional uppercase `doc-id` + date bar,
   left-aligned title/subtitle/authors, and a shaded Executive Summary callout.
@@ -35,9 +35,9 @@ monographs read both sequentially and by jumping straight to tables or figures.
 Best for arXiv preprints, NeurIPS/SOSP/OSDI-style research papers, and
 mathematical notes where readers expect classic LaTeX rhythm.
 
-- **Typography:** `New Computer Modern` (fallback `STIX Two Text`), `10pt`,
+- **Typography:** `New Computer Modern` (fallback `STIX Two Text`), `10.5pt`,
   indented paragraphs (`1.4em` first-line indent; Typst automatically skips
-  indenting the first paragraph after a heading) and tighter `0.58em` leading.
+  indenting the first paragraph after a heading) and tighter `0.68em` leading.
 - **Geometry:** Centered double-rule title block, centered author grid with
   affiliations and monospace emails, narrow inset abstract, centered page
   numbers, monochrome links.
@@ -47,7 +47,7 @@ mathematical notes where readers expect classic LaTeX rhythm.
 Best for IEEE Letters, *Physical Review Letters*-style short notes, and dense
 conference papers where every half-page counts.
 
-- **Typography:** `9.2pt` body, Roman small-caps section headings (`I.`, `A.`),
+- **Typography:** `9.5pt` body, Roman small-caps section headings (`I.`, `A.`),
   `0.72in` side margins (`3.35in` per column).
 - **Spanning floats:** Use `#figure(placement: top, scope: "parent", ...)` for
   wide tables or multi-panel figures (Typst's equivalent of LaTeX `table*` /
@@ -72,10 +72,10 @@ Best for formal engineering memos, design reviews, executive letters, and
 customer/regulator technical responses that should look crisp without cover
 page ceremony.
 
-- **Typography:** `Libertinus Serif`, `10.2pt`, unnumbered bold headings, clean
+- **Typography:** `Libertinus Serif`, `11pt`, unnumbered bold headings, clean
   `To / From / Date / Subject` header grid over a strong horizontal rule.
-- **Geometry:** `1.0in` horizontal margins, compact vertical rhythm, high
-  signal density from line 1.
+- **Geometry:** `1.2in` horizontal margins and the same open spacing as
+  `whitepaper`, with no title page or summary box.
 
 ## Checking fonts before overriding
 

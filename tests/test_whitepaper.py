@@ -69,6 +69,24 @@ class WhitepaperStaticTests(unittest.TestCase):
         )
         self.assertEqual(CHECKER.check_static(doc), [])
 
+    def test_flags_document_wide_compression_but_not_local_text(self):
+        head = '#set document(title: "Brief")\n'
+        squeezed = head + "#set text(size: 9.4pt)\n#set par(leading: 0.54em, spacing: 0.6em)\n"
+        findings = CHECKER.check_static(squeezed)
+        self.assertEqual(len(findings), 2)
+        self.assertTrue(all("compressed page" in f for f in findings))
+        self.assertEqual(CHECKER.check_static(squeezed, allow_compact=True), [])
+        local = head + "#set text(size: 11pt)\n#block[\n  #set text(size: 8pt)\n  Note.\n]\n"
+        self.assertEqual(CHECKER.check_static(local), [])
+
+    def test_finds_page_gaps_but_ignores_footer_and_last_page(self):
+        def page(*bottoms):
+            words = "".join(f'<word xMin="1" yMin="1" xMax="2" yMax="{y}">w</word>' for y in bottoms)
+            return f'<page width="612.0" height="1000.0">{words}</page>'
+
+        html = page(500, 960) + page(880, 960) + page(200, 960)
+        self.assertEqual(CHECKER.find_page_gaps(html), [(1, 42)])
+
     def test_figure_style_helper_reads_tokens_and_sizes(self):
         tokens = FIGURE_STYLE.load_tokens(TOKENS_JSON_PATH)
         self.assertEqual(FIGURE_STYLE.figure_size(tokens, span="single")[0], 6.1)
@@ -86,7 +104,7 @@ class WhitepaperCompiledTests(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             sheet = Path(tmp) / "sheet.png"
             pdf = Path(tmp) / "quorum.pdf"
-            code = CHECKER.main([str(EXAMPLE_PATH), "--sheet", str(sheet), "--pdf", str(pdf), "--max-pages", "2"])
+            code = CHECKER.main([str(EXAMPLE_PATH), "--sheet", str(sheet), "--pdf", str(pdf), "--max-pages", "3"])
             self.assertEqual(code, 0)
             self.assertTrue(pdf.is_file())
             self.assertTrue(sheet.is_file())
@@ -140,6 +158,7 @@ class WhitepaperCompiledTests(unittest.TestCase):
             self.assertIn("never referenced in prose", joined)
             if shutil.which("pdftotext"):
                 self.assertIn("sparse trailing page", joined)
+                self.assertIn("page 1 leaves about", joined)
 
 
 if __name__ == "__main__":

@@ -47,6 +47,27 @@ across prose, tables, and figures.
 - **Version hygiene:** check [Typst pitfalls](references/typst-pitfalls.md)
   before writing `curve`, `context`, two-column floats, or bibliographies.
 
+## Give the page room
+
+Cramped pages come from fitting the text to a page count. Let the content set
+the length, and spend the extra space on separation.
+
+- Keep the template's type size, leading, margins, and gaps. Don't override
+  them with `#set text`, `#set par`, smaller table insets, or negative `v()` to
+  save a page.
+- When the user sets a page limit, meet it by cutting words, merging repeated
+  points, or moving detail to an appendix. If the content still doesn't fit at
+  the default spacing, tell the user what you would cut or how many pages it
+  needs.
+- Space should show structure: least within an item, more between paragraphs,
+  more around a figure or table, most before a section. Use the `space` values
+  in [tokens.typ](resources/tokens.typ) for custom blocks.
+- Fill gaps at the foot of a page by moving content, not by squeezing it. Give
+  tall tables and charts `placement: auto` so prose flows into the space, or
+  make a cramped figure taller.
+- Avoid long runs of full-width prose, stacked boxes, and paragraph-length table
+  cells. They look dense at any spacing. Split them or cut them.
+
 ## Build visualizations that match the page
 
 Read [visualizations](references/visualizations.md) before adding charts or
@@ -72,7 +93,7 @@ and citations.
 ## Verify the rendered PDF before finishing
 
 A clean `typst compile` proves almost nothing—clipped tables, hyphenated
-headers, sparse orphan pages, and font fallbacks compile with exit code `0`.
+headers, half-empty pages, and font fallbacks compile with exit code `0`.
 Run [check_whitepaper.py](scripts/check_whitepaper.py) as a black-box CLI
 (pass `--help` if needed; do not read its source into context):
 
@@ -81,7 +102,7 @@ uv run --script scripts/check_whitepaper.py FILE.typ --sheet /tmp/whitepaper-she
 ```
 
 Inspect the rendered page contact sheet PNG (and individual pages for dense
-tables or figures) for alignment, clipping, awkward page breaks, and grayscale
+tables or figures) for crowding, uneven gaps, alignment, clipping, awkward page breaks, and grayscale
 readability. Fix confirmed findings and re-run until it exits `0`. If `typst`
 is unavailable, run `--static-only` and state clearly which compiled and visual
 checks did not run.

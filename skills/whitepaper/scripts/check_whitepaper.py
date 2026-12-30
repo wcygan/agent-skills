@@ -13,14 +13,15 @@ Static checks flag unreplaced placeholders (TODO/TBD/FIXME/lorem), boxed table
 cages (solid stroke directly on table() instead of booktabs hlines), deprecated
 Typst APIs (locate, #path, state.display), unpinned @preview imports, excessive
 hardcoded chromatic hex colors (>6), doubled ref supplements ("Figure @fig"),
-and missing document title metadata.
+missing document title metadata, and document-wide #set rules that shrink body
+type below 10pt or leading below 0.6em to squeeze onto fewer pages.
 
 Compiled checks (requiring `typst`) compile the document to PDF, fail on any
 compiler error or warning (such as unknown font families), query the document
 for uncaptioned or unreferenced labeled figures, render page PNGs (and an
 optional single contact-sheet PNG via Typst itself), and—when `pdftotext` is
-installed—check for sparse trailing orphan pages, leftover placeholder text,
-and optional --max-pages budgets. Skipped checks are printed explicitly.
+installed—check for sparse trailing orphan pages, large empty areas at the foot
+of earlier pages, leftover placeholder text, and optional --max-pages budgets. Skipped checks are printed explicitly.
 
 Exit status: 0 clean, 1 findings, 2 missing file or missing `typst` binary.
 """
@@ -55,6 +56,13 @@ TABLE_SOLID_STROKE_RE = re.compile(
     r"\btable\s*\([^)]*?\bstroke\s*:\s*(?!none\b)(?!\s*\(\s*\))",
     re.S,
 )
+# Column-zero rules apply to the whole document; indented ones are local.
+GLOBAL_SET_RE = re.compile(r"^#set (text|par)\(((?:[^()]|\([^()]*\))*)\)", re.M)
+MIN_BODY_PT = 10.0
+MIN_LEADING_EM = 0.6
+# Body text ends above the bottom margin; anything lower is the running footer.
+FOOTER_TOP = 0.92
+MIN_PAGE_FILL = 0.70
 HEX_COLOR_RE = re.compile(r"#([0-9a-fA-F]{6})\b")
 PARENT_IMPORT_RE = re.compile(r'["\']((?:\.\./)+[^"\']+)["\']')
 
@@ -110,7 +118,34 @@ def is_chromatic_hex(hex6: str) -> bool:
     return (max(r, g, b) - min(r, g, b)) >= 28
 
 
-def check_static(source: str, *, allow_fragment: bool = False) -> list[str]:
+def find_compressed_rules(clean: str) -> list[str]:
+    """Find document-wide rules that shrink type or leading below readable floors."""
+    found: list[str] = []
+    for kind, args in GLOBAL_SET_RE.findall(clean):
+        if kind == "text":
+            match = re.search(r"\bsize\s*:\s*([\d.]+)pt", args)
+            floor, unit = MIN_BODY_PT, "pt"
+        else:
+            match = re.search(r"\bleading\s*:\s*([\d.]+)em", args)
+            floor, unit = MIN_LEADING_EM, "em"
+        if match and float(match.group(1)) < floor:
+            found.append(f"#set {kind}({match.group(0)}) is below {floor:g}{unit}")
+    return found
+
+
+def find_page_gaps(bbox_html: str) -> list[tuple[int, int]]:
+    """Return (page, percent empty) for pages before the last that end far too early."""
+    gaps: list[tuple[int, int]] = []
+    pages = re.findall(r'<page width="[\d.]+" height="([\d.]+)">(.*?)</page>', bbox_html, re.S)
+    for number, (height, body) in enumerate(pages[:-1], start=1):
+        bottoms = [float(y) / float(height) for y in re.findall(r'yMax="([\d.]+)"', body)]
+        fill = max((y for y in bottoms if y < FOOTER_TOP), default=0.0)
+        if fill < MIN_PAGE_FILL:
+            gaps.append((number, round((FOOTER_TOP - fill) * 100)))
+    return gaps
+
+
+def check_static(source: str, *, allow_fragment: bool = False, allow_compact: bool = False) -> list[str]:
     """Run fast static hygiene checks on Typst source text."""
     findings: list[str] = []
     clean = strip_typst_comments(source)
@@ -140,6 +175,10 @@ def check_static(source: str, *, allow_fragment: bool = False) -> list[str]:
         findings.append(
             f"{len(chromatic)} distinct chromatic hex colors hardcoded in source (max 6); share palette via tokens.json"
         )
+
+    if not allow_compact:
+        for rule in find_compressed_rules(clean):
+            findings.append(f"compressed page: {rule}; cut content or add a page instead of shrinking the template")
 
     if not allow_fragment and not re.search(r"\bset\s+document\s*\(|\btitle\s*:", clean):
         findings.append("missing document title metadata (`#set document(title: ...)` or template `title:`)")
@@ -218,9 +257,8 @@ def build_contact_sheet(typst_bin: str, page_pngs: list[Path], sheet_path: Path,
             )
 
         width_in = 3.2 * cols + 0.45
-        height_in = 4.25 * rows + 0.45
         sheet_typ = (
-            f'#set page(width: {width_in:.2f}in, height: {height_in:.2f}in, margin: 0.18in, fill: rgb("#e6e4de"))\n'
+            f'#set page(width: {width_in:.2f}in, height: auto, margin: 0.18in, fill: rgb("#e6e4de"))\n'
             f'#grid(columns: ({", ".join(["1fr"] * cols)}), gutter: 10pt,\n  '
             + ",\n  ".join(tiles)
             + "\n)\n"
@@ -251,6 +289,7 @@ def check_compiled(
     allow_warnings: bool = False,
     allow_uncaptioned: bool = False,
     allow_sparse_tail: bool = False,
+    allow_page_gaps: bool = False,
 ) -> dict:
     """Compile the Typst document, inspect warnings/structure/text, and render PNG previews."""
     findings: list[str] = []
@@ -362,8 +401,20 @@ def check_compiled(
                 if not allow_sparse_tail and len(word_counts) >= 2 and word_counts[-1] < 60:
                     findings.append(
                         f"sparse trailing page {len(word_counts)} has only {word_counts[-1]} words; "
-                        "tighten spacing or pass --allow-sparse-tail if intentional"
+                        "cut a few lines, float a figure to fill an earlier gap, or pass --allow-sparse-tail if intentional"
                     )
+            if not allow_page_gaps:
+                bbox_proc = subprocess.run(
+                    [pdftotext_bin, "-bbox", str(pdf_path), "-"], capture_output=True, text=True, timeout=60
+                )
+                if bbox_proc.returncode != 0:
+                    skipped.append("page gap check skipped (`pdftotext -bbox` returned non-zero)")
+                else:
+                    for number, empty in find_page_gaps(bbox_proc.stdout):
+                        findings.append(
+                            f"page {number} leaves about {empty}% of its height empty at the foot; "
+                            "float the next figure (`placement: auto`), reorder, or pass --allow-page-gaps if intentional"
+                        )
 
         return {"findings": findings, "skipped": skipped, "stats": stats}
     finally:
@@ -384,6 +435,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--allow-warnings", action="store_true", help="Do not fail on Typst compiler warnings")
     parser.add_argument("--allow-uncaptioned", action="store_true", help="Allow figures without captions")
     parser.add_argument("--allow-sparse-tail", action="store_true", help="Allow a trailing page with <60 words")
+    parser.add_argument("--allow-page-gaps", action="store_true", help="Allow large empty areas before the last page")
+    parser.add_argument("--allow-compact", action="store_true", help="Allow document-wide type or leading below the readable floor")
     args = parser.parse_args(argv)
 
     target = Path(args.file)
@@ -392,7 +445,7 @@ def main(argv: list[str]) -> int:
         return 2
 
     source = target.read_text(encoding="utf-8")
-    all_findings = [f"[static] {msg}" for msg in check_static(source, allow_fragment=args.allow_fragment)]
+    all_findings = [f"[static] {msg}" for msg in check_static(source, allow_fragment=args.allow_fragment, allow_compact=args.allow_compact)]
     skipped: list[str] = []
     summary = "static checks only; compiled and visual checks did not run"
 
@@ -418,6 +471,7 @@ def main(argv: list[str]) -> int:
             allow_warnings=args.allow_warnings,
             allow_uncaptioned=args.allow_uncaptioned,
             allow_sparse_tail=args.allow_sparse_tail,
+            allow_page_gaps=args.allow_page_gaps,
         )
         for msg in res["findings"]:
             all_findings.append(f"[compiled] {msg}")

@@ -30,8 +30,14 @@ especially when carrying over LaTeX habits or older Typst 0.11/0.12 examples.
   drawing a manual `#line()` plus negative `#v()`—the block approach never
   collides with descenders or ascenders.
 - **Sparse trailing orphan page:** A 2–4 line spillover onto a final page looks
-  unfinished. Tighten vertical spacing slightly, adjust a figure height by
-  `0.2in`, or edit verbose phrasing until the final page feels intentional.
+  unfinished. Cut verbose phrasing, or float a figure so prose fills an earlier
+  gap. Don't shrink type or spacing across the document to pull the lines back.
+- **Gap before a tall figure:** A table or chart that doesn't fit moves to the
+  next page and leaves a hole. Give it `placement: auto` so later prose fills it.
+- **Weak spacing that does nothing:** `v(4pt, weak: true)` between two lines of
+  text collapses into the larger paragraph gap. Use a value above the current
+  leading. Adjacent `block`s also get paragraph spacing unless you set
+  `above` / `below`.
 
 ## Tables, labels, and citations
 
