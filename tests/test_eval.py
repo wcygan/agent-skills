@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-SCRIPT = Path(__file__).resolve().parents[1] / "skills/eval/scripts/compare.py"
+SCRIPT = Path(__file__).resolve().parents[1] / "skills/experiment/scripts/compare.py"
 compare = runpy.run_path(str(SCRIPT))["compare"]
 
 

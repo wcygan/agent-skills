@@ -1,83 +1,57 @@
 ---
 name: product
-description: Decide what to build and why. Use for specs, scope, positioning, or product questions that need several kinds of analysis.
+description: Decide what to build, cut, or do first. Use for ideas, scope, naming, a short deadline, or a request that may hide another problem.
 license: MIT
 ---
 # What is worth building, and why now?
 
 Start from the user's real problem, the business constraint, and the cost of
-building the wrong thing. A feature request often carries a hidden solution.
-Before committing a quarter to a custom sync engine, check whether users
-actually need real-time collaboration or simply want reliable offline edits
-without losing work.
+building the wrong thing. A feature request often carries a hidden solution. If
+support exports orders to bulk-refund failed renewals in a spreadsheet, what
+stops them from refunding in the app? Find an observation that separates the
+two framings, and check who else depends on the original request before
+dropping it.
 
 Use the context you have to make routine scoping choices. When an unstated
-priority or commercial boundary could flip the call, show the dividing line
-or ask the question that settles it. Separate facts from hypotheses and
-unshipped ambitions from verified outcomes.
+priority could flip the call, show the dividing line or ask the question that
+settles it. Separate facts from hypotheses.
 
-## Choose the work
+## Find ideas that are really different
 
-Work directly when a crisp recommendation, spec, or draft solves the problem.
-Read a selected specialist or peer toolkit at `../<name>/SKILL.md` beside
-this skill. Pass helpers that path, the product context, priorities, limits,
-and budget.
+Ask what every current proposal takes for granted. If they are all better setup
+wizards, consider a live sandbox before credentials, or a command that infers
+the schema from one sample. Picture the user's flow for each and the hard
+constraint it relies on. If two would lead the team to build the same thing,
+keep the sharper one. Finish with the smallest test that shows which idea holds.
 
-### Strategy and decisions
+## Give the idea an edge
 
-| Question | Specialist |
-| --- | --- |
-| Which option should we pick given our priorities and uncertainty? | `$decide` |
-| Are we solving the right problem or just the stated request? | `$reframe` |
-| What hard limits remain if we drop our habitual design? | `$first-principles` |
-| What viable paths have we overlooked? | `$alternatives` |
-| What does each option cost, and who pays for it? | `$tradeoffs` |
-| What is the strongest case for the opposing approach? | `$steelman` |
-| Suppose this launch or migration failed. What did we miss? | `$premortem` |
-| How likely are these adoption, capacity, or schedule outcomes? | `$forecast` |
-| Which assumption would flip our decision if it moved? | `$sensitivity` |
-| How will users, teams, or systems adapt once this ships? | `$second-order` |
-| Where does this choice become a one-way door? | `$reversibility` |
-| What should future builders know about why we chose this? | `$decision-record` |
+State the one change in someone's workflow that makes it worth switching. It
+should let a designer and an engineer independently reject the same proposal.
+Walk through one real case and one awkward one. Name a tempting expansion you
+would leave out, and why.
 
-### Concept, scoping, and positioning
+## Choose what comes first
 
-| Question | Specialist |
-| --- | --- |
-| What should we build now, defer, or cut? | `$prioritize` |
-| How do we take an open brief to a finished product piece? | `$create` |
-| What genuinely different product directions exist beyond the default? | `$brainstorm` |
-| What proven mechanism from another domain fits this problem? | `$combine` |
-| Can this idea hold together as a coherent feature or product? | `$concept` |
-| What product, API, or command name will people understand and remember? | `$name` |
-| How do we earn a clear next decision in the time available? | `$pitch` |
+Look for work that unblocks others, protects a deadline that can't move, or
+buys information that makes other work unnecessary. A thirty-minute SSO fix
+that frees three waiting partners beats four hours of polish, unless those
+partners are waiting on legal anyway. Say what gets deferred and what that
+costs. Check the one estimate the ranking depends on.
 
-### Writing and alignment
+## Read more when you need it
 
-| Question | Specialist |
-| --- | --- |
-| How should this RFC, spec, guide, or post read from start to finish? | `$write` |
-| Where does this draft lose clarity, precision, or scope? | `$edit` |
-| What evidence-backed argument would move a skeptical reviewer? | `$persuade` |
-| How do we message this customer, partner, or team without accidental promises? | `$correspond` |
-| How will this review, customer call, or briefing hold up under pressure? | `$rehearse` |
+- [brainstorm](references/brainstorm.md): widening a set of ideas
+- [name](references/name.md): products, features, commands, and APIs
 
-## Work with other toolkits
-
-Enlist `$investigate` to test a user, market, or telemetry premise, `$design`
-to shape and test the user experience, and `$engineer` to test technical
-feasibility or build a working spike. `$operate` coordinates authorized
-launches, vendor sourcing, and external actions, and `$learn` helps teams
-and users master the product or domain.
-
-Keep one lead accountable for the outcome and one owner for each external
-action. A request for advice, a spec, or a draft grants no authority to
-publish, promise dates or terms, contact customers, spend money, or commit
-changes. Keep work in this conversation unless asked otherwise.
+Nearby skills, each at `../<name>/SKILL.md`: `$decide` for choosing between
+options, `$write` for specs and pitches, `$investigate` for testing a premise,
+and `$design` for shaping the experience.
 
 ## Land the call
 
-When the user wants a recommendation, make one—and show why the strongest
-alternative loses and what new fact would flip your view. When delivering a
-spec, RFC, or message, verify claims against actual product behavior, keep
-non-goals explicit, and flag every open detail that still needs an owner.
+Recommend one direction. Show why the strongest alternative loses and what new
+fact would change your view. In a spec, check claims against actual product
+behavior, state non-goals, and flag every open detail that needs an owner. A
+request for advice or a draft grants no authority to publish, promise dates,
+contact customers, spend money, or commit changes.

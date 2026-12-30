@@ -1,6 +1,6 @@
 ---
 name: data-visualization
-description: Build an accurate chart from data. Use when readers need to compare quantities, trends, or distributions.
+description: Build an accurate chart or standalone data graphic. Use when readers need to compare quantities, trends, or distributions.
 license: MIT
 ---
 # Which comparison could actually change the product or engineering decision?
@@ -26,3 +26,9 @@ could flip the winner.
 Recompute one headline figure directly from the raw data, inspect the chart
 at delivery size, and verify that the visual impression matches the numbers
 and states any window or segment exclusions plainly.
+
+If the graphic will be shared without its surrounding text, put the claim,
+units, dates, sample sizes, scope limits, and source on the image itself. Show
+rates with their numerators and denominators. A row of growing icons can hide a
+falling rate. Inspect the exported image alone, at mobile and desktop sizes and
+without color, and provide a text equivalent.

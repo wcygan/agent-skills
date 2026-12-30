@@ -1,0 +1,10 @@
+[
+ {"id": "f-hour-demo", "ask": "The investor demo is in four hours. Search is slow, two buttons do nothing, and the logo is wrong on one page. What do we fix?", "new": ["product"]},
+ {"id": "f-cut-scope", "ask": "We promised exports, audit logs and SSO for March. We have half the people we planned on. What goes?", "new": ["product", "decide"]},
+ {"id": "f-allhands", "ask": "I have ninety seconds at the all-hands to get people to use the new on-call rota. What should I say?", "new": ["write"]},
+ {"id": "f-counteroffer-msg", "ask": "My teammate is upset that I rejected their PR. Help me say something that fixes it without backing down.", "new": ["write"]},
+ {"id": "f-golive-monday", "ask": "We go live Monday with a new payment provider. What should be ready by then?", "new": ["prepare"]},
+ {"id": "f-point-of-no-return", "ask": "During Saturday's database upgrade, up to when can we still back out?", "new": ["prepare", "engineer"]},
+ {"id": "f-invoice-double", "ask": "Accounting says we paid the same invoice twice. Our ledger shows one payment. Who's right?", "new": ["investigate"]},
+ {"id": "f-control-regex", "ask": "Regex for a US zip code?", "new": []}
+]

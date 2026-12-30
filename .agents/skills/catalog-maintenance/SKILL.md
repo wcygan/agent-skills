@@ -1,6 +1,6 @@
 ---
 name: catalog-maintenance
-description: Maintain this repository’s reusable skills, toolkit routing, harness compatibility, catalog snapshot and release process.
+description: Maintain this repository’s reusable skills. Use to add, merge, retire, or test a skill, or for harness compatibility, the catalog snapshot, and releases.
 ---
 
 # What will a fresh agent do differently?
@@ -10,17 +10,21 @@ Find the request that exposed the gap. Compare the nearest entries in the
 description can hide a good skill. A missing capability may belong in an
 existing skill, a reusable script or a project convention.
 
+Read [the evidence](references/evidence.md) before adding, merging or retiring
+a skill. It explains why the catalog stays small and how to test whether a
+skill beats a one-line request.
+
 ## Keep one source
 
 Use [freehand](../../../skills/freehand/SKILL.md) for writing. Keep
 permissions, judgment and completion criteria in the entry point. Link
 supporting files inside the skill so a standalone install can follow them.
-Keep a toolkit useful by itself. Identify optional peers by name and
-relative sibling path so a matching plugin cannot silently take their place.
+Identify optional peers by name and relative sibling path, so a matching plugin
+cannot silently take their place and a standalone install has no broken links.
 
-For a new route, update the owning toolkit, the README example and the
-[discovery tests](../../../tests/test_readme_catalog.py) together. Keep every
-skill available for automatic use. Check the [harness guide](references/harnesses.md)
+When a skill joins, leaves or merges, update the README example, any skill that
+names it, and the dated note in `archive/` together. Run the
+[catalog tests](../../../tests/test_readme_catalog.py). Check the [harness guide](references/harnesses.md)
 when changing discovery, instructions, links, packaging or installation.
 
 If content comes from an upstream source, check its ownership in
@@ -36,7 +40,7 @@ owns its bootstrap command and pin.
 - For distributable changes, run `just catalog-snapshot` and review the
   diff. A local-only change should pass `just catalog-snapshot-check`
   without changing the snapshot. Run `just check` from the root.
-- Use [toolkit trials](../../../experiments/toolkits.md) for selection
+- Use [routing trials](../../../experiments/toolkits.md) for selection
   and outcome checks. Compare the same cases before and after. Keep the
   expected skill name out of the request. Report ties and failures.
 

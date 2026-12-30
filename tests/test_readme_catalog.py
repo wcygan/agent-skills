@@ -1,4 +1,5 @@
 """Verify catalog discovery and navigation from the public entrypoints."""
+import json
 import re
 import unittest
 from collections.abc import Iterator
@@ -7,23 +8,10 @@ from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-TOOLKITS = {
-    "product": ("Product", 24),
-    "design": ("Design", 24),
-    "engineer": ("Engineering", 16),
-    "investigate": ("Investigation", 10),
-    "operate": ("Operations", 11),
-    "learn": ("Learning", 11),
-}
-STANDALONE_SKILLS = {"blood", "bloodshot", "distill", "freehand", "github", "socratic-tutor", "statechart"}
 # A skill with one of these names replaces the client's own command.
 CLIENT_COMMANDS = {"code-review", "init", "loop", "review", "run", "security-review", "simplify"}
 # These list file types and tools an agent can match directly.
 LONG_DESCRIPTIONS = {"blood", "bloodshot"}
-
-
-def section(markdown: str, heading: str) -> str:
-    return markdown.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
 
 
 def skill_links(markdown: str) -> list[str]:
@@ -127,46 +115,31 @@ class ReadmeCatalogTests(unittest.TestCase):
         for label, target in re.findall(r"\[`\$([\w-]+)`\]\(skills/([^/]+)/SKILL\.md\)", guide):
             self.assertEqual(label, target)
 
-    def test_toolkits_can_enlist_each_other(self):
+    def test_each_skill_has_one_place_in_the_catalog(self):
         guide = (ROOT / "README.md").read_text(encoding="utf-8")
-        intro = guide.split("\n## ", 1)[0]
-        self.assertCountEqual(skill_links(intro), TOOLKITS.keys())
-        for name, (group, _) in TOOLKITS.items():
-            with self.subTest(toolkit=name):
-                entry = (ROOT / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
-                self.assertIn("../<name>/SKILL.md", entry)
-                partners = section(entry, "Work with other toolkits")
-                self.assertCountEqual(re.findall(r"`\$([a-z0-9-]+)`", partners), TOOLKITS.keys() - {name})
-                self.assertIn(f"](#{group.lower()}-specialists)", intro)
+        links = skill_links(guide)
+        self.assertEqual(sorted(links), sorted(set(links)))
 
-    def test_specialist_ownership_matches_the_catalog(self):
-        guide = (ROOT / "README.md").read_text(encoding="utf-8")
-        skills = ROOT / "skills"
-        owners = {}
-        for toolkit, (group, count) in TOOLKITS.items():
-            with self.subTest(toolkit=toolkit):
-                entry = (skills / toolkit / "SKILL.md").read_text(encoding="utf-8")
-                routes = re.findall(r"\|\s*`\$([a-z0-9-]+)`\s*\|", entry)
-                self.assertEqual(len(routes), count)
-                self.assertCountEqual(routes, skill_links(section(guide, f"{group} specialists")))
-                for skill in routes:
-                    self.assertNotIn(skill, owners, f"{skill} already belongs to {owners.get(skill)}")
-                    owners[skill] = toolkit
-
-        # These two standalone skills also appear in $learn's routes.
-        self.assertEqual(owners.keys() & STANDALONE_SKILLS, {"distill", "socratic-tutor"})
-        for name in ("distill", "socratic-tutor"):
-            self.assertEqual(owners[name], "learn")
-        for path in skills.glob("*/SKILL.md"):
-            name = path.parent.name
-            if name in TOOLKITS or name in STANDALONE_SKILLS:
-                continue
-            with self.subTest(specialist=name):
-                self.assertIn(name, owners)
+    def test_skills_name_only_neighbors_that_exist(self):
+        """A merged or retired skill must not leave directions pointing at it."""
+        current = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+        retired = set()
+        for manifest in (ROOT / "archive").glob("*/manifest.json"):
+            retired |= set(json.loads(manifest.read_text(encoding="utf-8"))["retired_skills"])
+        retired -= current
+        sources = [ROOT / "README.md", ROOT / "AGENTS.md", *(ROOT / ".agents/skills").rglob("*.md"),
+                   *(ROOT / "experiments").glob("*.md"), *(ROOT / "experiments/venue").glob("*.md"),
+                   *(ROOT / "skills").rglob("*.md")]
+        for source in sources:
+            if source.is_relative_to(ROOT / "skills/blood"):
+                continue  # Blood interpolates strings with $name.
+            text = source.read_text(encoding="utf-8")
+            with self.subTest(source=source.relative_to(ROOT)):
+                named = set(re.findall(r"`\$([a-z][a-z0-9-]*)`", text))
+                named |= set(re.findall(r"\.\./([a-z][a-z0-9-]*)/SKILL\.md", text))
+                self.assertEqual(named & retired, set())
 
     def test_agents_can_choose_every_skill(self):
-        guide = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertCountEqual(skill_links(section(guide, "Standalone skills")), STANDALONE_SKILLS)
         for entry in (ROOT / "skills").glob("*/SKILL.md"):
             name = entry.parent.name
             with self.subTest(skill=name):

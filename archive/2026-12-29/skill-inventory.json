@@ -1,0 +1,469 @@
+{
+  "schema": 1,
+  "date": "2026-12-29",
+  "catalog_revision": "645a0e880df681264829578b1a5a949db6b60f96",
+  "skills": [
+    {
+      "name": "action-plan",
+      "description": "Turn a goal into ordered steps, dependencies, and exit checks. Use before a release, launch, or migration with several moving parts.",
+      "license": "MIT",
+      "snapshot_digest": "5632dbb687ecaab5616abc3b65b1e2230df35d130f5948a16161d4f03c2e1bef"
+    },
+    {
+      "name": "adapt",
+      "description": "Rework finished writing for a different audience or channel. Use when the facts stay fixed but the reader or format changes.",
+      "license": "MIT",
+      "snapshot_digest": "3a28e3214fbe324fb4fa96bb0f9b1b6ca53d388d233f0257d0736b86b0f77aa0"
+    },
+    {
+      "name": "alternatives",
+      "description": "Find options beyond the ones on the table. Use when a choice is framed as A or B, or only one plan has been considered.",
+      "license": "MIT",
+      "snapshot_digest": "a8855292f7c1bead1614ff8c3130f11adfe3738c446b64ff535659765a21b6ae"
+    },
+    {
+      "name": "analogy",
+      "description": "Explain an unfamiliar mechanism through a familiar one and show where it breaks. Use when an idea is not landing.",
+      "license": "MIT",
+      "snapshot_digest": "d42d232bc1c659e85af4404b7458abfa2e44e9dda4aabdbc0633edfdab811c6d"
+    },
+    {
+      "name": "art-direction",
+      "description": "Set a distinctive visual identity and apply it consistently. Use when a product, site, or launch needs its own look.",
+      "license": "MIT",
+      "snapshot_digest": "7932bd99ff8e135c5671b3205f1c03c46d2d83fa04b4bf0e3db2003ecc4f433b"
+    },
+    {
+      "name": "brainstorm",
+      "description": "Generate genuinely different ideas worth testing. Use when a problem is open and no direction has been chosen.",
+      "license": "MIT",
+      "snapshot_digest": "5f43088c41ed37afb6c67a8fd20d7d5c5da8995b6e550536877effed8150584d"
+    },
+    {
+      "name": "combine",
+      "description": "Borrow a proven mechanism from another field. Use when familiar approaches have stalled and another domain solved something similar.",
+      "license": "MIT",
+      "snapshot_digest": "42334e23d71bfd611c37d1dca1923345194915966c5d41184d3537475387e0ac"
+    },
+    {
+      "name": "concept",
+      "description": "Develop a rough idea into one a team can scope and test. Use when an idea is promising but still vague.",
+      "license": "MIT",
+      "snapshot_digest": "f8903730eec1a482e418d1dd5765588c42d01da3b9353e38c1f1798870aa5e79"
+    },
+    {
+      "name": "confirm",
+      "description": "Find out whether an action really took effect. Use after a timeout, lost reply, or unclear status, and before any retry.",
+      "license": "MIT",
+      "snapshot_digest": "2647d34d683f8356b9d272d6e951d775f924a11c0cb6e077994eb6d43e350df6"
+    },
+    {
+      "name": "constrain",
+      "description": "Redesign a type, API, or schema so a mistake cannot be expressed. Use when callers misuse something or a class of bug recurs.",
+      "license": "MIT",
+      "snapshot_digest": "d3559e5dd32ba6422de5f8182b4893e91add41f7b3ff3b71b94876a2a8208fc6"
+    },
+    {
+      "name": "contingency",
+      "description": "Prepare a fallback or rollback and the last safe moment to use it. Use before a risky launch, deploy, or dependency change.",
+      "license": "MIT",
+      "snapshot_digest": "74e0e4d35489e61fa586c6354fdcafeaae8f1ff7455e8c6007b0dc44ca175e98"
+    },
+    {
+      "name": "coordinate",
+      "description": "Line up people, releases, and handoffs. Use when several teams or steps depend on each other's timing.",
+      "license": "MIT",
+      "snapshot_digest": "85719d831675c25b7d028a60d8b11d101c1186f928c7678834ed8d2305af68f6"
+    },
+    {
+      "name": "correspond",
+      "description": "Draft a message to a customer, vendor, or colleague. Use when wording could create a commitment or needs a clear next step.",
+      "license": "MIT",
+      "snapshot_digest": "465d138e0ce90f164aed5e97dae7ff03e8309d146be6e5f57205bf8f071ef87c"
+    },
+    {
+      "name": "create",
+      "description": "Take an open creative or writing brief to a finished piece. Use when the format and direction are still undecided.",
+      "license": "MIT",
+      "snapshot_digest": "6cbcb5660e1e12d326b624dedf0444d0f1bc3e9c772cbfb99462aa053f8471d0"
+    },
+    {
+      "name": "creative-constraints",
+      "description": "Impose a deliberate limit to escape generic work. Use when designs or drafts look like templates.",
+      "license": "MIT",
+      "snapshot_digest": "fecfb22730f81fe8126a91126b636301d27ee113a99523f73f853ebfea8a72de"
+    },
+    {
+      "name": "creative-critique",
+      "description": "Judge originality, coherence, and emotional effect, then show a better version. Use for feedback on brand, copy, or creative work.",
+      "license": "MIT",
+      "snapshot_digest": "45f423e7e98df934c810ab4bf99e4372f0c7984345be29dcf43adfb54de51ae5"
+    },
+    {
+      "name": "curriculum",
+      "description": "Plan a learning path with milestones and real tasks. Use for onboarding or building a skill over days or weeks.",
+      "license": "MIT",
+      "snapshot_digest": "0726f9ef3c570eb576bc694593d756b696547975b65e24cf298188462c166977"
+    },
+    {
+      "name": "cutover",
+      "description": "Plan and rehearse moving from an old implementation to a new one. Use for migrations, replacements, and retiring old systems.",
+      "license": "MIT",
+      "snapshot_digest": "4033e824b3ba32156538f89e60e0b9a3176d789a29863649a5e8ec0374d21351"
+    },
+    {
+      "name": "decision-record",
+      "description": "Record a decision, its evidence, and when to revisit it. Use for ADRs and settled choices that may be questioned later.",
+      "license": "MIT",
+      "snapshot_digest": "de87fb488a90baa91bdf7d967a0ab5208fce3064c4e9cfe98040f655c58783a6"
+    },
+    {
+      "name": "diagnose",
+      "description": "Find the misunderstanding behind a learner's repeated mistakes. Use when practice or explanation is not fixing the error.",
+      "license": "MIT",
+      "snapshot_digest": "7e3c7bb727663a020e5c35289635f7d64ca2a2d192d068bd6059a3cf95395a04"
+    },
+    {
+      "name": "diagram",
+      "description": "Draw an architecture, data flow, dependency graph, or state path. Use when relationships are hard to follow in prose.",
+      "license": "MIT",
+      "snapshot_digest": "e43faeab3668f6d88dc78dc1da9552d75b8b01a9666ab3df9d51b7166f71a9df"
+    },
+    {
+      "name": "edit",
+      "description": "Improve a draft's clarity and structure without changing its commitments. Use to tighten, polish, or reorganize existing writing.",
+      "license": "MIT",
+      "snapshot_digest": "b710d7932dc595b40c57fc04542105b4a8067189c760cd81c2567d5926dcebe5"
+    },
+    {
+      "name": "editorial-design",
+      "description": "Lay out long documents for sustained reading and fast lookup. Use for reports, handbooks, and long documentation.",
+      "license": "MIT",
+      "snapshot_digest": "e7d64746c38892ae937508e37b666a42f79ee7f07c9024b458b7f0d993f59ef9"
+    },
+    {
+      "name": "eval",
+      "description": "Measure whether a change to an agent, prompt, skill, or tool helps. Use when comparing versions on repeatable tasks.",
+      "license": "MIT",
+      "snapshot_digest": "3019bd1c881a12baa4c3af95df4260c9cdedc69e9e10e0d218287df681dc5232"
+    },
+    {
+      "name": "first-principles",
+      "description": "Work out what a system truly requires from its hard limits. Use when inherited assumptions may be shaping the plan.",
+      "license": "MIT",
+      "snapshot_digest": "6a65c4d9e950cfc7fe6c145072be6f60b536758aa2f383144bec43d874cffa90"
+    },
+    {
+      "name": "follow-up",
+      "description": "Check on something outstanding and prepare the next step. Use for open PRs, tickets, unanswered messages, and promised checks.",
+      "license": "MIT",
+      "snapshot_digest": "833efa3b9f9682ff37ac3bcc926527f656233e991d11203db6f96adae8098ee8"
+    },
+    {
+      "name": "forecast",
+      "description": "Estimate likelihood, size, or timing in a checkable way. Use for delivery dates, adoption, capacity, and cost predictions.",
+      "license": "MIT",
+      "snapshot_digest": "9dcc49f4e3e4beeee0f9910621f0d123659394d7608df65af5f428804736746d"
+    },
+    {
+      "name": "hypothesize",
+      "description": "Develop competing explanations and what would tell them apart. Use when a metric moved or an outage has no clear cause.",
+      "license": "MIT",
+      "snapshot_digest": "116094eb17767d0058220c73de7452068b845f8eabaa19df10837e7f95edcee1"
+    },
+    {
+      "name": "illustrate",
+      "description": "Draw something that reveals structure, space, or mechanics. Use when readers need to see how a thing is built or moves.",
+      "license": "MIT",
+      "snapshot_digest": "cea13eabc78f489f8ff1a846f9a6dc795968214af6d12eb1a9e55b356b56d080"
+    },
+    {
+      "name": "impact",
+      "description": "Find the fastest checks that catch a change's regressions. Use when deciding what to test or when the full suite is slow.",
+      "license": "MIT",
+      "snapshot_digest": "76cacc79befc6e79a4968fb52bf72d49447bbfa1c1f05a28699e0f925223208d"
+    },
+    {
+      "name": "infographic",
+      "description": "Compose one graphic that explains a story by itself. Use when an image will be shared without surrounding text.",
+      "license": "MIT",
+      "snapshot_digest": "9d437f7235f5216c08c4c35279788328744f525bc33ca5677409b1fd55789673"
+    },
+    {
+      "name": "isolate",
+      "description": "Shrink a failure to a small reproducer and test its cause. Use for flaky tests, regressions, and bugs nobody can explain.",
+      "license": "MIT",
+      "snapshot_digest": "7a1b5da80fed578d9bbccbd1fa18cd0b40cc052a305f865bb6e1a067f270b5d7"
+    },
+    {
+      "name": "moodboard",
+      "description": "Explore several distinct visual directions. Use before a brand, app, or site has settled on a look.",
+      "license": "MIT",
+      "snapshot_digest": "5ce2b5c62e2e6617341c6c68d624fa9250504e26c60bafd91b0e00dd20e67e84"
+    },
+    {
+      "name": "mutate",
+      "description": "Plant realistic faults to see whether tests catch them. Use when a passing suite may be giving false confidence.",
+      "license": "MIT",
+      "snapshot_digest": "cf1b3041411cd2652a29056ba13d85b32cfd7af757b1916d0039a978a226ac07"
+    },
+    {
+      "name": "name",
+      "description": "Develop and test names in the places people will use them. Use for products, features, APIs, commands, types, and packages.",
+      "license": "MIT",
+      "snapshot_digest": "c7708f73c31e3024ab662c6f2aa4686d69f27fee5d96fce4a5c8158b74e9efdb"
+    },
+    {
+      "name": "negotiate",
+      "description": "Prepare or conduct an authorized negotiation. Use for vendor contracts, pricing, SLAs, scope, or deprecation terms.",
+      "license": "MIT",
+      "snapshot_digest": "dd675f4826a098af00fbc88911376af3cc1a67b7d3ac2e0d1efc198f8ed1847c"
+    },
+    {
+      "name": "operate",
+      "description": "Carry a release, launch, or other authorized operation to a verified result. Use when live systems or vendors are involved.",
+      "license": "MIT",
+      "snapshot_digest": "b507978c165666fe068146197f1703fbf3b59b2d53af07343b68946421f8b03b"
+    },
+    {
+      "name": "oracle",
+      "description": "Build an independent reference that decides which answer is right. Use when tests may share the code's assumptions.",
+      "license": "MIT",
+      "snapshot_digest": "5cc0826dd1560f30869ee11e4361b8c5b669e48feb263f0be0d33097e0ba68fb"
+    },
+    {
+      "name": "persuade",
+      "description": "Make an evidence-based case to people who disagree. Use when a skeptical audience needs convincing.",
+      "license": "MIT",
+      "snapshot_digest": "8dd142254b786d0dca8b0bdf5f181cd571015ab7f2b8903a67ffe04e31be5254"
+    },
+    {
+      "name": "pitch",
+      "description": "Turn a proposal into a short case for a specific decision. Use when asking for funding, approval, or a next meeting.",
+      "license": "MIT",
+      "snapshot_digest": "b3c9c014b1839b7e9b896edaa8dfd74f0c27f64e902654be172e4882eda8d126"
+    },
+    {
+      "name": "practice",
+      "description": "Build drills with feedback for one skill. Use when someone understands an idea but cannot yet do it reliably.",
+      "license": "MIT",
+      "snapshot_digest": "2412d1bea4d3a521a28b8bd3efb230d73f13592f6fd823dd35fd94821c27e8ae"
+    },
+    {
+      "name": "premortem",
+      "description": "Imagine the plan failed and trace why. Use before a launch, migration, or large commitment to find risks worth preventing.",
+      "license": "MIT",
+      "snapshot_digest": "0193b984268b2e7460af90244a32cdb80625aed4b2ecadcd6e215b5fc703930e"
+    },
+    {
+      "name": "prioritize",
+      "description": "Choose what to do now, defer, or cut. Use when there is more work than time or people.",
+      "license": "MIT",
+      "snapshot_digest": "1021cb586f9c05e38956b40362fdca8e7575ee225d92c2a32bd5dd2ef14039b1"
+    },
+    {
+      "name": "quiz",
+      "description": "Test what a learner can recall or apply without help. Use when asked for questions, a test, or a knowledge check.",
+      "license": "MIT",
+      "snapshot_digest": "54eb00d6ae054329bb83c7555865f8e6686d0650b73a603ed3789ba8b679ba0c"
+    },
+    {
+      "name": "reader-test",
+      "description": "Test whether fresh readers or users understand a finished piece. Use before shipping docs, onboarding, interfaces, or visuals.",
+      "license": "MIT",
+      "snapshot_digest": "6f459169384534cba81e594c855bd3eb5b3fdf9cd1e4e8041d6311e3fcc597f6"
+    },
+    {
+      "name": "reconcile",
+      "description": "Explain why two credible sources disagree. Use when dashboards, systems, specs, or reports give different answers.",
+      "license": "MIT",
+      "snapshot_digest": "fe5dc05309660a562416a766bfd55fedc436f107eb67c71b5849c7dc66cdbf73"
+    },
+    {
+      "name": "reframe",
+      "description": "Question the assumption inside a question. Use when a request names a solution before the underlying problem is clear.",
+      "license": "MIT",
+      "snapshot_digest": "d6817e821543d533bfe8e86a14c259f556d3b7eb8f8ddfe1203d7e678ed5f48b"
+    },
+    {
+      "name": "rehearse",
+      "description": "Play the other side and coach the responses. Use before a review, interview, customer call, briefing, or pitch.",
+      "license": "MIT",
+      "snapshot_digest": "02eb12022ee5d5fa69ac5b5d9e58eb14cb4ff0102ddbdf2f2cf473ded7127bb2"
+    },
+    {
+      "name": "retention",
+      "description": "Plan spaced review of what must stay memorable. Use when knowledge has to last for weeks or months.",
+      "license": "MIT",
+      "snapshot_digest": "8d0d56fb041cde07663b5e677449709d2e7e14fccea0551e59e1ab54953fa1a1"
+    },
+    {
+      "name": "retrospective",
+      "description": "Explain why an outcome differed from expectations and what to change. Use after an incident, launch, or project.",
+      "license": "MIT",
+      "snapshot_digest": "04ff502a78a9d311facc6305e15f7af144ad373ab0a7187f34b42c02d9d97eaf"
+    },
+    {
+      "name": "reversibility",
+      "description": "Find where a choice becomes costly to undo and shrink the commitment. Use before a one-way decision.",
+      "license": "MIT",
+      "snapshot_digest": "a09b2a32f7b62cca986c584804c631c038af1a25ff8fc82e8bfa80a4e41ec56e"
+    },
+    {
+      "name": "second-order",
+      "description": "Trace how people and systems will adapt to a change. Use for pricing, incentives, limits, retries, and policy changes.",
+      "license": "MIT",
+      "snapshot_digest": "a6e60857ac567e22006ab3e3d776c522b0a7ae9f6b4d3bcac8ff4d7b891441eb"
+    },
+    {
+      "name": "sensitivity",
+      "description": "Find what would flip a recommendation. Use when a decision rests on uncertain numbers, thresholds, or break-even points.",
+      "license": "MIT",
+      "snapshot_digest": "f86d2a07e44c89218103102cdb55970a5611d1e86e1185debfe21b84928c89bb"
+    },
+    {
+      "name": "shift-left",
+      "description": "Turn a correction into an earlier check or guardrail. Use when a mistake was caught late or has happened before.",
+      "license": "MIT",
+      "snapshot_digest": "00b0e0010e4cfa1e7619a7621c7cc73b72cf2697402b529e1500b87062dce9b1"
+    },
+    {
+      "name": "simplify-interface",
+      "description": "Reduce the mental effort a screen or document demands. Use when an interface, flow, form, or pricing table feels confusing.",
+      "license": "MIT",
+      "snapshot_digest": "16a931d5432887a55f1e24f54c8eeb3bfb591153b49bd8cd4061b99aac5e7300"
+    },
+    {
+      "name": "simulate",
+      "description": "Explore orderings of failures, retries, and concurrent actions. Use when a bug depends on timing or distributed behavior.",
+      "license": "MIT",
+      "snapshot_digest": "2d828747f5304079fe852779a6440c8fa81ac1e2422ec79fa25a8e2e27d661ad"
+    },
+    {
+      "name": "slides",
+      "description": "Create or revise an editable slide deck. Use for reviews, talks, briefings, and board meetings.",
+      "license": "MIT",
+      "snapshot_digest": "756b87df867651981ee97de14e97c26688ca7d7f3a8a88aa0d315874cb83c7cb"
+    },
+    {
+      "name": "socratic-tutor",
+      "description": "Guide a learner one question at a time. Use for tutoring, practice, or hints. Answer requests for an explanation directly.",
+      "license": "MIT",
+      "snapshot_digest": "c797781ff26980be196e034716915d3e738b53827a6e26fb0c5942a389cb9f3e"
+    },
+    {
+      "name": "source",
+      "description": "Find and compare things to adopt or buy. Use when choosing a library, tool, model, cloud service, or vendor.",
+      "license": "MIT",
+      "snapshot_digest": "57a7572613988fc9ed8f3395467c304b8444e89edb502495716dd98136f4e4aa"
+    },
+    {
+      "name": "steelman",
+      "description": "Build the strongest fair case for an opposing position. Use before rejecting an idea or when a debate is one-sided.",
+      "license": "MIT",
+      "snapshot_digest": "f9babfb4a124737952cc1713d56932a2896cd373c58151d24d2e7d9ddd648271"
+    },
+    {
+      "name": "story",
+      "description": "Shape a narrative around a meaningful change. Use for case studies, user journeys, and launch stories.",
+      "license": "MIT",
+      "snapshot_digest": "11e525ff739da40727a0c06e66f8a8ed37cbf2bb0877eb444be2f912179038cf"
+    },
+    {
+      "name": "storyboard",
+      "description": "Plan what a viewer sees in sequence. Use before building a demo, animation, video, or onboarding flow.",
+      "license": "MIT",
+      "snapshot_digest": "231ad38f33cfbadc161664ae1776c50cc038cb6b507fb012a4a81cc93e935c6b"
+    },
+    {
+      "name": "subtract",
+      "description": "Find what can be removed while required behavior survives. Use when code, services, or process have grown too heavy.",
+      "license": "MIT",
+      "snapshot_digest": "688a521368bb50889c69c443ca4f389875a5199404c6b2905dc29356f4b4b032"
+    },
+    {
+      "name": "survey",
+      "description": "Map a field's approaches, evidence, and open questions. Use when entering an unfamiliar technical area or market.",
+      "license": "MIT",
+      "snapshot_digest": "088bccbb294fd0188cd61714962f75e56d531193c48376902b4117afb01517e2"
+    },
+    {
+      "name": "teach-back",
+      "description": "Have the learner explain it and probe for gaps. Use when someone thinks they understand and wants to check.",
+      "license": "MIT",
+      "snapshot_digest": "68913139c43997a83be4e012a62c95af7cd5e877f7bee7ad48f339de0eb0e74a"
+    },
+    {
+      "name": "timeline",
+      "description": "Reconstruct what happened in order from primary sources. Use for incidents, disputed histories, and gaps in a sequence.",
+      "license": "MIT",
+      "snapshot_digest": "c8a2218c7599422a20aca0c76e28e0252af5ba93fc2535c9508230a22ef28a3e"
+    },
+    {
+      "name": "tournament",
+      "description": "Compare independent solutions to one problem. Use when several designs are plausible and a trial would settle it.",
+      "license": "MIT",
+      "snapshot_digest": "54b5fc134835a7a6982831101f85df0d61d8e4e3a84576fd4b1cf225bf13b002"
+    },
+    {
+      "name": "trace-source",
+      "description": "Trace a number, quote, snippet, or bug to its origin. Use when you need to know where something came from.",
+      "license": "MIT",
+      "snapshot_digest": "36fc1d529a82568deb6130c047a4ed5bb2b5b4bec3b30cfcd673d408a34eb3cb"
+    },
+    {
+      "name": "tradeoffs",
+      "description": "Show what each option gains, costs, and who pays. Use to understand a choice before anyone recommends one.",
+      "license": "MIT",
+      "snapshot_digest": "06415005eeb6e0df4ca48bcce46ffec82e96206510562adce547d8c607d63c1d"
+    },
+    {
+      "name": "transfer",
+      "description": "Test whether a learner can apply an idea somewhere new. Use when they succeed only on familiar examples.",
+      "license": "MIT",
+      "snapshot_digest": "6f3db5eee1f35f675fbd23de3617296ce97c150ec6fd99b345a0ca458838833a"
+    },
+    {
+      "name": "triangulate",
+      "description": "Check whether sources are truly independent. Use when several pieces of evidence agree but may share a blind spot.",
+      "license": "MIT",
+      "snapshot_digest": "1d2c3c8f60fbdac1a3d4ed1cc85c162c29f4d3e4be075d8544cc0534de94035d"
+    },
+    {
+      "name": "typography",
+      "description": "Set type hierarchy, spacing, numerals, and line breaks. Use when text or tables are hard to scan or look uneven.",
+      "license": "MIT",
+      "snapshot_digest": "feaea9faa4990d30cdc1a27d025a8baf8b7000d04336d20f0312bf3debbb697a"
+    },
+    {
+      "name": "unblock",
+      "description": "Find what is really stalling work and restore progress. Use for stuck builds, CI, releases, reviews, and dependencies.",
+      "license": "MIT",
+      "snapshot_digest": "0a441294deeebe9cb31776965c54aed05615a75a99bc0150ad296f5c89db0a6d"
+    },
+    {
+      "name": "unknowns",
+      "description": "Find the untested assumptions that could overturn a plan. Use before committing when key facts are missing.",
+      "license": "MIT",
+      "snapshot_digest": "6f7ee5392c8177956b87f8248d78409e5ca2d62a60b6f16310302ec2612b9737"
+    },
+    {
+      "name": "visualize",
+      "description": "Turn dense information into the clearest visual form. Use when prose is hard to follow and the form is undecided.",
+      "license": "MIT",
+      "snapshot_digest": "b14c7cb81c1a96b40f7ebab889f7a985281a409f1866bf3fae7d7b2d2026acc3"
+    },
+    {
+      "name": "voice",
+      "description": "Define or apply a consistent product or brand voice. Use for interface copy, docs, and messages that should sound alike.",
+      "license": "MIT",
+      "snapshot_digest": "2252eec55388dbc48c78a1ff9b840e640b7aa9109d32045b4d3d20badd9debda"
+    },
+    {
+      "name": "worked-example",
+      "description": "Walk through one realistic problem from start to finish. Use when an explanation needs a concrete case.",
+      "license": "MIT",
+      "snapshot_digest": "e2139aeeebb32c933976fd4a1bef13031458efb8fb5f812e7059677b94acb29d"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 name: engineer
-description: Build, debug, review, optimize, or maintain software. Use for substantial engineering work that must hold up in the real system.
+description: Build, debug, test, or migrate software. Use for flaky failures, weak tests, risky changes, and work that must hold up in production.
 license: MIT
 ---
 # What would make this system reliable and effortless to maintain?
@@ -12,81 +12,63 @@ when a consequential choice remains unclear or you need authorization.
 
 Look for a change that shifts what the team or product can do. If a build
 takes half an hour, what would it take to get feedback on every edit? Question
-the assumption that makes that seem impossible. Test the idea most likely to
-change your understanding. A single deletion often beats a rewrite.
+the assumption that makes that seem impossible. A single deletion often beats
+a rewrite.
 
-For a fix, trace the failure to the decision or invariant gap that allowed it.
-Can one change eliminate the root cause everywhere it matters? Preserve
-unrelated work and behavior users rely on. For a review, demonstrate the
-failure and its consequences before suggesting a refactor.
+Design for the next maintainer. Follow the project's conventions and preserve
+unrelated work. Choose names that carry meaning at the call site. Make units,
+ownership, concurrency, and side effects obvious.
 
-Design for the next maintainer. Use plain, grammatical English and follow the
-project's conventions. Choose names that carry meaning at the call site. Make
-units, ownership, concurrency, and side effects obvious so a reader does not
-have to open the implementation to avoid a bug.
+## Find the real cause
 
-## Choose the work
+Compare the failing case with the closest passing one and shrink the
+difference. Recognize the original failure as you go, because a smaller example
+can fail for another reason. For an intermittent failure, compare rates over
+repeated runs and control the order of events. Remove the suspected condition,
+then restore it, to prove the mechanism. Trace a fix to the decision that
+allowed the failure. In a review, demonstrate the failure before suggesting a
+refactor.
 
-Work directly when that's enough. Read a selected specialist or peer toolkit
-at `../<name>/SKILL.md` beside this skill. Give helpers that path, the
-question, constraints, and budget. Delegation grants no additional access,
-spending, publication, or deployment rights.
+## Make the mistake impossible, or catch it early
 
-### Architecture and simplification
+Look for the point where a wrong call first resembles a right one. If a caller
+passes both text and a byte count, derive the count instead. Check existing
+callers, stored data, and any old call that would still succeed with a new
+meaning.
 
-| Question | Specialist |
-| --- | --- |
-| Could a fundamentally different design remove the user's problem? | `$rediscover` |
-| Which layers or dependencies could disappear without losing a guarantee? | `$subtract` |
-| Can we make the mistake impossible to express in the interface or types? | `$constrain` |
-| Can we build a compatible replacement from observable behavior and specs? | `$clean-room` |
+Otherwise, add the earliest cheap check. Plant a realistic fault in a
+disposable copy and run the command developers normally run. Does it fail for
+the intended reason? A command can report success after finding no tests. Keep
+required checks intact.
 
-### Competing approaches and performance
+When a correction would help the next person, fix the default or automate the
+check. Replay the original failure to show it is caught.
 
-| Question | Specialist |
-| --- | --- |
-| Which independent implementation earns its place on real workloads? | `$tournament` |
-| How close can we get to the hardware and algorithmic speed limit? | `$speed-limit` |
+## Change a live system safely
 
-### Correctness, debugging, and testing
+Account for old clients, work in flight, and retries. Rehearse the worst moment
+to be interrupted. If the new system accepts a write just before a rollback,
+show how the old one serves it. Prevent duplicate real effects while both run.
+Name the last point where switching back works, and test recovery beyond it. A
+rehearsal grants no authority to switch live traffic, migrate production data,
+or retire anything.
 
-| Question | Specialist |
-| --- | --- |
-| What independent executable reference settles which answers are right? | `$oracle` |
-| Do producer and consumer agree across supported versions? | `$contract` |
-| What breaks when we vary concurrency, retries, and failure order? | `$simulate` |
-| Which small, replayable input disproves this correctness claim? | `$counterexample` |
-| What minimal reproducer isolates the true cause of this failure? | `$isolate` |
-| Which plausible regressions would our usual test command miss? | `$mutate` |
-| Which focused checks give the earliest reliable signal on this change? | `$impact` |
+## Read more when you need it
 
-### Evolution, prevention, and agent quality
+- [isolate](references/isolate.md): shrinking a failure to a small reproducer
+- [mutate](references/mutate.md): finding out whether tests catch realistic faults
+- [impact](references/impact.md): choosing the fastest checks for a change
+- [shift-left](references/shift-left.md): turning a correction into an earlier catch
+- [cutover](references/cutover.md): moving from an old implementation to a new one
 
-| Question | Specialist |
-| --- | --- |
-| How do we turn a correction into an earlier automated catch? | `$shift-left` |
-| Can we migrate implementations, recover mid-flight, and retire the old path? | `$cutover` |
-| Does a change to an agent, skill, or tool improve real task outcomes? | `$eval` |
+Nearby skills, each at `../<name>/SKILL.md`, go deeper on one question:
+`$speed-limit` for performance, `$counterexample` for breaking a correctness
+claim, `$contract` for producers and consumers, `$statechart` for workflows and
+deadlocks, `$rediscover` for questioning the design, `$clean-room` for
+independent replacement, and `$experiment` for comparing rival builds.
 
-A test might catch a regression when run directly while the usual command
-skips it. `$mutate` demonstrates the miss and `$impact` finds a faster check
-that catches it. If `$constrain` rules out the mistake at the interface, the
-extra check may disappear altogether. For protocol lifecycles, deadlocks, or
-state-machine invariants, you can also check `../statechart/SKILL.md`.
-
-## Work with other toolkits
-
-Enlist `$product` to weigh tradeoffs, frame scope, or record an ADR, `$design`
-to craft and audit interfaces or technical diagrams, and `$investigate` to
-check telemetry, git archaeology, or controlled benchmarks. `$operate` handles
-authorized rollouts, vendor sourcing, and incident coordination, and `$learn`
-coaches onboarding and systems mental models.
-
-Keep one lead accountable for the integrated result and one owner for each
-external action. When independent attempts could change the outcome, give
-helpers distinct hypotheses and isolated edit ownership. For clean-room work,
-isolate implementers before sharing any context. Resolve disagreements with
-an experiment or primary evidence.
+Delegation grants no extra access, spending, publication, or deployment rights.
+Keep one lead accountable for the result.
 
 ## Finish on evidence
 
