@@ -1,0 +1,40 @@
+{
+  "total_krps": 100.0,
+  "stages": [
+    {
+      "name": "Ingress",
+      "nodes": [
+        {"id": "ingress", "label": "API Ingress", "value": 100.0, "meta": "100.0k req/s", "tone": "ink"}
+      ]
+    },
+    {
+      "name": "Execution Path",
+      "nodes": [
+        {"id": "l1", "label": "L1 Edge Cache", "value": 42.0, "meta": "42.0k · p99 1.8 ms", "tone": "teal"},
+        {"id": "quorum", "label": "Fast Quorum", "value": 38.0, "meta": "38.0k · p99 14.2 ms", "tone": "accent"},
+        {"id": "hedged", "label": "Hedged Path", "value": 16.5, "meta": "16.5k · p99 38.5 ms", "tone": "violet"},
+        {"id": "timeout", "label": "Timeout / Shed", "value": 3.5, "meta": "3.5k · >120 ms", "tone": "warn"}
+      ]
+    },
+    {
+      "name": "SLO Outcome",
+      "nodes": [
+        {"id": "slo_ok", "label": "Within 50 ms SLO", "value": 93.2, "meta": "93.2k (93.2%)", "tone": "accent"},
+        {"id": "degraded", "label": "Degraded (50–120 ms)", "value": 3.3, "meta": "3.3k (3.3%)", "tone": "muted"},
+        {"id": "err", "label": "503 Shed / Timeout", "value": 3.5, "meta": "3.5k (3.5%)", "tone": "warn"}
+      ]
+    }
+  ],
+  "flows": [
+    {"from": "ingress", "to": "l1", "value": 42.0, "tone": "teal"},
+    {"from": "ingress", "to": "quorum", "value": 38.0, "tone": "accent"},
+    {"from": "ingress", "to": "hedged", "value": 16.5, "tone": "violet"},
+    {"from": "ingress", "to": "timeout", "value": 3.5, "tone": "warn"},
+    {"from": "l1", "to": "slo_ok", "value": 42.0, "tone": "teal"},
+    {"from": "quorum", "to": "slo_ok", "value": 36.2, "tone": "accent"},
+    {"from": "quorum", "to": "degraded", "value": 1.8, "tone": "muted"},
+    {"from": "hedged", "to": "slo_ok", "value": 15.0, "tone": "violet"},
+    {"from": "hedged", "to": "degraded", "value": 1.5, "tone": "muted"},
+    {"from": "timeout", "to": "err", "value": 3.5, "tone": "warn"}
+  ]
+}

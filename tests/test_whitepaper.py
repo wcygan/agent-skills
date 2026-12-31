@@ -31,6 +31,27 @@ class WhitepaperStaticTests(unittest.TestCase):
     def test_example_passes_static_checks(self):
         self.assertEqual(CHECKER.check_static(EXAMPLE_PATH.read_text(encoding="utf-8")), [])
 
+    def test_all_register_and_gallery_examples_pass_static_checks(self):
+        register_docs = sorted((SKILL_DIR / "examples/registers").glob("*.typ"))
+        gallery_docs = sorted(
+            p for p in (SKILL_DIR / "examples/gallery").glob("*.typ")
+            if p.name not in {"vol3_figures.typ", "vol4_visuals.typ"}
+        )
+        self.assertEqual(len(register_docs), 4)
+        self.assertEqual(len(gallery_docs), 6)
+        for doc_path in [*register_docs, *gallery_docs]:
+            with self.subTest(doc=doc_path.relative_to(SKILL_DIR).as_posix()):
+                self.assertEqual(CHECKER.check_static(doc_path.read_text(encoding="utf-8")), [])
+        for helper_path in (
+            SKILL_DIR / "examples/gallery/vol3_figures.typ",
+            SKILL_DIR / "examples/gallery/vol4_visuals.typ",
+        ):
+            with self.subTest(helper=helper_path.name):
+                self.assertEqual(
+                    CHECKER.check_static(helper_path.read_text(encoding="utf-8"), allow_fragment=True),
+                    [],
+                )
+
     def test_flags_placeholders_deprecated_apis_and_unpinned_packages(self):
         bad = (
             '#import "@preview/lilaq" as lq\n'
@@ -87,6 +108,15 @@ class WhitepaperStaticTests(unittest.TestCase):
         html = page(500, 960) + page(880, 960) + page(200, 960)
         self.assertEqual(CHECKER.find_page_gaps(html), [(1, 42)])
 
+    def test_tokens_json_ramps(self):
+        tokens = FIGURE_STYLE.load_tokens(TOKENS_JSON_PATH)
+        for key, min_len in (("stacked_ramp", 4), ("sequential_stops", 5), ("diverging_stops", 5)):
+            self.assertIn(key, tokens)
+            stops = tokens[key]
+            self.assertGreaterEqual(len(stops), min_len)
+            for hex_color in stops:
+                self.assertRegex(hex_color, r"^#[0-9a-fA-F]{6}$")
+
     def test_figure_style_helper_reads_tokens_and_sizes(self):
         tokens = FIGURE_STYLE.load_tokens(TOKENS_JSON_PATH)
         self.assertEqual(FIGURE_STYLE.figure_size(tokens, span="single")[0], 6.1)
@@ -94,8 +124,63 @@ class WhitepaperStaticTests(unittest.TestCase):
         self.assertEqual(FIGURE_STYLE.figure_size(tokens, span="full")[0], 7.0)
         rc = FIGURE_STYLE.rc_params(tokens)
         self.assertEqual(rc["svg.fonttype"], "none")
+        self.assertEqual(rc["pdf.fonttype"], 42)
+        self.assertEqual(rc["ps.fonttype"], 42)
         self.assertEqual(rc["axes.spines.top"], False)
+        self.assertEqual(rc["axes.grid.axis"], "y")
         self.assertEqual(rc["text.color"], tokens["palette"]["ink"])
+        self.assertIn("STIXGeneral", rc["font.serif"])
+        self.assertEqual(rc["mathtext.fontset"], "stix")
+        self.assertEqual(FIGURE_STYLE.rc_params(tokens, math_fontset="cm")["mathtext.fontset"], "cm")
+        for helper_name in (
+            "label_panels",
+            "halo_effect",
+            "despine_offset",
+            "add_zoom_inset",
+            "raincloud",
+            "get_cmap",
+        ):
+            self.assertTrue(callable(getattr(FIGURE_STYLE, helper_name, None)), helper_name)
+
+    @unittest.skipUnless(
+        all(importlib.util.find_spec(pkg) is not None for pkg in ("matplotlib", "numpy", "scipy")),
+        "matplotlib/numpy/scipy not installed in this environment",
+    )
+    def test_figure_style_craft_helpers_runtime(self):
+        import matplotlib
+
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        import numpy as np
+
+        tokens = FIGURE_STYLE.load_tokens(TOKENS_JSON_PATH)
+        FIGURE_STYLE.apply_style(tokens)
+        self.assertEqual(FIGURE_STYLE.get_cmap(tokens, "sequential").name, "whitepaper_sequential")
+        self.assertEqual(FIGURE_STYLE.get_cmap(tokens, "diverging").name, "whitepaper_diverging")
+        self.assertEqual(len(FIGURE_STYLE.halo_effect(tokens)), 1)
+
+        rng = np.random.default_rng(7)
+        fig, axs = plt.subplots(1, 2, figsize=FIGURE_STYLE.figure_size(tokens, span="single"), layout="constrained")
+        x = np.linspace(0, 10, 40)
+        axs[0].plot(x, np.sin(x) + 2.0)
+        FIGURE_STYLE.despine_offset(axs[0], offset_pt=4.0, trim=True)
+        axins, _ = FIGURE_STYLE.add_zoom_inset(axs[0], [0.55, 0.55, 0.4, 0.4], (2.0, 4.0), (1.0, 3.0), tokens=tokens)
+        axins.plot(x, np.sin(x) + 2.0)
+        res = FIGURE_STYLE.raincloud(
+            axs[1],
+            [rng.normal(30, 5, 80), rng.normal(50, 8, 80)],
+            ["A", "B"],
+            tokens,
+            slo=(45.0, "45 ms"),
+        )
+        self.assertEqual(len(res["stats"]), 2)
+        FIGURE_STYLE.label_panels(fig, axs, style="paren", tokens=tokens)
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp) / "smoke.pdf"
+            fig.savefig(out)
+            self.assertTrue(out.is_file())
+            self.assertGreater(out.stat().st_size, 2000)
+        plt.close(fig)
 
 
 @unittest.skipUnless(shutil.which("typst"), "No `typst` binary available")
@@ -165,6 +250,54 @@ class WhitepaperCompiledTests(unittest.TestCase):
                     self.assertGreater(res["crops"][0].stat().st_size, 8000)
                 else:
                     self.assertIn(error, "\n".join(res["findings"]))
+
+    def test_tier1_new_and_extended_figures_compile_cleanly_offline(self):
+        typst_bin = shutil.which("typst")
+        assert typst_bin
+        with TemporaryDirectory() as tmp:
+            shutil.copytree(SKILL_DIR / "resources", Path(tmp) / "resources")
+            doc = Path(tmp) / "tier1-all.typ"
+            doc.write_text(
+                '#import "resources/whitepaper-template.typ": whitepaper, booktabs\n'
+                '#import "resources/tokens.typ": micro-bar, harvey-ball\n'
+                '#import "resources/figures.typ": range-plot, stacked-bar, sparkline, heat-cell, slopegraph\n'
+                '#import "resources/figures-extended.typ": (\n'
+                '  lollipop-chart, tornado-chart, waterfall-chart, forest-plot,\n'
+                '  bullet-chart, marimekko-chart, waffle-chart, pipeline-schedule, calendar-heatmap,\n'
+                ')\n'
+                '#show: whitepaper.with(title: "Tier 1 Offline Smoke", date: "2026")\n'
+                "= Core Tier 1 Helpers\n"
+                "Reference @fig-range, @fig-stacked, @tab-inline, @fig-slope, @fig-lollipop, @fig-tornado, "
+                "@fig-waterfall, @fig-forest, @fig-bullet, @fig-mekko, @fig-waffle, @fig-pipe, and @fig-cal.\n\n"
+                '#figure(range-plot((([A], 10, 20, 35), ([B], 12, 28, 60)), highlight: 0, reference: (40, [SLO])), caption: [Range.]) <fig-range>\n'
+                '#figure(stacked-bar((([A], (10, 15, 5, 4)), ([B], (18, 22, 10, 6))), ([Q], [W], [C], [F]), highlight: 0), caption: [Stacked.]) <fig-stacked>\n'
+                '#figure(kind: table, booktabs(columns: (auto, auto, auto, auto, auto, auto), '
+                'header: ([Sys], [Bar], [Trend], [Seq], [Div], [Cap]), '
+                'rows: ((([A], micro-bar(72, 100), sparkline((10, 14, 12, 18), ylim: (0, 25)), '
+                'heat-cell(0.92, 0.5, 1.0, mode: "sequential"), heat-cell(0.12, -0.25, 0.25, mode: "diverging"), harvey-ball(4)),))), '
+                'caption: [Inline.]) <tab-inline>\n'
+                '#figure(slopegraph([v1], [v2], ((label: [RPC], left: 100, right: 40, highlight: true), (label: [Meta], left: 20, right: 22)), unit: "ms"), caption: [Slope.]) <fig-slope>\n'
+                "= Extended Tier 1 Helpers\n"
+                '#figure(lollipop-chart((([A], 78.4), ([B], 52.1)), highlight: 0, reference: (60, [Goal])), caption: [Lollipop.]) <fig-lollipop>\n'
+                '#figure(tornado-chart((([Pacing], 24.8), ([Barrier], -12.4))), caption: [Tornado.]) <fig-tornado>\n'
+                '#figure(waterfall-chart(((label: [Base], kind: "total", value: 200), (label: [Pace], kind: "delta", value: -90), (label: [Final], kind: "total", value: 110)), reference: (120, [SLO])), caption: [Waterfall.]) <fig-waterfall>\n'
+                '#figure(forest-plot(((label: [US], est: -68.4, lo: -78.2, hi: -58.6, weight: 60.0), (label: [EU], est: -74.2, lo: -85.6, hi: -62.8, weight: 40.0)), (label: [Pooled], est: -70.7, lo: -78.0, hi: -63.4)), caption: [Forest.]) <fig-forest>\n'
+                '#figure(bullet-chart(((label: [Rate], sub: [kops/s], max: 100, bands: (50, 75, 100), actual: 82, target: 75, display: [78k], target-display: [60k], met: true),)), caption: [Bullet.]) <fig-bullet>\n'
+                '#figure(marimekko-chart(((name: "US", share: 60, segments: (70, 20, 10)), (name: "EU", share: 40, segments: (60, 25, 15))), ([Fast], [OK], [Slow])), caption: [Marimekko.]) <fig-mekko>\n'
+                '#figure(waffle-chart(((label: [GC], count: 44, note: [pause]), (label: [WAN], count: 27), (label: [Lead], count: 17), (label: [Disk], count: 12))), caption: [Waffle.]) <fig-waffle>\n'
+                '#figure(pipeline-schedule(((id: "p", label: [Prop], tone: "accent"), (id: "b", label: [Bubble], tone: "muted")), ((name: "R0", blocks: ((stage: "p", from: 0, to: 40, label: "B0"), (stage: "b", from: 40, to: 60, label: "Gap"))),), 60), caption: [Schedule.]) <fig-pipe>\n'
+                '#figure(calendar-heatmap((months: ((week: 0, label: "Jan"), (week: 4, label: "Feb")), levels: ((4, 4, 3, 4, 2, 4, 4, 4), (4, 4, 4, 1, 4, 4, 4, 4), (4, 3, 4, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 3, 4, 4), (4, 4, 4, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 4, 4, 4), (4, 4, 4, 4, 4, 4, 4, 4)))), caption: [Calendar.]) <fig-cal>\n',
+                encoding="utf-8",
+            )
+            res = CHECKER.check_compiled(
+                doc,
+                root=Path(tmp),
+                typst_bin=typst_bin,
+                allow_page_gaps=True,
+                allow_sparse_tail=True,
+            )
+            self.assertEqual(res["findings"], [], res)
+            self.assertGreaterEqual(res["stats"]["pages"], 1)
 
     @unittest.skipUnless(shutil.which("pdftotext"), "No `pdftotext` binary available")
     def test_flags_prose_drawn_as_a_figure(self):

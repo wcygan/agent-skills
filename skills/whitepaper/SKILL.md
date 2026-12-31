@@ -78,19 +78,31 @@ nearby table already shows unless the shape is the point.
 Draw with the ready-made parts instead of hand-placed coordinates. They keep
 geometry tied to the data and share the page's type and color:
 
-- [figures.typ](resources/figures.typ), no packages: `bar-chart` for amounts and
-  `timeline` for dated spans.
-- [plots.typ](resources/plots.typ), downloads Lilaq and Fletcher once:
-  `line-chart` for trends and `flow` for systems and processes.
-- [figure_style.py](resources/figure_style.py), for heavy statistics exported as
-  vector files at the exact column width.
+- [figures.typ](resources/figures.typ) (Tier 1 core, zero packages): `bar-chart`,
+  `timeline`, `range-plot`, `stacked-bar`, `sparkline`, `heat-cell`, and
+  `slopegraph` (plus `micro-bar` and `harvey-ball` in [tokens.typ](resources/tokens.typ)).
+- [figures-extended.typ](resources/figures-extended.typ) (Tier 1 specialized,
+  zero packages): `lollipop-chart`, `tornado-chart`, `waterfall-chart`,
+  `forest-plot`, `bullet-chart`, `marimekko-chart`, `waffle-chart`,
+  `pipeline-schedule`, and `calendar-heatmap`.
+- [plots.typ](resources/plots.typ) (Tier 2, caches Lilaq, Fletcher, and CeTZ
+  once): `line-chart` / `band-chart` (with graded ribbons and log scales),
+  `pareto-plot`, `small-multiples` (ghost curves), `ecdf-ks-chart`,
+  `rliable-chart`, `stacked-area`, `flow`, `sequence-diagram`, and
+  `tufte-callout-figure`.
+- [figure_style.py](resources/figure_style.py) (Tier 3 Python/Matplotlib):
+  exact 1:1 column-width Type 42 PDF/SVG figures with `STIXGeneral` serif
+  parity, Crameri ramps (`get_cmap`), `raincloud`, `add_zoom_inset`,
+  `label_panels`, `despine_offset`, and `halo_effect`.
 
 Read [visualizations](references/visualizations.md) before drawing. It has the
-chooser, examples, and the checks for each figure.
+full chooser by analytical intent, PDF-vs-SVG export rules, stroke/grayscale
+standards, and per-figure checks.
 
-See [quorum-whitepaper.typ](examples/quorum-whitepaper.typ) for a complete
-reference with a data-driven table and chart, a flow diagram, equations, and
-citations. Its first compile downloads the two chart packages.
+Reference implementations live in [quorum-whitepaper.typ](examples/quorum-whitepaper.typ),
+`examples/registers/` (all four register specimens), and `examples/gallery/`
+(a 48-visualization compendium across `vol1`–`vol4`, `two-col-gallery.typ`, and
+`00-gallery-index.typ`).
 
 ## Verify the rendered PDF before finishing
 
@@ -104,11 +116,12 @@ uv run --script scripts/check_whitepaper.py FILE.typ --sheet /tmp/whitepaper-she
 ```
 
 Open every figure close-up at full size, because the contact sheet hides figure
-defects. Then inspect the contact sheet (and individual pages for dense tables) for crowding, uneven gaps, alignment, clipping, awkward page breaks, and grayscale
-readability. Refer to every labeled figure and table in
-the text. Fix confirmed findings and re-run until it exits `0`. If `typst`
-is unavailable, run `--static-only` and state clearly which compiled and visual
-checks did not run.
+defects. Then inspect the contact sheet (and individual pages for dense tables)
+for crowding, uneven gaps, alignment, clipping, awkward page breaks, and
+grayscale readability. Refer to every labeled figure and table in the text. Fix
+confirmed findings and re-run until it exits `0`. If `typst` is unavailable,
+run `--static-only` and state clearly which compiled and visual checks did not
+run.
 
 Nearby skills, each at `../<name>/SKILL.md`: `$html-brief` for standalone HTML
 briefs, `$data-visualization` for statistical and chart accuracy, `$present`

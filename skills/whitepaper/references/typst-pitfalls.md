@@ -79,3 +79,14 @@ especially when carrying over LaTeX habits or older Typst 0.11/0.12 examples.
   `image("fig.svg")` inside a helper function in `resources/template.typ`
   resolves relative to `resources/`, not the calling document. Pass the
   constructed content (`bib: bibliography("refs.bib")`) from the caller file.
+- **No backslashes in Typst 0.15+ paths:** Typst 0.15 raises a hard compile
+  error on `\` in `#import`, `#image`, `#json`, or `#bibliography` paths—always
+  use forward slashes (`/`), even on Windows.
+- **Embedded `.pdf` figures under strict PDF/A-3 or PDF/UA-1:** Typst 0.14+
+  renders external vector `#image("fig.pdf")` cleanly for standard PDFs, but
+  forbids embedded PDF images when `--pdf-standard` targets strict PDF/A-3 or
+  PDF/UA-1 compliance; export `.svg` (`svg.fonttype = "none"`) for those builds.
+- **`subpar:0.2.2` paired with `#show: lq.layout`:** When placing Lilaq plots
+  inside `@preview/subpar:0.2.2` subfigure grids, set `columns: (auto, auto)`
+  rather than `(1fr, 1fr)` so Lilaq's layout pass can measure and synchronize
+  inner plot spines instead of misaligning axes.

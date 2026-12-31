@@ -18,6 +18,9 @@
 )
 
 #let series-colors = raw-tokens.series.map(c => rgb(c))
+#let stacked-ramp = raw-tokens.stacked_ramp.map(c => rgb(c))
+#let sequential-stops = raw-tokens.sequential_stops.map(c => rgb(c))
+#let diverging-stops = raw-tokens.diverging_stops.map(c => rgb(c))
 
 #let fonts = (
   serif-whitepaper: raw-tokens.typography.serif_whitepaper,
@@ -83,6 +86,28 @@
     baseline: 12%,
     align(left, rect(width: width * ratio, height: height, radius: 1pt, fill: fill, stroke: none)),
   )
+}
+
+// Vector Harvey ball (level in 0..4) for capability & feature matrices inside booktabs tables.
+// Renders empty (0), quarter (1), half (2), three-quarter (3), or full (4) circles.
+#let harvey-ball(level, diameter: 9.2pt, color: colors.ink) = {
+  let r = diameter / 2
+  let lvl = calc.min(4, calc.max(0, int(level)))
+  let n-segs = lvl * 6
+  box(width: diameter, height: diameter, baseline: 14%, {
+    place(circle(radius: r, fill: colors.paper, stroke: 0.75pt + color))
+    if lvl == 4 {
+      place(circle(radius: r, fill: color, stroke: 0.75pt + color))
+    } else if lvl > 0 {
+      let sweep = lvl * 90deg
+      let pts = ((r, r),) + range(n-segs + 1).map(k => {
+        let ang = -90deg + sweep * (float(k) / float(n-segs))
+        (r + r * calc.cos(ang), r + r * calc.sin(ang))
+      })
+      place(polygon(fill: color, stroke: none, ..pts))
+      place(circle(radius: r, fill: none, stroke: 0.75pt + color))
+    }
+  })
 }
 
 // Restrained callout block (non-breakable by default so claims stay intact).
