@@ -109,6 +109,50 @@ def post(run, slot, step, body, *, reply_to=None):
                           request_id=f"{name}:{step}")["id"]
 
 
+def _messages(op, channel, after):
+    while True:
+        page = op.read(channel, after=after, wait=0)
+        yield from page["messages"]
+        if not page["has_more"]:
+            return
+        after = page["next_cursor"]
+
+
+def updates(run, after=0):
+    """Lead only. Read new posts without changing anyone's read position."""
+    _directory(run)
+    if type(after) is not int or after < 0:
+        raise ValueError("Use a nonnegative channel cursor")
+    with lead() as op:
+        messages = list(_messages(op, op.channel_id(run), after))
+    # Sequence numbers are local to the channel. Message IDs are global.
+    return {"messages": messages, "next_cursor": messages[-1]["seq"] if messages else after}
+
+
+def status(run):
+    """Lead only. Map slots to finding IDs and reviewers to peer slots."""
+    _directory(run)
+    names = {_name(run, slot): slot for slot in range(1, 11)}
+    findings, authors, reviews = {}, {}, {}
+    with lead() as op:
+        channel = op.channel_id(run)
+        workers = {m["id"]: names[m["external_id"]] for m in op.members(channel)
+                   if m["role"] == "guest" and m["external_id"] in names}
+        for message in _messages(op, channel, 0):
+            slot = workers.get(message["sender"]["id"])
+            if slot is None:
+                continue
+            name = _name(run, slot)
+            step = message["request_id"]
+            parent = message["reply_to"]
+            if step == f"{name}:finding" and parent is None:
+                findings[slot] = message["id"]
+                authors[message["id"]] = slot
+            elif step == f"{name}:review" and parent in authors and authors[parent] != slot:
+                reviews[slot] = authors[parent]
+    return {"workers": sorted(workers.values()), "findings": findings, "reviews": reviews}
+
+
 def finding(run, slot, peer, *, timeout=60):
     """Read just the assigned peer's finding, including one posted before startup."""
     directory = _directory(run)
