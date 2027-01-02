@@ -9,7 +9,7 @@ the skills that fit. Name one if you want it to lead. To use several, write a
 sentence such as “Use `$investigate`, then finish with `$write`.” Some clients
 load only one skill from a bare list of names.
 
-There are 33 skills, each with a different job. Many hold optional guides that
+There are 34 skills, each with a different job. Many hold optional guides that
 the agent opens when a task calls for more depth.
 
 Work stays in the conversation by default. Existing approval boundaries apply
@@ -102,6 +102,7 @@ whether failover is safe while the webhook worker is degraded.
 | [`$blood`](skills/blood/SKILL.md) | “Write and test a Blood package using typed effects and `blood test`.” |
 | [`$bloodshot`](skills/bloodshot/SKILL.md) | “Direct, render, and check a path-traced film with synced audio in Bloodshot.” |
 | [`$t3-code`](skills/t3-code/SKILL.md) | “Configure T3 Code worktree actions in `t3.json` or check why a background service won’t connect.” |
+| [`$swarm`](skills/swarm/SKILL.md) | “Use parallel T3 Code agents to add CSV and JSON exports, then review and test the combined change.” |
 
 ## Catalog maintenance
 
