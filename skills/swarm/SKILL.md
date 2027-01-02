@@ -1,10 +1,10 @@
 ---
 name: swarm
-description: Run a T3 Code swarm with Neon, Helium and Astra. Use when asked to split coding work across parallel agents and review the result.
+description: Run parallel DeepSeek workers in T3 Code via Pi and OpenRouter. Use for coding swarms with Neon planning and Astra review.
 license: MIT
 ---
 
-# Coordinate a coding task in T3 Code
+# Coordinate DeepSeek workers in T3 Code
 
 Use the task after `$swarm`, or the active goal in this conversation when
 invoked alone. If there's no clear task, ask what to work on. A question
@@ -21,11 +21,16 @@ delegating. Set `target.providerInstanceId` to the matching enabled instance,
 | Role | Provider and model | Options |
 | --- | --- | --- |
 | Plan and divide the work | Antigravity `gemini-4-neon` | `{"thought_level":"high"}` |
-| Implement independent parts | Antigravity `gemini-helium` | `{"thought_level":"high"}` |
+| Implement independent parts | Pi `openrouter/deepseek/deepseek-v4.1-flash-1214` | `{"thinking":"high"}` |
 | Review the integrated result | Codex `gpt-6.3-astra` | `{"reasoningEffort":"xhigh"}` |
 
-Honor the user's overrides. If a required tool, model or option is missing,
-identify the blocked role. Continue independent work and ask before
+DeepSeek workers use metered OpenRouter credit. Keep briefs focused and
+share only the information each worker needs. Honor user overrides.
+For `$swarm use Helium`, switch the workers to Antigravity
+`gemini-helium` with `{"thought_level":"high"}`. Keep the planner and reviewer.
+
+If a required tool, model or option is missing, identify the blocked role.
+Continue independent work and ask before
 substituting a model or dropping a review. Use existing access and limits.
 
 Keep this thread in charge. On Neon High, plan here. Otherwise ask Neon
@@ -40,7 +45,7 @@ changes, supply the relevant patch and new files without secrets, or keep
 that part with the lead. Never commit or stash someone's work just to start
 the swarm.
 
-Settle shared interfaces first. Launch up to three Helium tasks concurrently
+Settle shared interfaces first. Launch up to three workers concurrently
 with `mode: "async"`. Give each writer disjoint paths and its own
 `isolation: "worktree"`. Read-only tasks can share the checkout. For a
 tightly coupled change, keep one writer and parallelize reproduction or
@@ -56,7 +61,12 @@ Track each task ID and follow its `next` instruction. A timeout can leave
 a worker running. If replacing one, cancel it with `task_cancel` and
 account for its edits before reassigning the work.
 
-## Verify the combined change
+## Verify the result
+
+Ask workers to distinguish observed behavior from predictions. Reproduce
+consequential claims on a small fixture and follow the operation through
+its final checks. For example, selecting a file for removal does not prove
+cleanup will delete it. A later check can still abort the whole operation.
 
 Inspect each diff and new file against the baseline the worker received.
 Integrate only the intended changes into the parent checkout, preserve
@@ -68,3 +78,8 @@ work. Identify the baseline and any unrelated edits. Ask for reproducible
 defects, especially where parts meet, at security boundaries and in edge
 cases. Verify findings, fix confirmed issues within scope and rerun affected
 checks. Report the result, which checks passed and anything unverified.
+
+When available, include the OpenRouter cost of this run's workers. Sum
+provider-reported totals for unique generation IDs in those Pi sessions
+only. Keep estimates and subscription usage separate. Never report a
+missing charge as zero.
