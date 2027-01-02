@@ -96,10 +96,87 @@ class Board(unittest.TestCase):
         with patch.dict(sys.modules, {"httpx": MagicMock(), "msgboard.client": MagicMock()}):
             board = runpy.run_path(str(SCRIPTS / "board.py"))
         self.updates, self.status = board["updates"], board["status"]
+        self.exchange, self.review = board["exchange"], board["review"]
+        self.env = self.exchange.__globals__
         lead = MagicMock()
         self.op = lead.return_value.__enter__.return_value
         self.updates.__globals__["lead"] = lead
         self.op.channel_id.return_value = 42
+
+    def test_exchange_pins_evidence_and_rejects_bad_answers_before_posting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            post = MagicMock(return_value=55)
+            read = MagicMock(return_value=(56, "600 microdollars"))
+            with patch.dict(self.env, _directory=lambda run: Path(tmp), post=post, finding=read):
+                with self.assertRaises(FileNotFoundError):
+                    self.review(self.run_name, 1, "too early")
+                with self.assertRaises(ValueError):
+                    self.exchange(self.run_name, 1, 1, "self")
+                with self.assertRaises(ValueError):
+                    self.exchange(self.run_name, 1, 2, "invoice", check=lambda text: False)
+                post.assert_not_called()
+                for _ in range(2):
+                    result = self.exchange(self.run_name, 1, 2, "finding", check=bool)
+                    self.assertEqual(result, (55, 56, "600 microdollars"))
+                self.assertNotIn("600 microdollars", (Path(tmp) / "1.peer").read_text())
+                post.reset_mock()
+
+                def matches(source, answer):
+                    return int(answer) == 250 - int(source.split()[0])
+
+                with self.assertRaises(ValueError):
+                    self.review(self.run_name, 1, "-350000000", check=matches)
+                with self.assertRaises(ValueError):
+                    self.review(self.run_name, 1, "-350", check=lambda *args: None)
+                post.assert_not_called()
+                self.review(self.run_name, 1, "-350", check=matches)
+                post.assert_called_once_with(self.run_name, 1, "review", "-350", reply_to=56)
+
+    def test_interrupted_receipt_does_not_block_an_identical_retry(self):
+        def interrupted(target, stream):
+            stream.write("[")
+            raise InterruptedError()
+
+        with tempfile.TemporaryDirectory() as tmp:
+            read = MagicMock(return_value=(4, "original"))
+            post = MagicMock(return_value=3)
+            with patch.dict(self.env, _directory=lambda run: Path(tmp), finding=read, post=post):
+                with patch.object(json, "dump", side_effect=interrupted):
+                    with self.assertRaises(InterruptedError):
+                        self.exchange(self.run_name, 1, 2, "first")
+                self.assertEqual(list(Path(tmp).iterdir()), [])
+                self.exchange(self.run_name, 1, 2, "first")
+                self.review(self.run_name, 1, "review")
+                post.assert_called_with(self.run_name, 1, "review", "review", reply_to=4)
+
+    def test_rejects_changed_or_reassigned_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            read = MagicMock(return_value=(4, "original"))
+            post = MagicMock()
+            with patch.dict(self.env, _directory=lambda run: Path(tmp), finding=read, post=post):
+                self.exchange(self.run_name, 1, 2, "first")
+                with self.assertRaisesRegex(ValueError, "different finding"):
+                    self.exchange(self.run_name, 1, 3, "first")
+                post.reset_mock()
+                for changed in [(4, "edited"), (5, "original")]:
+                    read.return_value = changed
+                    with self.assertRaisesRegex(ValueError, "changed"):
+                        self.review(self.run_name, 1, "review")
+                post.assert_not_called()
+
+    def test_lost_read_resumes_at_last_cursor_and_ignores_threaded_findings(self):
+        name = f"{self.run_name}-w02"
+        message = dict(sender=dict(external_id=name), request_id=f"{name}:finding",
+                       body="evidence", reply_to=None, id=21)
+        client = MagicMock()
+        guest = client.return_value.__enter__.return_value
+        guest.read.side_effect = [
+            dict(messages=[dict(message, reply_to=5, id=19)], next_cursor=3),
+            TimeoutError(), dict(messages=[message], next_cursor=4),
+        ]
+        with patch.dict(self.env, _client=client, httpx=MagicMock(ReadTimeout=TimeoutError)):
+            self.assertEqual(self.env["finding"](self.run_name, 1, 2), (21, "evidence"))
+        self.assertEqual([c.kwargs["after"] for c in guest.read.call_args_list], [0, 3, 3])
 
     def test_resume_uses_sequence_across_pages_even_with_gaps(self):
         self.op.read.side_effect = [

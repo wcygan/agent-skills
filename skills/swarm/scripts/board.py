@@ -1,9 +1,12 @@
 """Local msgboard handoffs for trusted workers sharing one OS account."""
 
+from hashlib import sha256
+import json
 import os
 from pathlib import Path
 import re
 import secrets
+import tempfile
 import time
 
 import httpx
@@ -95,6 +98,9 @@ def finish(run):
                     op.revoke_token(op.rotate_token(agent["id"])["token_id"])
         for slot in range(1, 11):
             (directory / str(slot)).unlink(missing_ok=True)
+            (directory / f"{slot}.peer").unlink(missing_ok=True)
+        for partial in directory.glob(".peer-tmp-*"):
+            partial.unlink(missing_ok=True)
         directory.rmdir()
     except Exception as error:
         raise RuntimeError(f"Retry finish({run!r}) after resolving the error") from error
@@ -167,10 +173,58 @@ def finding(run, slot, peer, *, timeout=60):
         channel = guest.channel_id(run)
         while (remaining := deadline - time.monotonic()) > 0:
             guest.timeout = min(2, remaining / 2)
-            page = guest.read(channel, after=cursor, wait=min(remaining - guest.timeout, 20))
+            try:
+                page = guest.read(channel, after=cursor, wait=min(remaining - guest.timeout, 20))
+            except httpx.ReadTimeout:
+                # A lost read response is safe to retry at the same cursor.
+                continue
             for message in page["messages"]:
                 if (message["sender"]["external_id"] == name
+                        and message["reply_to"] is None
                         and message["request_id"] == f"{name}:finding"):
                     return message["id"], message["body"]
             cursor = page["next_cursor"]
     raise TimeoutError(f"No finding from {name}")
+
+
+def _pin(receipt, target):
+    # Publish only a closed, complete file. A concurrent retry cannot replace it.
+    stream = tempfile.NamedTemporaryFile(
+        mode="w", dir=receipt.parent, prefix=".peer-tmp-", delete=False,
+    )
+    try:
+        with stream:
+            json.dump(target, stream)
+        try:
+            os.link(stream.name, receipt)
+        except FileExistsError:
+            if json.loads(receipt.read_text()) != target:
+                raise ValueError("This worker already read a different finding") from None
+    finally:
+        Path(stream.name).unlink(missing_ok=True)
+
+
+def exchange(run, slot, peer, body, *, timeout=60, check=None):
+    """Post once, read a peer, and keep the reply target across worker commands."""
+    receipt = _directory(run) / f"{_slot(slot)}.peer"
+    if _slot(peer) == slot or timeout <= 0:
+        raise ValueError("Choose another worker and a positive wait")
+    if check is not None and check(body) is not True:
+        raise ValueError("Finding failed its check")
+    own = post(run, slot, "finding", body)
+    mid, text = finding(run, slot, peer, timeout=timeout)
+    # Pin the exact evidence without keeping a second copy of its text.
+    _pin(receipt, [peer, mid, sha256(text.encode()).hexdigest()])
+    return own, mid, text
+
+
+def review(run, slot, body, *, check=None):
+    """Reply only to the finding read by exchange. A supplied check must pass."""
+    receipt = _directory(run) / f"{_slot(slot)}.peer"
+    peer, expected, digest = json.loads(receipt.read_text())
+    mid, text = finding(run, slot, peer, timeout=3)
+    if mid != expected or sha256(text.encode()).hexdigest() != digest:
+        raise ValueError("Peer evidence changed since the exchange")
+    if check is not None and check(text, body) is not True:
+        raise ValueError("Review failed its check")
+    return post(run, slot, "review", body, reply_to=mid)
